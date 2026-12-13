@@ -30,6 +30,9 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const icon = (k) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const yr = (e) => e._date.getFullYear();
+// attribution line required by the CC licences of the Wikimedia Commons images
+const credit = (img) => `Image: <a href="${esc(img.source)}" target="_blank" rel="noopener noreferrer">${esc(img.credit)}</a>, ${
+  img.license_url ? `<a href="${esc(img.license_url)}" target="_blank" rel="noopener noreferrer">${esc(img.license)}</a>` : esc(img.license)}`;
 const eraOf = (y) => ERAS.find((er) => y >= er.from && y <= er.to);
 
 let DATA = [];
@@ -279,7 +282,8 @@ function card(e) {
   return `
   <li class="entry cat-${e.category} sig-${e.significance}" data-id="${e.id}">
     <span class="node" aria-hidden="true">${icon(e.category)}</span>
-    <article class="card">
+    <article class="card${e.image ? ' has-img' : ''}">
+      ${e.image ? `<figure class="card-img"><img src="${esc(e.image.src)}" alt="${esc(e.image.alt)}" loading="lazy" decoding="async"><figcaption>${credit(e.image)}</figcaption></figure>` : ''}
       <header class="card-meta">
         <span class="cat-label">${CATS[e.category]}</span>
         <time datetime="${e.date}">${esc(fmtDate(e))}</time>
@@ -429,6 +433,7 @@ function renderDetail() {
       <span class="detail-icon">${icon(e.category)}</span>
       <p class="meta"><span>${CATS[e.category]}</span> · <time datetime="${e.date}">${esc(fmtDate(e))}</time>${e.significance === 3 ? ' · <span class="key">★ Key milestone</span>' : ''}</p>
     </div>
+    ${e.image ? `<figure class="detail-img"><img src="${esc(e.image.src)}" alt="${esc(e.image.alt)}"><figcaption>${esc(e.image.alt)}. ${credit(e.image)}</figcaption></figure>` : ''}
     <h2 id="detail-title">${esc(e.title)}</h2>
     ${f ? `<p class="amount big">${esc(fmtMoney(f))}<small>${esc(f.round || '')}</small></p>` : ''}
     <p class="detail-summary">${esc(e.summary)}</p>

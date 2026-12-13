@@ -4,6 +4,7 @@ import json, re, sys, pathlib
 
 CATS = {"publication", "software", "robot", "company", "funding", "event"}
 PREC = {"year": r"\d{4}", "month": r"\d{4}-\d{2}", "day": r"\d{4}-\d{2}-\d{2}"}
+ROOT = pathlib.Path(__file__).parent.parent
 REQUIRED = ["id", "date", "date_precision", "title", "category", "summary", "links", "significance"]
 
 def validate(items):
@@ -29,6 +30,12 @@ def validate(items):
         links = e["links"]
         if not links or not all(isinstance(l, dict) and l.get("label") and str(l.get("url", "")).startswith("https://") for l in links):
             errors.append(f"{where}: needs at least one link, each with a label and an https url")
+        img = e.get("image")
+        if img is not None:
+            if not isinstance(img, dict) or not all(img.get(k) for k in ("src", "alt", "credit", "license", "source")):
+                errors.append(f"{where}: image needs src, alt, credit, license and source")
+            elif not (ROOT / img["src"]).is_file():
+                errors.append(f"{where}: image file {img['src']} not found")
         f = e.get("funding")
         if e["category"] == "funding" and not isinstance(f, dict):
             errors.append(f"{where}: funding entries need a 'funding' object")

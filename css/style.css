@@ -162,6 +162,18 @@ main:focus { outline: none; }
 .entry:hover .node, .entry.active .node { transform: scale(1.12); }
 .sig-3 .card { padding: 1.4rem 1.5rem 1.2rem; border-color: color-mix(in srgb, var(--cat) 40%, var(--border));
   background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--cat) 16%, var(--card)), var(--card) 65%); }
+.card-img { margin: -1.1rem -1.25rem .9rem; position: relative; background: var(--card-2); }
+.sig-3 .card-img { margin: -1.4rem -1.5rem 1rem; }
+.card-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s ease; }
+.entry:hover .card-img img { transform: scale(1.03); }
+.card-img { overflow: hidden; }
+.card-img::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--card) 85%, transparent), transparent); }
+.card-img figcaption, .detail-img figcaption { font-size: .68rem; color: var(--muted); }
+.card-img figcaption { position: absolute; right: .5rem; bottom: .35rem; z-index: 1; max-width: 90%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-img figcaption a, .detail-img figcaption a { color: inherit; }
+.detail-img { margin: 1.1rem 0 0; }
+.detail-img img { display: block; width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; background: var(--card); }
+.detail-img figcaption { margin-top: .4rem; font-size: .75rem; }
 .card-meta { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center; font-size: .78rem; color: var(--muted); }
 .cat-label { color: var(--cat); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; }
 .card .key { color: var(--cat); }

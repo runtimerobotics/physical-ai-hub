@@ -35,6 +35,7 @@ data/timeline.json     # all content (CC BY 4.0)
 scripts/validate.py    # schema check (run in CI)
 scripts/check_links.py # link check; prints arXiv/DOI titles for comparison
 assets/                # favicon, social image
+assets/img/            # entry images from Wikimedia Commons (each under its own licence)
 ```
 
 ## Contributing
@@ -43,4 +44,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). To add a milestone, edit `data/timeline.
 
 ## License
 
-The code is under the MIT license ([LICENSE](LICENSE)). The data is under CC BY 4.0 ([data/LICENSE](data/LICENSE)).
+The code is under the MIT license ([LICENSE](LICENSE)). The data is under CC BY 4.0 ([data/LICENSE](data/LICENSE)). Images in `assets/img/` come from Wikimedia Commons and keep their own licences. Each entry's `image` field records the author, licence and source.
