@@ -54,6 +54,12 @@ def wiki_titles(urls):
 
 def check(url):
     try:
+        return _check(url)
+    except Exception as e:
+        return False, f"{type(e).__name__}: {e}"
+
+def _check(url):
+    try:
         if "doi.org/" in url:
             doi = url.split("doi.org/", 1)[1]
             _, body = get("https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/"))
@@ -72,7 +78,11 @@ def main():
     items = json.loads((pathlib.Path(__file__).parent.parent / "data/timeline.json").read_text())
     links = [(e["id"], e["title"], l["url"]) for e in items for l in e["links"]]
     arxiv = {u: re.search(r"arxiv\.org/abs/([\d.]+)", u).group(1) for _, _, u in links if "arxiv.org/abs/" in u}
-    titles = arxiv_titles(sorted(set(arxiv.values())))
+    try:
+        titles = arxiv_titles(sorted(set(arxiv.values())))
+    except Exception as e:  # arXiv API down or slow: report it, don't crash
+        print(f"WARNING: arXiv API unavailable ({type(e).__name__}: {e}); arXiv links not checked")
+        titles = None
     wiki = wiki_titles({u for _, _, u in links if "en.wikipedia.org/wiki/" in u})
     others = sorted({u for _, _, u in links if u not in arxiv and u not in wiki})
     with ThreadPoolExecutor(2) as pool:
@@ -80,7 +90,7 @@ def main():
     for u, t in wiki.items():
         results[u] = (t is not None, "wikipedia: " + (t or "MISSING"))
     for u, aid in arxiv.items():
-        results[u] = (aid in titles, "arxiv: " + titles.get(aid, "NOT FOUND"))
+        results[u] = (True, "arxiv: not checked") if titles is None else (aid in titles, "arxiv: " + titles.get(aid, "NOT FOUND"))
     bad = 0
     for eid, title, url in links:
         ok, info = results[url]
