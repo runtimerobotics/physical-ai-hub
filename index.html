@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physical AI Timeline</title>
+  <meta name="description" content="An interactive history of Physical AI from 1948 to today: landmark papers, software frameworks, robots, companies and funding, each linked to its source.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Physical AI Timeline">
+  <meta property="og:description" content="Papers, frameworks, robots, companies and funding that built Physical AI, from Grey Walter's tortoises to vision-language-action models.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- shortcut: timeline library from a pinned CDN; vendor it into /vendor if offline use is needed -->
+  <link rel="stylesheet" href="https://unpkg.com/vis-timeline@7.7.3/styles/vis-timeline-graph2d.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="brand">
+      <h1><a href="./">Physical AI Timeline</a></h1>
+      <p class="tagline">How machines learned to sense, think and act in the physical world, 1948 to today</p>
+    </div>
+    <nav class="views" aria-label="Views">
+      <a href="#/timeline" data-view="timeline">Timeline</a>
+      <a href="#/list" data-view="list">List</a>
+      <a href="#/funding" data-view="funding">Funding</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <section class="controls" aria-label="Filters">
+    <label class="search">
+      <span class="visually-hidden">Search</span>
+      <input id="q" type="search" placeholder="Search titles, organizations, people, tags…" autocomplete="off">
+    </label>
+    <div id="cats" class="cats" role="group" aria-label="Categories"></div>
+    <div class="row">
+      <label>Tag
+        <select id="tag"><option value="">All tags</option></select>
+      </label>
+      <label>From <input id="from" type="number" min="1940" max="2030" step="1" inputmode="numeric"></label>
+      <label>To <input id="to" type="number" min="1940" max="2030" step="1" inputmode="numeric"></label>
+      <label class="check"><input id="key" type="checkbox"> Key milestones only</label>
+      <button id="reset" type="button" class="ghost">Reset</button>
+    </div>
+  </section>
+
+  <p id="stats" class="stats" aria-live="polite"></p>
+
+  <main id="main">
+    <section id="view-timeline" class="view" aria-label="Timeline">
+      <p class="hint">Scroll or pinch to zoom, drag to pan, and click an entry to see its details. Keyboard: focus the timeline, use ← and → to move between entries, and press Enter to open one.</p>
+      <div id="timeline" tabindex="0" aria-label="Interactive timeline. Use left and right arrow keys to move between entries, Enter to open."></div>
+      <p id="tl-announce" class="visually-hidden" aria-live="polite"></p>
+    </section>
+    <section id="view-list" class="view" aria-label="List" hidden>
+      <table class="list">
+        <thead><tr>
+          <th scope="col" data-sort="date" aria-sort="ascending"><button type="button">Date</button></th>
+          <th scope="col" data-sort="title"><button type="button">Title</button></th>
+          <th scope="col" data-sort="category"><button type="button">Category</button></th>
+          <th scope="col" data-sort="org"><button type="button">Organizations</button></th>
+        </tr></thead>
+        <tbody id="list-body"></tbody>
+      </table>
+    </section>
+    <section id="view-funding" class="view" aria-label="Funding" hidden>
+      <h2>Disclosed funding and acquisitions per year</h2>
+      <p class="hint">Totals cover only the deals in this dataset that have a disclosed amount and that went through, so they show notable deals, not the whole market. Click a bar to list that year's deals. Search, tag and year filters apply.</p>
+      <div id="funding-chart"></div>
+      <table class="list funding-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Deal</th><th scope="col">Round</th><th scope="col" class="num">Amount</th></tr></thead>
+        <tbody id="funding-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <aside id="detail" class="detail" aria-labelledby="detail-title" hidden>
+    <button id="detail-close" type="button" class="close" aria-label="Close details">×</button>
+    <div id="detail-body"></div>
+  </aside>
+
+  <footer class="site-footer">
+    <p>Code under MIT, data under CC BY 4.0. Found an error or a missing milestone? <a href="about.html#contribute">Contribute</a>.</p>
+  </footer>
+
+  <script src="https://unpkg.com/vis-timeline@7.7.3/standalone/umd/vis-timeline-graph2d.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

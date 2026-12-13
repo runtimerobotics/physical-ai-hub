@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Physical AI Timeline</title>
+  <meta name="description" content="Methodology, sources and how to contribute to the Physical AI Timeline.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1><a href="./">Physical AI Timeline</a></h1>
+      <p class="tagline">About this project</p>
+    </div>
+    <nav class="views" aria-label="Views">
+      <a href="./#/timeline">Timeline</a>
+      <a href="./#/list">List</a>
+      <a href="./#/funding">Funding</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </header>
+  <main class="prose" id="main">
+    <h2>What is Physical AI?</h2>
+    <p><strong>Physical AI</strong> is AI that perceives, reasons about and acts in the physical world through a body: robot arms, legged and wheeled robots, humanoids, drones and self-driving vehicles. It brings together decades of robotics (control, estimation, planning, mechanical design) and modern machine learning (deep RL, imitation learning, simulation at scale and foundation models).</p>
+    <p>This timeline traces the field from early cybernetics and Grey Walter's tortoises (1948), through industrial robots, behaviour-based and probabilistic robotics, the DARPA challenges and deep robot learning, to today's vision-language-action models, world models and humanoids.</p>
+
+    <h2>Categories</h2>
+    <ul>
+      <li><strong>■ Publication</strong>: landmark papers and books</li>
+      <li><strong>◆ Software</strong>: frameworks, simulators, datasets and models released as software</li>
+      <li><strong>● Robot</strong>: notable robots and platforms</li>
+      <li><strong>▲ Company</strong>: company founding and other major company events</li>
+      <li><strong>$ Funding</strong>: funding rounds, acquisitions and large commitments</li>
+      <li><strong>★ Event</strong>: competitions, deployments and turning points</li>
+    </ul>
+    <p>Each entry has an importance level from 1 to 3. Turn on <em>Key milestones only</em> to see just the level-3 entries.</p>
+
+    <h2>Methodology</h2>
+    <ul>
+      <li>Every entry links to at least one source. We prefer primary sources: the paper (arXiv, DOI), the official repository or documentation, or the company's announcement. Then reputable news, and Wikipedia when no better source exists.</li>
+      <li>Dates are only as precise as the sources allow, to the year, month or day.</li>
+      <li>Funding amounts are the publicly reported figures. "Undisclosed" means no figure was published. The funding chart adds up only the deals in this dataset, so it is not a measure of total market investment.</li>
+      <li>A link checker runs on every change. arXiv and DOI links are matched against the paper title they point to.</li>
+    </ul>
+
+    <h2 id="contribute">Contribute</h2>
+    <p>All content is in one file, <code>data/timeline.json</code>. To add or fix an entry, edit that file and open a pull request. The site code does not need to change. The format and rules are in <code>CONTRIBUTING.md</code> in the repository.</p>
+    <p>To report a mistake without editing anything, open an issue in the GitHub repository and include a source.</p>
+
+    <h2>License</h2>
+    <p>Code: MIT. Data (<code>data/timeline.json</code>): CC BY 4.0. Linked sources belong to their owners.</p>
+  </main>
+  <footer class="site-footer"><p><a href="./">Back to the timeline</a></p></footer>
+</body>
+</html>
