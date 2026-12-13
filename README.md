@@ -22,7 +22,7 @@ Then open http://localhost:8000. Opening `index.html` directly from disk won't w
 1. Create a GitHub repository and push this folder to its `main` branch.
 2. In the repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/pages.yml`, which validates the data, checks links (warnings only) and deploys. The site appears at `https://<user>.github.io/<repo>/`.
-4. Optional: in `index.html`, change `og:image` to the absolute URL (`https://<user>.github.io/<repo>/assets/og-image.png`) so social previews show the image.
+4. If you fork this, change the `og:image` URL in `index.html` to your own `https://<user>.github.io/<repo>/assets/og-image.png`.
 
 ## Project layout
 
