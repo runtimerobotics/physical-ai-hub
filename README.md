@@ -2,12 +2,13 @@
 
 An interactive history of **Physical AI**, AI that senses and acts in the physical world. It runs from Grey Walter's robot tortoises (1948) to today's vision-language-action models and humanoids. It covers papers, software frameworks, robots, companies and funding, and every entry links to its source.
 
-- **Timeline**: zoomable and pannable, with one lane per category, era bands and clustering
+- **Story**: a scrolling timeline in five eras. Cards sit on either side of a central spine, and key milestones and funding amounts are highlighted
+- **Overview strip**: a mini chart of entries per year that stays at the top of the page. Click a year to jump to it, and it shows where you are as you scroll
 - **List**: a sortable table that becomes stacked cards on phones
 - **Funding**: disclosed deal totals per year, plus a table of deals
 - Search, category, tag and year filters, and a "key milestones only" toggle. The filter state is kept in the URL so views can be shared, and each entry has its own link (`#/item/<id>`)
 
-It is a static site: plain HTML, CSS and JS with no build step. [vis-timeline](https://github.com/visjs/vis-timeline) loads from a pinned CDN version.
+It is a static site: plain HTML, CSS and JS with no build step and no JavaScript libraries. Fonts (Inter, Space Grotesk) load from Google Fonts.
 
 ## Run locally
 
@@ -29,7 +30,7 @@ Then open http://localhost:8000. Opening `index.html` directly from disk won't w
 ```
 index.html, about.html, 404.html
 css/style.css
-js/app.js              # data loading, filters, routing, timeline/list/funding views
+js/app.js              # data loading, filters, routing, story/list/funding views
 data/timeline.json     # all content (CC BY 4.0)
 scripts/validate.py    # schema check (run in CI)
 scripts/check_links.py # link check; prints arXiv/DOI titles for comparison

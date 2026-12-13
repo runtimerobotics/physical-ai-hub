@@ -11,50 +11,60 @@
   <meta property="og:image" content="https://runtimerobotics.github.io/physical-ai-timeline/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <!-- shortcut: timeline library from a pinned CDN; vendor it into /vendor if offline use is needed -->
-  <link rel="stylesheet" href="https://unpkg.com/vis-timeline@7.7.3/styles/vis-timeline-graph2d.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="brand">
-      <h1><a href="./">Physical AI Timeline</a></h1>
-      <p class="tagline">How machines learned to sense, think and act in the physical world, 1948 to today</p>
-    </div>
+  <header class="topbar">
+    <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"></span>Physical AI <span>Timeline</span></a>
     <nav class="views" aria-label="Views">
-      <a href="#/timeline" data-view="timeline">Timeline</a>
+      <a href="#/story" data-view="story">Story</a>
       <a href="#/list" data-view="list">List</a>
       <a href="#/funding" data-view="funding">Funding</a>
       <a href="about.html">About</a>
     </nav>
   </header>
 
-  <section class="controls" aria-label="Filters">
-    <label class="search">
-      <span class="visually-hidden">Search</span>
-      <input id="q" type="search" placeholder="Search titles, organizations, people, tags…" autocomplete="off">
-    </label>
-    <div id="cats" class="cats" role="group" aria-label="Categories"></div>
-    <div class="row">
-      <label>Tag
-        <select id="tag"><option value="">All tags</option></select>
-      </label>
-      <label>From <input id="from" type="number" min="1940" max="2030" step="1" inputmode="numeric"></label>
-      <label>To <input id="to" type="number" min="1940" max="2030" step="1" inputmode="numeric"></label>
-      <label class="check"><input id="key" type="checkbox"> Key milestones only</label>
-      <button id="reset" type="button" class="ghost">Reset</button>
-    </div>
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <p class="eyebrow">1948 → today</p>
+    <h1 id="hero-title">How machines learned to <em>sense, think and act</em> in the physical world</h1>
+    <p class="lede">From robot tortoises built with radio valves to humanoids run by vision-language-action models: the papers, software, robots, companies and money behind Physical AI. Every entry links to its source.</p>
+    <dl class="hero-stats" id="hero-stats"></dl>
+    <a class="cta" href="#main">Start the story <span aria-hidden="true">↓</span></a>
   </section>
 
-  <p id="stats" class="stats" aria-live="polite"></p>
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-row">
+      <label class="search">
+        <span class="visually-hidden">Search</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search robots, papers, people, companies…" autocomplete="off">
+      </label>
+      <div id="cats" class="cats" role="group" aria-label="Categories"></div>
+      <details class="more">
+        <summary>Filters</summary>
+        <div class="more-panel">
+          <label>Tag <select id="tag"><option value="">All tags</option></select></label>
+          <label>From <input id="from" type="number" step="1" inputmode="numeric"></label>
+          <label>To <input id="to" type="number" step="1" inputmode="numeric"></label>
+          <label class="check"><input id="key" type="checkbox"> Key milestones only</label>
+          <button id="reset" type="button" class="ghost">Reset all</button>
+        </div>
+      </details>
+    </div>
+    <div class="overview">
+      <div id="ov-bars" class="ov-bars" role="group" aria-label="Entries per year. Choose a year to jump to it."></div>
+      <div id="ov-axis" class="ov-axis" aria-hidden="true"></div>
+    </div>
+    <p class="now"><span id="now-year" aria-hidden="true"></span><span id="now-era" aria-hidden="true"></span><span id="stats" class="stats" aria-live="polite"></span></p>
+  </div>
 
-  <main id="main">
-    <section id="view-timeline" class="view" aria-label="Timeline">
-      <p class="hint">Scroll or pinch to zoom, drag to pan, and click an entry to see its details. Keyboard: focus the timeline, use ← and → to move between entries, and press Enter to open one.</p>
-      <div id="timeline" tabindex="0" aria-label="Interactive timeline. Use left and right arrow keys to move between entries, Enter to open."></div>
-      <p id="tl-announce" class="visually-hidden" aria-live="polite"></p>
-    </section>
+  <main id="main" tabindex="-1">
+    <section id="view-story" class="view" aria-label="Story"><div id="story"></div></section>
     <section id="view-list" class="view" aria-label="List" hidden>
       <table class="list">
         <thead><tr>
@@ -67,8 +77,8 @@
       </table>
     </section>
     <section id="view-funding" class="view" aria-label="Funding" hidden>
-      <h2>Disclosed funding and acquisitions per year</h2>
-      <p class="hint">Totals cover only the deals in this dataset that have a disclosed amount and that went through, so they show notable deals, not the whole market. Click a bar to list that year's deals. Search, tag and year filters apply.</p>
+      <h2 class="view-title">Follow the money</h2>
+      <p class="hint">Disclosed funding and acquisitions per year. Totals cover only the deals in this dataset that have a disclosed amount and that went through, so they show notable deals, not the whole market. Click a bar to list that year's deals.</p>
       <div id="funding-chart"></div>
       <table class="list funding-table">
         <thead><tr><th scope="col">Date</th><th scope="col">Deal</th><th scope="col">Round</th><th scope="col" class="num">Amount</th></tr></thead>
@@ -86,7 +96,6 @@
     <p>Code under MIT, data under CC BY 4.0. Found an error or a missing milestone? <a href="about.html#contribute">Contribute</a>.</p>
   </footer>
 
-  <script src="https://unpkg.com/vis-timeline@7.7.3/standalone/umd/vis-timeline-graph2d.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -1,34 +1,44 @@
-// Physical AI Timeline: loads data/timeline.json and renders timeline, list and funding views.
+// Physical AI Timeline: loads data/timeline.json and renders the story, list and funding views.
+const ICON = {
+  publication: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  software: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+  robot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M9.5 13h.01M14.5 13h.01M9.5 16h5"/><circle cx="12" cy="3.6" r="1.2"/>',
+  company: '<path d="M3 21h18M5 21V8l7-4 7 4v13M9 11h1M14 11h1M9 15h1M14 15h1"/>',
+  funding: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.8 3 2 3 .9 3 2.1-1.3 1.9-3 1.9c-1.4 0-2.6-.5-3-1.5M12 6.5v11"/>',
+  event: '<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',
+};
 const CATS = {
-  publication: { label: 'Publication', glyph: '■' },
-  software:    { label: 'Software', glyph: '◆' },
-  robot:       { label: 'Robot', glyph: '●' },
-  company:     { label: 'Company', glyph: '▲' },
-  funding:     { label: 'Funding', glyph: '$' },
-  event:       { label: 'Event', glyph: '★' },
+  publication: 'Paper', software: 'Software', robot: 'Robot', company: 'Company', funding: 'Funding', event: 'Event',
 };
 const ERAS = [
-  ['era-foundations', 'Foundations', 1940, 1980],
-  ['era-industrial', 'Industrial & behaviour-based', 1980, 2000],
-  ['era-probabilistic', 'Probabilistic & field robotics', 2000, 2012],
-  ['era-deep', 'Deep learning', 2012, 2022],
-  ['era-foundation', 'Foundation models & humanoids', 2022, 2028],
+  { id: 'foundations', n: '01', name: 'Foundations', label: '1948–1979', from: 0, to: 1979,
+    intro: 'Cybernetics gives machines feedback, Unimate takes a job at General Motors, and Shakey becomes the first robot to reason about its own actions.' },
+  { id: 'behaviour', n: '02', name: 'Industry & behaviour', label: '1980–1999', from: 1980, to: 1999,
+    intro: 'Robot arms fill factories, while Rodney Brooks argues that intelligence comes from acting in the world rather than planning about it. Robots reach Mars and living rooms.' },
+  { id: 'probabilistic', n: '03', name: 'Probabilistic robots', label: '2000–2011', from: 2000, to: 2011,
+    intro: 'Robots learn to live with uncertainty. Particle filters and SLAM carry Stanley across the desert, the Roomba sells by the million, and ROS gives the field a common language.' },
+  { id: 'deep', n: '04', name: 'Deep learning meets robots', label: '2012–2021', from: 2012, to: 2021,
+    intro: 'AlexNet and DQN show what neural networks can do. Robots start to learn grasping, walking and dexterity from data and from simulation at massive scale.' },
+  { id: 'foundation', n: '05', name: 'Foundation models & humanoids', label: '2022–today', from: 2022, to: 9999,
+    intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
-const VIEWS = ['timeline', 'list', 'funding'];
-const NARROW = window.matchMedia('(max-width: 700px)');
+const VIEWS = ['story', 'list', 'funding'];
+const FIRST_YEAR = 1948;
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const icon = (k) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const yr = (e) => e._date.getFullYear();
+const eraOf = (y) => ERAS.find((er) => y >= er.from && y <= er.to);
 
 let DATA = [];
 let BY_ID = new Map();
 let YEARS = [1940, 2030];
 let state;
 let filtered = [];
-let timeline = null;
-let tlItems = null;
-let tlGroups = null;
 let listSort = { key: 'date', dir: 1 };
+let observers = [];
 
 const toDate = (e) => {
   const [y, m = 1, d = 1] = e.date.split('-').map(Number);
@@ -50,15 +60,16 @@ const fmtMoney = (f) => {
 };
 
 function defaultState() {
-  return { view: NARROW.matches ? 'list' : 'timeline', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '' };
+  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '' };
 }
 
-// URL hash <-> state. Forms: #/timeline?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
+// URL hash <-> state. Forms: #/story?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
 function parseHash() {
   const s = defaultState();
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   if (h.startsWith('item/')) { s.item = h.slice(5); return s; }
-  const [view, query = ''] = h.split('?');
+  let [view, query = ''] = h.split('?');
+  if (view === 'timeline') view = 'story'; // links from the first version of the site
   if (VIEWS.includes(view)) s.view = view;
   const p = new URLSearchParams(query);
   if (p.has('q')) s.q = p.get('q');
@@ -83,16 +94,17 @@ function hashFor(s) {
   const qs = p.toString();
   return `#/${s.view}${qs ? '?' + qs : ''}`;
 }
-function commit({ push = false } = {}) {
+// detailOnly: only the open entry changed, so keep the rendered story (and its scroll position) as it is
+function commit({ push = false, detailOnly = false } = {}) {
   const h = hashFor(state);
   if (h !== location.hash) history[push ? 'pushState' : 'replaceState'](null, '', h);
-  render();
+  detailOnly ? renderDetail() : render();
 }
 
 function matches(e, ignoreCat = false) {
   if (!ignoreCat && !state.cats.has(e.category)) return false;
   if (state.tag && !e.tags.includes(state.tag)) return false;
-  const y = e._date.getFullYear();
+  const y = yr(e);
   if (y < state.from || y > state.to) return false;
   if (state.key && e.significance !== 3) return false;
   if (state.q) return e._text.includes(state.q.toLowerCase());
@@ -101,8 +113,8 @@ function matches(e, ignoreCat = false) {
 
 // ---------- controls ----------
 function buildControls() {
-  $('#cats').innerHTML = Object.entries(CATS).map(([k, c]) =>
-    `<button type="button" class="chip cat-${k}" data-cat="${k}" aria-pressed="true"><span class="glyph" aria-hidden="true">${c.glyph}</span>${c.label}</button>`).join('');
+  $('#cats').innerHTML = Object.entries(CATS).map(([k, label]) =>
+    `<button type="button" class="chip cat-${k}" data-cat="${k}" aria-pressed="true">${icon(k)}${label}</button>`).join('');
   $('#cats').addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-cat]');
     if (!b) return;
@@ -130,6 +142,18 @@ function buildControls() {
     ev.preventDefault();
     state.view = a.dataset.view;
     commit({ push: true });
+  });
+
+  $('#ov-bars').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-year]');
+    if (b) jumpToYear(+b.dataset.year);
+  });
+
+  // a click anywhere on a card opens it, except on its source links
+  $('#story').addEventListener('click', (ev) => {
+    if (ev.target.closest('a')) return;
+    const card = ev.target.closest('[data-id]');
+    if (card) openItem(card.dataset.id);
   });
 
   document.querySelectorAll('#view-list th[data-sort] button').forEach((b) => b.addEventListener('click', () => {
@@ -161,98 +185,180 @@ function onOpenClick(ev) {
   const b = ev.target.closest('[data-open]');
   if (b) openItem(b.dataset.open);
 }
+let lastFocus = null;
 function openItem(id) {
   if (!BY_ID.has(id)) return;
+  lastFocus = document.activeElement;
   state.item = id;
-  commit({ push: true });
+  commit({ push: true, detailOnly: true });
 }
 function closeDetail() {
   state.item = '';
-  commit();
-  (state.view === 'timeline' ? $('#timeline') : $('#main')).focus?.();
+  commit({ detailOnly: true });
+  lastFocus?.focus?.({ preventScroll: true });
 }
 
 function syncControls() {
-  $('#q').value !== state.q && ($('#q').value = state.q);
+  if ($('#q').value.trim() !== state.q) $('#q').value = state.q;
   $('#tag').value = state.tag;
   $('#from').value = state.from;
   $('#to').value = state.to;
   $('#key').checked = state.key;
   document.querySelectorAll('#cats [data-cat]').forEach((b) => b.setAttribute('aria-pressed', state.cats.has(b.dataset.cat)));
   document.querySelectorAll('.views [data-view]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.view === state.view));
+  const n = (state.q ? 1 : 0) + (state.tag ? 1 : 0) + (state.key ? 1 : 0) + (state.from !== YEARS[0] || state.to !== YEARS[1] ? 1 : 0);
+  document.querySelector('.more summary').textContent = n ? `Filters (${n})` : 'Filters';
 }
 
 // ---------- render ----------
 function render() {
   syncControls();
   filtered = DATA.filter((e) => matches(e));
-  const per = Object.keys(CATS).map((k) => `${CATS[k].label}: ${filtered.filter((e) => e.category === k).length}`).join(' · ');
-  const years = filtered.length ? `${filtered[0]._date.getFullYear()}–${filtered[filtered.length - 1]._date.getFullYear()}` : '–';
-  $('#stats').textContent = `${filtered.length} of ${DATA.length} entries, ${years}. ${per}`;
-
+  $('#stats').textContent = `${filtered.length} of ${DATA.length} entries`;
+  document.body.dataset.view = state.view;
   for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view;
-  if (state.view === 'timeline') renderTimeline();
+  renderOverview();
+  if (state.view === 'story') renderStory();
   if (state.view === 'list') renderList();
   if (state.view === 'funding') renderFunding();
   renderDetail();
 }
 
-function renderTimeline() {
-  if (!window.vis) {
-    $('#timeline').innerHTML = '<p class="hint">The timeline library could not load. Use the <a href="#/list">List view</a> instead.</p>';
-    return;
-  }
-  if (!timeline) {
-    tlItems = new vis.DataSet();
-    tlGroups = new vis.DataSet(Object.entries(CATS).map(([k, c], i) => ({
-      id: k, order: i, className: `cat-${k}`,
-      content: `<span class="glyph" aria-hidden="true">${c.glyph}</span> ${c.label}`,
-    })));
-    timeline = new vis.Timeline($('#timeline'), tlItems, tlGroups, {
-      min: new Date(1940, 0, 1), max: new Date(2028, 0, 1),
-      start: new Date(1945, 0, 1), end: new Date(2027, 0, 1),
-      zoomMin: 1000 * 60 * 60 * 24 * 60, // about 2 months
-      stack: true, cluster: { maxItems: 2, titleTemplate: '{count} entries: double-click to zoom', showStipes: false, fitOnDoubleClick: true },
-      groupOrder: 'order', orientation: 'top', margin: { item: { horizontal: 4, vertical: 4 } },
-      height: '620px', verticalScroll: true, zoomKey: '', tooltip: { followMouse: true, overflowMethod: 'cap' },
-    });
-    timeline.on('select', ({ items }) => { if (items[0] && BY_ID.has(items[0])) openItem(items[0]); });
-    $('#timeline').addEventListener('keydown', onTimelineKey);
-  }
-  tlGroups.update(Object.keys(CATS).map((k) => ({ id: k, visible: state.cats.has(k) })));
-  tlItems.clear();
-  tlItems.add(ERAS.map(([id, name, a, b]) => ({
-    id, type: 'background', className: id, content: `<span class="era-label">${name}</span>`,
-    start: new Date(a, 0, 1), end: new Date(b, 0, 1),
-  })));
-  tlItems.add(filtered.map((e) => ({
-    id: e.id, group: e.category, start: e._date, type: 'point',
-    className: `cat-${e.category} sig-${e.significance}`,
-    content: `<span class="glyph" aria-hidden="true">${CATS[e.category].glyph}</span>${esc(e.title)}`,
-    title: `${esc(fmtDate(e))}: ${esc(e.title)}`,
-  })));
-  if (state.item && BY_ID.has(state.item)) selectOnTimeline(BY_ID.get(state.item), false);
-  else timeline.setSelection([]);
+function renderHeroStats() {
+  const count = (c) => DATA.filter((e) => e.category === c).length;
+  const money = DATA.reduce((s, e) => s + (e.category === 'funding' && e.funding?.completed !== false ? e.funding?.amount || 0 : 0), 0);
+  const stats = [
+    [YEARS[1] - FIRST_YEAR, '', '', 'years of history'], [count('publication'), '', '', 'landmark papers'],
+    [count('robot'), '', '', 'robots'], [count('software'), '', '', 'frameworks & models'],
+    [Math.round(money / 1e9), '$', 'B', 'in disclosed deals'],
+  ];
+  $('#hero-stats').innerHTML = stats.map(([n, pre, suf, label]) =>
+    `<div><dt>${label}</dt><dd>${pre}<span class="num" data-to="${n}">${REDUCED ? n : 0}</span>${suf}</dd></div>`).join('');
+  if (REDUCED) return;
+  const t0 = performance.now();
+  const tick = (t) => {
+    const k = Math.min(1, (t - t0) / 1400), ease = 1 - (1 - k) ** 3;
+    document.querySelectorAll('#hero-stats .num').forEach((el) => { el.textContent = Math.round(+el.dataset.to * ease); });
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
-// select and pan to an entry without changing the zoom level (focus:true would zoom all the way in on a point)
-function selectOnTimeline(e, animate) {
-  timeline.setSelection(e.id);
-  const { start, end } = timeline.getWindow();
-  if (e._date < start || e._date > end) timeline.moveTo(e._date, { animation: animate });
-}
-function onTimelineKey(ev) {
-  if (!filtered.length) return;
-  const cur = timeline.getSelection()[0] || state.item;
-  let i = filtered.findIndex((e) => e.id === cur);
-  if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
-    ev.preventDefault();
-    i = i < 0 ? 0 : Math.min(filtered.length - 1, Math.max(0, i + (ev.key === 'ArrowRight' ? 1 : -1)));
-    const e = filtered[i];
-    selectOnTimeline(e, { duration: 200 });
-    $('#tl-announce').textContent = `${fmtDate(e)}: ${e.title} (${CATS[e.category].label}). Press Enter to open.`;
-  } else if (ev.key === 'Enter' && cur && BY_ID.has(cur)) {
-    openItem(cur);
+
+function renderOverview() {
+  const byYear = new Map();
+  filtered.forEach((e) => { const y = yr(e); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(e.category); });
+  const max = Math.max(1, ...[...byYear.values()].map((a) => a.length));
+  const span = YEARS[1] - FIRST_YEAR + 1;
+  let bars = '';
+  for (let y = FIRST_YEAR; y <= YEARS[1]; y++) {
+    const cats = byYear.get(y) || [];
+    const segs = Object.keys(CATS).map((k) => { const n = cats.filter((c) => c === k).length; return n ? `<i class="cat-${k}" style="flex:${n}"></i>` : ''; }).join('');
+    bars += cats.length
+      ? `<button type="button" class="ov-year" data-year="${y}" style="--h:${(0.25 + 0.75 * cats.length / max).toFixed(3)}" aria-label="${y}: ${cats.length} ${cats.length === 1 ? 'entry' : 'entries'}" title="${y} · ${cats.length}"><span class="bar">${segs}</span></button>`
+      : `<span class="ov-year ov-none" data-year="${y}"></span>`;
   }
+  $('#ov-bars').innerHTML = bars;
+  $('#ov-axis').innerHTML = ERAS.map((er) => {
+    const a = Math.max(er.from, FIRST_YEAR), b = Math.min(er.to, YEARS[1]);
+    return `<span class="era-${er.id}" style="left:${((a - FIRST_YEAR) / span) * 100}%;width:${((b - a + 1) / span) * 100}%"><b>${er.n}</b> ${a}</span>`;
+  }).join('');
+}
+
+function jumpToYear(y) {
+  if (state.view !== 'story') { state.view = 'story'; commit({ push: true }); }
+  const marks = [...document.querySelectorAll('#story .year-mark')];
+  const target = marks.find((m) => +m.dataset.year >= y) || marks[marks.length - 1];
+  if (!target) return;
+  target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  setCurrentYear(+target.dataset.year);
+}
+
+function card(e) {
+  const f = e.funding;
+  const orgs = e.organizations.slice(0, 3).map((o) => `<span class="org">${esc(o)}</span>`).join('');
+  return `
+  <li class="entry cat-${e.category} sig-${e.significance}" data-id="${e.id}">
+    <span class="node" aria-hidden="true">${icon(e.category)}</span>
+    <article class="card">
+      <header class="card-meta">
+        <span class="cat-label">${CATS[e.category]}</span>
+        <time datetime="${e.date}">${esc(fmtDate(e))}</time>
+        ${e.significance === 3 ? '<span class="key">★ Key milestone</span>' : ''}
+      </header>
+      ${f && f.amount != null ? `<p class="amount">${esc(fmtMoney(f))}<small>${esc(f.round || '')}</small></p>` : ''}
+      <h3><button type="button" class="card-title" data-open="${e.id}">${esc(e.title)}</button></h3>
+      <p class="summary">${esc(e.summary)}</p>
+      <footer class="card-foot">
+        <span class="orgs">${orgs}</span>
+        <span class="srcs">${e.links.slice(0, 2).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}</span>
+      </footer>
+    </article>
+  </li>`;
+}
+
+function renderStory() {
+  const out = [];
+  for (const era of ERAS) {
+    const items = filtered.filter((e) => yr(e) >= era.from && yr(e) <= era.to);
+    if (!items.length) continue;
+    out.push(`<section class="era era-${era.id}" aria-labelledby="era-${era.id}">
+      <header class="era-head">
+        <span class="era-num" aria-hidden="true">${era.n}</span>
+        <div>
+          <p class="era-years">${era.label} · ${items.length} ${items.length === 1 ? 'entry' : 'entries'}</p>
+          <h2 id="era-${era.id}">${era.name}</h2>
+          <p class="era-intro">${era.intro}</p>
+        </div>
+      </header>
+      <ol class="track">`);
+    let lastY = null, side = 0;
+    for (const e of items) {
+      const y = yr(e);
+      if (y !== lastY) {
+        const n = items.filter((x) => yr(x) === y).length;
+        out.push(`<li class="year-mark" id="y-${y}" data-year="${y}"><span>${y}</span>${n > 1 ? `<small>${n} entries</small>` : ''}</li>`);
+        lastY = y; side = 0;
+      }
+      out.push(card(e).replace('class="entry ', `class="entry ${side++ % 2 ? 'right' : 'left'} `));
+    }
+    out.push('</ol></section>');
+  }
+  $('#story').innerHTML = out.join('') || '<p class="empty">No entries match these filters. <button type="button" class="linklike" id="clear-empty">Reset filters</button></p>';
+  $('#clear-empty')?.addEventListener('click', () => $('#reset').click());
+  observeStory();
+}
+
+// reveal cards as they scroll in, and track which year is on screen for the toolbar and overview strip
+function observeStory() {
+  observers.forEach((o) => o.disconnect());
+  observers = [];
+  const entries = document.querySelectorAll('#story .entry');
+  if (REDUCED || !('IntersectionObserver' in window)) {
+    entries.forEach((el) => el.classList.add('in'));
+  } else {
+    const reveal = new IntersectionObserver((list) => list.forEach((it) => {
+      if (it.isIntersecting) { it.target.classList.add('in'); reveal.unobserve(it.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    entries.forEach((el) => reveal.observe(el));
+    observers.push(reveal);
+  }
+  if (!('IntersectionObserver' in window)) return;
+  const track = new IntersectionObserver((list) => {
+    const vis = list.filter((it) => it.isIntersecting).map((it) => +it.target.dataset.year);
+    if (vis.length) setCurrentYear(Math.min(...vis));
+  }, { rootMargin: '-180px 0px -55% 0px' });
+  document.querySelectorAll('#story .year-mark').forEach((el) => track.observe(el));
+  observers.push(track);
+  setCurrentYear(null);
+}
+function setCurrentYear(y) {
+  document.querySelectorAll('#ov-bars .current').forEach((el) => el.classList.remove('current'));
+  if (y == null) { $('#now-year').textContent = ''; $('#now-era').textContent = ''; return; }
+  document.querySelector(`#ov-bars [data-year="${y}"]`)?.classList.add('current');
+  const era = eraOf(y);
+  $('#now-year').textContent = y;
+  $('#now-era').textContent = era ? `${era.n} · ${era.name}` : '';
+  document.body.dataset.era = era?.id || '';
 }
 
 function renderList() {
@@ -266,8 +372,8 @@ function renderList() {
   $('#list-body').innerHTML = rows.length ? rows.map((e) => `
     <tr class="cat-${e.category}">
       <td class="date">${esc(fmtDate(e))}</td>
-      <td><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button>${e.significance === 3 ? ' <span class="key" title="Key milestone">key</span>' : ''}</td>
-      <td><span class="badge cat-${e.category}"><span class="glyph" aria-hidden="true">${CATS[e.category].glyph}</span>${CATS[e.category].label}</span></td>
+      <td><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button>${e.significance === 3 ? ' <span class="key">★ Key</span>' : ''}</td>
+      <td><span class="badge cat-${e.category}">${icon(e.category)}${CATS[e.category]}</span></td>
       <td>${esc(e.organizations.join(', '))}</td>
     </tr>`).join('') : '<tr><td colspan="4">No entries match these filters.</td></tr>';
 }
@@ -277,8 +383,7 @@ function renderFunding() {
   const byYear = new Map();
   deals.forEach((e) => {
     if (e.funding?.amount == null || e.funding.completed === false) return; // deals that never closed don't count
-    const y = e._date.getFullYear();
-    byYear.set(y, (byYear.get(y) || 0) + e.funding.amount);
+    byYear.set(yr(e), (byYear.get(yr(e)) || 0) + e.funding.amount);
   });
   const ys = [...byYear.keys()].sort((a, b) => a - b);
   const chart = $('#funding-chart');
@@ -288,14 +393,18 @@ function renderFunding() {
     const years = [];
     for (let y = ys[0]; y <= ys[ys.length - 1]; y++) years.push(y);
     const max = Math.max(...byYear.values());
-    const W = 900, H = 300, pad = { l: 60, b: 30, t: 20 }, bw = (W - pad.l) / years.length;
-    const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * max);
+    const W = 900, H = 320, pad = { l: 64, b: 30, t: 28 }, bw = (W - pad.l) / years.length;
+    const step = [0.25, 0.5, 1, 2, 5, 10].map((s) => s * 1e9).find((s) => max / s <= 5) || 1e10;
+    const ticks = [];
+    for (let v = 0; v <= max; v += step) ticks.push(v);
     chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of disclosed funding per year">
-      ${yTicks.map((v) => { const y = H - pad.b - (v / max) * (H - pad.b - pad.t); return `<line class="grid" x1="${pad.l}" x2="${W}" y1="${y}" y2="${y}"/><text class="tick" x="${pad.l - 6}" y="${y + 4}" text-anchor="end">${fmtMoney({ amount: v, currency: 'USD' })}</text>`; }).join('')}
+      <defs><linearGradient id="barg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--c-funding)"/><stop offset="1" stop-color="var(--c-company)"/></linearGradient></defs>
+      ${ticks.map((v) => { const y = H - pad.b - (v / max) * (H - pad.b - pad.t); return `<line class="grid" x1="${pad.l}" x2="${W}" y1="${y}" y2="${y}"/><text class="tick" x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${fmtMoney({ amount: v, currency: 'USD' })}</text>`; }).join('')}
       ${years.map((y, i) => {
         const v = byYear.get(y) || 0, h = (v / max) * (H - pad.b - pad.t), x = pad.l + i * bw;
         const label = years.length > 16 && i % 2 ? '' : `<text class="tick" x="${x + bw / 2}" y="${H - 10}" text-anchor="middle">${y}</text>`;
-        return (v ? `<rect class="bar" data-year="${y}" tabindex="0" x="${x + bw * 0.15}" y="${H - pad.b - h}" width="${bw * 0.7}" height="${h}"><title>${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. Click to list these deals.</title></rect>` : '') + label;
+        const val = v ? `<text class="val" x="${x + bw / 2}" y="${H - pad.b - h - 6}" text-anchor="middle">${fmtMoney({ amount: v, currency: 'USD' })}</text>` : '';
+        return (v ? `<rect class="bar" data-year="${y}" tabindex="0" rx="4" x="${x + bw * 0.18}" y="${H - pad.b - h}" width="${bw * 0.64}" height="${h}"><title>${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. Click to list these deals.</title></rect>` : '') + val + label;
       }).join('')}
     </svg>`;
   }
@@ -309,24 +418,29 @@ function renderFunding() {
 function renderDetail() {
   const panel = $('#detail');
   const e = BY_ID.get(state.item);
+  document.querySelectorAll('#story .entry.active').forEach((el) => el.classList.remove('active'));
   if (!e) { panel.hidden = true; return; }
+  document.querySelector(`#story [data-id="${e.id}"]`)?.classList.add('active');
   const wasHidden = panel.hidden;
   const share = `${location.href.split('#')[0]}#/item/${e.id}`;
   const f = e.funding;
   $('#detail-body').innerHTML = `
-    <p class="meta"><span class="badge cat-${e.category}"><span class="glyph" aria-hidden="true">${CATS[e.category].glyph}</span>${CATS[e.category].label}</span>
-      <time datetime="${e.date}">${esc(fmtDate(e))}</time>${e.significance === 3 ? ' <span class="key">key milestone</span>' : ''}</p>
+    <div class="detail-head cat-${e.category}">
+      <span class="detail-icon">${icon(e.category)}</span>
+      <p class="meta"><span>${CATS[e.category]}</span> · <time datetime="${e.date}">${esc(fmtDate(e))}</time>${e.significance === 3 ? ' · <span class="key">★ Key milestone</span>' : ''}</p>
+    </div>
     <h2 id="detail-title">${esc(e.title)}</h2>
-    <p>${esc(e.summary)}</p>
-    ${f ? `<dl class="funding"><dt>Amount</dt><dd>${esc(fmtMoney(f))}</dd><dt>Round</dt><dd>${esc(f.round || '')}</dd>${f.investors?.length ? `<dt>Investors</dt><dd>${esc(f.investors.join(', '))}</dd>` : ''}</dl>` : ''}
+    ${f ? `<p class="amount big">${esc(fmtMoney(f))}<small>${esc(f.round || '')}</small></p>` : ''}
+    <p class="detail-summary">${esc(e.summary)}</p>
+    ${f?.investors?.length ? `<h3>Investors</h3><p>${esc(f.investors.join(', '))}</p>` : ''}
     ${e.organizations.length ? `<h3>Organizations</h3><p>${esc(e.organizations.join(', '))}</p>` : ''}
     ${e.people.length ? `<h3>People</h3><p>${esc(e.people.join(', '))}</p>` : ''}
     <h3>Sources</h3>
-    <ul class="links">${e.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join('')}</ul>
-    ${e.tags.length ? `<h3>Tags</h3><p class="tags">${e.tags.map((t) => `<button type="button" class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</p>` : ''}
+    <ul class="links">${e.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a></li>`).join('')}</ul>
+    ${e.tags.length ? `<h3>Tags</h3><p class="tags">${e.tags.map((t) => `<button type="button" class="tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</p>` : ''}
     <p><button type="button" class="ghost" data-copy="${esc(share)}">Copy link to this entry</button></p>`;
   panel.hidden = false;
-  if (wasHidden) $('#detail-close').focus();
+  if (wasHidden) $('#detail-close').focus({ preventScroll: true });
 }
 
 // ---------- boot ----------
@@ -345,11 +459,24 @@ async function main() {
   });
   DATA.sort((a, b) => a._date - b._date);
   BY_ID = new Map(DATA.map((e) => [e.id, e]));
-  YEARS = [Math.min(1940, DATA[0]._date.getFullYear()), new Date().getFullYear()];
+  YEARS = [Math.min(1940, yr(DATA[0])), new Date().getFullYear()];
   buildControls();
-  const route = () => { state = parseHash(); render(); };
-  window.addEventListener('hashchange', route);
+  renderHeroStats();
+  const route = () => {
+    const prev = state;
+    state = parseHash();
+    // back/forward that only opens or closes an entry should not rebuild the story
+    if (prev && hashFor({ ...prev, item: '' }) === hashFor({ ...state, item: '' })) renderDetail();
+    else render();
+  };
   window.addEventListener('popstate', route);
+  window.addEventListener('hashchange', route);
   route();
+  // deep link to one entry: scroll its card into view
+  if (state.item && state.view === 'story') {
+    const el = document.querySelector(`#story [data-id="${state.item}"]`);
+    el?.classList.add('in');
+    el?.scrollIntoView({ block: 'center' });
+  }
 }
 main();
