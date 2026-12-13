@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"  # daily: refresh news and jobs, then redeploy
 
 permissions:
   contents: read
@@ -39,6 +41,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Refresh news and jobs (keeps the committed copy for any source that fails)
+        timeout-minutes: 5
+        run: python3 scripts/update_feeds.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

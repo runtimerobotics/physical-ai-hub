@@ -25,6 +25,8 @@ def validate(items):
             errors.append(f"{where}: date '{e['date']}' does not match precision '{e['date_precision']}'")
         if e["category"] not in CATS:
             errors.append(f"{where}: unknown category '{e['category']}'")
+        if not isinstance(e.get("details", ""), str):
+            errors.append(f"{where}: details must be a string")
         if e["significance"] not in (1, 2, 3):
             errors.append(f"{where}: significance must be 1, 2 or 3")
         links = e["links"]

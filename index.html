@@ -24,6 +24,8 @@
       <a href="#/story" data-view="story">Story</a>
       <a href="#/list" data-view="list">List</a>
       <a href="#/funding" data-view="funding">Funding</a>
+      <a href="#/news" data-view="news">News</a>
+      <a href="#/jobs" data-view="jobs">Jobs</a>
       <a href="about.html">About</a>
     </nav>
   </header>
@@ -83,6 +85,27 @@
       <table class="list funding-table">
         <thead><tr><th scope="col">Date</th><th scope="col">Deal</th><th scope="col">Round</th><th scope="col" class="num">Amount</th></tr></thead>
         <tbody id="funding-body"></tbody>
+      </table>
+    </section>
+    <section id="view-news" class="view" aria-label="News" hidden>
+      <h2 class="view-title">Latest news &amp; papers</h2>
+      <p class="hint" id="news-meta">Loading…</p>
+      <div class="feed-controls"><div id="news-src" class="cats" role="group" aria-label="Sources"></div></div>
+      <ul id="news-list" class="news"></ul>
+    </section>
+    <section id="view-jobs" class="view" aria-label="Jobs" hidden>
+      <h2 class="view-title">Jobs in Physical AI</h2>
+      <p class="hint" id="jobs-meta">Loading…</p>
+      <div class="feed-controls">
+        <label class="search"><span class="visually-hidden">Search jobs</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="jobs-q" type="search" placeholder="Role, team or city…" autocomplete="off"></label>
+        <label>Company <select id="jobs-co"><option value="">All companies</option></select></label>
+        <label class="check"><input id="jobs-remote" type="checkbox"> Remote only</label>
+      </div>
+      <table class="list">
+        <thead><tr><th scope="col">Role</th><th scope="col">Company</th><th scope="col">Location</th><th scope="col">Posted</th></tr></thead>
+        <tbody id="jobs-body"></tbody>
       </table>
     </section>
   </main>

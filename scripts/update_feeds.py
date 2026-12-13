@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Refresh data/jobs.json and data/news.json from public job boards and news feeds.
+
+Run daily by .github/workflows/pages.yml. Standard library only. If a source fails,
+its items from the previous run are kept, so one bad source never empties the page.
+"""
+import concurrent.futures as cf
+import html
+import json
+import pathlib
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+UA = {"User-Agent": "physical-ai-timeline-feeds/1.0 (+https://github.com/runtimerobotics/physical-ai-timeline)"}
+JOBS_PER_COMPANY = 60
+NEWS_PER_SOURCE = 20
+
+# (display name, job board system, board id). Public APIs meant for embedding job lists.
+COMPANIES = [
+    ("Figure AI", "greenhouse", "figureai"),
+    ("Agility Robotics", "greenhouse", "agilityrobotics"),
+    ("Apptronik", "greenhouse", "apptronik"),
+    ("Formic", "greenhouse", "formic"),
+    ("Nimble Robotics", "greenhouse", "nimblerobotics"),
+    ("Path Robotics", "greenhouse", "pathrobotics"),
+    ("Waymo", "greenhouse", "waymo"),
+    ("Nuro", "greenhouse", "nuro"),
+    ("Physical Intelligence", "ashby", "physicalintelligence"),
+    ("1X", "ashby", "1x"),
+    ("Dyna Robotics", "ashby", "dyna-robotics"),
+    ("Generalist AI", "ashby", "generalist"),
+    ("The Bot Company", "ashby", "thebotcompany"),
+    ("Bedrock Robotics", "ashby", "bedrock-robotics"),
+    ("Machina Labs", "ashby", "machina-labs"),
+    ("Standard Bots", "ashby", "standardbots"),
+    ("Collaborative Robotics", "ashby", "cobot"),
+    ("World Labs", "ashby", "worldlabs"),
+    ("Wayve", "ashby", "wayve"),
+    ("FieldAI", "lever", "field-ai"),
+    ("Dexterity", "lever", "dexterity"),
+    ("Robust AI", "lever", "robust-ai"),
+    ("Zoox", "lever", "zoox"),
+    ("Toyota Research Institute", "lever", "tri"),
+]
+BOARD_URL = {
+    "greenhouse": "https://job-boards.greenhouse.io/{}",
+    "ashby": "https://jobs.ashbyhq.com/{}",
+    "lever": "https://jobs.lever.co/{}",
+}
+FEEDS = [
+    ("The Robot Report", "https://www.therobotreport.com/feed/"),
+    ("IEEE Spectrum", "https://spectrum.ieee.org/feeds/topic/robotics.rss"),
+    ("TechCrunch", "https://techcrunch.com/category/robotics/feed/"),
+    ("NVIDIA Blog", "https://blogs.nvidia.com/blog/category/robotics/feed/"),
+]
+ARXIV = ("arXiv cs.RO", "https://export.arxiv.org/api/query?search_query=cat:cs.RO&sortBy=submittedDate&sortOrder=descending&max_results=20")
+
+
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        return r.read()
+
+
+def day(value):
+    """Any date the sources use (ISO string, RFC 822 string, epoch ms) -> 'YYYY-MM-DD', or ''."""
+    if not value:
+        return ""
+    try:
+        if isinstance(value, (int, float)):
+            return datetime.fromtimestamp(value / 1000, timezone.utc).strftime("%Y-%m-%d")
+        if re.match(r"\d{4}-\d\d-\d\d", value):
+            return value[:10]
+        return parsedate_to_datetime(value).strftime("%Y-%m-%d")
+    except (ValueError, TypeError, OverflowError):
+        return ""
+
+
+def text(s, limit=240):
+    """Strip tags and entities and shorten: we keep only a short excerpt and link to the original."""
+    s = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
+    s = re.sub(r"\s*The post .* appeared first on .*$", "", s)  # WordPress feed footer
+    return s if len(s) <= limit else s[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def jobs_for(name, kind, board):
+    if kind == "greenhouse":
+        raw = json.loads(get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs"))["jobs"]
+        jobs = [dict(title=j["title"], location=(j.get("location") or {}).get("name", ""), url=j["absolute_url"],
+                     posted=day(j.get("first_published") or j.get("updated_at"))) for j in raw]
+    elif kind == "ashby":
+        raw = json.loads(get(f"https://api.ashbyhq.com/posting-api/job-board/{board}"))["jobs"]
+        jobs = [dict(title=j["title"], location=j.get("location") or "", url=j["jobUrl"], posted=day(j.get("publishedAt")),
+                     team=j.get("department") or "", remote=bool(j.get("isRemote"))) for j in raw if j.get("isListed", True)]
+    else:
+        raw = json.loads(get(f"https://api.lever.co/v0/postings/{board}?mode=json"))
+        jobs = [dict(title=j["text"], location=(j.get("categories") or {}).get("location") or "", url=j["hostedUrl"],
+                     posted=day(j.get("createdAt")), team=(j.get("categories") or {}).get("team") or "",
+                     remote=(j.get("workplaceType") == "remote")) for j in raw]
+    for j in jobs:
+        j["title"] = " ".join(j["title"].split())
+        j["company"] = name
+    jobs.sort(key=lambda j: j["posted"], reverse=True)
+    return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs)}, jobs[:JOBS_PER_COMPANY]
+
+
+def parse_feed(source, body):
+    root = ET.fromstring(body)
+    atom = "{http://www.w3.org/2005/Atom}"
+    items = []
+    for it in root.iter("item"):
+        items.append(dict(title=text(it.findtext("title"), 200), url=(it.findtext("link") or "").strip(),
+                          date=day(it.findtext("pubDate")), summary=text(it.findtext("description")), source=source))
+    for it in root.iter(atom + "entry"):  # arXiv API is Atom
+        items.append(dict(title=text(it.findtext(atom + "title"), 200), url=(it.findtext(atom + "id") or "").strip().replace("http://", "https://", 1),
+                          date=day(it.findtext(atom + "published")), summary=text(it.findtext(atom + "summary")), source=source))
+    return [i for i in items if i["title"] and i["url"].startswith("https://")][:NEWS_PER_SOURCE]
+
+
+def previous(path, key):
+    try:
+        return json.loads(path.read_text())[key]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def run():
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    failed = []
+
+    jobs_path = ROOT / "data/jobs.json"
+    old_jobs, old_cos = previous(jobs_path, "jobs"), {c["name"]: c for c in previous(jobs_path, "companies")}
+    companies, jobs = [], []
+    with cf.ThreadPoolExecutor(6) as ex:
+        futures = {ex.submit(jobs_for, *c): c[0] for c in COMPANIES}
+        for fut, name in futures.items():
+            try:
+                co, js = fut.result()
+            except Exception as err:  # keep last run's jobs for this company
+                failed.append(f"{name}: {err}")
+                co, js = old_cos.get(name), [j for j in old_jobs if j["company"] == name]
+                if not co:
+                    continue
+            companies.append(co)
+            jobs += js
+    jobs.sort(key=lambda j: j["posted"], reverse=True)
+    jobs_path.write_text(json.dumps({"updated": now, "companies": companies, "jobs": jobs}, ensure_ascii=False, indent=0) + "\n")
+
+    news_path = ROOT / "data/news.json"
+    old_news = previous(news_path, "items")
+    news = []
+    for source, url in FEEDS + [ARXIV]:
+        try:
+            news += parse_feed(source, get(url))
+        except Exception as err:
+            failed.append(f"{source}: {err}")
+            news += [i for i in old_news if i["source"] == source]
+    seen = set()
+    news = [i for i in sorted(news, key=lambda i: i["date"], reverse=True) if not (i["url"] in seen or seen.add(i["url"]))]
+    news_path.write_text(json.dumps({"updated": now, "items": news}, ensure_ascii=False, indent=0) + "\n")
+
+    print(f"{len(jobs)} jobs from {len(companies)} companies, {len(news)} news items")
+    for f in failed:
+        print("WARN", f, file=sys.stderr)
+    # fail the job only if nearly everything broke, which means the runner has no network
+    return 1 if len(failed) > (len(COMPANIES) + len(FEEDS)) // 2 else 0
+
+
+def self_check():
+    assert day("Fri, 11 Dec 2026 22:37:08 +0000") == "2026-12-11"
+    assert day("2026-01-14T10:00:00.000Z") == "2026-01-14"
+    assert day(1767225600000) == "2026-01-01"
+    assert day("garbage") == ""
+    assert text("<p>A &amp; B</p>") == "A & B"
+    assert text("Body. The post X appeared first on The Robot Report .") == "Body."
+    assert text("word " * 100, 20).endswith("…")
+    rss = b"<rss><channel><item><title>T</title><link>https://x.org/a</link><pubDate>Fri, 11 Dec 2026 22:37:08 +0000</pubDate><description>&lt;b&gt;Hi&lt;/b&gt;</description></item><item><title>N</title><link>http://insecure</link></item></channel></rss>"
+    assert parse_feed("S", rss) == [{"title": "T", "url": "https://x.org/a", "date": "2026-12-11", "summary": "Hi", "source": "S"}]
+
+
+if __name__ == "__main__":
+    self_check()
+    sys.exit(run())

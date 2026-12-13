@@ -1,4 +1,5 @@
-// Physical AI Timeline: loads data/timeline.json and renders the story, list and funding views.
+// Physical AI Timeline: loads data/timeline.json and renders the story, list and funding views,
+// plus news and jobs from data/news.json and data/jobs.json (refreshed daily by scripts/update_feeds.py).
 const ICON = {
   publication: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
   software: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
@@ -22,7 +23,7 @@ const ERAS = [
   { id: 'foundation', n: '05', name: 'Foundation models & humanoids', label: '2022–today', from: 2022, to: 9999,
     intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
-const VIEWS = ['story', 'list', 'funding'];
+const VIEWS = ['story', 'list', 'funding', 'news', 'jobs'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -224,6 +225,8 @@ function render() {
   if (state.view === 'story') renderStory();
   if (state.view === 'list') renderList();
   if (state.view === 'funding') renderFunding();
+  if (state.view === 'news') renderNews();
+  if (state.view === 'jobs') renderJobs();
   renderDetail();
 }
 
@@ -437,6 +440,7 @@ function renderDetail() {
     <h2 id="detail-title">${esc(e.title)}</h2>
     ${f ? `<p class="amount big">${esc(fmtMoney(f))}<small>${esc(f.round || '')}</small></p>` : ''}
     <p class="detail-summary">${esc(e.summary)}</p>
+    ${e.details ? `<p class="detail-more">${esc(e.details)}</p>` : ''}
     ${f?.investors?.length ? `<h3>Investors</h3><p>${esc(f.investors.join(', '))}</p>` : ''}
     ${e.organizations.length ? `<h3>Organizations</h3><p>${esc(e.organizations.join(', '))}</p>` : ''}
     ${e.people.length ? `<h3>People</h3><p>${esc(e.people.join(', '))}</p>` : ''}
@@ -446,6 +450,62 @@ function renderDetail() {
     <p><button type="button" class="ghost" data-copy="${esc(share)}">Copy link to this entry</button></p>`;
   panel.hidden = false;
   if (wasHidden) $('#detail-close').focus({ preventScroll: true });
+}
+
+// ---------- news & jobs (loaded on first visit to the view) ----------
+const FEEDS = {};
+const loadFeed = (name) => (FEEDS[name] ??= fetch(`data/${name}.json`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }));
+const ago = (iso) => {
+  const d = Math.round((Date.now() - new Date(iso)) / 864e5);
+  return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : new Date(iso).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
+};
+const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+let newsSrc = null;
+
+async function renderNews() {
+  let feed;
+  try { feed = await loadFeed('news'); } catch (err) { $('#news-meta').textContent = `Could not load news (${err.message}).`; return; }
+  const sources = [...new Set(feed.items.map((i) => i.source))];
+  if (!newsSrc) {
+    newsSrc = new Set(sources);
+    $('#news-src').innerHTML = sources.map((s) => `<button type="button" class="chip" data-src="${esc(s)}" aria-pressed="true">${esc(s)}</button>`).join('');
+    $('#news-src').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-src]');
+      if (!b) return;
+      newsSrc.has(b.dataset.src) ? newsSrc.delete(b.dataset.src) : newsSrc.add(b.dataset.src);
+      b.setAttribute('aria-pressed', newsSrc.has(b.dataset.src));
+      renderNews();
+    });
+  }
+  const items = feed.items.filter((i) => newsSrc.has(i.source));
+  $('#news-meta').textContent = `${items.length} recent stories and papers from ${sources.length} sources. Updated ${ago(feed.updated)}; refreshed automatically every day.`;
+  $('#news-list').innerHTML = items.map((i) => `
+    <li class="news-item"><p class="meta"><span>${esc(i.source)}</span>${i.date ? ` · <time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>` : ''}</p>
+      <h3>${ext(i.url, esc(i.title))}</h3>${i.summary ? `<p>${esc(i.summary)}</p>` : ''}</li>`).join('') || '<li class="hint">No stories from the selected sources.</li>';
+}
+
+let jobsReady = false;
+async function renderJobs() {
+  let feed;
+  try { feed = await loadFeed('jobs'); } catch (err) { $('#jobs-meta').textContent = `Could not load jobs (${err.message}).`; return; }
+  if (!jobsReady) {
+    jobsReady = true;
+    $('#jobs-co').insertAdjacentHTML('beforeend', feed.companies.slice().sort((a, b) => a.name.localeCompare(b.name))
+      .map((c) => `<option>${esc(c.name)}</option>`).join(''));
+    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote']) $(id).addEventListener('input', renderJobs);
+  }
+  const q = $('#jobs-q').value.trim().toLowerCase(), co = $('#jobs-co').value, remote = $('#jobs-remote').checked;
+  const jobs = feed.jobs.filter((j) => (!co || j.company === co)
+    && (!remote || j.remote || /remote/i.test(j.location))
+    && (!q || `${j.title} ${j.team || ''} ${j.location} ${j.company}`.toLowerCase().includes(q)));
+  const total = feed.companies.reduce((s, c) => s + c.open, 0);
+  const board = feed.companies.find((c) => c.name === co);
+  $('#jobs-meta').innerHTML = `${total.toLocaleString('en')} open roles at ${feed.companies.length} Physical AI companies, newest first (up to 60 per company). `
+    + `Updated ${esc(ago(feed.updated))}; refreshed automatically every day.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
+  $('#jobs-body').innerHTML = jobs.map((j) => `
+    <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
+      <td>${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
+    || '<tr><td colspan="4">No roles match.</td></tr>';
 }
 
 // ---------- boot ----------

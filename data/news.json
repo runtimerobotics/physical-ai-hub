@@ -1,0 +1,656 @@
+{
+"updated": "2026-12-13T22:13:37Z",
+"items": [
+{
+"title": "The hidden data problem holding back physical AI",
+"url": "https://www.therobotreport.com/the-hidden-data-problem-holding-back-physical-ai/",
+"date": "2026-12-11",
+"summary": "Robotics is drowning in data. Now, the infrastructure powering physical AI must evolve before the industry can scale.",
+"source": "The Robot Report"
+},
+{
+"title": "Why cataract surgery is an eye-opening challenge for robots",
+"url": "https://www.therobotreport.com/why-cataract-surgery-is-an-eye-opening-challenge-for-robots/",
+"date": "2026-12-11",
+"summary": "Operating on the eye requires a higher degree of precision than other surgeries, making it a difficult area to introduce technology.",
+"source": "The Robot Report"
+},
+{
+"title": "How Hai Robotics doubled its contracted robots in three months",
+"url": "https://www.therobotreport.com/how-hai-robotics-doubled-its-contracted-robots-in-three-months/",
+"date": "2026-12-10",
+"summary": "HaiPick Climb is a simplified ASRS that uses tall, mobile robots which navigate narrow aisles to pick bins up to 12 meters high (39.4 ft).",
+"source": "The Robot Report"
+},
+{
+"title": "Black Forest Labs acquires mimic robotics",
+"url": "https://www.therobotreport.com/black-forest-labs-acquires-mimic-robotics/",
+"date": "2026-12-10",
+"summary": "mimic robotics will be joining Black Forest Labs and operate as Black Forest Labs Robotics, the company's dedicated robotics division.",
+"source": "The Robot Report"
+},
+{
+"title": "Teradyne Robotics sues China’s Dobot over cobot patents",
+"url": "https://www.therobotreport.com/teradyne-robotics-sues-chinas-dobot-over-cobot-patents/",
+"date": "2026-12-10",
+"summary": "The lawsuit names Shenzhen Dobot and its German subsidiary, Dobot Europe, as well as distributors Diatom, LW Learningwellsw, and Dobotnu.",
+"source": "The Robot Report"
+},
+{
+"title": "Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations",
+"url": "https://arxiv.org/abs/2612.17334v1",
+"date": "2026-12-10",
+"summary": "For dexterous hands, kinematic demonstrations from motion-capture gloves and DexUMI-style exoskeletons are easier and faster to collect than demonstrations collected via robot teleoperation, but they record only observed hand motion, not…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+"url": "https://arxiv.org/abs/2612.17331v1",
+"date": "2026-12-10",
+"summary": "Task-driven multifingered manipulation requires contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, receptacle placement,…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+"url": "https://arxiv.org/abs/2612.17324v1",
+"date": "2026-12-10",
+"summary": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
+"url": "https://arxiv.org/abs/2612.17322v1",
+"date": "2026-12-10",
+"summary": "We study the problem of multi-objective layout optimization for automated warehouses, where hundreds to thousands of robots are coordinated to transport packages from one location to another. Previous works have attempted to optimize the…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
+"url": "https://arxiv.org/abs/2612.17317v1",
+"date": "2026-12-10",
+"summary": "Whole-body motion tracking serves as a core foundation for humanoid motor skills and control. Yet as humanoid hardware diversifies rapidly, existing trackers still require per-robot training, motivating a single policy that generalizes…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "FACT: Curating Learned Dynamics for MPPI When Most Logs Are Wrong",
+"url": "https://arxiv.org/abs/2612.17272v1",
+"date": "2026-12-10",
+"summary": "A dynamics model trained on consistently wrong logs can make MPPI confidently unsafe. When faulty logs form a majority in a regime, the logs alone cannot reliably identify which group matches the deployed robot. FACT (Failure-Anchored…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation",
+"url": "https://arxiv.org/abs/2612.17206v1",
+"date": "2026-12-10",
+"summary": "Language-guided UAV navigation requires connecting instructions to three-dimensional motion and its visual consequences. Vision-language-action models (VLAs) and world action models (WAMs) often leave spatial structure implicit, while…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "Model-Based Reinforcement Learning Through Hybrid Transitions",
+"url": "https://arxiv.org/abs/2612.17195v1",
+"date": "2026-12-10",
+"summary": "First-order model-based reinforcement learning (MBRL) trains robot policies efficiently by propagating gradients through a differentiable simulator. Contact-rich dynamics, however, are hybrid, and even a soft-contact simulator such as…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+"url": "https://arxiv.org/abs/2612.17172v1",
+"date": "2026-12-10",
+"summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy",
+"url": "https://arxiv.org/abs/2612.17166v1",
+"date": "2026-12-10",
+"summary": "Diffusion policies for shared autonomy enable robot operators to communicate their manipulation intent with motion guidance. However, in this established paradigm, information flows only in one direction: from the operator to the robotic…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events",
+"url": "https://arxiv.org/abs/2612.17163v1",
+"date": "2026-12-10",
+"summary": "Robotic reward models replace task-specific hand-crafted rewards by estimating manipulation progress from observations, providing dense feedback for reinforcement learning, trajectory ranking, demonstration filtering, and failure…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "Real-Time VLAs with World Model Foresight",
+"url": "https://arxiv.org/abs/2612.17132v1",
+"date": "2026-12-10",
+"summary": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "Quantised GBP: Information Theoretic Compression For Multi-Robot Communication",
+"url": "https://arxiv.org/abs/2612.17096v1",
+"date": "2026-12-10",
+"summary": "Gaussian Belief Propagation (GBP) is an increasingly popular distributed factor graph optimiser for robot SLAM systems that proceeds via message-passing, but high correlation between successive messages results in significant communication…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "L2M-RC: Calibration-Free Language-to-Motion Control under Hardware Variation via Residual Reinforcement Learning",
+"url": "https://arxiv.org/abs/2612.17077v1",
+"date": "2026-12-10",
+"summary": "Natural language provides an intuitive robot-command interface, but a language-derived command is useful only if a low-level controller realizes it consistently across nominally identical differential-drive robots. Manufacturing, wear, and…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+"url": "https://arxiv.org/abs/2612.17072v1",
+"date": "2026-12-10",
+"summary": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights.…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation",
+"url": "https://arxiv.org/abs/2612.17071v1",
+"date": "2026-12-10",
+"summary": "Controllable video generation synthesizes high-fidelity driving views, offering a promising foundation for interactive driving simulation. However, traffic events and participant behavior remain encoded in externally supplied layouts and…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "Diagnose Before You Distill: Few-Step World-Action Models Without Training",
+"url": "https://arxiv.org/abs/2612.17052v1",
+"date": "2026-12-10",
+"summary": "World-action models (WAMs) use iterative denoising to predict future observations and generate robot actions. Distillation accelerates inference, but how much of the performance lost under step reduction can be recovered without additional…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models",
+"url": "https://arxiv.org/abs/2612.17024v1",
+"date": "2026-12-10",
+"summary": "Vision-Language-Action (VLA) models have demonstrated strong capabilities in robotic manipulation, but ensuring safety while maintaining task performance remains challenging. Existing runtime safety filters typically enforce geometric…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "A Feasibility-Aware Attitude Trajectory Planner for Small Satellites",
+"url": "https://arxiv.org/abs/2612.16983v1",
+"date": "2026-12-10",
+"summary": "Spacecraft attitude control traditionally requires extensive per-mission engineering---hand-tuned gains, mission-specific mode logic, and conservative operating envelopes---that breaks down when on-orbit conditions deviate from ground…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "Learning Vacancy Flow Fields for Clearance-Aware Online 3D Navigation with Directional Continuity",
+"url": "https://arxiv.org/abs/2612.16977v1",
+"date": "2026-12-10",
+"summary": "Online robot navigation in complex 3D environments requires sufficient obstacle clearance while maintaining directional continuity for reliable motion execution. In this paper, we introduce Vacancy Flow, a navigation-specific reformulation…",
+"source": "arXiv cs.RO"
+},
+{
+"title": "ARLOG turns AutoStore ports into 24/7 automated picking stations",
+"url": "https://www.therobotreport.com/arlog-turns-autostore-ports-into-24-7-automated-picking-stations/",
+"date": "2026-12-09",
+"summary": "ARLOG launched an AI-vision robotic piece-picking system that turns AutoStore ports into continuous automated stations for varied warehouse goods.",
+"source": "The Robot Report"
+},
+{
+"title": "Inside Neuralink’s brain-controlled robot arm",
+"url": "https://www.therobotreport.com/inside-neuralinks-brain-controlled-robot-arm/",
+"date": "2026-12-09",
+"summary": "Over the Thanksgiving season, Neuralink users were able to use the company's technology to independently control robotic arms.",
+"source": "The Robot Report"
+},
+{
+"title": "A surgeon’s take on J&J’s Monarch robot for kidney stones",
+"url": "https://www.therobotreport.com/a-surgeons-take-on-jjs-monarch-robot-for-kidney-stones/",
+"date": "2026-12-09",
+"summary": "“It was just unbelievably exciting. The patient not only did well but was discharged very quickly and was stone free.\"",
+"source": "The Robot Report"
+},
+{
+"title": "Why biomechanical accuracy matters more than photorealism in humanoid training",
+"url": "https://www.therobotreport.com/why-biomechanical-accuracy-matters-more-than-photorealism-in-humanoid-training/",
+"date": "2026-12-09",
+"summary": "1HMX’s Nexus turns small batches of biomechanically accurate human demonstrations into scalable, multimodal training data for humanoid robots.",
+"source": "The Robot Report"
+},
+{
+"title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+"url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+"date": "2026-12-09",
+"summary": "A neolab says it will go deep inside neural networks to understand how generative AI understands the physical world.",
+"source": "TechCrunch"
+},
+{
+"title": "Reflection Robotics’ new model aims to one-shot electronics manufacturing",
+"url": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
+"date": "2026-12-09",
+"summary": "It’s been a season of hype for physical AI, but Reflection Robotics took a quieter approach. The team closed a $12 million seed round in July, co-led by Cota Capital and Fusion Fund, with plans to train a deep-learning model that could be…",
+"source": "TechCrunch"
+},
+{
+"title": "Burro’s mobile robots finding new fields of work",
+"url": "https://www.therobotreport.com/burro-mobile-robots-finding-new-fields-of-work/",
+"date": "2026-12-08",
+"summary": "Burro is putting its robots to work in rail yards and car lots while continuing to serve growers. It’s investing in simulation to help test its robots across a wider range of environments.",
+"source": "The Robot Report"
+},
+{
+"title": "Russia Wants to Protect Its Data Centers From Drone Attacks",
+"url": "https://spectrum.ieee.org/russian-data-centers-drone-attacks",
+"date": "2026-12-08",
+"summary": "In October, a wave of Ukrainian drone strikes hit five Russian data centers in five regions, disrupting operations and forcing two of internet giant Yandex’s facilities offline. Now Russia is reportedly embarking on a campaign to…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "AMD acquires robotics simulation developer Robotec.ai",
+"url": "https://www.therobotreport.com/amd-acquires-robotics-simulation-developer-robotec-ai/",
+"date": "2026-12-07",
+"summary": "The deal comes three weeks after AMD bought Fei-Fei Li’s World Labs for about $8.2 billion.",
+"source": "The Robot Report"
+},
+{
+"title": "Inside Motional’s road to driverless robotaxis with Uber",
+"url": "https://www.therobotreport.com/inside-motionals-road-to-driverless-robotaxis-with-uber/",
+"date": "2026-12-07",
+"summary": "Motional CEO Laura Major explains why the company paused commercial deployments, reworked its autonomous driving software, and returned to the Strip without safety drivers.",
+"source": "The Robot Report"
+},
+{
+"title": "How to choose the right perception for mobile robots",
+"url": "https://www.therobotreport.com/how-to-choose-the-right-perception-for-mobile-robots/",
+"date": "2026-12-05",
+"summary": "Orbbec's VP of Engineering shares where 3D lidar, a depth camera, or a combination can offer the greatest practical value for mobile robots.",
+"source": "The Robot Report"
+},
+{
+"title": "The Ups and Downs of Robot Sounds",
+"url": "https://spectrum.ieee.org/robot-sounds",
+"date": "2026-12-05",
+"summary": "Some of the most beloved robots of science fiction don’t use speech to communicate. Instead, robots like R2-D2, WALL-E, and Iron Giant rely on functional sounds (beeps, whirs), transformative sounds (altered versions of other sounds), and…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Put the right intelligence in the right place",
+"url": "https://www.therobotreport.com/put-the-right-intelligence-in-the-right-place/",
+"date": "2026-12-04",
+"summary": "This week's guest, Nagesh Puppala, is GM of Physical AI & Robotics at Intel Corporation, where he leads strategy and execution.",
+"source": "The Robot Report"
+},
+{
+"title": "Inbolt 3D vision runs on Universal Robots’ Gen 7 controller",
+"url": "https://www.therobotreport.com/inbolt-3d-vision-runs-on-universal-robots-gen-7-controller/",
+"date": "2026-12-04",
+"summary": "UR customers can use Inbolt's technology for tasks ranging from screwdriving and machine tending to rack loading and depalletizing.",
+"source": "The Robot Report"
+},
+{
+"title": "Video Friday: The Robot You’ll Want to Hug",
+"url": "https://spectrum.ieee.org/video-friday-general-purpose-robot",
+"date": "2026-12-04",
+"summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "There’s a lot of open-source robotics data all of a sudden",
+"url": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/",
+"date": "2026-12-01",
+"summary": "One nugget of data stood out from Hugging Face's semi-annual State of Open Source report: a giant rise in people sharing data from their robots.",
+"source": "TechCrunch"
+},
+{
+"title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+"url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+"date": "2026-12-01",
+"summary": "Amazon EC2 P7 UltraServers and instances powered by the NVIDIA Vera Rubin platform, including Vera Rubin NVL72 systems, are now generally available, expanding AWS customers’ access to accelerated computing for model training, inference and…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research",
+"url": "https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/",
+"date": "2026-12-01",
+"summary": "NVIDIA and U.S. life sciences leaders are using AI to advance biomedical research, develop potential treatments and bring specialized care closer to patients. Being showcased at GTC Washington, D.C., the projects connect biological data,…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies",
+"url": "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/",
+"date": "2026-12-01",
+"summary": "Robots are expanding what American workers can accomplish, with advancements in physical AI — and a focus on safety engineered into every layer — helping these machines take on demanding work and offload dangerous tasks. For developers…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "How DARPA Challenged Teams to Bring Robots Into Disaster Triage",
+"url": "https://spectrum.ieee.org/darpa-triage-challenge-final-robots",
+"date": "2026-11-25",
+"summary": "On 5 November, 10 teams descended upon a 21-hectare mock town in College Station, Texas, called Disaster City . They were there for a nine-day competition to see how well teams of robots and humans could navigate simulated catastrophes,…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Season",
+"url": "https://blogs.nvidia.com/blog/nvidia-technologies-holidays-2026/",
+"date": "2026-11-23",
+"summary": "The elves don’t have to be the only ones busy in the workshop this holiday season. With the lights twinkling and the gift wrap out, it’s the perfect time to give someone — or yourself — a spark to take a hobby to the next level. For some,…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Video Friday: Drone Squeezes Itself to Fit Through Tight Spaces",
+"url": "https://spectrum.ieee.org/video-friday-morphing-robots-quadrotor",
+"date": "2026-11-20",
+"summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+"url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+"date": "2026-11-19",
+"summary": "Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with NVIDIA Omniverse libraries to…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "How Toyota is betting on a future beyond cars",
+"url": "https://techcrunch.com/podcast/how-toyota-is-betting-on-a-future-beyond-cars/",
+"date": "2026-11-18",
+"summary": "Toyota is looking beyond the automotive industry as it places bigger bets on robotics, physical AI, energy, aerospace, and other emerging technologies. Through its venture arm, Woven Capital, the automaker is investing in startups that…",
+"source": "TechCrunch"
+},
+{
+"title": "India’s Humyn Labs raises $47M to feed US robotics companies the data they need",
+"url": "https://techcrunch.com/2026/11/18/accel-backs-indias-humyn-labs-to-supply-training-data-needed-by-u-s-robotics-ai-developers/",
+"date": "2026-11-18",
+"summary": "Founded in February, Humyn Labs competes with startups such as Mecka AI and XDOF, with about 90% of its revenue coming from the U.S.",
+"source": "TechCrunch"
+},
+{
+"title": "Genesis AI raises $500M to deploy glove-wearing robots",
+"url": "https://techcrunch.com/2026/11/17/genesis-ai-raises-500-million-to-deploy-electric-glove-wearing-robots/",
+"date": "2026-11-17",
+"summary": "Genesis AI's novel approach to training dexterous robots earned it $500 million in Series A funding.",
+"source": "TechCrunch"
+},
+{
+"title": "Can Robots Bring Stroke Surgery to Remote Hospitals?",
+"url": "https://spectrum.ieee.org/telesurgery-stroke",
+"date": "2026-11-16",
+"summary": "I am practicing brain surgery on a patient lying 6 meters away, out of my sight and reach. I press a foot pedal, activating the controller in my hand, and carefully steer a thin flexible tube called a catheter up through the patient’s…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "28 Zero-Day Findings in Under Two Days. Is Robotics Security Keeping Pace?",
+"url": "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
+"date": "2026-11-16",
+"summary": "This article is brought to you by VicOne . VicOne identified an initial set of 28 zero-day findings in less than two days using AI-assisted research across software and tools supporting the Physical AI ecosystem. These include projects…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Why Skydio Built a Lopsided Drone",
+"url": "https://spectrum.ieee.org/skydio-f10-lightrunner-asymmetrical-drone",
+"date": "2026-11-15",
+"summary": "Skydio’s drones have always been magical. From MIT research and early prototypes to what I would argue is still the most advanced consumer drone ever made , this is a company that makes very cool stuff. Sadly, Skydio no longer makes cool…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Video Friday: NASA PROMISEs a New Moon Rover",
+"url": "https://spectrum.ieee.org/video-friday-moon-rover-promise",
+"date": "2026-11-13",
+"summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "AI Helps Recyclers Turn Mixed Waste Into Reusable Material",
+"url": "https://blogs.nvidia.com/blog/ai-recycling-startups/",
+"date": "2026-11-11",
+"summary": "Vision AI and robotics pick what’s worth recovering out of conveyor belts of used clothing, bottles and mixed recyclables, diverting thousands of tons of materials from landfills.",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Ring, known for its doorbell cameras, launches a home security drone and an enterprise security robot",
+"url": "https://techcrunch.com/2026/11/10/ring-known-for-its-doorbell-cameras-launches-a-home-security-drone-and-an-enterprise-security-robot/",
+"date": "2026-11-10",
+"summary": "Amazon-owned Ring is pushing into robotics with the launch of a home security drone and a rolling robot designed to patrol and protect businesses.",
+"source": "TechCrunch"
+},
+{
+"title": "Can Agentic Robotics Solve Robotics’ Data-Scaling Problem?",
+"url": "https://spectrum.ieee.org/agentic-robotics",
+"date": "2026-11-09",
+"summary": "Robotics companies are investing heavily in the belief that data will solve the most difficult problems in robotics. Once AI systems have ingested enough data from human demonstrations, the thinking goes, robots will be able to perform the…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Practice Makes Precise: At CoRL, NVIDIA and Partners Reveal How Robots Rehearse Delicate Work in Simulation",
+"url": "https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/",
+"date": "2026-11-09",
+"summary": "Simulation, which has long been the proving ground for robots learning to walk, roll and hop, is now helping researchers teach robots tasks that require a finer touch: aligning gears, connecting cables and assembling small components. The…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Korea Advances Physical AI Across Industries With NVIDIA",
+"url": "https://blogs.nvidia.com/blog/korea-physical-ai-ecosystem/",
+"date": "2026-11-09",
+"summary": "Tapping into the country’s strengths in manufacturing and engineering, NVIDIA is helping advance Korea’s physical AI ecosystem. The country’s industry leaders are applying accelerated computing, AI and simulation to everything from…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Video Friday: Room-Scale Cable-Driven Home Robot Tidies Up",
+"url": "https://spectrum.ieee.org/video-friday-home-cable-robot",
+"date": "2026-11-06",
+"summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Physicl raises $10M to make the digital world real enough for robots",
+"url": "https://techcrunch.com/2026/11/06/physicl-raises-10m-to-make-the-digital-world-real-enough-for-robots/",
+"date": "2026-11-06",
+"summary": "Physicl is trying to solve the sim-to-real gap with a pipeline originally built to market goods online.",
+"source": "TechCrunch"
+},
+{
+"title": "Serve Robotics launches new business to become the AWS for robots",
+"url": "https://techcrunch.com/2026/11/05/serve-robotics-launches-new-business-to-become-the-aws-for-robots/",
+"date": "2026-11-05",
+"summary": "Serve Robotics announced alonsgside its third-quarter earnings that it will launch a new business line called Physical AI Services to offer customers its connectivity and data tools.",
+"source": "TechCrunch"
+},
+{
+"title": "Agility is the first pure humanoid robot company on the stock market. Are you buying?",
+"url": "https://techcrunch.com/2026/11/05/agility-is-the-first-pure-humanoid-robot-company-on-the-stock-market-are-you-buying/",
+"date": "2026-11-05",
+"summary": "Agility arrives on the Nasdaq today as the first publicly traded pure-play humanoid robotics company.",
+"source": "TechCrunch"
+},
+{
+"title": "Are Drone Ports the Next Annoying Tech Neighbor?",
+"url": "https://spectrum.ieee.org/drone-delivery-noise",
+"date": "2026-11-04",
+"summary": "Rick and Marcia LeCompte loved to watch the Cooper’s hawks that frequented a sweet-gum tree in their yard in Baton Rouge, La. But this October, the hawks were gone. Marcia LeCompte is convinced the birds were scared away by the same flying…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "TechCrunch Founder Summit 2026: Doors open at 9 a.m. ET in Boston",
+"url": "https://techcrunch.com/2026/11/04/techcrunch-founder-summit-2026-todays-the-day/",
+"date": "2026-11-04",
+"summary": "Today is the day to join TechCrunch Founder Summit 2026 in Boston's SoWa Power Station. Register now to join this founder-focused conference today.",
+"source": "TechCrunch"
+},
+{
+"title": "2 days till TechCrunch Founder Summit: Boston founders don’t need a Silicon Valley address to build something big",
+"url": "https://techcrunch.com/2026/11/02/2-days-till-techcrunch-founder-summit-boston-founders-dont-need-a-silicon-valley-address-to-build-something-big/",
+"date": "2026-11-02",
+"summary": "TechCrunch Founder Summit happens on November 4 in Boston for a founder-focused agenda and impactful connections. Save up to $100 or get discounts with group passes.",
+"source": "TechCrunch"
+},
+{
+"title": "TechCrunch Mobility: A new, bigger AV boom is here",
+"url": "https://techcrunch.com/2026/11/01/techcrunch-mobility-a-new-bigger-av-boom-is-here/",
+"date": "2026-11-01",
+"summary": "Welcome back to TechCrunch Mobility, your hub for the future of transportation and now, more than ever, the role AI is playing in it.",
+"source": "TechCrunch"
+},
+{
+"title": "Video Friday: Spot Plays to Show Its Whole-Body Manipulation",
+"url": "https://spectrum.ieee.org/video-friday-whole-body-manipulation",
+"date": "2026-10-30",
+"summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Skip the small talk: Make game-changing connections at TechCrunch Founder Summit with Braindate",
+"url": "https://techcrunch.com/2026/10/30/skip-the-small-talk-make-game-changing-connections-at-techcrunch-founder-summit-with-braindate/",
+"date": "2026-10-30",
+"summary": "At TechCrunch Founder Summit 2026, happening November 4 at SoWa Power Station in Boston, networking powered by Braindate is designed to make those conversations easier to find, whether they are in 1:1 or small-group on-site meetings.…",
+"source": "TechCrunch"
+},
+{
+"title": "Your Robot’s Safety Functions Already Work. What If the Input Lies?",
+"url": "https://spectrum.ieee.org/ai-robot-safety-cybersecurity-vicone",
+"date": "2026-10-27",
+"summary": "This article is brought to you by VicOne . A mobile robot slows for someone in a hallway. A collaborative arm eases its movement as a worker approaches. A humanoid pauses to let a person pass. Each response depends on information about the…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Video Friday: Quadruped Robot Solves Giant Rubik’s Cube by Itself",
+"url": "https://spectrum.ieee.org/video-friday-rubiks-cube-robot",
+"date": "2026-10-23",
+"summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Former OpenAI science lead launches Warp Science to automate wet labs with robots",
+"url": "https://techcrunch.com/2026/10/22/former-openai-science-lead-launches-warp-science-to-automate-wet-labs-with-robots/",
+"date": "2026-10-22",
+"summary": "Wearing cameras and sensor gloves, the startup’s human chemists will train robots to perform various lab tasks.",
+"source": "TechCrunch"
+},
+{
+"title": "Tesla starts Optimus robot production in California as profit falls 43%",
+"url": "https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/",
+"date": "2026-10-21",
+"summary": "Tesla's revenue was flat and its expenses skyrocketed as it pressed the accelerator on its Optimus robots, AI, and autonomous driving.",
+"source": "TechCrunch"
+},
+{
+"title": "Ex-Nvidia-turned-VC Amulya Vishwanath: ‘Physical AI is in its LEGO era’",
+"url": "https://techcrunch.com/2026/10/20/ex-nvidia-turned-vc-amulya-vishwanath-physical-ai-is-in-its-lego-era/",
+"date": "2026-10-20",
+"summary": "It’s the moment everyone is waiting for — the ChatGPT moment for robotics, Amulya Vishwanath explained to TechCrunch’s Equity.",
+"source": "TechCrunch"
+},
+{
+"title": "Eka is worth $1.45B thanks to a physical AI model that has experts raving",
+"url": "https://techcrunch.com/2026/10/20/eka-is-worth-1-45-billion-thanks-to-a-physical-ai-model-that-has-experts-raving/",
+"date": "2026-10-20",
+"summary": "Eka Robotics may be the first robotic arm that is actually good at picking up a wide range of objects, and it is so smooth and human-like, it is wowing the industry.",
+"source": "TechCrunch"
+},
+{
+"title": "The Robot I Didn’t Expect to Build",
+"url": "https://spectrum.ieee.org/agility-robotics-digit-5-redesign",
+"date": "2026-10-19",
+"summary": "Agility Robotics , the company I cofounded out of my robotics lab at Oregon State University in 2015, has just launched Digit 5 . It’s designed to be the first humanoid robot that can safely and economically do useful work at scale,…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Laplace Intelligence red-teams robots and self-driving cars before they hit the real world",
+"url": "https://techcrunch.com/2026/10/19/laplace-intelligence-red-teams-robots-and-self-driving-cars-before-they-hit-the-real-world/",
+"date": "2026-10-19",
+"summary": "University of Michigan spinout Laplace Intelligence uses AI agents and interactive simulation to stress-test robots and self-driving vehicles before deployment. The profitable startup is competing in Startup Battlefield at TechCrunch…",
+"source": "TechCrunch"
+},
+{
+"title": "Video Friday: When Two Robots Become One",
+"url": "https://spectrum.ieee.org/video-friday-reconfigurable-robots",
+"date": "2026-10-16",
+"summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "An Nvidia insider-turned-VC on why robotics hasn’t hit its ChatGPT moment, yet",
+"url": "https://techcrunch.com/video/a-nvidia-insider-turned-vc-on-why-robotics-hasnt-hit-its-chatgpt-moment-yet/",
+"date": "2026-10-16",
+"summary": "Amulya Vishwanath, who spent seven years leading product marketing for NVIDIA’s robotics platforms, says robotics is currently in its “Lego era,” with the basic building blocks like actuators, robotic hands, software, and safety standards…",
+"source": "TechCrunch"
+},
+{
+"title": "Q&A: Mars Perseverance Rover Sets a Distance Record",
+"url": "https://spectrum.ieee.org/mars-rover-distance-record",
+"date": "2026-10-13",
+"summary": "On 11 October , the Perseverance rover completed a drive that brought its total distance traveled on Mars to 28.10 miles (45.22 kilometers). This is a new record for Mars rovers, enabled in large part by Perseverance ’s ability to drive…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "Video Friday: Robot Decommissioning Takes a Fun Turn",
+"url": "https://spectrum.ieee.org/video-friday-reachy-mini-raps",
+"date": "2026-10-09",
+"summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "This Disembodied Hand Is All the Robot You Need",
+"url": "https://spectrum.ieee.org/walking-robotic-hand",
+"date": "2026-10-08",
+"summary": "A hand attached to the end of an arm is a given for most humans, but what if robots didn’t have to play by the same rules as we do? Researchers from ETH Zurich have turned an off-the-shelf robotic hand into a completely self-contained…",
+"source": "IEEE Spectrum"
+},
+{
+"title": "NVIDIA Isaac ROS 5.0 Advances Agentic, Open Source Robotics Development",
+"url": "https://blogs.nvidia.com/blog/isaac-ros-5-0-agentic-open-source-robotics/",
+"date": "2026-09-22",
+"summary": "To build and deploy sophisticated robotics applications that can perceive, reason and act in dynamic environments, developers need new physical AI models and tools. The ROS open framework is a project from Open Robotics that helps humans…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Why Deploying Physical AI at Scale Demands Safety at Every Layer",
+"url": "https://blogs.nvidia.com/blog/physical-ai-halos-safety/",
+"date": "2026-09-21",
+"summary": "Physical AI is moving rapidly from research to large-scale deployment. By 2035, ABI Research projects an installed base of 49 million level 3-5 autonomous vehicles (AVs), while Omdia estimates that roughly 60 million industrial robots will…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Heart of the Matter: How a Major Children’s Hospital Uses Open Source NVIDIA AI for Cardiac Care",
+"url": "https://blogs.nvidia.com/blog/childrens-hospital-open-source-ai-cardiac-care/",
+"date": "2026-09-15",
+"summary": "",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Skild AI Taps NVIDIA Physical AI to Teach Robots New Tasks From a Single Video",
+"url": "https://blogs.nvidia.com/blog/skild-ai-s1-physical-ai/",
+"date": "2026-09-10",
+"summary": "Manufacturing floors, warehouses and production lines rarely stay fixed — tasks change, layouts shift and new products arrive, and most robots can’t keep up without significant reprogramming. Skild AI’s new S1 robot foundation model helps…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Into the Omniverse: How Open World Models Push the Frontier of Physical AI",
+"url": "https://blogs.nvidia.com/blog/open-world-models-physical-ai/",
+"date": "2026-08-06",
+"summary": "In July, NVIDIA joined more than 200 companies and organizations in signing “Open Weights and American AI Leadership,” an open letter arguing that AI leadership will be measured not by any single frontier model but by whether an open…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "Powerful Compute So Compact, It’s Clutch — Build AI Anywhere With NVIDIA Jetson",
+"url": "https://blogs.nvidia.com/blog/build-ai-with-nvidia-jetson/",
+"date": "2026-07-28",
+"summary": "As a discerning AI investor who values style and substance, Sarah Guo knows this season’s standout accessory isn’t the latest designer purse — but what’s inside it. In a recent video, Guo, founder of AI-native venture capital firm…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "NVIDIA Open Sources First GPU-Accelerated Medical Physics Simulation Framework",
+"url": "https://blogs.nvidia.com/blog/medical-physics-simulation-open-source/",
+"date": "2026-07-22",
+"summary": "Before a healthcare robot can be useful in the real world, it has to learn how the physical world pushes back. Anatomy varies. Instruments bend, press, slip and interact with tissue. Imaging can be noisy or incomplete. And the rare, edge…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "NVIDIA Introduces New Jetson Thor Computers to Advance Mainstream Robotics and Edge AI",
+"url": "https://blogs.nvidia.com/blog/jetson-thor-robotics-edge-ai-agent/",
+"date": "2026-07-15",
+"summary": "General-purpose robots and autonomous machines are moving from research labs to real-world mass-market deployment, creating demand for compact, power-efficient AI supercomputers capable of running foundation models at the edge. To meet…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "NVIDIA and Hugging Face Bring New Models and Frameworks to LeRobot for the Open Robotics Community",
+"url": "https://blogs.nvidia.com/blog/hugging-face-lerobot-models-frameworks-open-robotics/",
+"date": "2026-07-07",
+"summary": "Open source AI has shown how quickly developers can innovate when models, data and tools are shared. Robotics has the same opportunity, but advancements in physical AI development can still be gated by costly and fragmented resources, from…",
+"source": "NVIDIA Blog"
+},
+{
+"title": "How Jaiveer Singh Is Helping Robots — and Developers — Move Faster",
+"url": "https://blogs.nvidia.com/blog/nvidia-life-jaiveer-singh/",
+"date": "2026-06-30",
+"summary": "When Jaiveer Singh talks about robots, he doesn’t begin with spectacle. He begins with infrastructure: the boards inside machines, the software that lets developers see through a robot’s cameras and the engineering required before a robot…",
+"source": "NVIDIA Blog"
+}
+]
+}
