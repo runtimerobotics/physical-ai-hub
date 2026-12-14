@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://physicalaihub.in/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://physicalaihub.in/">
+  <link rel="alternate" type="application/rss+xml" title="Physical AI Hub: new entries" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
@@ -41,6 +43,7 @@
     <h1 id="hero-title">How machines learned to <em>sense, think and act</em> in the physical world</h1>
     <p class="lede">From robot tortoises built with radio valves to humanoids run by vision-language-action models: the papers, software, robots, companies and money behind Physical AI. Every entry links to its source.</p>
     <dl class="hero-stats" id="hero-stats"></dl>
+    <div class="whats-new" id="whats-new" hidden></div>
     <a class="cta" href="#main">Start the story <span aria-hidden="true">↓</span></a>
   </section>
 
@@ -52,6 +55,7 @@
         <input id="q" type="search" placeholder="Search robots, papers, people, companies…" autocomplete="off">
       </label>
       <div id="cats" class="cats" role="group" aria-label="Categories"></div>
+      <label class="era-jump"><span class="visually-hidden">Jump to era</span><select id="era-jump"><option value="">Jump to era…</option></select></label>
       <details class="more">
         <summary>Filters</summary>
         <div class="more-panel">
@@ -109,6 +113,7 @@
         <label>For <select id="robots-use"><option value="">Education or research</option><option value="education">Education</option><option value="research">Research</option></select></label>
         <label>Price <select id="robots-price"><option value="">Any price</option></select></label>
       </div>
+      <section id="robots-compare" class="compare" aria-live="polite" hidden></section>
       <ul id="robots-list" class="news robots"></ul>
     </section>
     <section id="view-models" class="view" aria-label="Models" hidden>
@@ -133,6 +138,7 @@
         <label>Area <select id="companies-seg"><option value="">All areas</option></select></label>
         <label>Country <select id="companies-country"><option value="">All countries</option></select></label>
       </div>
+      <section id="companies-countries" class="country-bars" aria-label="Companies per country"></section>
       <ul id="companies-list" class="news companies"></ul>
     </section>
     <section id="view-jobs" class="view" aria-label="Jobs" hidden>
@@ -143,6 +149,8 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="jobs-q" type="search" placeholder="Role, team or city…" autocomplete="off"></label>
         <label>Company <select id="jobs-co"><option value="">All companies</option></select></label>
+        <label>Role <select id="jobs-type"><option value="">Any role</option></select></label>
+        <label>Posted <select id="jobs-age"><option value="">Any time</option><option value="7">Past 7 days</option><option value="30">Past 30 days</option></select></label>
         <label class="check"><input id="jobs-remote" type="checkbox"> Remote only</label>
         <label>Region <select id="jobs-region"><option value="">Anywhere</option><option value="us">United States</option><option value="india">India</option><option value="europe">Europe</option><option value="japan">Japan</option><option value="china">China</option></select></label>
       </div>

@@ -41,12 +41,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # build_pages.py reads when each entry was added from git history
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Refresh news and jobs (keeps the committed copy for any source that fails)
         timeout-minutes: 5
         run: python3 scripts/update_feeds.py
+      - name: Build entry pages, sitemap and RSS feed
+        run: python3 scripts/build_pages.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

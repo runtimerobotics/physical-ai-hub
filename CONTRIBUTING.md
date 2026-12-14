@@ -34,7 +34,7 @@ All content is in [`data/timeline.json`](data/timeline.json). To add or fix a mi
 | `date` / `date_precision` | `YYYY` + `year`, `YYYY-MM` + `month`, or `YYYY-MM-DD` + `day` |
 | `category` | One of `publication`, `software`, `robot`, `company`, `funding`, `event` |
 | `funding` | Required for `funding` entries: `{ "amount": 675000000, "currency": "USD", "round": "Series B", "investors": [] }`. Use `"amount": null` if the amount wasn't disclosed. Add `"completed": false` for deals that were announced but never closed |
-| `image` | Optional. Only use public-domain, CC0, CC BY or CC BY-SA images, normally from Wikimedia Commons. Save an ~800px-wide copy as `assets/img/<id>.jpg` and fill in `{ "src", "alt", "credit", "license", "license_url", "source" }`, where `source` is the Commons file page. Never use logos, press photos or images from company sites |
+| `image` | Optional. Only use public-domain, CC0, CC BY or CC BY-SA images, normally from Wikimedia Commons. Save an ~800px-wide copy as `assets/img/<id>.webp` (WebP, quality about 80) and fill in `{ "src", "alt", "credit", "license", "license_url", "source" }`, where `source` is the Commons file page. Never use logos, press photos or images from company sites |
 | `significance` | 1 = notable, 2 = important, 3 = key milestone (use sparingly) |
 | `tags` | Lower-case kebab-case. Reuse existing tags where you can |
 

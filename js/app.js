@@ -35,6 +35,12 @@ const yr = (e) => e._date.getFullYear();
 const credit = (img) => `Image: <a href="${esc(img.source)}" target="_blank" rel="noopener noreferrer">${esc(img.credit)}</a>, ${
   img.license_url ? `<a href="${esc(img.license_url)}" target="_blank" rel="noopener noreferrer">${esc(img.license)}</a>` : esc(img.license)}`;
 const eraOf = (y) => ERAS.find((er) => y >= er.from && y <= er.to);
+const REPO = 'https://github.com/runtimerobotics/physical-ai-hub';
+// opens a pre-filled GitHub issue, so readers can send corrections with a source
+const report = (kind, name) => `<a class="report" href="${esc(`${REPO}/issues/new?labels=correction&title=${encodeURIComponent(`Correction: ${name}`)}&body=${
+  encodeURIComponent(`${kind}: ${name}\nPage: ${location.href}\n\nWhat is wrong:\n\nWhat it should say, with a source link:\n`)}`)}" target="_blank" rel="noopener noreferrer">Report a mistake</a>`;
+// static copy of an entry built at deploy by scripts/build_pages.py: shares with a proper preview and is what search engines index
+const entryPage = (id) => `${location.origin}${location.pathname.replace(/[^/]*$/, '')}e/${id}.html`;
 
 let DATA = [];
 let BY_ID = new Map();
@@ -148,6 +154,9 @@ function buildControls() {
     commit({ push: true });
   });
 
+  $('#era-jump').insertAdjacentHTML('beforeend', ERAS.map((er) => `<option value="${Math.max(er.from, FIRST_YEAR)}">${er.n} ${esc(er.name)} (${er.label})</option>`).join(''));
+  $('#era-jump').addEventListener('change', (ev) => { if (ev.target.value) jumpToYear(+ev.target.value); ev.target.value = ''; });
+
   $('#ov-bars').addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-year]');
     if (b) jumpToYear(+b.dataset.year);
@@ -251,6 +260,17 @@ function renderHeroStats() {
     if (k < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+}
+
+// newest additions, from data/added.json (written at deploy by scripts/build_pages.py; absent when run locally)
+async function renderWhatsNew() {
+  let added;
+  try { added = await fetch('data/added.json').then((r) => (r.ok ? r.json() : {})); } catch { return; }
+  const items = Object.keys(added).map((id) => BY_ID.get(id)).filter(Boolean).slice(0, 6);
+  if (!items.length) return;
+  $('#whats-new').innerHTML = `<p class="wn-head">New on the hub <a href="feed.xml" title="RSS feed of new entries">RSS</a></p><ul>${items.map((e) =>
+    `<li><a href="#/item/${esc(e.id)}" class="cat-${e.category}">${icon(e.category)}<span>${esc(e.title)}</span><small>${esc(fmtDate(e))}</small></a></li>`).join('')}</ul>`;
+  $('#whats-new').hidden = false;
 }
 
 function renderOverview() {
@@ -432,7 +452,7 @@ function renderDetail() {
   if (!e) { panel.hidden = true; return; }
   document.querySelector(`#story [data-id="${e.id}"]`)?.classList.add('active');
   const wasHidden = panel.hidden;
-  const share = `${location.href.split('#')[0]}#/item/${e.id}`;
+  const share = entryPage(e.id);
   const f = e.funding;
   $('#detail-body').innerHTML = `
     <div class="detail-head cat-${e.category}">
@@ -450,7 +470,7 @@ function renderDetail() {
     <h3>Sources</h3>
     <ul class="links">${e.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a></li>`).join('')}</ul>
     ${e.tags.length ? `<h3>Tags</h3><p class="tags">${e.tags.map((t) => `<button type="button" class="tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</p>` : ''}
-    <p><button type="button" class="ghost" data-copy="${esc(share)}">Copy link to this entry</button></p>`;
+    <p class="detail-actions"><button type="button" class="ghost" data-copy="${esc(share)}">Copy link to this entry</button>${report('Timeline entry', `${e.title} (${e.id})`)}</p>`;
   panel.hidden = false;
   if (wasHidden) $('#detail-close').focus({ preventScroll: true });
 }
@@ -501,6 +521,15 @@ const REGIONS = {
   china: /\b(china|shanghai|beijing|shenzhen|hangzhou|guangzhou|suzhou|hong kong|wuhan|chengdu|nanjing)\b|中国|上海|北京|深圳|杭州|广州|苏州/i,
 };
 
+// Role type from the job title; first match wins, so "Sales Engineer" and "AI Recruiter" are business, "Research Engineer" is research.
+const JOB_TYPES = [
+  ['business', 'Business & support', /\b(sales|account (executive|manager)|business|marketing|growth|revenue|finance|financial|accountant|accounting|controller|tax|payroll|legal|counsel|paralegal|recruit\w*|talent|people|hr|human resources|partnerships?|customer success|executive assistant|office|procurement|buyer|communications|pr|brand|content|investor)\b/i],
+  ['research', 'Research & ML', /\b(research\w*|scientists?|phd|machine learning|ml|deep learning|reinforcement learning)\b/i],
+  ['engineering', 'Engineering', /\b(engineer\w*|developer|software|firmware|hardware|architect|programmer|devops|sre|perception|autonomy|controls?|embedded|simulation|robotics|security|tester)\b/i],
+  ['operations', 'Operations & manufacturing', /\b(operations?|operators?|technicians?|manufacturing|production|assembly|assemblers?|field|warehouse|logistics|supply chain|quality|maintenance|deployment|drivers?|fleet|safety|facilities|machinists?|test|support|readiness)\b/i],
+];
+const jobType = (title) => (JOB_TYPES.find(([, , re]) => re.test(title)) || ['other'])[0];
+
 async function renderJobs() {
   let feed;
   try { feed = await loadFeed('jobs'); } catch (err) { $('#jobs-meta').textContent = `Could not load jobs (${err.message}).`; return; }
@@ -508,18 +537,23 @@ async function renderJobs() {
     jobsReady = true;
     $('#jobs-co').insertAdjacentHTML('beforeend', feed.companies.slice().sort((a, b) => a.name.localeCompare(b.name))
       .map((c) => `<option>${esc(c.name)}</option>`).join(''));
-    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote', '#jobs-region']) $(id).addEventListener('input', renderJobs);
+    $('#jobs-type').insertAdjacentHTML('beforeend', JOB_TYPES.map(([k, label]) => `<option value="${k}">${label}</option>`).join('') + '<option value="other">Other</option>');
+    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote', '#jobs-region', '#jobs-type', '#jobs-age']) $(id).addEventListener('input', renderJobs);
   }
   const q = $('#jobs-q').value.trim().toLowerCase(), co = $('#jobs-co').value, remote = $('#jobs-remote').checked, region = REGIONS[$('#jobs-region').value];
+  const type = $('#jobs-type').value, days = +$('#jobs-age').value;
+  const since = days ? new Date(Date.now() - days * 864e5).toISOString().slice(0, 10) : '';
   const jobs = feed.jobs.filter((j) => (!co || j.company === co)
     && (!remote || j.remote || /remote/i.test(j.location))
     && (!region || region.test(j.location))
+    && (!type || jobType(j.title) === type)
+    && (!since || (j.posted && j.posted >= since))
     && (!q || `${j.title} ${j.team || ''} ${j.location} ${j.company}`.toLowerCase().includes(q)));
   const total = feed.companies.reduce((s, c) => s + c.open, 0);
   const board = feed.companies.find((c) => c.name === co);
   const logo = Object.fromEntries(feed.companies.filter((c) => c.logo).map((c) => [c.name, c.logo]));
   $('#jobs-meta').innerHTML = `${total.toLocaleString('en')} open roles at ${feed.companies.length} Physical AI companies, newest first (up to 60 per company). `
-    + `Updated ${esc(ago(feed.updated))}; refreshed automatically every 6 hours.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
+    + `Updated ${esc(ago(feed.updated))}; refreshed automatically every 6 hours. Showing ${jobs.length.toLocaleString('en')}.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
   $('#jobs-body').innerHTML = jobs.map((j) => `
     <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
       <td class="co">${logo[j.company] ? `<img class="co-logo" src="${esc(logo[j.company])}" alt="" loading="lazy" width="20" height="20" onerror="this.remove()">` : ''}${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
@@ -529,6 +563,7 @@ async function renderJobs() {
 const ROBOT_TYPES = { arm: 'Arm', bimanual: 'Two-arm setup', 'mobile-manipulator': 'Mobile manipulator', mobile: 'Mobile robot', quadruped: 'Quadruped', humanoid: 'Humanoid', desktop: 'Desktop robot' };
 const PRICES = ['<$1k', '$1k–10k', '$10k–50k', '$50k+'];
 let robotsReady = false;
+const compare = new Set(); // robot names ticked for the side-by-side table
 async function renderRobots() {
   let feed;
   try { feed = await loadFeed('robots'); } catch (err) { $('#robots-meta').textContent = `Could not load robots (${err.message}).`; return; }
@@ -538,6 +573,17 @@ async function renderRobots() {
     $('#robots-type').insertAdjacentHTML('beforeend', Object.entries(ROBOT_TYPES).filter(([k]) => types.has(k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''));
     $('#robots-price').insertAdjacentHTML('beforeend', PRICES.map((p) => `<option>${esc(p)}</option>`).join(''));
     for (const id of ['#robots-q', '#robots-type', '#robots-use', '#robots-price']) $(id).addEventListener('input', renderRobots);
+    $('#robots-list').addEventListener('change', (ev) => {
+      const c = ev.target.closest('[data-compare]');
+      if (!c) return;
+      c.checked ? compare.add(c.dataset.compare) : compare.delete(c.dataset.compare);
+      renderCompare(feed);
+    });
+    $('#robots-compare').addEventListener('click', (ev) => {
+      if (!ev.target.closest('[data-clear]')) return;
+      compare.clear();
+      renderRobots();
+    });
   }
   const q = $('#robots-q').value.trim().toLowerCase(), type = $('#robots-type').value, use = $('#robots-use').value, price = $('#robots-price').value;
   const list = feed.robots.filter((r) => (!type || r.type === type) && (!use || r.use.includes(use)) && (!price || r.price === price)
@@ -552,7 +598,24 @@ async function renderRobots() {
       <p>${esc(r.summary)}</p>
       <p class="tags">${r.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
       <p class="robot-actions">${ext(r.url, 'Buy / official page ↗')}${r.timeline ? ` <a href="#/item/${esc(r.timeline)}">On the timeline</a>` : ''}</p>
+      <p class="card-foot2"><label class="check"><input type="checkbox" data-compare="${esc(r.name)}"${compare.has(r.name) ? ' checked' : ''}> Compare</label>${report('Robot', r.name)}</p>
     </li>`).join('') || '<li class="hint">No robots match.</li>';
+  renderCompare(feed);
+}
+function renderCompare(feed) {
+  const rows = feed.robots.filter((r) => compare.has(r.name));
+  const box = $('#robots-compare');
+  box.hidden = !rows.length;
+  if (!rows.length) return;
+  const field = (label, f) => `<tr><th scope="row">${label}</th>${rows.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
+  box.innerHTML = `<div class="compare-head"><h3>Compare ${rows.length} robot${rows.length > 1 ? 's' : ''}</h3>`
+    + `${rows.length < 2 ? '<span class="muted">Tick another robot to compare.</span>' : ''}<button type="button" class="ghost" data-clear>Clear</button></div>
+    <div class="compare-scroll"><table class="list compare-table">
+      <thead><tr><th scope="col"></th>${rows.map((r) => `<th scope="col">${esc(r.name)}</th>`).join('')}</tr></thead>
+      <tbody>${field('Maker', (r) => esc(r.maker))}${field('Type', (r) => esc(ROBOT_TYPES[r.type] || r.type))}
+        ${field('Price band', (r) => esc(r.price || 'On request'))}${field('For', (r) => esc(r.use.join(' & ')))}
+        ${field('Software', (r) => esc(r.stack.join(', ') || '–'))}${field('About', (r) => esc(r.summary))}
+        ${field('Link', (r) => ext(r.url, 'Official page ↗'))}</tbody></table></div>`;
 }
 
 const SEGMENTS = { humanoids: 'Humanoids & general-purpose robots', foundation: 'Robot AI & foundation models', autonomy: 'Autonomous vehicles',
@@ -570,7 +633,19 @@ async function renderCompanies() {
     $('#companies-country').insertAdjacentHTML('beforeend', [...new Set(feed.companies.flatMap((c) => c.country.split(' / ')))].sort()
       .map((c) => `<option>${esc(c)}</option>`).join(''));
     for (const id of ['#companies-q', '#companies-seg', '#companies-country']) $(id).addEventListener('input', renderCompanies);
+    const per = {};
+    feed.companies.forEach((c) => c.country.split(' / ').forEach((k) => (per[k] = (per[k] || 0) + 1)));
+    const top = Object.entries(per).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    $('#companies-countries').innerHTML = `<h3>Where they are</h3><ol>${top.map(([k, n]) =>
+      `<li><button type="button" data-country="${esc(k)}"><span>${esc(k)}</span><i style="--w:${(n / top[0][1]) * 100}%"></i><b>${n}</b></button></li>`).join('')}</ol>`;
+    $('#companies-countries').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-country]');
+      if (!b) return;
+      $('#companies-country').value = $('#companies-country').value === b.dataset.country ? '' : b.dataset.country;
+      renderCompanies();
+    });
   }
+  document.querySelectorAll('#companies-countries [data-country]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.country === $('#companies-country').value));
   const q = $('#companies-q').value.trim().toLowerCase(), seg = $('#companies-seg').value, country = $('#companies-country').value;
   const boards = Object.fromEntries(jobs.companies.map((c) => [c.name, c]));
   const list = feed.companies.filter((c) => (!seg || c.segment === seg) && (!country || c.country.split(' / ').includes(country))
@@ -585,7 +660,7 @@ async function renderCompanies() {
       <h3>${c.logo ? `<img class="co-logo" src="${esc(c.logo)}" alt="" loading="lazy" width="20" height="20" onerror="this.remove()">` : ''}${esc(c.name)}</h3>
       <p>${esc(c.summary)}</p>
       <p class="robot-actions">${ext(c.url, 'Website ↗')}${c.timeline_org ? ` <a href="#/list?q=${encodeURIComponent(c.timeline_org)}">On the timeline</a>` : ''}`
-      + `${board ? ` ${ext(board.board, `${board.open} open roles ↗`)}` : ''}</p>
+      + `${board ? ` ${ext(board.board, `${board.open} open roles ↗`)}` : ''}${report('Company', c.name)}</p>
     </li>`;
   }).join('') || '<li class="hint">No companies match.</li>';
 }
@@ -608,10 +683,10 @@ async function renderModels() {
     + `imitation-learning policies, vision-language models, world models, perception and navigation models. Newest first; each links to its paper and, where released, its code or weights. Last checked ${feed.checked}.`;
   $('#models-list').innerHTML = list.map((m) => `
     <li class="news-item model">
-      <p class="meta"><span>${esc(MODEL_TYPES[m.type] || m.type)}</span> · ${m.year}</p>
+      <p class="meta"><span>${esc(MODEL_TYPES[m.type] || m.type)}</span> · ${m.year}${m.code ? ' <b class="open-badge">Open</b>' : ''}</p>
       <h3>${esc(m.name)}</h3><p class="maker">${esc(m.org)}</p>
       <p>${esc(m.summary)}</p>
-      <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}</p>
+      <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, m.code.includes('huggingface.co') ? 'Weights on Hugging Face ↗' : 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}${report('Model', m.name)}</p>
     </li>`).join('') || '<li class="hint">No models match.</li>';
 }
 
@@ -634,6 +709,7 @@ async function main() {
   YEARS = [Math.min(1940, yr(DATA[0])), new Date().getFullYear()];
   buildControls();
   renderHeroStats();
+  renderWhatsNew();
   const route = () => {
     const prev = state;
     state = parseHash();

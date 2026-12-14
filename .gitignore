@@ -1,2 +1,8 @@
 .claude/
 __pycache__/
+
+# generated at deploy by scripts/build_pages.py
+/e/
+/sitemap.xml
+/feed.xml
+/data/added.json
