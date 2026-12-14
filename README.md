@@ -46,7 +46,7 @@ js/app.js              # data loading, filters, routing, story/list/funding view
 data/timeline.json     # all content (CC BY 4.0)
 scripts/validate.py    # schema check (run in CI): timeline, robots, companies, models, papers, learn
 scripts/check_links.py # link check; prints arXiv/DOI titles for comparison
-scripts/build_pages.py # at deploy: e/<id>.html entry pages, sitemap.xml, feed.xml (RSS) and data/added.json
+scripts/build_pages.py # at deploy: e/<id>.html entry pages, papers/ robots/ models/ companies/ funding/ news/ jobs/ tab pages, sitemap.xml, feed.xml (RSS) and data/added.json
 assets/                # favicon, social image
 assets/img/            # entry images from Wikimedia Commons (each under its own licence)
 ```

@@ -2,6 +2,7 @@
 """Build the files search engines and feed readers need, from data/timeline.json:
 
   e/<id>.html      one static page per entry (the app itself lives behind #/ links, which Google mostly ignores)
+  <tab>/index.html one static page per tab (papers/, robots/, models/, companies/, funding/, news/, jobs/) listing every item
   sitemap.xml      every page of the site
   feed.xml         RSS feed of the most recently added entries
   data/added.json  {id: date the entry was first committed}, for the "New on the hub" strip
@@ -22,6 +23,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://physicalaihub.in/"
 REPO = "https://github.com/runtimerobotics/physical-ai-hub"
 FEED_SIZE = 30
+TABS = [("story", "Timeline", ""), ("news", "News", "news/"), ("funding", "Funding", "funding/"), ("papers", "Papers", "papers/"),
+        ("robots", "Robots", "robots/"), ("models", "Models", "models/"), ("companies", "Companies", "companies/"), ("jobs", "Jobs", "jobs/")]
+# Same names as SEGMENTS, ROBOT_TYPES and MODEL_TYPES in js/app.js
+SEGMENTS = {"humanoids": "Humanoids & general-purpose robots", "foundation": "Robot AI & foundation models", "autonomy": "Autonomous vehicles",
+            "warehouse": "Warehouse & logistics", "industrial": "Industrial & construction automation", "arms": "Robot arms & cobots",
+            "legged": "Legged & mobile robots", "drones": "Drones", "medical": "Medical & surgical", "field": "Agriculture",
+            "home": "Home robots", "software": "Sensors, simulation & software"}
+ROBOT_TYPES = {"arm": "Arm", "bimanual": "Two-arm setup", "mobile-manipulator": "Mobile manipulator", "mobile": "Mobile robot",
+               "quadruped": "Quadruped", "humanoid": "Humanoid", "desktop": "Desktop robot"}
+MODEL_TYPES = {"vla": "Vision-language-action (VLA)", "policy": "Imitation-learning policy", "vlm": "Vision-language & reasoning",
+               "world-model": "World model", "perception": "Perception & 3D vision", "navigation": "Navigation"}
 CATS = {"publication": "Paper", "software": "Software", "robot": "Robot", "company": "Company", "funding": "Funding", "event": "Event"}
 esc = html.escape
 
@@ -59,6 +71,48 @@ def money(f):
     return f"{sym}{n / 1e9:.2f}B".replace(".00B", "B") if n >= 1e9 else f"{sym}{n / 1e6:.1f}M".replace(".0M", "M")
 
 
+def nav(current=""):
+    """Top menu for the static pages, which all sit one folder down (e/, papers/, ...)."""
+    links = [f'<a href="../{path}"{' aria-current="page"' if key == current else ""}>{name}</a>' for key, name, path in TABS]
+    links += ['<a href="../learn.html">Learn</a>', '<a href="../about.html">About</a>']
+    return f'<nav class="views" aria-label="Views">{"".join(links)}</nav>'
+
+
+def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-image.png", ld=None):
+    """Everything above <main> for a static page one folder down."""
+    ld = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>' if ld else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:site_name" content="Physical AI Hub">
+  <meta property="og:title" content="{esc(title.removesuffix(' · Physical AI Hub'))}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{esc(img)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Physical AI Hub: new entries" href="../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  {ld}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="logo" href="../"><span class="logo-mark" aria-hidden="true"></span>Physical AI <span>Hub</span></a>
+    {nav(current)}
+  </header>
+"""
+
+
 def page(e):
     url = f"{SITE}e/{e['id']}.html"
     title = f"{e['title']} ({e['date'][:4]}) · Physical AI Hub"
@@ -78,33 +132,8 @@ def page(e):
           "publisher": {"@type": "Organization", "name": "Physical AI Hub", "url": SITE}}
     figure = (f'<figure class="detail-img"><img src="../{esc(img["src"])}" alt="{esc(img["alt"])}">'
               f'<figcaption>{esc(img["alt"])}. Image: <a href="{esc(img["source"])}">{esc(img["credit"])}</a>, {esc(img["license"])}</figcaption></figure>') if img else ""
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(title)}</title>
-  <meta name="description" content="{esc(e['summary'])}">
-  <link rel="canonical" href="{url}">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Physical AI Hub">
-  <meta property="og:title" content="{esc(e['title'])}">
-  <meta property="og:description" content="{esc(e['summary'])}">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{esc(og_img)}">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="Physical AI Hub: new entries" href="../feed.xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-  <link rel="stylesheet" href="../css/style.css">
-  <script type="application/ld+json">{json.dumps({k: v for k, v in ld.items() if v}, ensure_ascii=False).replace("</", "<\\/")}</script>
-</head>
-<body>
-  <header class="topbar">
-    <a class="logo" href="../"><span class="logo-mark" aria-hidden="true"></span>Physical AI <span>Hub</span></a>
-    <nav class="views" aria-label="Views"><a href="../#/story">Timeline</a><a href="../#/news">News</a><a href="../#/funding">Funding</a><a href="../#/papers">Papers</a><a href="../#/robots">Robots</a><a href="../#/models">Models</a><a href="../#/companies">Companies</a><a href="../#/jobs">Jobs</a><a href="../learn.html">Learn</a><a href="../about.html">About</a></nav>
-  </header>
-  <main class="prose entry-page" id="main">
+    ld = {k: v for k, v in ld.items() if v}
+    return head(title, e["summary"], url, og_type="article", img=og_img, ld=ld) + f"""  <main class="prose entry-page" id="main">
     <p class="meta">{esc(CATS.get(e['category'], ''))} · {esc(when(e))}{' · ★ Key milestone' if e['significance'] == 3 else ''}</p>
     <h1>{esc(e['title'])}</h1>
     {figure}
@@ -122,6 +151,108 @@ def page(e):
 """
 
 
+def ext(url, label):
+    return f'<a href="{esc(url)}" rel="noopener">{label}</a>'
+
+
+def item(title, meta, summary="", links=()):
+    links = " · ".join(l for l in links if l)
+    return (f'<li><p class="meta">{meta}</p><h3>{title}</h3>' + (f"<p>{esc(summary)}</p>" if summary else "")
+            + (f'<p class="links">{links}</p>' if links else "") + "</li>")
+
+
+def groups(rows, key, label=str):
+    """[(heading, [rows])] in the order rows first show each key."""
+    out = {}
+    for r in rows:
+        out.setdefault(key(r), []).append(r)
+    return [(label(k), v) for k, v in out.items()]
+
+
+def tab_page(key, title, h1, intro, sections, names):
+    """One crawlable page per tab: every item as plain HTML, and a link into the interactive view."""
+    path = dict((k, p) for k, _, p in TABS)[key]
+    url = SITE + path
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": intro, "url": url,
+          "isPartOf": {"@type": "WebSite", "name": "Physical AI Hub", "url": SITE},
+          "mainEntity": {"@type": "ItemList", "numberOfItems": len(names),
+                         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n} for i, n in enumerate(names[:100])]}}
+    body = "".join(f'<section><h2>{esc(h)} <small>· {len(rows)}</small></h2><ul class="tab-list">{"".join(rows)}</ul></section>'
+                   for h, rows in sections)
+    return path, head(title, intro, url, key, ld=ld) + f"""  <main class="prose tab-page" id="main">
+    <h1>{esc(h1)}</h1>
+    <p class="hint">{esc(intro)}</p>
+    <p><a class="cta" href="../#/{key}">Open the interactive view, with filters and search →</a></p>
+    {body}
+  </main>
+</body>
+</html>
+"""
+
+
+def tab_pages(data):
+    """[(path, html, lastmod)] for every tab. Reads the same data files as js/app.js."""
+    load = lambda f: json.loads((ROOT / "data" / f).read_text())
+    pages = []
+
+    p = load("papers.json")
+    papers = sorted(p["papers"], key=lambda x: -x["year"])
+    pages.append((*tab_page("papers", "Important research papers in robotics and Physical AI · Physical AI Hub", "Important research papers",
+        f"{len(papers)} papers that shaped robotics and Physical AI, from cybernetics to vision-language-action models, newest first, each with a link to read it and, where released, its code.",
+        [(y, [item(ext(x["url"], esc(x["title"])), f'{esc(p["topics"].get(x["topic"], x["topic"]))} · {esc(x["authors"])} · {esc(x["venue"])} {x["year"]}',
+                   x.get("summary", ""), [ext(x["code"], "Code") if x.get("code") else "", f'<a href="../e/{esc(x["timeline"])}.html">On the timeline</a>' if x.get("timeline") else ""])
+              for x in rows]) for y, rows in groups(papers, lambda x: x["year"])],
+        [x["title"] for x in papers]), p["checked"]))
+
+    r = load("robots.json")
+    pages.append((*tab_page("robots", "Robots for learning Physical AI: arms, humanoids and quadrupeds you can buy · Physical AI Hub", "Robots for learning Physical AI",
+        f"{len(r['robots'])} robots you can buy to learn and research Physical AI, from sub-$1k open-source arms to humanoids, with price range and the software each works with.",
+        [(t, [item(ext(x["url"], esc(x["name"])), ' · '.join(esc(v) for v in [x["maker"], x.get("price") or ""] if v), x["summary"], [f'Works with: {esc(", ".join(x["stack"]))}' if x.get("stack") else ""])
+              for x in rows]) for t, rows in groups(r["robots"], lambda x: x["type"], lambda k: ROBOT_TYPES.get(k, k))],
+        [x["name"] for x in r["robots"]]), r["checked"]))
+
+    m = load("models.json")
+    models = sorted(m["models"], key=lambda x: -x["year"])
+    pages.append((*tab_page("models", "AI models for robots: VLAs, robot policies and world models · Physical AI Hub", "AI models for robots",
+        f"{len(models)} AI models that give robots perception, reasoning and control: vision-language-action models, imitation-learning policies, world models, perception and navigation models, newest first.",
+        [(y, [item(esc(x["name"]), f'{esc(MODEL_TYPES.get(x["type"], x["type"]))} · {esc(x["org"])}', x["summary"],
+                   [ext(x["paper"], "Paper") if x.get("paper") else "", ext(x["code"], "Code / weights") if x.get("code") else ""])
+              for x in rows]) for y, rows in groups(models, lambda x: x["year"])],
+        [x["name"] for x in models]), m["checked"]))
+
+    c = load("companies.json")
+    comps = sorted(c["companies"], key=lambda x: list(SEGMENTS).index(x["segment"]) if x["segment"] in SEGMENTS else 99)
+    pages.append((*tab_page("companies", "Physical AI and robotics companies by sector · Physical AI Hub", "Physical AI companies",
+        f"{len(comps)} companies building robots and Physical AI, grouped by sector: humanoids, robot foundation models, autonomous vehicles, warehouse, industrial, medical and more.",
+        [(s, [item(ext(x["url"], esc(x["name"])), esc(x.get("country", "")), x["summary"]) for x in rows])
+         for s, rows in groups(comps, lambda x: x["segment"], lambda k: SEGMENTS.get(k, k))],
+        [x["name"] for x in comps]), c["checked"]))
+
+    deals = sorted((e for e in data if e["category"] == "funding"), key=lambda e: e["date"], reverse=True)
+    pages.append((*tab_page("funding", "Physical AI and robotics funding rounds and acquisitions · Physical AI Hub", "Follow the money",
+        f"{len(deals)} notable funding rounds and acquisitions in robotics and Physical AI, newest first, each with its amount, round and sources.",
+        [(y, [item(f'<a href="../e/{esc(e["id"])}.html">{esc(e["title"])}</a>',
+                   " · ".join(esc(v) for v in [when(e), (e.get("funding") or {}).get("round") or "", money(e.get("funding"))] if v), e["summary"])
+              for e in rows]) for y, rows in groups(deals, lambda e: e["date"][:4])],
+        [e["title"] for e in deals]), deals[0]["_added"][:10] if deals else None))
+
+    n = load("news.json")
+    news = sorted(n["items"], key=lambda x: x.get("date") or "", reverse=True)
+    pages.append((*tab_page("news", "Latest Physical AI and robotics news and papers · Physical AI Hub", "Latest news & papers",
+        f"{len(news)} recent robotics and Physical AI stories and arXiv papers from {', '.join(sorted({x['source'] for x in news}))}, refreshed every 6 hours.",
+        [(d, [item(ext(x["url"], esc(x["title"])), esc(x["source"]), x.get("summary", "")) for x in rows])
+         for d, rows in groups(news, lambda x: x.get("date") or "Undated")],
+        [x["title"] for x in news]), n["updated"][:10]))
+
+    j = load("jobs.json")
+    hiring = sorted(j["companies"], key=lambda x: -x.get("open", 0))
+    pages.append((*tab_page("jobs", "Jobs in Physical AI and robotics · Physical AI Hub", "Jobs in Physical AI",
+        f"{len(j['jobs'])} open jobs at {len(hiring)} robotics and Physical AI companies, refreshed every 6 hours. Each company links to its own job board.",
+        [("Companies hiring", [item(ext(x["board"], esc(x["name"])), f'{x.get("open", 0)} open roles') for x in hiring])],
+        [x["name"] for x in hiring]), j["updated"][:10]))
+    return pages
+
+
 def main():
     data = json.loads((ROOT / "data/timeline.json").read_text())
     added = added_dates()
@@ -137,9 +268,15 @@ def main():
     for e in data:
         (out / f"{e['id']}.html").write_text(page(e))
 
+    tabs = tab_pages(data)
+    for path, text, _ in tabs:
+        (ROOT / path).mkdir(exist_ok=True)
+        (ROOT / path / "index.html").write_text(text)
+
     # lastmod must be true, or Google ignores it: home changes when an entry is added, learn when learn.json is re-checked
     learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
     urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None)]
+    urls += [(SITE + path, d) for path, _, d in tabs]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{esc(u)}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
@@ -169,7 +306,7 @@ def main():
 </rss>
 """)
     (ROOT / "data/added.json").write_text(json.dumps({e["id"]: e["_added"][:10] for e in newest}, indent=0) + "\n")
-    print(f"built {len(data)} entry pages, sitemap with {len(urls)} urls, feed with {len(newest)} items")
+    print(f"built {len(data)} entry pages, {len(tabs)} tab pages, sitemap with {len(urls)} urls, feed with {len(newest)} items")
 
 
 def self_check():
@@ -180,6 +317,8 @@ def self_check():
     assert "5 Mar 2020" in p and "&lt;b&gt;" in p and "x=1&amp;y=2" in p and "<b>" not in p.split("</script>")[1], p
     assert money({"amount": 2e9, "currency": "USD"}) == "$2B" and money({"amount": 6.75e8, "currency": "USD"}) == "$675M"
     assert re.search(r"<script type=\"application/ld\+json\">\{", p)
+    path, t = tab_page("robots", "T", "H", "I", [("Arm", [item(ext("https://a.b/?x=1&y=2", "N"), "m", "s")])], ["N"])
+    assert path == "robots/" and 'aria-current="page">Robots' in t and "x=1&amp;y=2" in t and '"numberOfItems": 1' in t, t
 
 
 if __name__ == "__main__":

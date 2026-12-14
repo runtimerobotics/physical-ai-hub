@@ -3,6 +3,13 @@ __pycache__/
 
 # generated at deploy by scripts/build_pages.py
 /e/
+/papers/
+/robots/
+/models/
+/companies/
+/funding/
+/news/
+/jobs/
 /sitemap.xml
 /feed.xml
 /data/added.json

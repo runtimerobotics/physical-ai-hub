@@ -452,6 +452,15 @@ td.co { white-space: nowrap; }
 .country-bars i { display: block; height: .55rem; width: var(--w); border-radius: 999px; background: var(--accent); }
 .country-bars b { text-align: right; font-variant-numeric: tabular-nums; }
 
+/* static tab pages (papers/, robots/, ...): every item as plain HTML for search engines and no-JS readers */
+.tab-page h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--border); padding-bottom: .3rem; }
+.tab-page h2 small { font-size: .8rem; color: var(--muted); font-weight: 400; }
+.tab-list { list-style: none; padding: 0; margin: 0; }
+.tab-list li { padding: .9rem 0; border-bottom: 1px solid var(--border); }
+.tab-list h3 { font-size: 1.05rem; margin: .1rem 0 .3rem; }
+.tab-list p { margin: .2rem 0; }
+.tab-list .meta, .tab-list .links { color: var(--muted); font-size: .88rem; }
+
 /* static entry pages (e/<id>.html) */
 .entry-page .meta { color: var(--muted); font-size: .9rem; margin-bottom: 0; }
 .entry-page h1 { margin-top: .3rem; }
