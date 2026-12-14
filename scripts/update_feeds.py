@@ -48,6 +48,30 @@ COMPANIES = [
     ("Zoox", "lever", "zoox"),
     ("Toyota Research Institute", "lever", "tri"),
 ]
+# Company icons from each company's own website, shown next to its jobs. Optional: a company
+# missing here gets no icon.
+LOGOS = {
+    "Figure AI": "https://www.figure.ai/favicon.png",
+    "Agility Robotics": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/699377afd9048d7c92197d1b_Favicon-1.png",
+    "Apptronik": "https://cdn.prod.website-files.com/6a0dd86942776facbc2f6ba4/6a0dd86942776facbc2f6e8f_apptronik-webclip.png",
+    "Formic": "https://formic.co/favicon.svg?v=2",
+    "Nimble Robotics": "https://nimble.ai/assets/logos/mark-t125-black.svg",
+    "Path Robotics": "https://www.path-robotics.com/icon.png",
+    "Waymo": "https://waymo.com/favicon.png",
+    "Nuro": "https://www.nuro.ai/_nuxt/icons/icon_512x512.bccc78.png",
+    "Generalist AI": "https://generalistai.com/assets/favicon/apple-touch-icon.png",
+    "Bedrock Robotics": "https://bedrockrobotics.com/favicon.png",
+    "Machina Labs": "https://machinalabs.ai/hubfs/Machina-Labs_Brandmark-Logo.png",
+    "Standard Bots": "https://cdn.prod.website-files.com/6a79c2eee1f5842051c44586/6a7da982c54bf3baff2db784_standard-bots_icon_256w.png",
+    "Collaborative Robotics": "https://www.co.bot/apple-touch-icon.png",
+    "World Labs": "https://worldlabs.ai/favicon.ico",
+    "Wayve": "https://wayve.ai/wp-content/uploads/2026/06/cropped-wayve-favicon-2026-1-180x180.png",
+    "FieldAI": "https://cdn.prod.website-files.com/66f60ba0b55a2bf61129d179/69b5f837f86ed7221ee9a84c_FAI_favicon_256x256.png",
+    "Dexterity": "https://dexterity.ai/apple-icon.png",
+    "Robust AI": "https://images.squarespace-cdn.com/content/v1/6658c5126fe477069fe8a5ed/96bbee7b-d581-44e1-845b-b13d394ac232/favicon.ico?format=100w",
+    "Zoox": "https://zoox.com/common/favicons/apple-touch-icon.png",
+    "Toyota Research Institute": "https://www.tri.global/sites/default/files/favicon-32x32.png",
+}
 BOARD_URL = {
     "greenhouse": "https://job-boards.greenhouse.io/{}",
     "ashby": "https://jobs.ashbyhq.com/{}",
@@ -121,7 +145,7 @@ def jobs_for(name, kind, board):
         j["title"] = " ".join(j["title"].split())
         j["company"] = name
     jobs.sort(key=lambda j: j["posted"], reverse=True)
-    return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs)}, jobs[:JOBS_PER_COMPANY]
+    return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs), "logo": LOGOS.get(name)}, jobs[:JOBS_PER_COMPANY]
 
 
 def parse_feed(source, body):

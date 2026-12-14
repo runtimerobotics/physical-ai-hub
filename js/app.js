@@ -501,11 +501,12 @@ async function renderJobs() {
     && (!q || `${j.title} ${j.team || ''} ${j.location} ${j.company}`.toLowerCase().includes(q)));
   const total = feed.companies.reduce((s, c) => s + c.open, 0);
   const board = feed.companies.find((c) => c.name === co);
+  const logo = Object.fromEntries(feed.companies.filter((c) => c.logo).map((c) => [c.name, c.logo]));
   $('#jobs-meta').innerHTML = `${total.toLocaleString('en')} open roles at ${feed.companies.length} Physical AI companies, newest first (up to 60 per company). `
     + `Updated ${esc(ago(feed.updated))}; refreshed automatically every 6 hours.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
   $('#jobs-body').innerHTML = jobs.map((j) => `
     <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
-      <td>${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
+      <td class="co">${logo[j.company] ? `<img class="co-logo" src="${esc(logo[j.company])}" alt="" loading="lazy" width="20" height="20" onerror="this.remove()">` : ''}${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
     || '<tr><td colspan="4">No roles match.</td></tr>';
 }
 
@@ -529,6 +530,7 @@ async function renderRobots() {
     + `Prices are rough bands from public list prices, last checked ${feed.checked}; check the maker's site for current prices and availability. Listing is not an endorsement.`;
   $('#robots-list').innerHTML = list.map((r) => `
     <li class="news-item robot">
+      ${r.image ? `<a class="robot-img" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="${esc(r.image)}" alt="${esc(r.name)}" loading="lazy" onerror="this.parentNode.remove()"></a>` : ''}
       <p class="meta"><span>${esc(ROBOT_TYPES[r.type] || r.type)}</span> · ${esc(r.use.map((u) => u[0].toUpperCase() + u.slice(1)).join(' & '))}<b class="price">${esc(r.price || 'Price on request')}</b></p>
       <h3>${esc(r.name)}</h3><p class="maker">${esc(r.maker)}</p>
       <p>${esc(r.summary)}</p>

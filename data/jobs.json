@@ -1,125 +1,149 @@
 {
-"updated": "2026-12-14T09:26:23Z",
+"updated": "2026-12-14T09:32:13Z",
 "companies": [
 {
 "name": "Figure AI",
 "board": "https://job-boards.greenhouse.io/figureai",
-"open": 112
+"open": 112,
+"logo": "https://www.figure.ai/favicon.png"
 },
 {
 "name": "Agility Robotics",
 "board": "https://job-boards.greenhouse.io/agilityrobotics",
-"open": 58
+"open": 58,
+"logo": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/699377afd9048d7c92197d1b_Favicon-1.png"
 },
 {
 "name": "Apptronik",
 "board": "https://job-boards.greenhouse.io/apptronik",
-"open": 77
+"open": 77,
+"logo": "https://cdn.prod.website-files.com/6a0dd86942776facbc2f6ba4/6a0dd86942776facbc2f6e8f_apptronik-webclip.png"
 },
 {
 "name": "Formic",
 "board": "https://job-boards.greenhouse.io/formic",
-"open": 73
+"open": 73,
+"logo": "https://formic.co/favicon.svg?v=2"
 },
 {
 "name": "Nimble Robotics",
 "board": "https://job-boards.greenhouse.io/nimblerobotics",
-"open": 31
+"open": 31,
+"logo": "https://nimble.ai/assets/logos/mark-t125-black.svg"
 },
 {
 "name": "Path Robotics",
 "board": "https://job-boards.greenhouse.io/pathrobotics",
-"open": 71
+"open": 71,
+"logo": "https://www.path-robotics.com/icon.png"
 },
 {
 "name": "Waymo",
 "board": "https://job-boards.greenhouse.io/waymo",
-"open": 333
+"open": 333,
+"logo": "https://waymo.com/favicon.png"
 },
 {
 "name": "Nuro",
 "board": "https://job-boards.greenhouse.io/nuro",
-"open": 90
+"open": 90,
+"logo": "https://www.nuro.ai/_nuxt/icons/icon_512x512.bccc78.png"
 },
 {
 "name": "Physical Intelligence",
 "board": "https://jobs.ashbyhq.com/physicalintelligence",
-"open": 43
+"open": 43,
+"logo": null
 },
 {
 "name": "1X",
 "board": "https://jobs.ashbyhq.com/1x",
-"open": 131
+"open": 131,
+"logo": null
 },
 {
 "name": "Dyna Robotics",
 "board": "https://jobs.ashbyhq.com/dyna-robotics",
-"open": 29
+"open": 29,
+"logo": null
 },
 {
 "name": "Generalist AI",
 "board": "https://jobs.ashbyhq.com/generalist",
-"open": 39
+"open": 39,
+"logo": "https://generalistai.com/assets/favicon/apple-touch-icon.png"
 },
 {
 "name": "The Bot Company",
 "board": "https://jobs.ashbyhq.com/thebotcompany",
-"open": 8
+"open": 8,
+"logo": null
 },
 {
 "name": "Bedrock Robotics",
 "board": "https://jobs.ashbyhq.com/bedrock-robotics",
-"open": 64
+"open": 64,
+"logo": "https://bedrockrobotics.com/favicon.png"
 },
 {
 "name": "Machina Labs",
 "board": "https://jobs.ashbyhq.com/machina-labs",
-"open": 33
+"open": 33,
+"logo": "https://machinalabs.ai/hubfs/Machina-Labs_Brandmark-Logo.png"
 },
 {
 "name": "Standard Bots",
 "board": "https://jobs.ashbyhq.com/standardbots",
-"open": 22
+"open": 22,
+"logo": "https://cdn.prod.website-files.com/6a79c2eee1f5842051c44586/6a7da982c54bf3baff2db784_standard-bots_icon_256w.png"
 },
 {
 "name": "Collaborative Robotics",
 "board": "https://jobs.ashbyhq.com/cobot",
-"open": 11
+"open": 11,
+"logo": "https://www.co.bot/apple-touch-icon.png"
 },
 {
 "name": "World Labs",
 "board": "https://jobs.ashbyhq.com/worldlabs",
-"open": 8
+"open": 8,
+"logo": "https://worldlabs.ai/favicon.ico"
 },
 {
 "name": "Wayve",
 "board": "https://jobs.ashbyhq.com/wayve",
-"open": 142
+"open": 142,
+"logo": "https://wayve.ai/wp-content/uploads/2026/06/cropped-wayve-favicon-2026-1-180x180.png"
 },
 {
 "name": "FieldAI",
 "board": "https://jobs.lever.co/field-ai",
-"open": 69
+"open": 69,
+"logo": "https://cdn.prod.website-files.com/66f60ba0b55a2bf61129d179/69b5f837f86ed7221ee9a84c_FAI_favicon_256x256.png"
 },
 {
 "name": "Dexterity",
 "board": "https://jobs.lever.co/dexterity",
-"open": 3
+"open": 3,
+"logo": "https://dexterity.ai/apple-icon.png"
 },
 {
 "name": "Robust AI",
 "board": "https://jobs.lever.co/robust-ai",
-"open": 5
+"open": 5,
+"logo": "https://images.squarespace-cdn.com/content/v1/6658c5126fe477069fe8a5ed/96bbee7b-d581-44e1-845b-b13d394ac232/favicon.ico?format=100w"
 },
 {
 "name": "Zoox",
 "board": "https://jobs.lever.co/zoox",
-"open": 259
+"open": 259,
+"logo": "https://zoox.com/common/favicons/apple-touch-icon.png"
 },
 {
 "name": "Toyota Research Institute",
 "board": "https://jobs.lever.co/tri",
-"open": 53
+"open": 53,
+"logo": "https://www.tri.global/sites/default/files/favicon-32x32.png"
 }
 ],
 "jobs": [
