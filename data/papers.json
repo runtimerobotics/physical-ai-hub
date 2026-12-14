@@ -454,7 +454,7 @@
    "summary": "VGGT predicts cameras, depth, point maps and tracks for a whole scene in one feed-forward pass, best paper at CVPR 2025.",
    "url": "https://arxiv.org/abs/2503.11651",
    "code": "https://github.com/facebookresearch/vggt",
-   "timeline": null
+   "timeline": "vggt-2025"
   },
   {
    "title": "Visual Imitation Enables Contextual Humanoid Control",
@@ -1983,7 +1983,7 @@
    "summary": "Mask R-CNN detects objects and outlines each one with a pixel mask, widely used for robot picking.",
    "url": "https://arxiv.org/abs/1703.06870",
    "code": null,
-   "timeline": null
+   "timeline": "mask-r-cnn-2017"
   },
   {
    "title": "One-Shot Imitation Learning",
@@ -2357,7 +2357,7 @@
    "summary": "Iterative Closest Point (ICP) aligns two 3D point clouds by alternately matching nearest points and solving for the best transform.",
    "url": "https://doi.org/10.1109/34.121791",
    "code": null,
-   "timeline": null
+   "timeline": "icp-1992"
   },
   {
    "title": "Q-learning",
@@ -2489,7 +2489,7 @@
    "summary": "RANSAC fits a model to data full of outliers by repeatedly sampling small subsets, and is still used everywhere in robot vision.",
    "url": "https://doi.org/10.1145/358669.358692",
    "code": null,
-   "timeline": null
+   "timeline": "ransac-1981"
   },
   {
    "title": "Strips: A new approach to the application of theorem proving to problem solving",
