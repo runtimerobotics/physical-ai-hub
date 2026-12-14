@@ -514,8 +514,23 @@ body:not([data-view="story"]):not([data-view="list"]) .mode-switch:not(.view-swi
 .news-thumb-ph { text-decoration: none; }
 .view-switch { margin-left: auto; }
 .view-switch button { font: inherit; font-weight: 600; font-size: .9rem; border: 0; background: none; cursor: pointer; }
-#models-list.models-tl, #papers-list.models-tl { display: block; list-style: none; padding: 0; }
+#models-list.models-tl { display: block; list-style: none; padding: 0; }
 .models-tl .tl-year { position: relative; padding: 0 0 1.5rem 2rem; border-left: 2px solid var(--border-2); margin-left: .6rem; }
 .models-tl .tl-year::before { content: ""; position: absolute; left: -8px; top: .35rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
 .models-tl .tl-year-label { font-family: var(--display); font-size: 1.6rem; margin: 0 0 .8rem; line-height: 1; }
 .models-tl .tl-year > ul { margin: 0; }
+
+/* Papers story */
+.papers-story .era:first-child { padding-top: 1.5rem; }
+.papers-story .card h3 { font-family: var(--display); font-size: 1.08rem; line-height: 1.3; margin: .35rem 0 .2rem; }
+.papers-story .card h3 a { color: var(--fg); text-decoration: none; }
+.papers-story .card h3 a:hover { text-decoration: underline; }
+.papers-story .maker { margin: 0 0 .4rem; color: var(--muted); font-size: .84rem; }
+.papers-story .card-meta .open-badge { margin-left: auto; }
+.paper-eras { position: sticky; top: var(--sticky-top, 0px); z-index: 5; display: flex; gap: .4rem; overflow-x: auto; padding: .6rem 0; margin: .4rem 0 0; background: var(--bg); scrollbar-width: none; }
+.paper-eras[hidden] { display: none; }
+.paper-eras button { flex: none; font: inherit; font-size: .82rem; padding: .4rem .85rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--era) 45%, var(--border)); background: var(--card); color: var(--fg); cursor: pointer; }
+.paper-eras button b { color: var(--era); margin-right: .2rem; }
+.paper-eras button small { color: var(--muted); margin-left: .25rem; }
+.paper-eras button:hover { border-color: var(--era); }
+.papers-story .era { scroll-margin-top: 3.5rem; }

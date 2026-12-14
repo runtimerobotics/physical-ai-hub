@@ -100,7 +100,7 @@ def page(e):
 <body>
   <header class="topbar">
     <a class="logo" href="../"><span class="logo-mark" aria-hidden="true"></span>Physical AI <span>Hub</span></a>
-    <nav class="views" aria-label="Views"><a href="../#/story">Timeline</a><a href="../#/news">News</a><a href="../learn.html">Learn</a><a href="../about.html">About</a></nav>
+    <nav class="views" aria-label="Views"><a href="../#/story">Timeline</a><a href="../#/news">News</a><a href="../#/funding">Funding</a><a href="../#/papers">Papers</a><a href="../#/robots">Robots</a><a href="../#/models">Models</a><a href="../#/companies">Companies</a><a href="../#/jobs">Jobs</a><a href="../learn.html">Learn</a><a href="../about.html">About</a></nav>
   </header>
   <main class="prose entry-page" id="main">
     <p class="meta">{esc(CATS.get(e['category'], ''))} · {esc(when(e))}{' · ★ Key milestone' if e['significance'] == 3 else ''}</p>

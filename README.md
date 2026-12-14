@@ -10,9 +10,9 @@ An interactive history of **Physical AI**, AI that senses and acts in the physic
   - **Overview strip**: a mini chart of entries per year that stays at the top of the page. Click a year to jump to it, and it shows where you are as you scroll
 - **Funding**: disclosed deal totals per year, plus a table of deals
 - **News**: the latest stories from The Robot Report, IEEE Spectrum, TechCrunch and NVIDIA, plus new arXiv cs.RO papers
-- **Papers**: about 230 important research papers (`data/papers.json`) by topic, with titles, authors and years from arXiv and Crossref, code links, and a live list of the newest arXiv cs.RO papers
+- **Papers**: about 230 important research papers (`data/papers.json`) by topic, with titles, authors and years from arXiv and Crossref, code links, and a live list of the newest arXiv cs.RO papers; shown as a scrolling timeline by era (or a list), newest or oldest first
 - **Robots**: robots you can buy to learn and train Physical AI models (`data/robots.json`), with type, price band, supported frameworks and the maker's official page
-- **Models**: AI models for robots (`data/models.json`): VLAs, imitation-learning policies, vision-language and reasoning models, world models, perception and navigation models, each with its paper and official code or weights
+- **Models**: AI models for robots (`data/models.json`): VLAs, imitation-learning policies, vision-language and reasoning models, world models, perception and navigation models, each with its paper and official code or weights; shown as a timeline by year or as a list
 - **Companies**: a directory of about 225 Physical AI companies from over 20 countries (`data/companies.json`) by area and country, with logos and links to their website, timeline entries and open roles
 - **Jobs**: open roles at about 80 Physical AI companies, read from their public Greenhouse, Ashby, Lever, Workable and SmartRecruiters job boards
 - **Learn**: a guided tour of the field; tutorials and courses, hands-on projects, documentation and software frameworks (`data/learn.json`), filterable by topic and level; plus the latest tutorial videos (with thumbnails) from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, read from their YouTube channel feeds into `data/tutorials.json` every 6 hours

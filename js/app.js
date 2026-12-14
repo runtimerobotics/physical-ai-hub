@@ -740,6 +740,10 @@ async function renderPapers() {
       .map(([k, v]) => `<option value="${k}">${esc(v)} (${n[k]})</option>`).join(''));
     for (const id of ['#papers-q', '#papers-topic', '#papers-code']) $(id).addEventListener('input', renderPapers);
     $('#papers-sort').addEventListener('input', (ev) => { state.paperOrder = ev.target.value; commit(); });
+    $('#paper-eras').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-era]');
+      if (b) $(`#papers-era-${b.dataset.era}`).scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    });
     document.querySelector('#view-papers .view-switch').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-papers-view]');
       if (!b) return;
@@ -771,11 +775,66 @@ async function renderPapers() {
       <p class="robot-actions">${ext(p.url, p.url.includes('arxiv.org') ? 'arXiv ↗' : 'Paper ↗')}${p.code ? ` ${ext(p.code, 'Code ↗')}` : ''}${p.timeline ? ` <a href="#/item/${esc(p.timeline)}">On the timeline</a>` : ''}${report('Paper', p.title)}</p>
     </li>`;
   const asTimeline = document.querySelector('[data-papers-view="timeline"]').getAttribute('aria-pressed') === 'true';
-  const years = [...new Set(list.map((p) => p.year))];  // already in the chosen order
-  $('#papers-list').classList.toggle('models-tl', asTimeline);
-  $('#papers-list').innerHTML = (asTimeline
-    ? years.map((y) => `<li class="tl-year"><h3 class="tl-year-label">${y}</h3><ul class="news models papers">${list.filter((p) => p.year === y).map(card).join('')}</ul></li>`).join('')
-    : list.map(card).join('')) || '<li class="hint">No papers match.</li>';
+  $('#papers-list').hidden = asTimeline;
+  $('#papers-story').hidden = $('#paper-eras').hidden = !asTimeline;
+  $('#papers-list').innerHTML = asTimeline ? '' : list.map(card).join('') || '<li class="hint">No papers match.</li>';
+  if (asTimeline) renderPaperStory(list, feed.topics);
+}
+
+// Papers as a scrolling story: the same eras, year marks and alternating cards as the home timeline.
+const PAPER_TINT = { foundations: 'event', perception: 'publication', 'slam-nav': 'robot', 'planning-control': 'company', manipulation: 'company',
+  locomotion: 'funding', rl: 'software', imitation: 'software', vla: 'robot', 'world-models': 'event', simulation: 'event', datasets: 'publication', driving: 'funding' };
+const PAPER_ERA_INTRO = {
+  foundations: 'Turing asks whether machines can think, Wiener names cybernetics, and the first papers on planning, control and machine learning set the agenda.',
+  behaviour: 'Probabilistic maps, behaviour-based robots and the first neural network that learned to drive: robotics research grows its core toolkit.',
+  probabilistic: 'Particle filters, SLAM, SIFT and the DARPA Grand Challenges: robots learn to handle uncertainty in the real world.',
+  deep: 'ImageNet-era deep learning reaches robots: learned grasping, deep RL, sim-to-real transfer and end-to-end policies.',
+  foundation: 'Transformers and large datasets turn into vision-language-action models, world models and humanoid controllers.',
+};
+let paperReveal = null;
+function renderPaperStory(list, topics) {
+  const eras = state.paperOrder === 'old' ? ERAS : [...ERAS].reverse();
+  const card = (p, side) => `
+  <li class="entry ${side} cat-${PAPER_TINT[p.topic] || 'publication'} sig-2">
+    <span class="node" aria-hidden="true">${icon('publication')}</span>
+    <article class="card">
+      <header class="card-meta"><span class="cat-label">${esc(topics[p.topic] || p.topic)}</span><time datetime="${p.year}">${p.year}</time>${p.code ? '<b class="open-badge">Code</b>' : ''}</header>
+      <h3>${ext(p.url, esc(p.title))}</h3>
+      <p class="maker">${esc(p.authors)}${p.venue && p.venue !== 'arXiv' ? ` · <i>${esc(p.venue)}</i>` : ''}</p>
+      <p class="summary">${esc(p.summary)}</p>
+      <footer class="card-foot"><span class="srcs">${ext(p.url, p.url.includes('arxiv.org') ? 'arXiv' : 'Paper')}${p.code ? ext(p.code, 'Code') : ''}${p.timeline ? `<a href="#/item/${esc(p.timeline)}">On the timeline</a>` : ''}</span></footer>
+    </article>
+  </li>`;
+  const out = [], shown = [];
+  for (const era of eras) {
+    const items = list.filter((p) => p.year >= era.from && p.year <= era.to);
+    if (!items.length) continue;
+    shown.push(era);
+    out.push(`<section class="era era-${era.id}" id="papers-era-${era.id}" aria-labelledby="papers-era-${era.id}-h">
+      <header class="era-head"><span class="era-num" aria-hidden="true">${era.n}</span><div>
+        <p class="era-years">${era.label} · ${items.length} ${items.length === 1 ? 'paper' : 'papers'}</p>
+        <h2 id="papers-era-${era.id}-h">${era.name}</h2><p class="era-intro">${PAPER_ERA_INTRO[era.id] || ''}</p></div></header>
+      <ol class="track">`);
+    let lastY = null, side = 0;
+    for (const p of items) {
+      if (p.year !== lastY) {
+        const n = items.filter((x) => x.year === p.year).length;
+        out.push(`<li class="year-mark" data-year="${p.year}"><span>${p.year}</span>${n > 1 ? `<small>${n} papers</small>` : ''}</li>`);
+        lastY = p.year; side = 0;
+      }
+      out.push(card(p, side++ % 2 ? 'right' : 'left'));
+    }
+    out.push('</ol></section>');
+  }
+  $('#papers-story').innerHTML = out.join('') || '<p class="hint">No papers match.</p>';
+  $('#paper-eras').innerHTML = shown.map((e) => `<button type="button" class="era-${e.id}" data-era="${e.id}"><b>${e.n}</b> ${esc(e.name)} <small>${e.label}</small></button>`).join('');
+  paperReveal?.disconnect();
+  const entries = document.querySelectorAll('#papers-story .entry');
+  if (REDUCED || !('IntersectionObserver' in window)) { entries.forEach((el) => el.classList.add('in')); return; }
+  paperReveal = new IntersectionObserver((l) => l.forEach((it) => {
+    if (it.isIntersecting) { it.target.classList.add('in'); paperReveal.unobserve(it.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  entries.forEach((el) => paperReveal.observe(el));
 }
 
 // ---------- boot ----------
