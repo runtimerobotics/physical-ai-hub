@@ -51,6 +51,8 @@ jobs:
         run: python3 scripts/update_feeds.py
       - name: Build entry pages, sitemap and RSS feed
         run: python3 scripts/build_pages.py
+      - name: Version the CSS and JS links so browsers never mix a new page with an old cached file
+        run: sed -i -E "s#(css/style\.css|js/app\.js)\"#\1?v=${GITHUB_SHA::8}\"#g" *.html e/*.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
