@@ -23,7 +23,7 @@ const ERAS = [
   { id: 'foundation', n: '05', name: 'Foundation models & humanoids', label: '2022–today', from: 2022, to: 9999,
     intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
-const VIEWS = ['story', 'list', 'funding', 'news', 'jobs'];
+const VIEWS = ['story', 'list', 'funding', 'news', 'jobs', 'robots'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -227,6 +227,7 @@ function render() {
   if (state.view === 'funding') renderFunding();
   if (state.view === 'news') renderNews();
   if (state.view === 'jobs') renderJobs();
+  if (state.view === 'robots') renderRobots();
   renderDetail();
 }
 
@@ -506,6 +507,34 @@ async function renderJobs() {
     <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
       <td>${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
     || '<tr><td colspan="4">No roles match.</td></tr>';
+}
+
+const ROBOT_TYPES = { arm: 'Arm', bimanual: 'Two-arm setup', 'mobile-manipulator': 'Mobile manipulator', mobile: 'Mobile robot', quadruped: 'Quadruped', humanoid: 'Humanoid', desktop: 'Desktop robot' };
+const PRICES = ['<$1k', '$1k–10k', '$10k–50k', '$50k+'];
+let robotsReady = false;
+async function renderRobots() {
+  let feed;
+  try { feed = await loadFeed('robots'); } catch (err) { $('#robots-meta').textContent = `Could not load robots (${err.message}).`; return; }
+  if (!robotsReady) {
+    robotsReady = true;
+    const types = new Set(feed.robots.map((r) => r.type));
+    $('#robots-type').insertAdjacentHTML('beforeend', Object.entries(ROBOT_TYPES).filter(([k]) => types.has(k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''));
+    $('#robots-price').insertAdjacentHTML('beforeend', PRICES.map((p) => `<option>${esc(p)}</option>`).join(''));
+    for (const id of ['#robots-q', '#robots-type', '#robots-use', '#robots-price']) $(id).addEventListener('input', renderRobots);
+  }
+  const q = $('#robots-q').value.trim().toLowerCase(), type = $('#robots-type').value, use = $('#robots-use').value, price = $('#robots-price').value;
+  const list = feed.robots.filter((r) => (!type || r.type === type) && (!use || r.use.includes(use)) && (!price || r.price === price)
+    && (!q || `${r.name} ${r.maker} ${r.summary} ${r.stack.join(' ')}`.toLowerCase().includes(q)));
+  $('#robots-meta').textContent = `${feed.robots.length} robots you can buy and use to learn, collect data and train Physical AI models, from sub-$1,000 kits to research humanoids. `
+    + `Prices are rough bands from public list prices, last checked ${feed.checked}; check the maker's site for current prices and availability. Listing is not an endorsement.`;
+  $('#robots-list').innerHTML = list.map((r) => `
+    <li class="news-item robot">
+      <p class="meta"><span>${esc(ROBOT_TYPES[r.type] || r.type)}</span> · ${esc(r.use.map((u) => u[0].toUpperCase() + u.slice(1)).join(' & '))}<b class="price">${esc(r.price || 'Price on request')}</b></p>
+      <h3>${esc(r.name)}</h3><p class="maker">${esc(r.maker)}</p>
+      <p>${esc(r.summary)}</p>
+      <p class="tags">${r.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
+      <p class="robot-actions">${ext(r.url, 'Buy / official page ↗')}${r.timeline ? ` <a href="#/item/${esc(r.timeline)}">On the timeline</a>` : ''}</p>
+    </li>`).join('') || '<li class="hint">No robots match.</li>';
 }
 
 // ---------- boot ----------

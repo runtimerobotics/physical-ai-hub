@@ -312,3 +312,14 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .learn-links { font-size: .92rem; color: var(--muted); }
 .learn-links strong { color: var(--fg); }
 .prose a { color: var(--accent); }
+
+/* robots */
+body[data-view="robots"] .toolbar { display: none; }
+.robot { display: flex; flex-direction: column; }
+.robot .price { float: right; color: var(--fg); font-weight: 600; }
+.robot .maker { margin: -.2rem 0 .5rem; font-size: .85rem; color: var(--muted); }
+.robot p:not(.meta) { margin: 0 0 .6rem; }
+.robot .tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.robot .tags .tag { font-size: .72rem; padding: .15rem .5rem; border: 1px solid var(--border-2); border-radius: 999px; color: var(--fg); }
+.robot .robot-actions { margin-top: auto !important; display: flex; gap: 1rem; font-size: .9rem; font-weight: 600; }
+.robot .robot-actions a { color: var(--accent); }

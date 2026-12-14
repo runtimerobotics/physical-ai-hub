@@ -45,10 +45,39 @@ def validate(items):
             errors.append(f"{where}: funding.amount must be a number or null")
     return errors
 
+ROBOT_TYPES = {"arm", "bimanual", "mobile", "mobile-manipulator", "quadruped", "humanoid", "desktop"}
+PRICES = {None, "<$1k", "$1k–10k", "$10k–50k", "$50k+"}
+
+
+def validate_robots(robots, ids):
+    """data/robots.json: the Robots tab."""
+    errors = []
+    for r in robots:
+        where = r.get("name", "?")
+        for k in ("name", "maker", "summary", "url"):
+            if not r.get(k):
+                errors.append(f"robot {where}: missing {k}")
+        if not str(r.get("url", "")).startswith("https://"):
+            errors.append(f"robot {where}: url must be https")
+        if r.get("type") not in ROBOT_TYPES:
+            errors.append(f"robot {where}: type must be one of {sorted(ROBOT_TYPES)}")
+        if not r.get("use") or not set(r["use"]) <= {"education", "research"}:
+            errors.append(f"robot {where}: use must list education and/or research")
+        if r.get("price") not in PRICES:
+            errors.append(f"robot {where}: price must be null or one of the bands")
+        if r.get("timeline") and r["timeline"] not in ids:
+            errors.append(f"robot {where}: timeline id {r['timeline']} not found")
+    return errors
+
+
 if __name__ == "__main__":
     path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent.parent / "data/timeline.json")
     items = json.loads(path.read_text())
     errs = validate(items)
+    robots_path = ROOT / "data/robots.json"
+    if len(sys.argv) == 1 and robots_path.exists():
+        errs += validate_robots(json.loads(robots_path.read_text())["robots"], {e["id"] for e in items})
+    assert validate_robots([{"name": "x", "type": "car", "use": [], "price": "cheap", "url": "http://x"}], set())
     # self-check: the validator must catch an obviously broken entry
     assert validate([{"id": "Bad Id", "date": "20", "date_precision": "day", "title": "", "category": "x", "summary": "", "links": [], "significance": 9}])
     for e in errs:

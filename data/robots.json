@@ -1,0 +1,392 @@
+{
+ "checked": "2026-12-14",
+ "robots": [
+  {
+   "name": "SO-101",
+   "maker": "TheRobotStudio / Hugging Face",
+   "type": "arm",
+   "use": [
+    "education",
+    "research"
+   ],
+   "price": "<$1k",
+   "stack": [
+    "LeRobot",
+    "ACT",
+    "SmolVLA",
+    "GR00T"
+   ],
+   "summary": "Open-source 6-DoF arm, 3D-printed or bought as a kit, with a leader arm for teleoperation. The cheapest way to collect data and train imitation and VLA policies.",
+   "url": "https://huggingface.co/docs/lerobot/so101",
+   "timeline": "lerobot-2024"
+  },
+  {
+   "name": "LeKiwi",
+   "maker": "Hugging Face (open source)",
+   "type": "mobile-manipulator",
+   "use": [
+    "education",
+    "research"
+   ],
+   "price": "<$1k",
+   "stack": [
+    "LeRobot"
+   ],
+   "summary": "Open-source three-wheeled mobile base that carries an SO-101 arm, for learning mobile manipulation on a budget.",
+   "url": "https://huggingface.co/docs/lerobot/lekiwi",
+   "timeline": null
+  },
+  {
+   "name": "Reachy Mini",
+   "maker": "Pollen Robotics / Hugging Face",
+   "type": "desktop",
+   "use": [
+    "education"
+   ],
+   "price": "<$1k",
+   "stack": [
+    "Python SDK",
+    "Hugging Face"
+   ],
+   "summary": "Small open-source desktop robot with an expressive head, camera and microphones, for building and sharing AI behaviours.",
+   "url": "https://pollen-robotics.com/reachy-mini/",
+   "timeline": null
+  },
+  {
+   "name": "myCobot 280",
+   "maker": "Elephant Robotics",
+   "type": "arm",
+   "use": [
+    "education"
+   ],
+   "price": "<$1k",
+   "stack": [
+    "ROS",
+    "Python"
+   ],
+   "summary": "Compact 6-DoF desktop arm for teaching robot programming and vision-based pick and place.",
+   "url": "https://www.elephantrobotics.com/en/",
+   "timeline": null
+  },
+  {
+   "name": "Petoi Bittle",
+   "maker": "Petoi",
+   "type": "quadruped",
+   "use": [
+    "education"
+   ],
+   "price": "<$1k",
+   "stack": [
+    "OpenCat",
+    "Arduino",
+    "Python"
+   ],
+   "summary": "Palm-sized robot dog kit for learning legged robots, coding and sensors in the classroom.",
+   "url": "https://www.petoi.com/",
+   "timeline": null
+  },
+  {
+   "name": "Duckiebot",
+   "maker": "Duckietown",
+   "type": "mobile",
+   "use": [
+    "education"
+   ],
+   "price": "<$1k",
+   "stack": [
+    "ROS",
+    "Duckietown curriculum"
+   ],
+   "summary": "Small camera-driven car with a full university course on autonomy, used in hundreds of classrooms.",
+   "url": "https://duckietown.com/",
+   "timeline": null
+  },
+  {
+   "name": "TurtleBot 4",
+   "maker": "Clearpath Robotics",
+   "type": "mobile",
+   "use": [
+    "education",
+    "research"
+   ],
+   "price": "$1k–10k",
+   "stack": [
+    "ROS 2",
+    "Nav2",
+    "Gazebo"
+   ],
+   "summary": "The standard ROS 2 teaching robot: a mobile base with lidar and a depth camera for SLAM, navigation and perception.",
+   "url": "https://clearpathrobotics.com/turtlebot-4/",
+   "timeline": "nav2-2020"
+  },
+  {
+   "name": "WidowX 250",
+   "maker": "Trossen Robotics",
+   "type": "arm",
+   "use": [
+    "research"
+   ],
+   "price": "$1k–10k",
+   "stack": [
+    "ROS 2",
+    "BridgeData",
+    "Octo",
+    "OpenVLA"
+   ],
+   "summary": "6-DoF research arm used to collect BridgeData V2, so many open VLA models can be tested on it directly.",
+   "url": "https://www.trossenrobotics.com/widowx-250",
+   "timeline": "bridgedata-v2-2023"
+  },
+  {
+   "name": "Trossen AI kits (ALOHA)",
+   "maker": "Trossen Robotics",
+   "type": "bimanual",
+   "use": [
+    "research"
+   ],
+   "price": "$10k–50k",
+   "stack": [
+    "ACT",
+    "LeRobot",
+    "π0 (openpi)"
+   ],
+   "summary": "Two-arm teleoperation setups based on Stanford's ALOHA, in stationary and mobile versions, for bimanual imitation learning.",
+   "url": "https://www.trossenrobotics.com/aloha-kits",
+   "timeline": "aloha-act-2023"
+  },
+  {
+   "name": "AgileX PiPER",
+   "maker": "AgileX Robotics",
+   "type": "arm",
+   "use": [
+    "education",
+    "research"
+   ],
+   "price": "$1k–10k",
+   "stack": [
+    "ROS 2"
+   ],
+   "summary": "Low-cost, lightweight 6-DoF arm popular for imitation-learning setups and mounting on mobile bases.",
+   "url": "https://global.agilex.ai/products/piper",
+   "timeline": null
+  },
+  {
+   "name": "AgileX Cobot Magic",
+   "maker": "AgileX Robotics",
+   "type": "mobile-manipulator",
+   "use": [
+    "research"
+   ],
+   "price": null,
+   "stack": [
+    "ACT",
+    "ROS"
+   ],
+   "summary": "Commercial version of the Mobile ALOHA hardware: two arms on a wheeled base with teleoperation leader arms.",
+   "url": "https://global.agilex.ai/products/cobot-magic",
+   "timeline": "mobile-aloha-2024"
+  },
+  {
+   "name": "UFactory xArm and Lite 6",
+   "maker": "UFactory",
+   "type": "arm",
+   "use": [
+    "education",
+    "research"
+   ],
+   "price": "$1k–10k",
+   "stack": [
+    "ROS 2",
+    "MoveIt 2"
+   ],
+   "summary": "Affordable 6- and 7-DoF arms with open SDKs, common in university labs and robot-learning demos.",
+   "url": "https://www.ufactory.cc/products/ufactory-xarm-series",
+   "timeline": null
+  },
+  {
+   "name": "Franka Research 3",
+   "maker": "Franka Robotics",
+   "type": "arm",
+   "use": [
+    "research"
+   ],
+   "price": "$10k–50k",
+   "stack": [
+    "ROS 2",
+    "Isaac Lab",
+    "DROID",
+    "π0 (openpi)"
+   ],
+   "summary": "7-DoF torque-controlled arm that is the reference platform of the DROID dataset and many manipulation papers.",
+   "url": "https://franka.de/franka-research-3",
+   "timeline": "droid-2024"
+  },
+  {
+   "name": "Kinova Gen3",
+   "maker": "Kinova",
+   "type": "arm",
+   "use": [
+    "research"
+   ],
+   "price": null,
+   "stack": [
+    "ROS 2",
+    "MoveIt 2"
+   ],
+   "summary": "Lightweight 7-DoF research arm with built-in vision and torque sensing, also used on mobile manipulators.",
+   "url": "https://www.kinovarobotics.com/product/gen3-robots",
+   "timeline": null
+  },
+  {
+   "name": "Universal Robots UR series",
+   "maker": "Universal Robots",
+   "type": "arm",
+   "use": [
+    "research"
+   ],
+   "price": "$10k–50k",
+   "stack": [
+    "ROS 2",
+    "MoveIt 2",
+    "Isaac Sim"
+   ],
+   "summary": "The best-selling collaborative arms (UR3e, UR5e and larger), used for industrial pilots and research such as UMI.",
+   "url": "https://www.universal-robots.com/products/",
+   "timeline": "universal-robots-ur5-2008"
+  },
+  {
+   "name": "Hello Robot Stretch",
+   "maker": "Hello Robot",
+   "type": "mobile-manipulator",
+   "use": [
+    "research"
+   ],
+   "price": null,
+   "stack": [
+    "ROS 2",
+    "Stretch AI",
+    "LeRobot"
+   ],
+   "summary": "Slim mobile manipulator with a telescoping arm, designed for home and assistive-robotics research.",
+   "url": "https://hello-robot.com/stretch-4/",
+   "timeline": null
+  },
+  {
+   "name": "Unitree Go2",
+   "maker": "Unitree Robotics",
+   "type": "quadruped",
+   "use": [
+    "education",
+    "research"
+   ],
+   "price": "$1k–10k",
+   "stack": [
+    "Isaac Lab",
+    "MuJoCo",
+    "ROS 2"
+   ],
+   "summary": "Low-cost quadruped with lidar. The EDU version opens low-level control for training locomotion policies with RL.",
+   "url": "https://www.unitree.com/go2",
+   "timeline": "unitree-founded-2016"
+  },
+  {
+   "name": "Boston Dynamics Spot",
+   "maker": "Boston Dynamics",
+   "type": "quadruped",
+   "use": [
+    "research"
+   ],
+   "price": "$50k+",
+   "stack": [
+    "Spot SDK",
+    "ROS 2",
+    "Isaac Lab"
+   ],
+   "summary": "Industrial quadruped with an API and an optional arm, used for inspection and in many research labs.",
+   "url": "https://bostondynamics.com/products/spot/",
+   "timeline": "spot-commercial-2020"
+  },
+  {
+   "name": "Unitree R1",
+   "maker": "Unitree Robotics",
+   "type": "humanoid",
+   "use": [
+    "education",
+    "research"
+   ],
+   "price": "$1k–10k",
+   "stack": [
+    "Unitree SDK"
+   ],
+   "summary": "Small, low-cost humanoid aimed at developers and education.",
+   "url": "https://www.unitree.com/R1",
+   "timeline": null
+  },
+  {
+   "name": "Unitree G1",
+   "maker": "Unitree Robotics",
+   "type": "humanoid",
+   "use": [
+    "research"
+   ],
+   "price": "$10k–50k",
+   "stack": [
+    "Isaac Lab",
+    "MuJoCo",
+    "ROS 2",
+    "GR00T"
+   ],
+   "summary": "The most widely used research humanoid, with dexterous-hand options. The EDU version supports custom RL and VLA policies.",
+   "url": "https://www.unitree.com/g1",
+   "timeline": "unitree-g1-2024"
+  },
+  {
+   "name": "Booster T1 and K1",
+   "maker": "Booster Robotics",
+   "type": "humanoid",
+   "use": [
+    "education",
+    "research"
+   ],
+   "price": null,
+   "stack": [
+    "ROS 2"
+   ],
+   "summary": "Developer humanoids from China used in RoboCup and robot-learning research.",
+   "url": "https://www.booster.tech/",
+   "timeline": null
+  },
+  {
+   "name": "Unitree H1",
+   "maker": "Unitree Robotics",
+   "type": "humanoid",
+   "use": [
+    "research"
+   ],
+   "price": "$50k+",
+   "stack": [
+    "Isaac Lab",
+    "ROS 2"
+   ],
+   "summary": "Full-size humanoid for locomotion and whole-body control research.",
+   "url": "https://www.unitree.com/h1",
+   "timeline": "unitree-h1-2023"
+  },
+  {
+   "name": "Reachy 2",
+   "maker": "Pollen Robotics / Hugging Face",
+   "type": "humanoid",
+   "use": [
+    "research"
+   ],
+   "price": "$50k+",
+   "stack": [
+    "ROS 2",
+    "LeRobot"
+   ],
+   "summary": "Open-source wheeled humanoid with two 7-DoF arms and VR teleoperation, built for manipulation research.",
+   "url": "https://pollen-robotics.com/reachy-2/",
+   "timeline": null
+  }
+ ]
+}
