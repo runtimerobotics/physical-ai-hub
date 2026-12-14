@@ -478,7 +478,7 @@ async function renderNews() {
     });
   }
   const items = feed.items.filter((i) => newsSrc.has(i.source));
-  $('#news-meta').textContent = `${items.length} recent stories and papers from ${sources.length} sources. Updated ${ago(feed.updated)}; refreshed automatically every day.`;
+  $('#news-meta').textContent = `${items.length} recent stories and papers from ${sources.length} sources. Updated ${ago(feed.updated)}; refreshed automatically every 6 hours.`;
   $('#news-list').innerHTML = items.map((i) => `
     <li class="news-item"><p class="meta"><span>${esc(i.source)}</span>${i.date ? ` · <time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>` : ''}</p>
       <h3>${ext(i.url, esc(i.title))}</h3>${i.summary ? `<p>${esc(i.summary)}</p>` : ''}</li>`).join('') || '<li class="hint">No stories from the selected sources.</li>';
@@ -501,7 +501,7 @@ async function renderJobs() {
   const total = feed.companies.reduce((s, c) => s + c.open, 0);
   const board = feed.companies.find((c) => c.name === co);
   $('#jobs-meta').innerHTML = `${total.toLocaleString('en')} open roles at ${feed.companies.length} Physical AI companies, newest first (up to 60 per company). `
-    + `Updated ${esc(ago(feed.updated))}; refreshed automatically every day.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
+    + `Updated ${esc(ago(feed.updated))}; refreshed automatically every 6 hours.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
   $('#jobs-body').innerHTML = jobs.map((j) => `
     <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
       <td>${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')

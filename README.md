@@ -9,7 +9,7 @@ An interactive history of **Physical AI**, AI that senses and acts in the physic
 - **News**: the latest stories from The Robot Report, IEEE Spectrum, TechCrunch and NVIDIA, plus new arXiv cs.RO papers
 - **Jobs**: open roles at about 25 Physical AI companies, read from their public Greenhouse, Ashby and Lever job boards
 
-News and jobs (`data/news.json`, `data/jobs.json`) are refreshed every day at 06:17 UTC by the Pages workflow, which runs `scripts/update_feeds.py` and redeploys. Add a company or feed by editing the lists at the top of that script. Timeline entries are still added by hand, because each one needs a checked source.
+News and jobs (`data/news.json`, `data/jobs.json`) are refreshed every 6 hours by the Pages workflow, which runs `scripts/update_feeds.py` and redeploys. Add a company or feed by editing the lists at the top of that script. Timeline entries are still added by hand, because each one needs a checked source.
 - Search, category, tag and year filters, and a "key milestones only" toggle. The filter state is kept in the URL so views can be shared, and each entry has its own link (`#/item/<id>`)
 
 It is a static site: plain HTML, CSS and JS with no build step and no JavaScript libraries. Fonts (Inter, Space Grotesk) load from Google Fonts.

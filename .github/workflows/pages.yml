@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "17 6 * * *"  # daily: refresh news and jobs, then redeploy
+    - cron: "17 */6 * * *"  # every 6 hours: refresh news and jobs, then redeploy
 
 permissions:
   contents: read
