@@ -488,8 +488,12 @@ async function renderNews() {
 }
 
 let jobsReady = false;
-// Boards often give only the city ("Bengaluru"), so match the main Indian tech hubs too.
-const INDIA = /india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|gurugram|gurgaon|noida|ahmedabad|kochi|coimbatore/i;
+// Boards often give only the city ("Bengaluru", "Munich"), so match main tech hubs too. Whole words only,
+// and no city names shared with the US (Cambridge), so "UK" never matches "Milwaukee".
+const REGIONS = {
+  india: /\b(india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|gurugram|gurgaon|noida|ahmedabad|kochi|coimbatore)\b/i,
+  europe: /\b(europe|emea|eu|uk|united kingdom|england|scotland|london|oxford|edinburgh|bristol|ireland|dublin|germany|deutschland|munich|münchen|berlin|hamburg|stuttgart|france|paris|lyon|toulouse|switzerland|zurich|zürich|lausanne|netherlands|amsterdam|eindhoven|delft|denmark|copenhagen|odense|sweden|stockholm|gothenburg|norway|oslo|finland|helsinki|poland|warsaw|krakow|spain|madrid|barcelona|italy|milan|turin|portugal|lisbon|austria|vienna|belgium|brussels|czechia|czech republic|prague|estonia|tallinn|slovenia|ljubljana)\b/i,
+};
 
 async function renderJobs() {
   let feed;
@@ -498,12 +502,12 @@ async function renderJobs() {
     jobsReady = true;
     $('#jobs-co').insertAdjacentHTML('beforeend', feed.companies.slice().sort((a, b) => a.name.localeCompare(b.name))
       .map((c) => `<option>${esc(c.name)}</option>`).join(''));
-    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote', '#jobs-india']) $(id).addEventListener('input', renderJobs);
+    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote', '#jobs-region']) $(id).addEventListener('input', renderJobs);
   }
-  const q = $('#jobs-q').value.trim().toLowerCase(), co = $('#jobs-co').value, remote = $('#jobs-remote').checked, india = $('#jobs-india').checked;
+  const q = $('#jobs-q').value.trim().toLowerCase(), co = $('#jobs-co').value, remote = $('#jobs-remote').checked, region = REGIONS[$('#jobs-region').value];
   const jobs = feed.jobs.filter((j) => (!co || j.company === co)
     && (!remote || j.remote || /remote/i.test(j.location))
-    && (!india || INDIA.test(j.location))
+    && (!region || region.test(j.location))
     && (!q || `${j.title} ${j.team || ''} ${j.location} ${j.company}`.toLowerCase().includes(q)));
   const total = feed.companies.reduce((s, c) => s + c.open, 0);
   const board = feed.companies.find((c) => c.name === co);

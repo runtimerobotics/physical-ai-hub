@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14T11:53:30Z",
+"updated": "2026-12-14T12:03:05Z",
 "companies": [
 {
 "name": "Figure AI",
@@ -60,6 +60,30 @@
 "board": "https://job-boards.greenhouse.io/gatherai",
 "open": 5,
 "logo": null
+},
+{
+"name": "Dexory",
+"board": "https://job-boards.greenhouse.io/dexory",
+"open": 32,
+"logo": "https://cdn.prod.website-files.com/672df24a07935ada864724fb/67519cffc394bf4deed2f35c_Dexory_monogram_lime%20256x256.png"
+},
+{
+"name": "Auterion",
+"board": "https://job-boards.greenhouse.io/auterion",
+"open": 29,
+"logo": "https://i0.wp.com/auterion.com/wp-content/uploads/2026/09/auterion-favicon-512.png?fit=192%2C192&ssl=1"
+},
+{
+"name": "NavVis",
+"board": "https://job-boards.greenhouse.io/navvis",
+"open": 28,
+"logo": "https://www.navvis.com/hubfs/favicon-2.ico"
+},
+{
+"name": "Ocado Group",
+"board": "https://job-boards.greenhouse.io/ocadogroup",
+"open": 59,
+"logo": "https://cdn.prod.website-files.com/667974bf1bf45146cf81ef19/6a2aa570a58ace3159987ba4_Ocado-Group-new-logo-favicon-light.png"
 },
 {
 "name": "Physical Intelligence",
@@ -128,6 +152,42 @@
 "logo": "https://wayve.ai/wp-content/uploads/2026/06/cropped-wayve-favicon-2026-1-180x180.png"
 },
 {
+"name": "Humanoid",
+"board": "https://jobs.ashbyhq.com/humanoid",
+"open": 84,
+"logo": null
+},
+{
+"name": "Sereact",
+"board": "https://jobs.ashbyhq.com/sereact",
+"open": 49,
+"logo": null
+},
+{
+"name": "RobCo",
+"board": "https://jobs.ashbyhq.com/robco",
+"open": 31,
+"logo": "https://cdn.prod.website-files.com/68f2341d705f07db40d6f962/68f2341d705f07db40d6ffee_mark%20dark.png"
+},
+{
+"name": "Oxa",
+"board": "https://jobs.ashbyhq.com/oxa",
+"open": 8,
+"logo": "https://oxa.tech/images/favicons/favicon.svg"
+},
+{
+"name": "Monumental",
+"board": "https://jobs.ashbyhq.com/monumental",
+"open": 13,
+"logo": "https://www.monumental.co/favicon.svg"
+},
+{
+"name": "Rerun",
+"board": "https://jobs.ashbyhq.com/rerun",
+"open": 4,
+"logo": null
+},
+{
 "name": "CynLr",
 "board": "https://jobs.ashbyhq.com/cynlr",
 "open": 43,
@@ -144,6 +204,18 @@
 "board": "https://jobs.lever.co/dexterity",
 "open": 3,
 "logo": "https://dexterity.ai/apple-icon.png"
+},
+{
+"name": "ANYbotics",
+"board": "https://jobs.lever.co/anybotics",
+"open": 29,
+"logo": null
+},
+{
+"name": "Gravis Robotics",
+"board": "https://jobs.lever.co/gravisrobotics",
+"open": 10,
+"logo": "https://cdn.prod.website-files.com/69016a2658231cb1d2ca58c5/691a473a977f3793e042e069_webclip.png"
 },
 {
 "name": "Robust AI",
@@ -165,6 +237,22 @@
 }
 ],
 "jobs": [
+{
+"title": "Senior General Ledger Accountant",
+"location": "Sofia, Bulgaria",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5059911101&gh_jid=5059911101",
+"posted": "2026-12-14",
+"company": "Ocado Group"
+},
+{
+"title": "Senior Environmental Compliance Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/42fcbc57-1cd1-4140-b15a-441b199a4d84",
+"posted": "2026-12-14",
+"team": "Product",
+"remote": false,
+"company": "Humanoid"
+},
 {
 "title": "Staff Technical Lead Manager,Driver Refinement and Validation",
 "location": "Mountain View, California",
@@ -221,6 +309,27 @@
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8415403",
 "posted": "2026-12-11",
 "company": "Waymo"
+},
+{
+"title": "Account Executive",
+"location": "Texas Remote (NavVis Inc.)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/5073100101",
+"posted": "2026-12-11",
+"company": "NavVis"
+},
+{
+"title": "Working Student Sales Enablement",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/5058255101",
+"posted": "2026-12-11",
+"company": "NavVis"
+},
+{
+"title": "Data Scientist (DS2)",
+"location": "Krakow, Poland; Wroclaw, Poland",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5073414101&gh_jid=5073414101",
+"posted": "2026-12-11",
+"company": "Ocado Group"
 },
 {
 "title": "Staff Manufacturing Design Engineer - Automation",
@@ -284,6 +393,24 @@
 "team": "Machine Production",
 "remote": false,
 "company": "Machina Labs"
+},
+{
+"title": "Senior Robotics Integration and Test Engineer",
+"location": "Canada, Vancouver, BC",
+"url": "https://jobs.ashbyhq.com/humanoid/33954c84-fbfe-46a4-a421-a45165ff858a",
+"posted": "2026-12-11",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Forward Deployed Engineer – Physical AI (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/c714b3cd-f947-49cf-8f52-c36b32dde2ca",
+"posted": "2026-12-11",
+"team": "Engineering ",
+"remote": false,
+"company": "RobCo"
 },
 {
 "title": "Senior Team Lead, Readiness & Response (1st Shift)",
@@ -581,6 +708,42 @@
 "company": "Collaborative Robotics"
 },
 {
+"title": "Senior Talent Acquisition Partner - Robotics, AI & ML",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/d3c2995d-a727-4d94-8ea4-a6ab15e7fa35",
+"posted": "2026-12-10",
+"team": "People & Talent",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Technical Product Manager - Workflow Integration",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/c5f50297-bf3c-423a-b2f8-f22a65f1e7f2",
+"posted": "2026-12-10",
+"team": "Product",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Technical Product Manager – Industrial AI",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/b9d79106-1af6-4ab0-9658-7343c3e21072",
+"posted": "2026-12-10",
+"team": "Product",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Site Safety Manager - North America",
+"location": "Taylor (TX)",
+"url": "https://jobs.lever.co/gravisrobotics/b34a329d-a062-48bc-ae1e-d459b6647e7e",
+"posted": "2026-12-10",
+"team": "Application",
+"remote": false,
+"company": "Gravis Robotics"
+},
+{
 "title": "EHS Engineer",
 "location": "Austin, TX",
 "url": "https://jobs.lever.co/zoox/bac3e86c-051e-4bbe-a301-d49f8429a76c",
@@ -703,6 +866,20 @@
 "company": "Netradyne"
 },
 {
+"title": "(Senior) Legal Counsel - Commercial, Privacy and Operations (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/5046994101",
+"posted": "2026-12-09",
+"company": "NavVis"
+},
+{
+"title": "Partner Success & Growth Director",
+"location": "Remote, United States of America",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5055495101&gh_jid=5055495101",
+"posted": "2026-12-09",
+"company": "Ocado Group"
+},
+{
 "title": "HR Business Partner",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/2a7704a9-1ab0-4ac1-be01-7531b937d1fe",
@@ -737,6 +914,33 @@
 "team": "AV Engineering",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "Technical Program Manager (Hardware)",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/a13e930c-3771-4146-b836-c76ad1211361",
+"posted": "2026-12-09",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Project Engineer - Robotic Cells",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/425ffeaa-ec37-4a1f-aa8c-e864913546f9",
+"posted": "2026-12-09",
+"team": "Engineering",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "(Junior) Talent Acquisition Partner (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/5b6d46f3-432d-4213-9801-1a13c68f81b7",
+"posted": "2026-12-09",
+"team": "People & Culture",
+"remote": false,
+"company": "RobCo"
 },
 {
 "title": "Employment Counsel",
@@ -912,6 +1116,15 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Core Robotics Engineer",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/c3003bd7-e099-4d71-8ef2-5b77ef11faeb",
+"posted": "2026-12-08",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
+},
+{
 "title": "Manager, New Market Launch",
 "location": "Foster City, CA",
 "url": "https://jobs.lever.co/zoox/5c4c99c4-087a-4e19-8ae3-d9c25d10dc98",
@@ -980,6 +1193,34 @@
 "company": "Waymo"
 },
 {
+"title": "Director, Forward Deployed Engineering",
+"location": "Manassas, VA",
+"url": "https://auterion.com/company/careers-open-position/8974113002?gh_jid=8974113002",
+"posted": "2026-12-07",
+"company": "Auterion"
+},
+{
+"title": "HR Manager",
+"location": "Munich",
+"url": "https://auterion.com/company/careers-open-position/8974126002?gh_jid=8974126002",
+"posted": "2026-12-07",
+"company": "Auterion"
+},
+{
+"title": "Business Development Specialist",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/5059150101",
+"posted": "2026-12-07",
+"company": "NavVis"
+},
+{
+"title": "Engineer",
+"location": "Bicester, Oxfordshire, UK",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5059792101&gh_jid=5059792101",
+"posted": "2026-12-07",
+"company": "Ocado Group"
+},
+{
 "title": "Supplier Development Engineer- PCBA and Electrical Components",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/f9ed68c0-ad49-4a6a-9f19-d4590a8fd26c",
@@ -1025,6 +1266,42 @@
 "company": "Standard Bots"
 },
 {
+"title": "Senior In-House Repair Technician",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/dbc3de86-a168-43b2-8311-5951142455df",
+"posted": "2026-12-07",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Robotics Deployment Engineer (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/a8755452-ace3-4d71-bdf1-4659feb43496",
+"posted": "2026-12-07",
+"team": "Operations",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Hardware Technician US (m/f/d)",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/a1605a0c-11ab-404f-b426-8ba11ff32266",
+"posted": "2026-12-07",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Business Systems Manager (m/f/d)",
+"location": "Germany - Remote",
+"url": "https://jobs.ashbyhq.com/robco/2f5cae26-b9ba-4741-a722-8d159d95d57f",
+"posted": "2026-12-07",
+"team": "Solutions",
+"remote": true,
+"company": "RobCo"
+},
+{
 "title": "Software Engineer - Perception Metrics Platform",
 "location": "Foster City, CA",
 "url": "https://jobs.lever.co/zoox/c8bf3861-22f7-4c78-a055-f173dbdaf452",
@@ -1059,6 +1336,15 @@
 "team": "Vehicle SW Engineering",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "Robot Learning Engineer",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/a74b9d3a-67b8-4329-bbca-933fc426f987",
+"posted": "2026-12-06",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "EHS Engineer",
@@ -1151,6 +1437,24 @@
 "company": "Collaborative Robotics"
 },
 {
+"title": "Programme Manager – Contract Manufacturing",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/408028d2-d86e-465f-a667-9a6b5dfe5f73",
+"posted": "2026-12-04",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Director of Robotics Performance, EU",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/34641947-9401-44fb-a80c-852ce8de455d",
+"posted": "2026-12-04",
+"team": "Operations",
+"remote": true,
+"company": "Sereact"
+},
+{
 "title": "Automated Driving Advanced Development Intern, Pre-training and Interpretability",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/435ea809-bafe-4fa8-99ae-f8b9668f3374",
@@ -1197,6 +1501,34 @@
 "company": "Waymo"
 },
 {
+"title": "Shipping and Receiving Specialist",
+"location": "Manassas, Virginia",
+"url": "https://auterion.com/company/careers-open-position/8970847002?gh_jid=8970847002",
+"posted": "2026-12-03",
+"company": "Auterion"
+},
+{
+"title": "Automation Technician- Night Shift",
+"location": "Monroe, Ohio, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5058233101&gh_jid=5058233101",
+"posted": "2026-12-03",
+"company": "Ocado Group"
+},
+{
+"title": "Financial Accountant - International Consolidation, Reporting and Intercompany",
+"location": "Krakow, Poland; Wroclaw, Poland",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5057888101&gh_jid=5057888101",
+"posted": "2026-12-03",
+"company": "Ocado Group"
+},
+{
+"title": "Maintenance Engineer",
+"location": "Romulus, Michigan, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5047813101&gh_jid=5047813101",
+"posted": "2026-12-03",
+"company": "Ocado Group"
+},
+{
 "title": "Staff Security Engineer",
 "location": "New York, NY",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/837f99a6-0eaa-40b7-91e5-1c55ef197e58",
@@ -1222,6 +1554,42 @@
 "team": "Vehicle SW Engineering",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "Senior System Engineer",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/1f15321b-d39b-4817-b51a-1cbfb778aa0a",
+"posted": "2026-12-03",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Network Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/74295ad7-7207-4022-8579-6980c79b7f72",
+"posted": "2026-12-03",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Testing and Validation Tech Lead",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/ad99adb6-0136-4d40-92ef-14372c9372e9",
+"posted": "2026-12-03",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Account Executive (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/b141c57e-5f1c-4a9e-b68b-132179905ca6",
+"posted": "2026-12-03",
+"team": "G2M",
+"remote": true,
+"company": "Sereact"
 },
 {
 "title": "Machine Learning Engineer - Planning",
@@ -1357,6 +1725,34 @@
 "company": "Netradyne"
 },
 {
+"title": "Forward Deployed Engineer",
+"location": "United States ",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5057230101",
+"posted": "2026-12-02",
+"company": "Dexory"
+},
+{
+"title": "Robotics Manufacturing Software Engineer",
+"location": "Wallingford, UK",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5041632101",
+"posted": "2026-12-02",
+"company": "Dexory"
+},
+{
+"title": "IT Support Engineer",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8968398002?gh_jid=8968398002",
+"posted": "2026-12-02",
+"company": "Auterion"
+},
+{
+"title": "Financial Accountant - International Consolidation, Reporting and Intercompany",
+"location": "Sofia, Bulgaria",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5055126101&gh_jid=5055126101",
+"posted": "2026-12-02",
+"company": "Ocado Group"
+},
+{
 "title": "Staff Wireless Network Engineer",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/569e303c-db06-4d99-beaa-f0f546f2339f",
@@ -1465,6 +1861,15 @@
 "company": "Wayve"
 },
 {
+"title": "Senior Mechanical Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/6a790638-b8a2-4d58-b2bd-d520a296803c",
+"posted": "2026-12-02",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Electrical Engineer III - Robotics Hardware",
 "location": "Redwood City, CA",
 "url": "https://jobs.lever.co/dexterity/06f8ccfa-e222-45b5-b9e0-3ec8d9ac5800",
@@ -1557,6 +1962,13 @@
 "company": "Nuro"
 },
 {
+"title": "Account Executive (EMEA) - UK-Based",
+"location": "Wallingford UK",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5056287101",
+"posted": "2026-12-01",
+"company": "Dexory"
+},
+{
 "title": "Robotics Deployment Engineer",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/93ffa012-5a89-4335-9231-77e96e18adfa",
@@ -1636,6 +2048,24 @@
 "team": "Wayve Labs",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "IT Systems Administrator",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/908855ed-251a-4a2b-a48f-5027e5fe8ceb",
+"posted": "2026-12-01",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "(Senior) Talent Acquisition Partner (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/a530184c-944d-426f-a47d-992bc156eff0",
+"posted": "2026-12-01",
+"team": "People & Culture",
+"remote": false,
+"company": "RobCo"
 },
 {
 "title": "Machine Learning Engineer - Behavior Integration",
@@ -1744,6 +2174,13 @@
 "company": "Nuro"
 },
 {
+"title": "Maintenance Technician (Night Shift)",
+"location": "Vaughan, Ontario, Canada",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5047816101&gh_jid=5047816101",
+"posted": "2026-11-30",
+"company": "Ocado Group"
+},
+{
 "title": "Quality Engineer Manufacturing",
 "location": "Hayward, CA",
 "url": "https://jobs.ashbyhq.com/1x/1fc6f14f-2ecc-4ceb-a988-5d5f7ca041d1",
@@ -1778,6 +2215,15 @@
 "team": "Wayve Labs",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "R&D Intern – Humanoid Robotics & Physical AI",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/66e3b240-9f1d-4ab1-8911-297df65cb5b8",
+"posted": "2026-11-30",
+"team": "Software",
+"remote": true,
+"company": "Sereact"
 },
 {
 "title": "PhD Data Scientist Intern [Summer 2027]",
@@ -1857,6 +2303,13 @@
 "company": "Machina Labs"
 },
 {
+"title": "GNC Intern",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8963913002?gh_jid=8963913002",
+"posted": "2026-11-27",
+"company": "Auterion"
+},
+{
 "title": "Software Engineer, Simulation",
 "location": "Sunnyvale, California USA",
 "url": "https://jobs.ashbyhq.com/wayve/f2877f86-31bd-49a7-bf36-52d6e1ff92f2",
@@ -1875,6 +2328,24 @@
 "company": "Wayve"
 },
 {
+"title": "VP of UAE",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/201a5fd7-47cf-4ff7-8eb9-a7a75ad396f4",
+"posted": "2026-11-27",
+"team": "Business Development",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Data Platform Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/a464dfbe-50c6-4194-893a-8a01241e992c",
+"posted": "2026-11-27",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Manufacturing Engineer, NPI",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/thebotcompany/0d77886e-8801-4b4d-a7d4-467f15208e65",
@@ -1882,6 +2353,15 @@
 "team": "Engineering",
 "remote": false,
 "company": "The Bot Company"
+},
+{
+"title": "Field Operations Manager",
+"location": "Germany",
+"url": "https://jobs.ashbyhq.com/humanoid/45992ce5-981f-4641-a626-59933e80768b",
+"posted": "2026-11-26",
+"team": "Product",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "Business Development, Manager",
@@ -1924,6 +2404,20 @@
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8354601",
 "posted": "2026-11-25",
 "company": "Waymo"
+},
+{
+"title": "Maintenance Technician",
+"location": "Bicester, Oxfordshire, UK",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5043102101&gh_jid=5043102101",
+"posted": "2026-11-25",
+"company": "Ocado Group"
+},
+{
+"title": "Personal Assistant - 6 months FTC",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5033885101&gh_jid=5033885101",
+"posted": "2026-11-25",
+"company": "Ocado Group"
 },
 {
 "title": "Material Handler - San Carlos",
@@ -1969,6 +2463,33 @@
 "team": "Hardware",
 "remote": false,
 "company": "Standard Bots"
+},
+{
+"title": "Senior Software Serviceability Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/35654693-cbd5-46a7-ab8e-a530187512fe",
+"posted": "2026-11-25",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Head of Design",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/9236afb8-8439-4dee-98e9-9a2fe7e5dbcd",
+"posted": "2026-11-25",
+"team": "Product Design",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Onboard Software, Technical Manager",
+"location": "Barcelona",
+"url": "https://jobs.lever.co/anybotics/4b8431a5-565d-4c8f-ab1b-aa66e9861b7a",
+"posted": "2026-11-25",
+"team": "Onboard Software",
+"remote": false,
+"company": "ANYbotics"
 },
 {
 "title": "Senior/Staff Machine Learning Engineer, Generative AI",
@@ -2043,6 +2564,41 @@
 "company": "Waymo"
 },
 {
+"title": "ERP Specialist",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8959876002?gh_jid=8959876002",
+"posted": "2026-11-24",
+"company": "Auterion"
+},
+{
+"title": "Floor Manager",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8959911002?gh_jid=8959911002",
+"posted": "2026-11-24",
+"company": "Auterion"
+},
+{
+"title": "Program Manager",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8959903002?gh_jid=8959903002",
+"posted": "2026-11-24",
+"company": "Auterion"
+},
+{
+"title": "QA Production Engineer",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8959880002?gh_jid=8959880002",
+"posted": "2026-11-24",
+"company": "Auterion"
+},
+{
+"title": "Tax Manager",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5042387101&gh_jid=5042387101",
+"posted": "2026-11-24",
+"company": "Ocado Group"
+},
+{
 "title": "Senior Mechanical Engineer Prototyping",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/2d502918-5b0f-4eeb-a86b-8802184c5f09",
@@ -2095,6 +2651,15 @@
 "team": "Fleet Operations",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "Software Engineer, Infrastructure",
+"location": "East Coast, US",
+"url": "https://jobs.ashbyhq.com/rerun/36652f33-61d1-48f6-861c-21c274abc0d2",
+"posted": "2026-11-24",
+"team": "Engineering",
+"remote": true,
+"company": "Rerun"
 },
 {
 "title": "Director, Advanced Hardware Manufacturing",
@@ -2187,6 +2752,20 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8357718",
 "posted": "2026-11-23",
 "company": "Nuro"
+},
+{
+"title": "Lead Quality Engineer",
+"location": "Verda Park",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5040146101",
+"posted": "2026-11-23",
+"company": "Dexory"
+},
+{
+"title": "Commercial Finance Manager",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5042296101&gh_jid=5042296101",
+"posted": "2026-11-23",
+"company": "Ocado Group"
 },
 {
 "title": "Mechanical Design Engineer - Hands Structures & Integration",
@@ -2288,6 +2867,42 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Production Quality Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/3a6b5e1d-fbbf-4101-ab8d-26a4255da50b",
+"posted": "2026-11-23",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Firmware Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/98faaec2-7d21-40bb-aee6-14b3c0f85502",
+"posted": "2026-11-23",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "IT Security & Systems Specialist",
+"location": "Barcelona, Catalonia",
+"url": "https://jobs.lever.co/anybotics/1a5abe1a-e520-4467-b701-509cbd171dd7",
+"posted": "2026-11-23",
+"team": "IT & Cyber Security",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Production Calibration Technician",
+"location": "Zurich",
+"url": "https://jobs.lever.co/gravisrobotics/1acd3d25-14d8-4d1d-a0f0-2a8b7d4b9aaf",
+"posted": "2026-11-23",
+"team": "Manufacturing & Supply Chain",
+"remote": false,
+"company": "Gravis Robotics"
+},
+{
 "title": "Senior/Staff Systems Engineer - System Safety Engineering and Analysis",
 "location": "Foster City, CA",
 "url": "https://jobs.lever.co/zoox/3557050a-a45c-4cf4-8c9b-0e4156e72626",
@@ -2304,6 +2919,13 @@
 "team": "PMO",
 "remote": false,
 "company": "Zoox"
+},
+{
+"title": "Technical Operator",
+"location": "Melbourne, Australia",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5044160101&gh_jid=5044160101",
+"posted": "2026-11-22",
+"company": "Ocado Group"
 },
 {
 "title": "Staff Mechanical Engineer – Torso",
@@ -2410,6 +3032,42 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Receptionist",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/99b83f86-a0c5-49c4-a7c3-2ea6d4eb9ef9",
+"posted": "2026-11-20",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "HR Manager",
+"location": "Canada, Vancouver, BC",
+"url": "https://jobs.ashbyhq.com/humanoid/3baa2ebb-be00-4340-a9e2-e3e5e5cde9f3",
+"posted": "2026-11-20",
+"team": "People & Talent",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Counsel, Contracts",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/2b9b546b-e2a3-40b8-9f81-002b30670aa7",
+"posted": "2026-11-20",
+"team": "Legal",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "People Ops Lead (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/0382e877-5999-47a3-a942-8c710a6d09da",
+"posted": "2026-11-20",
+"team": "Business Operations",
+"remote": true,
+"company": "Sereact"
+},
+{
 "title": "Sr. Deployment Engineer",
 "location": "San Carlos, CA",
 "url": "https://jobs.lever.co/robust-ai/1acb976a-f7cc-4644-a814-fa7b98280964",
@@ -2486,6 +3144,13 @@
 "company": "Formic"
 },
 {
+"title": "Cyber Security Analyst (Maternity cover)",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5027222101&gh_jid=5027222101",
+"posted": "2026-11-19",
+"company": "Ocado Group"
+},
+{
 "title": "Senior Mechanical Engineer - Ropes",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/8f3df9dd-fe29-4eb7-9aa0-8d1e9ccb5aad",
@@ -2529,6 +3194,24 @@
 "team": "Vehicle SW Engineering",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "Senior Talent Acquisition Partner - Robotics & ML",
+"location": "US (Remote)",
+"url": "https://jobs.ashbyhq.com/humanoid/d0ba93a2-2286-4466-bc55-5c3ac11951d2",
+"posted": "2026-11-19",
+"team": "People & Talent",
+"remote": true,
+"company": "Humanoid"
+},
+{
+"title": "Talent Acquisition Advisor - 12 Month FTC",
+"location": "Oxford",
+"url": "https://jobs.ashbyhq.com/oxa/3d3aac80-b053-4aae-8c9a-9c0b25ee338f",
+"posted": "2026-11-19",
+"team": "People",
+"remote": true,
+"company": "Oxa"
 },
 {
 "title": "Head of Sales",
@@ -2608,6 +3291,20 @@
 "company": "Waymo"
 },
 {
+"title": "Enterprise Risk Manager",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5033882101&gh_jid=5033882101",
+"posted": "2026-11-18",
+"company": "Ocado Group"
+},
+{
+"title": "Młodszy Technik/Techniczka Utrzymania Ruchu",
+"location": "Piaseczno, Poland",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5041121101&gh_jid=5041121101",
+"posted": "2026-11-18",
+"company": "Ocado Group"
+},
+{
 "title": "Mechanical Engineer",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/3398e992-b02a-4d39-aabe-f4ac2bb6591d",
@@ -2660,6 +3357,51 @@
 "team": "Engineering",
 "remote": false,
 "company": "Machina Labs"
+},
+{
+"title": "Procurement Specialist US",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/c1cf71a2-de2c-47af-b255-995aeef292a0",
+"posted": "2026-11-18",
+"team": "Operations",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Sales Engineer",
+"location": "Germany - Remote",
+"url": "https://jobs.ashbyhq.com/robco/19e105aa-8ff8-4bf3-94c4-20defa510f8d",
+"posted": "2026-11-18",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "Senior Technical Pre - Sales Engineer",
+"location": "Germany - Remote",
+"url": "https://jobs.ashbyhq.com/robco/28c24b5f-b232-4bdd-9b95-a10205eda8be",
+"posted": "2026-11-18",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "Technical Pre - Sales Engineer",
+"location": "Germany - Remote",
+"url": "https://jobs.ashbyhq.com/robco/1b22afbc-5b39-4ded-a822-9fc0125cc604",
+"posted": "2026-11-18",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "(Senior) Electrical Systems Engineer – Power, Harness Design & EMC (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/059ae902-4b30-4490-baf5-0470687995df",
+"posted": "2026-11-18",
+"team": "Engineering ",
+"remote": false,
+"company": "RobCo"
 },
 {
 "title": "Calibration, Localization and Mapping System Safety Engineer",
@@ -2864,6 +3606,13 @@
 "company": "Nuro"
 },
 {
+"title": "Lead Engineering Operations Manager",
+"location": "Brondby, Denmark",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5035804101&gh_jid=5035804101",
+"posted": "2026-11-17",
+"company": "Ocado Group"
+},
+{
 "title": "Robot Operations Manager Swing Shift",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/d718036a-530c-40cd-bfed-63ce8e64dc75",
@@ -2907,6 +3656,24 @@
 "team": "AV Engineering",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "Internship Teleoperation & Data Labeling - Switzerland",
+"location": "St. Gallen, Switzerland",
+"url": "https://jobs.ashbyhq.com/sereact/6c550454-1365-4ac1-ab63-db2281806b61",
+"posted": "2026-11-17",
+"team": "Software",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Sales Development Representative (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/fcccadff-5fa7-42e6-a241-e5e49bd23023",
+"posted": "2026-11-17",
+"team": "Revenue",
+"remote": false,
+"company": "RobCo"
 },
 {
 "title": "Lead Engineer, Electrical Engineering - High Performance Compute and Control Systems",
@@ -3033,6 +3800,20 @@
 "company": "Nuro"
 },
 {
+"title": "Automation Technician",
+"location": "Forest Park, Georgia,United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5039487101&gh_jid=5039487101",
+"posted": "2026-11-16",
+"company": "Ocado Group"
+},
+{
+"title": "Finance Business Partner",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5033813101&gh_jid=5033813101",
+"posted": "2026-11-16",
+"company": "Ocado Group"
+},
+{
 "title": "ML Infra Engineer, Compute",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/physicalintelligence/e81c8b57-4a6c-4d24-a166-e2c881718fdc",
@@ -3132,6 +3913,15 @@
 "company": "Standard Bots"
 },
 {
+"title": "Founder Brand & Thought Leadership Lead (US)",
+"location": "San Francisco, California",
+"url": "https://jobs.ashbyhq.com/sereact/c39798b1-2da5-441d-9b12-c2743b473341",
+"posted": "2026-11-16",
+"team": "CTO Office",
+"remote": true,
+"company": "Sereact"
+},
+{
 "title": "Robotics Intern, Spatial Intelligence for Robotics",
 "location": "Cambridge, MA",
 "url": "https://jobs.lever.co/tri/2d65fd58-00bb-49bc-b4db-e381df1ebd1e",
@@ -3155,6 +3945,15 @@
 "url": "https://boards.greenhouse.io/apptronik/jobs/6262296004?gh_jid=6262296004",
 "posted": "2026-11-15",
 "company": "Apptronik"
+},
+{
+"title": "Field Operations Associate",
+"location": "Germany",
+"url": "https://jobs.ashbyhq.com/humanoid/d5c9f0f7-a56e-4e2f-ae28-ad8438a580a4",
+"posted": "2026-11-15",
+"team": "Product",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "Robot Service Technician Shift Lead",
@@ -3275,6 +4074,13 @@
 "company": "Nuro"
 },
 {
+"title": "Senior Maintenance Engineer",
+"location": "Forest Park, Georgia,United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5032824101&gh_jid=5032824101",
+"posted": "2026-11-13",
+"company": "Ocado Group"
+},
+{
 "title": "Recruiting Coordinator",
 "location": "Redwood City, CA",
 "url": "https://jobs.ashbyhq.com/dyna-robotics/3170310e-76ef-4d76-8159-b441964f5805",
@@ -3329,6 +4135,33 @@
 "company": "Wayve"
 },
 {
+"title": "Senior People Operations Specialist",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/8cc1ec58-ff9a-4670-b1da-a2011bced10d",
+"posted": "2026-11-13",
+"team": "People & Talent",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Robotics Project Manager (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/54bf11b9-e879-4ec6-ad9a-d0049ba8cccf",
+"posted": "2026-11-13",
+"team": "Operations",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Senior Field Solutions Engineer (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/c721d262-c120-485f-87e8-c14c6746d4c6",
+"posted": "2026-11-13",
+"team": "Solutions",
+"remote": false,
+"company": "RobCo"
+},
+{
 "title": "Sr. Electrical Engineer - Robotics Hardware",
 "location": "Redwood City, CA",
 "url": "https://jobs.lever.co/dexterity/755a7b0c-98bb-4645-ab81-193c3994ff06",
@@ -3336,6 +4169,42 @@
 "team": "Hardware",
 "remote": false,
 "company": "Dexterity"
+},
+{
+"title": "Field Technician",
+"location": "Taylor (TX)",
+"url": "https://jobs.lever.co/gravisrobotics/4ec0894d-bda2-4769-b1a5-ad8c443cf348",
+"posted": "2026-11-13",
+"team": "Application",
+"remote": false,
+"company": "Gravis Robotics"
+},
+{
+"title": "Lead Operator",
+"location": "Taylor (TX)",
+"url": "https://jobs.lever.co/gravisrobotics/1df9246e-f5e8-45f9-8e42-4608f1501f20",
+"posted": "2026-11-13",
+"team": "Application",
+"remote": false,
+"company": "Gravis Robotics"
+},
+{
+"title": "Site Superintendent",
+"location": "Taylor (TX)",
+"url": "https://jobs.lever.co/gravisrobotics/b63b7930-659b-4d0c-8952-5e86d1a447ed",
+"posted": "2026-11-13",
+"team": "Application",
+"remote": false,
+"company": "Gravis Robotics"
+},
+{
+"title": "Test Engineer",
+"location": "Taylor (TX)",
+"url": "https://jobs.lever.co/gravisrobotics/46e67217-a778-4e4b-9947-5d431e51c76a",
+"posted": "2026-11-13",
+"team": "Application",
+"remote": false,
+"company": "Gravis Robotics"
 },
 {
 "title": "Automation Engineer - Compute Software Performance",
@@ -3443,6 +4312,13 @@
 "company": "Netradyne"
 },
 {
+"title": "Product Manager",
+"location": "United Kingdom",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5010139101",
+"posted": "2026-11-12",
+"company": "Dexory"
+},
+{
 "title": "Senior Technical Recruiter - Hardware Engineering",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/fe2aaee8-a1d7-48a9-9344-fa593f56d7ac",
@@ -3497,6 +4373,51 @@
 "company": "Wayve"
 },
 {
+"title": "Procurement Manager US",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/834e9fe5-4785-4aa4-984c-ae08b05465f4",
+"posted": "2026-11-12",
+"team": "Operations",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Lagerist / Lagermitarbeiter (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/5fa4e1a3-9fc7-437a-b2c6-71dcba8801f7",
+"posted": "2026-11-12",
+"team": "Engineering",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "(Senior) Verification Engineer, Functional Safety (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/7d599630-96f7-47b4-9768-3e3095266a76",
+"posted": "2026-11-12",
+"team": "Engineering ",
+"remote": false,
+"company": "RobCo"
+},
+{
+"title": "Technical Program Manager - Hardware Abstraction",
+"location": "Oxford",
+"url": "https://jobs.ashbyhq.com/oxa/6ff4565c-7add-4f05-89a8-1277954d61cf",
+"posted": "2026-11-12",
+"team": "Engineering",
+"remote": true,
+"company": "Oxa"
+},
+{
+"title": "Technical Program Manager - Data",
+"location": "Oxford",
+"url": "https://jobs.ashbyhq.com/oxa/b387704e-e0b6-4ba6-811c-8d4088e9b54e",
+"posted": "2026-11-12",
+"team": "Engineering",
+"remote": true,
+"company": "Oxa"
+},
+{
 "title": "Test and Certification Engineer",
 "location": "Bengaluru",
 "url": "https://jobs.ashbyhq.com/cynlr/f272aaf8-cd5f-475d-9c41-5b1325291775",
@@ -3524,6 +4445,15 @@
 "company": "CynLr"
 },
 {
+"title": "(Senior) Field Engineer, Industrial Robotics",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/a9b799c5-61d9-41a2-a093-9529edcd9bd4",
+"posted": "2026-11-12",
+"team": "Field Engineering",
+"remote": false,
+"company": "ANYbotics"
+},
+{
 "title": "Robotics Intern, Prototyping and Research Operations",
 "location": "Cambridge, MA",
 "url": "https://jobs.lever.co/tri/4f1efb39-385b-4ff9-8e82-1459a6b22628",
@@ -3533,6 +4463,20 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Product Designer",
+"location": "Wallingford",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5034181101",
+"posted": "2026-11-11",
+"company": "Dexory"
+},
+{
+"title": "Senior Product Designer",
+"location": "Wallingford",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5034183101",
+"posted": "2026-11-11",
+"company": "Dexory"
+},
+{
 "title": "EHS Coordinator",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/8bedb59b-9e14-4663-b711-394d6be9cd8f",
@@ -3540,6 +4484,15 @@
 "team": "Global infrastructure & Services",
 "remote": false,
 "company": "1X"
+},
+{
+"title": "Buyer - P2P (FTC)",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/2f303605-b173-4376-aff7-bd143f87ec85",
+"posted": "2026-11-11",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "Automated Driving Advanced Development Intern, Machine Learning Research",
@@ -3618,6 +4571,34 @@
 "company": "Nuro"
 },
 {
+"title": "Partner Growth Manager",
+"location": "Chiba, Japan; Tokyo, Japan",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5032314101&gh_jid=5032314101",
+"posted": "2026-11-10",
+"company": "Ocado Group"
+},
+{
+"title": "Partner Success Manager",
+"location": "Chiba, Japan",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5032307101&gh_jid=5032307101",
+"posted": "2026-11-10",
+"company": "Ocado Group"
+},
+{
+"title": "PLC Software Engineer",
+"location": "Athens, Greece",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5005536101&gh_jid=5005536101",
+"posted": "2026-11-10",
+"company": "Ocado Group"
+},
+{
+"title": "Pre-Sales Manager",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5020881101&gh_jid=5020881101",
+"posted": "2026-11-10",
+"company": "Ocado Group"
+},
+{
 "title": "3D Printer Technician",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/physicalintelligence/0a9b9c9c-d700-4871-a7eb-69bd3ae1f547",
@@ -3691,6 +4672,20 @@
 "company": "Netradyne"
 },
 {
+"title": "Join Our Team",
+"location": "Wallingford, UK",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5030964101",
+"posted": "2026-11-09",
+"company": "Dexory"
+},
+{
+"title": "Talent and Performance Manager",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5030675101&gh_jid=5030675101",
+"posted": "2026-11-09",
+"company": "Ocado Group"
+},
+{
 "title": "Research Resident",
 "location": "San Francisco Bay Area (San Mateo)",
 "url": "https://jobs.ashbyhq.com/generalist/8641eb18-ca38-415c-81d2-fdfab61e0023",
@@ -3716,6 +4711,42 @@
 "team": "Applied & Partnerships",
 "remote": false,
 "company": "Generalist AI"
+},
+{
+"title": "Robotics Engineering Technician",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/5e4f8db3-b84f-424c-b8b7-d2ac18e01e50",
+"posted": "2026-11-09",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Prototype Engineer",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/b8e3b7ff-1ece-4767-bb2d-428a7e88b54a",
+"posted": "2026-11-09",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Operations Manager (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/d4623c12-b28f-46dc-a9ef-7ec776becf2a",
+"posted": "2026-11-09",
+"team": "Operations",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Manufacturing Systems Engineer",
+"location": "Zurich",
+"url": "https://jobs.lever.co/gravisrobotics/04131266-dc39-4898-9fa8-e4beb2c23c89",
+"posted": "2026-11-09",
+"team": "Manufacturing & Supply Chain",
+"remote": false,
+"company": "Gravis Robotics"
 },
 {
 "title": "Automated Driving Advanced Development Intern, ML Research",
@@ -3807,6 +4838,24 @@
 "company": "Machina Labs"
 },
 {
+"title": "Finance & Accounting Manager (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/e3657c3e-1d11-4514-b838-28551f8e6bc0",
+"posted": "2026-11-06",
+"team": "Business Operations",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Senior Industrialization Engineer",
+"location": "Zurich, Switzerland",
+"url": "https://jobs.lever.co/anybotics/9cf13987-8abc-4678-a0f0-c524dcf08c3e",
+"posted": "2026-11-06",
+"team": "Industrialization",
+"remote": false,
+"company": "ANYbotics"
+},
+{
 "title": "Robotics Intern, World Action Models for Robot Policy",
 "location": "Cambridge, MA",
 "url": "https://jobs.lever.co/tri/e1ed2b1f-d345-4e7c-b963-76195369538d",
@@ -3842,6 +4891,20 @@
 "url": "https://boards.greenhouse.io/apptronik/jobs/6250502004?gh_jid=6250502004",
 "posted": "2026-11-05",
 "company": "Apptronik"
+},
+{
+"title": "Production Planner",
+"location": "Verda Park",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5028215101",
+"posted": "2026-11-05",
+"company": "Dexory"
+},
+{
+"title": "Senior Data Scientist",
+"location": "London, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5008443101&gh_jid=5008443101",
+"posted": "2026-11-05",
+"company": "Ocado Group"
 },
 {
 "title": "Software Engineer: Infrastructure",
@@ -3979,6 +5042,24 @@
 "company": "Wayve"
 },
 {
+"title": "Shift Supervisor / Field Service Technician",
+"location": "Germany",
+"url": "https://jobs.ashbyhq.com/humanoid/f90e4699-5edd-49be-9b42-1008be75c2bb",
+"posted": "2026-11-05",
+"team": "Product",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Head of Customer Success & Professional Services",
+"location": "San Francisco, California",
+"url": "https://jobs.lever.co/anybotics/a127927c-996d-4707-9f8b-0d0c77ac93e5",
+"posted": "2026-11-05",
+"team": "Professional Services & Customer Success",
+"remote": false,
+"company": "ANYbotics"
+},
+{
 "title": "Accelerated Science Intern, Multi-Agent Learning and Coordination",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/86e6a285-bb0a-4e84-8bf9-bd498d45c33d",
@@ -4039,6 +5120,13 @@
 "url": "https://www.netradyne.com/company/careers?gh_jid=4750354005",
 "posted": "2026-11-04",
 "company": "Netradyne"
+},
+{
+"title": "Team Lead Embedded Software (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH); Munich Onsite (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4933317101",
+"posted": "2026-11-04",
+"company": "NavVis"
 },
 {
 "title": "Forward Deployed Engineer",
@@ -4104,6 +5192,51 @@
 "company": "Wayve"
 },
 {
+"title": "Director Solutions (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/ba87828b-d185-4e85-bc5f-4531392a65c1",
+"posted": "2026-11-04",
+"team": "Leadership",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Product Marketing Manager",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/d613fab7-a23b-44da-872f-49aadc20ec53",
+"posted": "2026-11-04",
+"team": "G2M",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Staff Robotic Sales Engineer (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/98187171-ed20-486c-a306-4a6fb1af3dd0",
+"posted": "2026-11-04",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "Senior Full-Stack Engineer",
+"location": "Oxford",
+"url": "https://jobs.ashbyhq.com/oxa/80f2b43f-42b1-49d1-a316-3c14763531ba",
+"posted": "2026-11-04",
+"team": "Engineering",
+"remote": true,
+"company": "Oxa"
+},
+{
+"title": "Procurement Specialist",
+"location": "Oxford",
+"url": "https://jobs.ashbyhq.com/oxa/90a9ec22-558e-4314-8118-669961ce5254",
+"posted": "2026-11-04",
+"team": "Procurement",
+"remote": true,
+"company": "Oxa"
+},
+{
 "title": "Automated Driving Advanced Development Intern, Machine Learning Research (Explainable AI)",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/e7cc38d2-2b08-4349-b322-4d56cac9fb1b",
@@ -4143,6 +5276,27 @@
 "url": "https://boards.greenhouse.io/apptronik/jobs/6240627004?gh_jid=6240627004",
 "posted": "2026-11-03",
 "company": "Apptronik"
+},
+{
+"title": "Flight Control Intern",
+"location": "Zurich, Switzerland",
+"url": "https://auterion.com/company/careers-open-position/8928210002?gh_jid=8928210002",
+"posted": "2026-11-03",
+"company": "Auterion"
+},
+{
+"title": "Field Service Engineer- Eastern PA",
+"location": "Remote, United States of America",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5026642101&gh_jid=5026642101",
+"posted": "2026-11-03",
+"company": "Ocado Group"
+},
+{
+"title": "Field Service Technician- Columbus, Ohio",
+"location": "Remote, United States of America",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5025288101&gh_jid=5025288101",
+"posted": "2026-11-03",
+"company": "Ocado Group"
 },
 {
 "title": "Deployment & Engagement Operations Lead",
@@ -4208,6 +5362,15 @@
 "company": "Wayve"
 },
 {
+"title": "Product Compliance and Certification Lead",
+"location": "Zurich, Switzerland",
+"url": "https://jobs.lever.co/anybotics/9498fa1c-791c-472f-9a01-6d144713d498",
+"posted": "2026-11-03",
+"team": "Product Compliance",
+"remote": false,
+"company": "ANYbotics"
+},
+{
 "title": "Accelerated Science Intern, Bridging Atomistic Modeling to Real Electrochemical Systems",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/44812007-50a8-49e6-87ed-3fac9fa6b418",
@@ -4252,6 +5415,34 @@
 "company": "Formic"
 },
 {
+"title": "Lead Production Technician",
+"location": "Manassas, VA",
+"url": "https://auterion.com/company/careers-open-position/8926311002?gh_jid=8926311002",
+"posted": "2026-11-02",
+"company": "Auterion"
+},
+{
+"title": "Senior Flight Test Engineer",
+"location": "Manassas, VA",
+"url": "https://auterion.com/company/careers-open-position/8926309002?gh_jid=8926309002",
+"posted": "2026-11-02",
+"company": "Auterion"
+},
+{
+"title": "Senior Software Engineer",
+"location": "Zurich, Switzerland",
+"url": "https://auterion.com/company/careers-open-position/8926646002?gh_jid=8926646002",
+"posted": "2026-11-02",
+"company": "Auterion"
+},
+{
+"title": "Working Student - Electrical Engineering (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/5001671101",
+"posted": "2026-11-02",
+"company": "NavVis"
+},
+{
 "title": "Model Evaluation Program Manager",
 "location": "Redwood City, CA",
 "url": "https://jobs.ashbyhq.com/dyna-robotics/807a15e2-5ce3-4429-a804-efc2e94eb67c",
@@ -4261,11 +5452,27 @@
 "company": "Dyna Robotics"
 },
 {
+"title": "Automation, IT Systems & Security Specialist (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/1a170bc1-02d9-4d46-9fc0-3cabd4c566e2",
+"posted": "2026-11-02",
+"team": "Finance",
+"remote": false,
+"company": "RobCo"
+},
+{
 "title": "Staff Hardware Systems Engineer",
 "location": "Pittsburgh, PA",
 "url": "https://job-boards.greenhouse.io/gatherai/jobs/5280050007",
 "posted": "2026-10-31",
 "company": "Gather AI"
+},
+{
+"title": "Computer Vision Engineer",
+"location": "Manassas, VA",
+"url": "https://auterion.com/company/careers-open-position/8926308002?gh_jid=8926308002",
+"posted": "2026-10-31",
+"company": "Auterion"
 },
 {
 "title": "Robot Service Technician (Afternoon Shift)",
@@ -4604,6 +5811,24 @@
 "company": "Standard Bots"
 },
 {
+"title": "Robotics Applied Research Lead",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/122185dd-16f2-4051-9e23-cd9339bfc30c",
+"posted": "2026-10-29",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Software Engineer II, Device Security",
+"location": "US, San Diego, CA",
+"url": "https://jobs.ashbyhq.com/humanoid/aa72792c-c5d1-4453-bdde-77aa974e87d9",
+"posted": "2026-10-29",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Senior Robotics Engineer, Mission Autonomy",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/43b6dae8-9345-4b5a-96a1-57434925452b",
@@ -4732,6 +5957,13 @@
 "company": "Netradyne"
 },
 {
+"title": "Connectivity Engineer",
+"location": "Nashville, Tennessee, United States",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5019481101",
+"posted": "2026-10-28",
+"company": "Dexory"
+},
+{
 "title": "Applied Scientist",
 "location": "San Francisco Bay Area (San Mateo)",
 "url": "https://jobs.ashbyhq.com/generalist/c3dd1d5e-3189-4a20-bba0-7ae45b91bc95",
@@ -4759,6 +5991,33 @@
 "company": "Wayve"
 },
 {
+"title": "Electrical Engineer - Wiring & Assembly",
+"location": "Oxford",
+"url": "https://jobs.ashbyhq.com/oxa/e1858f92-6a9b-4838-bb42-a2fa581160fd",
+"posted": "2026-10-28",
+"team": "Engineering",
+"remote": true,
+"company": "Oxa"
+},
+{
+"title": "Robotics Integration Engineer - Launchpad",
+"location": "Oxford",
+"url": "https://jobs.ashbyhq.com/oxa/fe379f87-35d7-4c19-a7fa-b546f459660b",
+"posted": "2026-10-28",
+"team": "Engineering",
+"remote": true,
+"company": "Oxa"
+},
+{
+"title": "Solutions Engineer - Autonomous Vehicles",
+"location": "Oxford",
+"url": "https://jobs.ashbyhq.com/oxa/a704780e-569c-4d45-8942-1691e2674947",
+"posted": "2026-10-28",
+"team": "Engineering",
+"remote": true,
+"company": "Oxa"
+},
+{
 "title": "Senior Solutions Engineer",
 "location": "Hybrid- Salem, OR",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6225942004",
@@ -4771,6 +6030,34 @@
 "url": "https://boards.greenhouse.io/apptronik/jobs/6236582004?gh_jid=6236582004",
 "posted": "2026-10-27",
 "company": "Apptronik"
+},
+{
+"title": "Fleet Performance Engineer",
+"location": "Wallingford, OX",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5017463101",
+"posted": "2026-10-27",
+"company": "Dexory"
+},
+{
+"title": "Lead Fleet Perfomance Engineer",
+"location": "Wallingford, OX",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5017474101",
+"posted": "2026-10-27",
+"company": "Dexory"
+},
+{
+"title": "Robot Performance Engineer",
+"location": "Wallingford, OX",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5017487101",
+"posted": "2026-10-27",
+"company": "Dexory"
+},
+{
+"title": "Senior Product Manager - Retrieval",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4986184101&gh_jid=4986184101",
+"posted": "2026-10-27",
+"company": "Ocado Group"
 },
 {
 "title": "Technical Artist",
@@ -4798,6 +6085,24 @@
 "team": "AV Engineering",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "Field Marketing Manager",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/30448761-77dc-4bb9-b6cf-2de89487257c",
+"posted": "2026-10-27",
+"team": "G2M",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Senior Field Solutions Engineer",
+"location": "Austin",
+"url": "https://jobs.ashbyhq.com/robco/d2e76c6d-272b-43c8-811c-b37991b6d774",
+"posted": "2026-10-27",
+"team": "Solutions",
+"remote": false,
+"company": "RobCo"
 },
 {
 "title": "Postdoctoral AI Fellow, Post-Training for Materials Discovery",
@@ -4926,6 +6231,15 @@
 "company": "Wayve"
 },
 {
+"title": "Engineering Manager – Control & Low-Level Software (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/12249bf4-3ecc-41de-8c18-8a9d2e589eb3",
+"posted": "2026-10-26",
+"team": "Engineering ",
+"remote": true,
+"company": "RobCo"
+},
+{
 "title": "Robotics Intern, Post-Training and Continual Learning",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/f6541d1f-b72f-456f-829f-bf118ac10c43",
@@ -4953,6 +6267,13 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Forward Deployed Engineer",
+"location": "Amsterdam, Netherlands",
+"url": "https://auterion.com/company/careers-open-position/8914596002?gh_jid=8914596002",
+"posted": "2026-10-24",
+"company": "Auterion"
+},
+{
 "title": "Developer Productivity Intern [Winter 2027]",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4724521006",
@@ -4972,6 +6293,20 @@
 "url": "https://boards.greenhouse.io/pathrobotics/jobs/8911569002?gh_jid=8911569002",
 "posted": "2026-10-23",
 "company": "Path Robotics"
+},
+{
+"title": "Fire and Safety Lead",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5013433101&gh_jid=5013433101",
+"posted": "2026-10-23",
+"company": "Ocado Group"
+},
+{
+"title": "Sustainability Manager",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5013401101&gh_jid=5013401101",
+"posted": "2026-10-23",
+"company": "Ocado Group"
 },
 {
 "title": "Lead Security Engineer",
@@ -5006,6 +6341,13 @@
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4724194006",
 "posted": "2026-10-22",
 "company": "Figure AI"
+},
+{
+"title": "Senior Software Engineer - Backend & Data",
+"location": "London, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4974163101&gh_jid=4974163101",
+"posted": "2026-10-22",
+"company": "Ocado Group"
 },
 {
 "title": "Technical Program Manager, Data Products",
@@ -5053,6 +6395,24 @@
 "company": "Wayve"
 },
 {
+"title": "Engineering Lead, Developer Productivity (AI & Agents)",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/8dbbf9a3-4796-45d8-8494-aceaac2c1796",
+"posted": "2026-10-22",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Chief Science Officer (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/1c0d95eb-62a4-4b65-8047-b4ff36d0c13e",
+"posted": "2026-10-22",
+"team": "Leadership",
+"remote": true,
+"company": "Sereact"
+},
+{
 "title": "Robotics Intern, Human Aware Interactions and Learning",
 "location": "Cambridge, MA",
 "url": "https://jobs.lever.co/tri/71e99c38-aa29-4414-956d-cc526644b9b7",
@@ -5088,6 +6448,13 @@
 "url": "https://boards.greenhouse.io/pathrobotics/jobs/8905513002?gh_jid=8905513002",
 "posted": "2026-10-21",
 "company": "Path Robotics"
+},
+{
+"title": "Management Accountant",
+"location": "Verda Park",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4995786101",
+"posted": "2026-10-21",
+"company": "Dexory"
 },
 {
 "title": "Senior Counsel, Regulatory",
@@ -5135,6 +6502,15 @@
 "company": "Wayve"
 },
 {
+"title": "Robot Transporter (C Driver)",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/32852739-3ce4-4f33-aba3-76b5ab8d7f3e",
+"posted": "2026-10-21",
+"team": "Deployment Ops",
+"remote": false,
+"company": "Monumental"
+},
+{
 "title": "Technical Program Manager, Robotics & Autonomy",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/91b8ce34-6569-4d26-8700-de33b294d38d",
@@ -5178,11 +6554,36 @@
 "company": "Wayve"
 },
 {
+"title": "Senior Support Engineer",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/c0c87e1f-039b-4f01-8dab-e390e1853c82",
+"posted": "2026-10-20",
+"team": "Operations",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Internship G2M (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/b1307f88-d714-429d-acda-5249941e7ba2",
+"posted": "2026-10-20",
+"team": "G2M",
+"remote": true,
+"company": "Sereact"
+},
+{
 "title": "Senior Engineer - Hardware",
 "location": "Bengaluru, Karnataka, India",
 "url": "https://www.netradyne.com/company/careers?gh_jid=4741530005",
 "posted": "2026-10-19",
 "company": "Netradyne"
+},
+{
+"title": "Data Engineer",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5001008101&gh_jid=5001008101",
+"posted": "2026-10-19",
+"company": "Ocado Group"
 },
 {
 "title": "Environment Specialist",
@@ -5393,6 +6794,15 @@
 "company": "Wayve"
 },
 {
+"title": "Engineering Manager – Robot Intelligence",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/3639ac18-832a-4f38-ac3d-38f4806e902b",
+"posted": "2026-10-16",
+"team": "Engineering ",
+"remote": true,
+"company": "RobCo"
+},
+{
 "title": "Mechanical Engineer",
 "location": "San Carlos, CA",
 "url": "https://jobs.lever.co/robust-ai/8b8b4a1a-62eb-45e9-bf84-b1cbff0bdfd7",
@@ -5444,6 +6854,41 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8286707",
 "posted": "2026-10-15",
 "company": "Nuro"
+},
+{
+"title": "Graduate Sales Development Representative (EMEA)",
+"location": "Wallingford",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5007951101",
+"posted": "2026-10-15",
+"company": "Dexory"
+},
+{
+"title": "Sales Development Representative (EMEA)",
+"location": "Wallingford",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/5007947101",
+"posted": "2026-10-15",
+"company": "Dexory"
+},
+{
+"title": "Software Embedded Engineer (Hiring at Multiple Levels)",
+"location": "Manassas, VA",
+"url": "https://auterion.com/company/careers-open-position/8892969002?gh_jid=8892969002",
+"posted": "2026-10-15",
+"company": "Auterion"
+},
+{
+"title": "Staff Software Engineer - Computer Graphics for the Web (WebGL/WebGPU) (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/5007210101",
+"posted": "2026-10-15",
+"company": "NavVis"
+},
+{
+"title": "Engineering Team Manager",
+"location": "Erith, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5006880101&gh_jid=5006880101",
+"posted": "2026-10-15",
+"company": "Ocado Group"
 },
 {
 "title": "General Manager, Research Operations",
@@ -5518,6 +6963,24 @@
 "company": "Wayve"
 },
 {
+"title": "Lead Prototype Engineer",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/c234c345-4481-421e-a410-a701e1bed42d",
+"posted": "2026-10-15",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Deep Learning Engineer, Whole-Body Control",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/1a74a54c-6a8b-41bd-b302-733d4f7b0e07",
+"posted": "2026-10-15",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Embedded Software Engineering Intern [Winter 2027]",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4722086006",
@@ -5544,6 +7007,13 @@
 "url": "https://www.netradyne.com/company/careers?gh_jid=4743105005",
 "posted": "2026-10-14",
 "company": "Netradyne"
+},
+{
+"title": "Senior Maintenance Technician",
+"location": "Monroe, Ohio, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5006259101&gh_jid=5006259101",
+"posted": "2026-10-14",
+"company": "Ocado Group"
 },
 {
 "title": "Recruiter, Hardware",
@@ -5591,6 +7061,51 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Senior Actuator Mechanical Design Engineer",
+"location": "Canada, Vancouver, BC",
+"url": "https://jobs.ashbyhq.com/humanoid/ee615697-ad60-424a-a10c-2bea9e4ec44a",
+"posted": "2026-10-14",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Autonomy Engineer - VLA Pre-training",
+"location": "US, San Diego, CA",
+"url": "https://jobs.ashbyhq.com/humanoid/42ece2fe-54fa-4786-8ecb-95e066be7c32",
+"posted": "2026-10-14",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Electrical Design Engineer",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/be29f7b7-3c56-4d8c-991a-bf0bfdd5a060",
+"posted": "2026-10-14",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Test and Validation Engineer",
+"location": "Canada, Vancouver, BC",
+"url": "https://jobs.ashbyhq.com/humanoid/2e0c69d4-7ace-432d-baae-5d94dc77cf66",
+"posted": "2026-10-14",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Mechanical Design Engineer - Robotic Hand",
+"location": "Canada, Vancouver, BC",
+"url": "https://jobs.ashbyhq.com/humanoid/433fadd1-b71c-4523-a909-8aae4f000c94",
+"posted": "2026-10-14",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Senior/Staff Controls Engineer, Core Development",
 "location": "Mountain View, California (HQ)",
 "url": "https://nuro.ai/careersitem?gh_jid=8263629",
@@ -5612,6 +7127,78 @@
 "team": "Operations",
 "remote": true,
 "company": "Bedrock Robotics"
+},
+{
+"title": "Business Development Specialist",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/1c2711b5-4286-4c8a-95b6-fd2dfe338f6b",
+"posted": "2026-10-13",
+"team": "Business Development",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "VP, Capital Formation & Strategic Partnerships",
+"location": "US (Remote)",
+"url": "https://jobs.ashbyhq.com/humanoid/446715c5-6f38-449b-b1d8-af2166b4fa5c",
+"posted": "2026-10-13",
+"team": "Finance",
+"remote": true,
+"company": "Humanoid"
+},
+{
+"title": "Inventory/Warehouse Specialist",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/92fbd18c-7219-41fe-a8a9-fc3c5ce23c91",
+"posted": "2026-10-13",
+"team": "Operations",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Member of Technical Staff (m/f/d)",
+"location": "Zurich",
+"url": "https://jobs.ashbyhq.com/sereact/f585585b-9161-4586-95a6-0b72f052d944",
+"posted": "2026-10-13",
+"team": "Software",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Senior Sales Engineer",
+"location": "Germany - Remote",
+"url": "https://jobs.ashbyhq.com/robco/3c6f68ac-ef25-44da-8cee-a4140c0a29a0",
+"posted": "2026-10-13",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "(Senior) Sales Engineer",
+"location": "United States - Remote",
+"url": "https://jobs.ashbyhq.com/robco/772e8125-0774-4186-9eb6-6a99e72d1fca",
+"posted": "2026-10-13",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "Manager Robotic Sales Engineering (m/f/d)",
+"location": "Germany - Remote",
+"url": "https://jobs.ashbyhq.com/robco/7532bbad-349e-41e6-9060-b681e0481961",
+"posted": "2026-10-13",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "Software Engineer, Frontend",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/706a2266-f50f-4da6-97b3-0b8b89ba1011",
+"posted": "2026-10-13",
+"team": "Software Engineering",
+"remote": false,
+"company": "Monumental"
 },
 {
 "title": "Robotics Release Engineer, System Validation",
@@ -5639,6 +7226,15 @@
 "team": "Engineering - Mission, Interaction & Intelligence",
 "remote": false,
 "company": "FieldAI"
+},
+{
+"title": "Deal Desk Specialist",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/ea142002-be6c-4832-95ec-85687b0b90e8",
+"posted": "2026-10-13",
+"team": "Revenue Operations",
+"remote": false,
+"company": "ANYbotics"
 },
 {
 "title": "Machine Shop Assistant",
@@ -5722,6 +7318,13 @@
 "company": "Apptronik"
 },
 {
+"title": "Maintenance Engineer (Night Shift)",
+"location": "Dallas, Texas, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5000068101&gh_jid=5000068101",
+"posted": "2026-10-09",
+"company": "Ocado Group"
+},
+{
 "title": "ML Infra Engineer, Platform",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/physicalintelligence/16093ed0-49de-429e-81d4-6d8b5d715c01",
@@ -5756,6 +7359,15 @@
 "team": "Technical Staff",
 "remote": false,
 "company": "Generalist AI"
+},
+{
+"title": "Director of Autonomy - Biped",
+"location": "US, San Diego, CA",
+"url": "https://jobs.ashbyhq.com/humanoid/40787896-1d68-4a6b-ba02-a4186c9325d8",
+"posted": "2026-10-09",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "Software Engineering Roles | Switzerland",
@@ -5883,6 +7495,31 @@
 "company": "Dyna Robotics"
 },
 {
+"title": "Electrical Engineer",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/8895e31c-78ec-43a7-a167-33792c58eae5",
+"posted": "2026-10-08",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Mechanical Design Engineer",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/d3938d18-fe4a-40f6-af8c-f8be70572306",
+"posted": "2026-10-08",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Field Service Engineer (Spanish speaking)",
+"location": "Texas with travel to client sites",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4999721101",
+"posted": "2026-10-07",
+"company": "Dexory"
+},
+{
 "title": "Commercial Operations Intern [Winter 2027]",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4719591006",
@@ -5909,6 +7546,15 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8230855",
 "posted": "2026-10-06",
 "company": "Nuro"
+},
+{
+"title": "HR Manager",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/6dbb1c4d-7d75-48ea-9c8d-0a8d7a232610",
+"posted": "2026-10-06",
+"team": "People & Talent",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "Commercial Operations Associate",
@@ -5951,6 +7597,13 @@
 "url": "https://boards.greenhouse.io/pathrobotics/jobs/8868497002?gh_jid=8868497002",
 "posted": "2026-10-05",
 "company": "Path Robotics"
+},
+{
+"title": "Business Intelligence Analyst (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4987145101",
+"posted": "2026-10-05",
+"company": "NavVis"
 },
 {
 "title": "2027 Internship Test Operations Engineer",
@@ -6006,6 +7659,13 @@
 "company": "Apptronik"
 },
 {
+"title": "DevOps Engineer",
+"location": "Zurich ",
+"url": "https://auterion.com/company/careers-open-position/8863310002?gh_jid=8863310002",
+"posted": "2026-10-02",
+"company": "Auterion"
+},
+{
 "title": "2027 Internship Behavior ML Engineer, Learned Manipulation Policies",
 "location": "San Francisco, CA",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/96a6423e-7439-4cb4-9109-117b14e47f7c",
@@ -6050,6 +7710,13 @@
 "company": "Nuro"
 },
 {
+"title": "Field Service Engineer",
+"location": "UK and Europe Client Sites",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4995846101",
+"posted": "2026-10-01",
+"company": "Dexory"
+},
+{
 "title": "2027 Internship Product Intern",
 "location": "San Francisco, CA",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/e199e72a-0361-40dc-8fd3-e02e534af85a",
@@ -6057,6 +7724,24 @@
 "team": "Product Management",
 "remote": false,
 "company": "Bedrock Robotics"
+},
+{
+"title": "VP of Sales",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/8770d37c-6570-4531-9d6a-59c47a4c1bbe",
+"posted": "2026-10-01",
+"team": "Business Development",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "VP of Sales",
+"location": "US (Remote)",
+"url": "https://jobs.ashbyhq.com/humanoid/25162c54-493a-456c-840c-9d5f9417017e",
+"posted": "2026-10-01",
+"team": "Business Development",
+"remote": true,
+"company": "Humanoid"
 },
 {
 "title": "Forward Deployed Engineer",
@@ -6128,6 +7813,43 @@
 "company": "Netradyne"
 },
 {
+"title": "Research Operations Associate",
+"location": "UK with travel",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4990020101",
+"posted": "2026-09-29",
+"company": "Dexory"
+},
+{
+"title": "Senior Customer Analyst",
+"location": "UK with travel",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4989985101",
+"posted": "2026-09-29",
+"company": "Dexory"
+},
+{
+"title": "Forward Deployed Engineer",
+"location": "San Francisco, California",
+"url": "https://auterion.com/company/careers-open-position/8855164002?gh_jid=8855164002",
+"posted": "2026-09-29",
+"company": "Auterion"
+},
+{
+"title": "Engineering Technician",
+"location": "Luton, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4986801101&gh_jid=4986801101",
+"posted": "2026-09-29",
+"company": "Ocado Group"
+},
+{
+"title": "Director & Associate General Counsel - North America",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/35a6c958-6965-4130-9934-e66c94567533",
+"posted": "2026-09-29",
+"team": "Legal",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Robotics Research, Humanoid Whole Body Learning Intern (Summer 2027) PhD",
 "location": "Boston, MA",
 "url": "https://jobs.lever.co/field-ai/4d6e794b-1fcb-472f-babb-9b482eb02edf",
@@ -6146,11 +7868,36 @@
 "company": "FieldAI"
 },
 {
+"title": "Senior Sales Manager - Power & Utilities",
+"location": "United States",
+"url": "https://jobs.lever.co/anybotics/1b644766-0518-4609-80de-bc2d2dbb14d4",
+"posted": "2026-09-29",
+"team": "Sales, Power & Utilities",
+"remote": true,
+"company": "ANYbotics"
+},
+{
+"title": "Supplier Quality Engineer",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/dfae4234-0ca9-4ea9-85ff-7d1ec557540b",
+"posted": "2026-09-29",
+"team": "Operations",
+"remote": false,
+"company": "ANYbotics"
+},
+{
 "title": "Production Lead",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4717229006",
 "posted": "2026-09-28",
 "company": "Figure AI"
+},
+{
+"title": "Software Engineer SLAM (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4840884101",
+"posted": "2026-09-28",
+"company": "NavVis"
 },
 {
 "title": "2027 Internship Simulation Engineer, Neural Rendering",
@@ -6169,6 +7916,15 @@
 "team": "Hardware Engineering",
 "remote": false,
 "company": "Collaborative Robotics"
+},
+{
+"title": "Mechaniker / Mechatroniker (m/w/d) – Robotersysteme",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/24f2048a-4342-49d1-97ec-dcfe7ce9f92e",
+"posted": "2026-09-28",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
 },
 {
 "title": "Robotics Research, Humanoid Manipulation Intern (Spring 2027) | PhD",
@@ -6196,6 +7952,13 @@
 "company": "Nuro"
 },
 {
+"title": "Senior Data Analyst",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4987733101&gh_jid=4987733101",
+"posted": "2026-09-25",
+"company": "Ocado Group"
+},
+{
 "title": "2027 Internship Safety Engineer, Agentic Safety Case Assessment",
 "location": "San Francisco, CA",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/cb06dc4f-3e78-4546-897d-b39ba12a9178",
@@ -6214,6 +7977,24 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Principal Product Cybersecurity Assurance Engineer",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/6f499ea5-93cf-44cb-a820-21a2c49c818b",
+"posted": "2026-09-25",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "(Senior) Technical Program Manager (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/a3b35c55-7d10-48b2-a1eb-a45a0e5d436a",
+"posted": "2026-09-25",
+"team": "Solutions",
+"remote": true,
+"company": "RobCo"
+},
+{
 "title": "Robotics Automation Engineer",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/2d06b6c6-6369-423f-9f79-095d935b366e",
@@ -6221,6 +8002,24 @@
 "team": "Autonomy",
 "remote": false,
 "company": "FieldAI"
+},
+{
+"title": "(Senior) Field Engineer, Industrial Robotics",
+"location": "San Francisco, California",
+"url": "https://jobs.lever.co/anybotics/33498bd9-d81b-415c-bad9-50c936269faf",
+"posted": "2026-09-25",
+"team": "Field Engineering",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Field Deployment Technician, Industrial Robotics (Remote)",
+"location": "San Francisco, California",
+"url": "https://jobs.lever.co/anybotics/21610dea-72a2-4771-8fb9-0d9c00b7b3dd",
+"posted": "2026-09-25",
+"team": "Field Engineering",
+"remote": true,
+"company": "ANYbotics"
 },
 {
 "title": "Staff People Technology Specialist",
@@ -6255,6 +8054,15 @@
 "company": "Collaborative Robotics"
 },
 {
+"title": "Elektroniker (m/w/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/dec65d38-2a7f-4a49-bdc4-02741e3590f6",
+"posted": "2026-09-24",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
+},
+{
 "title": "Field Service Technician",
 "location": "Detroit, MI",
 "url": "https://boards.greenhouse.io/pathrobotics/jobs/8836772002?gh_jid=8836772002",
@@ -6281,6 +8089,20 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8227642",
 "posted": "2026-09-23",
 "company": "Nuro"
+},
+{
+"title": "Customer Success Manager",
+"location": "UK Remote & Travel",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4984151101",
+"posted": "2026-09-23",
+"company": "Dexory"
+},
+{
+"title": "Customer Success Manager - US (South West)",
+"location": "US Remote & Travel",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4984145101",
+"posted": "2026-09-23",
+"company": "Dexory"
 },
 {
 "title": "Senior Software Engineer, Fleet Connectivity",
@@ -6344,6 +8166,13 @@
 "company": "Standard Bots"
 },
 {
+"title": "Working Student – Legal Operations (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4972247101",
+"posted": "2026-09-21",
+"company": "NavVis"
+},
+{
 "title": "Welding Manufacturing Engineer",
 "location": "Chatsworth, CA",
 "url": "https://jobs.ashbyhq.com/machina-labs/637900c5-2be7-49ac-b327-fefa788b1a6b",
@@ -6351,6 +8180,15 @@
 "team": "Production",
 "remote": false,
 "company": "Machina Labs"
+},
+{
+"title": "Generalist in Logistik & Supply Chain (m/w/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/6232c37f-f89a-43bb-ab78-614587eb2e39",
+"posted": "2026-09-21",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
 },
 {
 "title": "Executive Business Partner (Office of the CEO)",
@@ -6395,6 +8233,13 @@
 "url": "https://www.netradyne.com/company/careers?gh_jid=4735299005",
 "posted": "2026-09-17",
 "company": "Netradyne"
+},
+{
+"title": "Amazon Customer Connect & Service Platform Specialist",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4973939101&gh_jid=4973939101",
+"posted": "2026-09-17",
+"company": "Ocado Group"
 },
 {
 "title": "Mechatronics Intern",
@@ -6442,6 +8287,33 @@
 "company": "Collaborative Robotics"
 },
 {
+"title": "Senior Autonomy Engineer - Spatial Intelligence",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/294d3f49-7694-40dd-9bcc-732e97237b58",
+"posted": "2026-09-17",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Strategic Accounts Manager (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/7c52a4f8-8cb3-4c2c-bbba-aac885cd426a",
+"posted": "2026-09-17",
+"team": "G2M",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Regional Director of Sales",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/def3dba3-0fe6-4174-9df6-96e1dfe60244",
+"posted": "2026-09-17",
+"team": "Revenue",
+"remote": false,
+"company": "RobCo"
+},
+{
 "title": "Software Engineer, Service & Operations",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4713838006",
@@ -6483,6 +8355,33 @@
 "company": "Collaborative Robotics"
 },
 {
+"title": "Robotic Systems & Reliability Engineer (m/f/d)",
+"location": "Germany",
+"url": "https://jobs.ashbyhq.com/sereact/9134861b-4bd8-41ea-b28e-dd590bf7562e",
+"posted": "2026-09-16",
+"team": "Operations",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Account Executive (US)",
+"location": "United States - Remote",
+"url": "https://jobs.ashbyhq.com/robco/e696213a-bc1a-4263-932e-cb6404968443",
+"posted": "2026-09-16",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "Regional Director, Sales",
+"location": "United States - Remote",
+"url": "https://jobs.ashbyhq.com/robco/f6101a9c-ca2a-4e57-b208-ac12fc03f1c5",
+"posted": "2026-09-16",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
 "title": "Robotics Autonomy Engineer, Perception",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/95c1d7a7-f2b4-45ca-9888-2196b14afa77",
@@ -6520,6 +8419,15 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8205545",
 "posted": "2026-09-15",
 "company": "Nuro"
+},
+{
+"title": "Head of Business Automation",
+"location": "Zurich, Switzerland",
+"url": "https://jobs.lever.co/anybotics/df94dc1d-e83d-4008-a6ee-46c7a54d5572",
+"posted": "2026-09-15",
+"team": "Strategy & Operations",
+"remote": false,
+"company": "ANYbotics"
 },
 {
 "title": "IT & Workplace Operations Lead - Bolingbrook",
@@ -6583,6 +8491,15 @@
 "company": "Physical Intelligence"
 },
 {
+"title": "Full-Stack Engineer, Viewer",
+"location": "Remote Europe",
+"url": "https://jobs.ashbyhq.com/rerun/999921b3-b13e-4afd-b670-0893c935ff30",
+"posted": "2026-09-11",
+"team": "Engineering",
+"remote": true,
+"company": "Rerun"
+},
+{
 "title": "2027 Internship Sensor Hardware Test Engineer",
 "location": "San Francisco, CA",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/1f413f83-b897-4938-a19e-ab91bd326c51",
@@ -6635,6 +8552,24 @@
 "team": "Machine Production",
 "remote": false,
 "company": "Machina Labs"
+},
+{
+"title": "Senior Low-Level Control Engineer",
+"location": "Canada, Vancouver, BC",
+"url": "https://jobs.ashbyhq.com/humanoid/80880185-8453-4bcd-9677-9d7c04ac7514",
+"posted": "2026-09-10",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior NPI Mechanical Engineer",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/537a8c12-2743-41d4-ad5f-3887600d4d7d",
+"posted": "2026-09-10",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "Systems Integration Engineer",
@@ -6712,6 +8647,15 @@
 "company": "FieldAI"
 },
 {
+"title": "Solution Architect - Power & Utilities",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/d5ae4dd1-c48d-41da-ba50-60ce3b44ceb0",
+"posted": "2026-09-09",
+"team": "Product",
+"remote": false,
+"company": "ANYbotics"
+},
+{
 "title": "Senior Systems Engineer - Chassis",
 "location": "Austin, TX",
 "url": "https://boards.greenhouse.io/apptronik/jobs/6185663004?gh_jid=6185663004",
@@ -6749,6 +8693,24 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "AI Data Collector",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/5570dc3e-63cd-44f4-8ff2-b6979c25e868",
+"posted": "2026-09-08",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Software Engineer, Product",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/22e68743-67a2-4e88-8101-8b2d9b6247ac",
+"posted": "2026-09-08",
+"team": "Software Engineering",
+"remote": false,
+"company": "Monumental"
+},
+{
 "title": "Robotics Autonomy Engineer, Planning & Control (Federal)",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/ab84f5f7-8c84-4a71-835f-752bffe48de1",
@@ -6758,6 +8720,15 @@
 "company": "FieldAI"
 },
 {
+"title": "VP of Sales",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/cdaeb1a1-4ca6-4fb5-a478-2c8950ede37c",
+"posted": "2026-09-07",
+"team": "Business Development",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Robotics Autonomy Engineer, Software",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/1ecfe2fd-be70-4fb8-a7b8-afd12b36d44a",
@@ -6765,6 +8736,15 @@
 "team": "Federal",
 "remote": false,
 "company": "FieldAI"
+},
+{
+"title": "Key Account Manager - Oil & Gas",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/f687dc6d-d6d4-4111-a564-ae3369cca6b4",
+"posted": "2026-09-07",
+"team": "Sales, Chemicals Oil & Gas",
+"remote": false,
+"company": "ANYbotics"
 },
 {
 "title": "Robotics Autonomy Engineer, Manipulation",
@@ -6808,6 +8788,31 @@
 "company": "Nuro"
 },
 {
+"title": "Chief of Staff Execution Lead",
+"location": "Wallingford Oxfordshire - Hybrid",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4927488101",
+"posted": "2026-09-04",
+"company": "Dexory"
+},
+{
+"title": "Product Marketing Intern",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/58f964c5-85e8-498c-820d-002df34cd559",
+"posted": "2026-09-04",
+"team": "Product & Design",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Product Manager Intern (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/7549093b-0918-4136-ac47-81063ded166d",
+"posted": "2026-09-04",
+"team": "Product & Design",
+"remote": true,
+"company": "Sereact"
+},
+{
 "title": "Robotics Field Service Engineer - Future Openings",
 "location": "United States",
 "url": "https://job-boards.greenhouse.io/formic/jobs/4711168006",
@@ -6834,6 +8839,13 @@
 "url": "https://job-boards.greenhouse.io/formic/jobs/4710846006",
 "posted": "2026-09-03",
 "company": "Formic"
+},
+{
+"title": "Hardware Engineer",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8781495002?gh_jid=8781495002",
+"posted": "2026-09-03",
+"company": "Auterion"
 },
 {
 "title": "SW & Algo - Design",
@@ -7262,6 +9274,24 @@
 "company": "CynLr"
 },
 {
+"title": "Head of Revenue & Commercial Operations",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/971da75c-46e5-40a1-b5d9-d49f17996027",
+"posted": "2026-08-27",
+"team": "Revenue Operations",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "VP Sales, North America",
+"location": "United States",
+"url": "https://jobs.lever.co/anybotics/a7272866-623f-42ce-9db2-fa899566ea87",
+"posted": "2026-08-27",
+"team": "Sales, Chemicals Oil & Gas",
+"remote": true,
+"company": "ANYbotics"
+},
+{
 "title": "Senior People Operations Specialist",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4708750006",
@@ -7369,6 +9399,13 @@
 "company": "Nimble Robotics"
 },
 {
+"title": "Senior Computer Vision Engineer",
+"location": "Zurich",
+"url": "https://auterion.com/company/careers-open-position/8742077002?gh_jid=8742077002",
+"posted": "2026-08-25",
+"company": "Auterion"
+},
+{
 "title": "Software Engineer, Data Quality",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/physicalintelligence/c01b0e18-5eb8-4255-a10a-7e9a171676b7",
@@ -7385,6 +9422,24 @@
 "team": "Software",
 "remote": false,
 "company": "Standard Bots"
+},
+{
+"title": "Product Designer (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/c6316a22-37f5-4ed0-8be1-cc46f06073b4",
+"posted": "2026-08-25",
+"team": "Engineering",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Industrial Designer",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/d9b3b7a1-fb7a-4c83-a77d-106912cfa5f6",
+"posted": "2026-08-25",
+"team": "Engineering",
+"remote": true,
+"company": "Sereact"
 },
 {
 "title": "Senior Technical Program Manager",
@@ -7419,6 +9474,15 @@
 "company": "Apptronik"
 },
 {
+"title": "Senior Low-level Control Engineer - End-Effectors",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/c08fb643-c84c-4e48-a731-349e7acad6b8",
+"posted": "2026-08-23",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Shift Lead",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/physicalintelligence/e501e135-9407-4b14-a8e8-c131f89be61d",
@@ -7428,11 +9492,45 @@
 "company": "Physical Intelligence"
 },
 {
+"title": "Senior ECAD Librarian",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/2cbc4de3-0077-4f52-baf8-1f26793adb1c",
+"posted": "2026-08-21",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Senior Low-level Control Engineer",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/fd2e5af4-9583-426c-820c-e968b4a06fec",
+"posted": "2026-08-21",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Maintenance Technician (Cypress, TX)",
 "location": "Cypress, TX",
 "url": "https://nimble.ai/careers?gh_jid=4377570009",
 "posted": "2026-08-20",
 "company": "Nimble Robotics"
+},
+{
+"title": "VP of Partnerships",
+"location": "Remote, United States of America",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4957066101&gh_jid=4957066101",
+"posted": "2026-08-20",
+"company": "Ocado Group"
+},
+{
+"title": "Field Applications Engineering Manager",
+"location": "US, Boston, MA",
+"url": "https://jobs.ashbyhq.com/humanoid/fda5e589-d955-4d9d-b731-de0c66decc8e",
+"posted": "2026-08-20",
+"team": "Product",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "Enterprise Account Executive, Construction",
@@ -7456,6 +9554,15 @@
 "url": "https://boards.greenhouse.io/pathrobotics/jobs/8731015002?gh_jid=8731015002",
 "posted": "2026-08-19",
 "company": "Path Robotics"
+},
+{
+"title": "Senior Software Controls Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/27500243-44fd-4dab-9021-cf8ccc0a2269",
+"posted": "2026-08-19",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
 },
 {
 "title": "DevOps Engineer",
@@ -7495,6 +9602,20 @@
 "company": "Nuro"
 },
 {
+"title": "Forward Deployed Engineer",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8725581002?gh_jid=8725581002",
+"posted": "2026-08-18",
+"company": "Auterion"
+},
+{
+"title": "Maintenance Technician",
+"location": "Monroe, Ohio, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4955392101&gh_jid=4955392101",
+"posted": "2026-08-18",
+"company": "Ocado Group"
+},
+{
 "title": "Manufacturing Cell Technician / Operator - Second Shift",
 "location": "Chatsworth, CA",
 "url": "https://jobs.ashbyhq.com/machina-labs/549e5108-3321-4477-9fb7-885b5ba8e57a",
@@ -7511,6 +9632,15 @@
 "team": "Machine Production",
 "remote": false,
 "company": "Machina Labs"
+},
+{
+"title": "Teleoperation Engineer",
+"location": "Boston, Massachusetts",
+"url": "https://jobs.ashbyhq.com/sereact/f9e8a75d-5d01-4ff2-a968-5e066ea395f2",
+"posted": "2026-08-18",
+"team": "Software",
+"remote": false,
+"company": "Sereact"
 },
 {
 "title": "Senior Gear Design Engineer",
@@ -7548,6 +9678,33 @@
 "team": "Engineering",
 "remote": true,
 "company": "Bedrock Robotics"
+},
+{
+"title": "Senior Prototype Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/4db7f230-5a95-4a3f-96d5-e848ef741f53",
+"posted": "2026-08-17",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "Prototype Engineer",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/adc5c5f7-abbd-4e15-b417-f36c1fca6ff9",
+"posted": "2026-08-17",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
+"title": "General Manager, US",
+"location": "Austin, Texas",
+"url": "https://jobs.ashbyhq.com/monumental/1d240204-4d13-4dc1-a266-4a3687459d77",
+"posted": "2026-08-17",
+"team": "Company Operations",
+"remote": false,
+"company": "Monumental"
 },
 {
 "title": "Robotics Software Engineer",
@@ -7596,6 +9753,15 @@
 "company": "Nimble Robotics"
 },
 {
+"title": "Reinforcement Learning Engineer - Locomanipulation",
+"location": "UK, London",
+"url": "https://jobs.ashbyhq.com/humanoid/30bff3c1-e69f-4e8d-9c12-8edd6b0b9047",
+"posted": "2026-08-13",
+"team": "Engineering",
+"remote": false,
+"company": "Humanoid"
+},
+{
 "title": "Research Team, General Interest (Boston)",
 "location": "Boston, MA",
 "url": "https://jobs.lever.co/field-ai/28c1e63a-c4d0-4297-9bde-fa6d598074cc",
@@ -7626,6 +9792,20 @@
 "url": "https://job-boards.greenhouse.io/formic/jobs/4704251006",
 "posted": "2026-08-11",
 "company": "Formic"
+},
+{
+"title": "Senior Linux Platform Engineer (F/M/D)",
+"location": "Munich Onsite (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4943654101",
+"posted": "2026-08-11",
+"company": "NavVis"
+},
+{
+"title": "Team Lead, System Software/UI - Embedded Linux, ROS, C++ (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4917473101",
+"posted": "2026-08-11",
+"company": "NavVis"
 },
 {
 "title": "Algorithm Research",
@@ -7692,6 +9872,15 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Teleoperation Trainer (m/f/d)",
+"location": "Germany",
+"url": "https://jobs.ashbyhq.com/sereact/c340239b-e7fd-462d-b323-8fadbf572b39",
+"posted": "2026-08-06",
+"team": "Software",
+"remote": false,
+"company": "Sereact"
+},
+{
 "title": "IT Operations Specialist (CDMX)",
 "location": "Mexico City",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4702863006",
@@ -7725,6 +9914,13 @@
 "url": "https://job-boards.greenhouse.io/formic/jobs/4702894006",
 "posted": "2026-08-05",
 "company": "Formic"
+},
+{
+"title": "Senior Full Stack Software Engineer - Angular/Typescript/Python + Robotics Backend (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4932274101",
+"posted": "2026-08-05",
+"company": "NavVis"
 },
 {
 "title": "Manufacturing Engineer",
@@ -7817,6 +10013,13 @@
 "company": "Nuro"
 },
 {
+"title": "Product Marketing Manager",
+"location": "Remote",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4943359101",
+"posted": "2026-08-03",
+"company": "Dexory"
+},
+{
 "title": "Fleet Operations Regional Manager - Eastern Region",
 "location": "Remote",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/eca9c87e-fa5f-4c27-b8ef-4fe8593105ed",
@@ -7878,6 +10081,15 @@
 "company": "FieldAI"
 },
 {
+"title": "Field Robotics Engineer",
+"location": "London",
+"url": "https://jobs.lever.co/gravisrobotics/a1bd0ae4-a269-4286-af48-dee2616f24f7",
+"posted": "2026-07-30",
+"team": "Application",
+"remote": false,
+"company": "Gravis Robotics"
+},
+{
 "title": "Senior Staff Data Scientist, Robotics",
 "location": "Remote",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6127729004",
@@ -7890,6 +10102,27 @@
 "url": "https://boards.greenhouse.io/apptronik/jobs/6120107004?gh_jid=6120107004",
 "posted": "2026-07-29",
 "company": "Apptronik"
+},
+{
+"title": "Product Marketing Specialist",
+"location": "Arlington, Virginia",
+"url": "https://auterion.com/company/careers-open-position/8655231002?gh_jid=8655231002",
+"posted": "2026-07-29",
+"company": "Auterion"
+},
+{
+"title": "Full-Stack Software Engineer (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4940422101",
+"posted": "2026-07-29",
+"company": "NavVis"
+},
+{
+"title": "Senior Machine Learning Engineer (E3)",
+"location": "Krakow, Poland; Wroclaw, Poland",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4921337101&gh_jid=4921337101",
+"posted": "2026-07-29",
+"company": "Ocado Group"
 },
 {
 "title": "Senior Software Engineer, Test",
@@ -7913,6 +10146,13 @@
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6127693004",
 "posted": "2026-07-28",
 "company": "Agility Robotics"
+},
+{
+"title": "Senior Maintenance Engineer",
+"location": "Monroe, Ohio, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4939776101&gh_jid=4939776101",
+"posted": "2026-07-28",
+"company": "Ocado Group"
 },
 {
 "title": "Research Engineer / Scientist (Robot Learning)",
@@ -7952,6 +10192,13 @@
 "company": "Nimble Robotics"
 },
 {
+"title": "Lead Machine Learning Engineer - Geometric Spatial AI (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4931997101",
+"posted": "2026-07-24",
+"company": "NavVis"
+},
+{
 "title": "Robot Integration and Test Technician",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/physicalintelligence/a32cf6ed-b81c-4ee6-8785-d5895cf39ffb",
@@ -7984,6 +10231,13 @@
 "company": "Nimble Robotics"
 },
 {
+"title": "Supply Chain Specialist",
+"location": "Manassas, Virginia",
+"url": "https://auterion.com/company/careers-open-position/8644958002?gh_jid=8644958002",
+"posted": "2026-07-23",
+"company": "Auterion"
+},
+{
 "title": "Senior Data Operations Engineer",
 "location": "Boston, MA",
 "url": "https://jobs.lever.co/field-ai/8a92d84f-7512-4d64-8d3a-c29b304358d6",
@@ -7991,6 +10245,24 @@
 "team": "Research",
 "remote": false,
 "company": "FieldAI"
+},
+{
+"title": "Industrialization / Electronics Test Engineer",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/b8d4bf79-20ea-44b0-84e2-cd644dc8e58a",
+"posted": "2026-07-23",
+"team": "Industrialization",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Senior Procurement Specialist",
+"location": "Zurich",
+"url": "https://jobs.lever.co/anybotics/8ba02712-b54a-4447-a73e-6384563feda1",
+"posted": "2026-07-23",
+"team": "Operations",
+"remote": false,
+"company": "ANYbotics"
 },
 {
 "title": "Staff Systems Integration Engineer",
@@ -8005,6 +10277,15 @@
 "url": "https://www.netradyne.com/company/careers?gh_jid=4717651005",
 "posted": "2026-07-22",
 "company": "Netradyne"
+},
+{
+"title": "Robotics Support Engineer",
+"location": "Austin",
+"url": "https://jobs.ashbyhq.com/robco/573e62ee-099e-4a62-8dd0-d7b27cf72703",
+"posted": "2026-07-22",
+"team": "Solutions",
+"remote": false,
+"company": "RobCo"
 },
 {
 "title": "Head of Data Collection Operations, Nimble Brain",
@@ -8030,6 +10311,49 @@
 "team": "Engineering",
 "remote": true,
 "company": "Bedrock Robotics"
+},
+{
+"title": "Mechanical Engineer",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/31f5ebe3-65cf-4bd4-b93b-ff1816607a00",
+"posted": "2026-07-21",
+"team": "Hardware Engineering",
+"remote": false,
+"company": "Monumental"
+},
+{
+"title": "Mechatronics Engineer",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/e1188959-774d-4fe8-aac6-872c42338f90",
+"posted": "2026-07-21",
+"team": "Hardware Engineering",
+"remote": false,
+"company": "Monumental"
+},
+{
+"title": "Forward Deployed Robotics Engineer",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/8c6037b8-30aa-4c1b-a155-b0fd18a32ee7",
+"posted": "2026-07-21",
+"team": "Software Engineering",
+"remote": false,
+"company": "Monumental"
+},
+{
+"title": "Maintenance Engineer (Night Shift)",
+"location": "Aurora, Colorado, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4896761101&gh_jid=4896761101",
+"posted": "2026-07-20",
+"company": "Ocado Group"
+},
+{
+"title": "Internship Teleoperation & Data Labeling",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/6cdac4ee-0bbb-44f5-a846-c0dbe1ce345a",
+"posted": "2026-07-20",
+"team": "Software",
+"remote": false,
+"company": "Sereact"
 },
 {
 "title": "Embedded Systems Engineer, Humanoid Robotics",
@@ -8082,6 +10406,56 @@
 "company": "Formic"
 },
 {
+"title": "Customer Success Manager - US (West Coast )",
+"location": "US Remote & Travel",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4928625101",
+"posted": "2026-07-15",
+"company": "Dexory"
+},
+{
+"title": "General Opportunity",
+"location": "No Location",
+"url": "https://jobs.ashbyhq.com/monumental/bcbed947-a414-4c7c-b6e2-61440f4e9ecf",
+"posted": "2026-07-15",
+"team": "No Department",
+"remote": false,
+"company": "Monumental"
+},
+{
+"title": "Sales Development Representative - US",
+"location": "United States",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4927709101",
+"posted": "2026-07-14",
+"company": "Dexory"
+},
+{
+"title": "Senior Solutions Development Engineer",
+"location": "Austin",
+"url": "https://jobs.ashbyhq.com/robco/9d8fa5f7-868c-4548-8c17-e467e9114e2c",
+"posted": "2026-07-14",
+"team": "Solutions",
+"remote": false,
+"company": "RobCo"
+},
+{
+"title": "(Senior) Solution Development Engineer (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/938f5b25-dc2d-469d-af17-9a38ccdcca08",
+"posted": "2026-07-14",
+"team": "Solutions",
+"remote": false,
+"company": "RobCo"
+},
+{
+"title": "Software Engineer, Generalist",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/1dec36d8-c26f-432d-8c79-9e4c3d0df18f",
+"posted": "2026-07-14",
+"team": "Software Engineering",
+"remote": false,
+"company": "Monumental"
+},
+{
 "title": "Fleet Operations Regional Manager - Central Region",
 "location": "Remote",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/85673a43-e020-4056-8876-df9798989525",
@@ -8089,6 +10463,15 @@
 "team": "Operations",
 "remote": false,
 "company": "Bedrock Robotics"
+},
+{
+"title": "Robot Operator",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/a1f0dacf-ae18-4b11-a24c-5437c9dab65b",
+"posted": "2026-07-11",
+"team": "Deployment Ops",
+"remote": false,
+"company": "Monumental"
 },
 {
 "title": "Data Platform Engineer, Infrastructure",
@@ -8123,6 +10506,15 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Accountant (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/9cbaf2d0-c71e-4581-9fc0-f51db130fdca",
+"posted": "2026-07-10",
+"team": "Finance",
+"remote": false,
+"company": "RobCo"
+},
+{
 "title": "Marketing Manager",
 "location": "Bengaluru",
 "url": "https://jobs.ashbyhq.com/cynlr/deca1969-81be-42fb-b671-4def9292bf42",
@@ -8150,6 +10542,33 @@
 "company": "FieldAI"
 },
 {
+"title": "Senior Research Scientist (m/f/d)",
+"location": "Zurich",
+"url": "https://jobs.ashbyhq.com/sereact/d410b572-0fcd-4283-8856-f1a1dfd95f51",
+"posted": "2026-07-08",
+"team": "Software",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "(Senior) Robotics Software / Forward Deployed Engineer (US)",
+"location": "Austin",
+"url": "https://jobs.ashbyhq.com/robco/0b0204db-7b59-41c1-8e5a-7731099708bc",
+"posted": "2026-07-08",
+"team": "Engineering ",
+"remote": false,
+"company": "RobCo"
+},
+{
+"title": "Internship - Reinforcement Learning for Navigation",
+"location": "Zurich, Switzerland",
+"url": "https://jobs.lever.co/anybotics/9d34ce1f-0dae-4cf3-85b0-d231dfb4851b",
+"posted": "2026-07-08",
+"team": "Advanced Technology",
+"remote": false,
+"company": "ANYbotics"
+},
+{
 "title": "Senior Mechanical Engineer",
 "location": "San Francisco, CA",
 "url": "https://nimble.ai/careers?gh_jid=4101356009",
@@ -8162,6 +10581,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8044124",
 "posted": "2026-07-02",
 "company": "Nuro"
+},
+{
+"title": "Team Lead / Manager Production (F/M/D)",
+"location": "Munich Onsite (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4908211101",
+"posted": "2026-07-01",
+"company": "NavVis"
 },
 {
 "title": "Senior Research Engineer, Computer Vision (LFV/WFM)",
@@ -8185,6 +10611,13 @@
 "url": "https://job-boards.greenhouse.io/gatherai/jobs/5176171007",
 "posted": "2026-06-29",
 "company": "Gather AI"
+},
+{
+"title": "Supply Chain Specialist",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8611867002?gh_jid=8611867002",
+"posted": "2026-06-29",
+"company": "Auterion"
 },
 {
 "title": "Head of Systems Engineering (Senior Director)",
@@ -8212,6 +10645,29 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Mechanical Engineer (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/0a25cbf5-db56-4f5e-81b8-c46b477d247c",
+"posted": "2026-06-26",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Calibration Engineer (F/M/D)",
+"location": "Munich Onsite (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4904613101",
+"posted": "2026-06-25",
+"company": "NavVis"
+},
+{
+"title": "Product Manager, SaaS (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4879815101",
+"posted": "2026-06-25",
+"company": "NavVis"
+},
+{
 "title": "Humanoid Engineer, Manipulation",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/0d9c37e2-47ae-45f9-8e5d-cc0eccd499f4",
@@ -8219,6 +10675,24 @@
 "team": "Mission, Interaction & Intelligence",
 "remote": false,
 "company": "FieldAI"
+},
+{
+"title": "Reinforcement Learning Engineer",
+"location": "Zurich",
+"url": "https://jobs.lever.co/gravisrobotics/fe9d2c3e-84d6-4b0f-ad31-70176d175c5c",
+"posted": "2026-06-24",
+"team": "Autonomy",
+"remote": false,
+"company": "Gravis Robotics"
+},
+{
+"title": "(Senior) Technical Program Manager",
+"location": "United States - Remote",
+"url": "https://jobs.ashbyhq.com/robco/277dac29-acf0-4b78-bb8e-427a729749ba",
+"posted": "2026-06-22",
+"team": "Solutions",
+"remote": true,
+"company": "RobCo"
 },
 {
 "title": "Quality Engineering Lead",
@@ -8246,6 +10720,38 @@
 "team": "Engineering",
 "remote": true,
 "company": "Bedrock Robotics"
+},
+{
+"title": "Senior Embedded Linux Software Engineer",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8593903002?gh_jid=8593903002",
+"posted": "2026-06-16",
+"company": "Auterion"
+},
+{
+"title": "Maintenance Engineer",
+"location": "Forest Park, Georgia,United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4884075101&gh_jid=4884075101",
+"posted": "2026-06-16",
+"company": "Ocado Group"
+},
+{
+"title": "Product Marketing Manager",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/65eec16e-7bd0-4362-bd7c-b8a58473d275",
+"posted": "2026-06-15",
+"team": "G2M",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Forward Deployed Engineer",
+"location": "Remote US, West Coast",
+"url": "https://jobs.ashbyhq.com/rerun/ee28fed0-9ada-40ac-b828-f1ed633f60e6",
+"posted": "2026-06-15",
+"team": "User Space",
+"remote": true,
+"company": "Rerun"
 },
 {
 "title": "Senior Manager, Release and Issue Management",
@@ -8299,6 +10805,13 @@
 "company": "Nuro"
 },
 {
+"title": "Account Executive",
+"location": "Arizona Remote (NavVis Inc.); Colorado Remote (NavVis Inc.); New Mexico Remote (NavVis Inc.); Utah Remote (NavVis Inc.); Wyoming Remote (NavVis Inc.)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4877693101",
+"posted": "2026-06-08",
+"company": "NavVis"
+},
+{
 "title": "Deployments Software Engineer",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/physicalintelligence/1e8a741a-d415-4c34-9ac8-eda4c5393e41",
@@ -8331,6 +10844,13 @@
 "team": "Operations ",
 "remote": false,
 "company": "Dyna Robotics"
+},
+{
+"title": "Senior Technician",
+"location": "Tokyo, Japan",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4536883101&gh_jid=4536883101",
+"posted": "2026-06-02",
+"company": "Ocado Group"
 },
 {
 "title": "Staff Software Engineer, Multi-Robot Coordination",
@@ -8370,6 +10890,24 @@
 "company": "Nuro"
 },
 {
+"title": "Software Engineer (Rust) - Backend",
+"location": "Remote",
+"url": "https://jobs.ashbyhq.com/rerun/11a2a716-4d15-4ea5-8f68-1c8b06f3b725",
+"posted": "2026-05-26",
+"team": "Engineering",
+"remote": true,
+"company": "Rerun"
+},
+{
+"title": "Senior Reinforcement Learning Engineer",
+"location": "Zurich, Switzerland",
+"url": "https://jobs.lever.co/anybotics/63f0c6db-0a1f-4a4a-87dd-9a43c9c2bdd2",
+"posted": "2026-05-26",
+"team": "Motion Intelligence",
+"remote": false,
+"company": "ANYbotics"
+},
+{
 "title": "Senior Robotics Software Engineer, 3D Mapping",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/8f3af86b-ded0-4c8a-a657-b89e50256bdd",
@@ -8377,6 +10915,24 @@
 "team": "Mission, Interaction & Intelligence",
 "remote": false,
 "company": "FieldAI"
+},
+{
+"title": "Software Engineer, Computer Vision",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/11231d30-a833-4a35-8f04-be92dfef380f",
+"posted": "2026-05-20",
+"team": "Software Engineering",
+"remote": false,
+"company": "Monumental"
+},
+{
+"title": "Field Robotics Engineer - US",
+"location": "Austin (TX)",
+"url": "https://jobs.lever.co/gravisrobotics/cf355dda-74b3-4f13-82f3-a00595610b99",
+"posted": "2026-05-20",
+"team": "Application",
+"remote": false,
+"company": "Gravis Robotics"
 },
 {
 "title": "Robot Integration Engineer",
@@ -8393,6 +10949,22 @@
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=5996525004",
 "posted": "2026-05-15",
 "company": "Agility Robotics"
+},
+{
+"title": "Sales Manager US (m/f/d)",
+"location": "United States",
+"url": "https://jobs.ashbyhq.com/sereact/858f19f0-4765-488c-a1ac-ac10ed77af93",
+"posted": "2026-05-15",
+"team": "G2M",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Partner Growth Manager",
+"location": "Hatfield, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4862320101&gh_jid=4862320101",
+"posted": "2026-05-13",
+"company": "Ocado Group"
 },
 {
 "title": "Project Manager, Data Quality",
@@ -8438,6 +11010,40 @@
 "company": "FieldAI"
 },
 {
+"title": "Senior Business Value Consultant, Oil & Gas",
+"location": "Dubai",
+"url": "https://jobs.lever.co/anybotics/453dd653-bdb9-47b7-b2a3-9cebe7dd84f2",
+"posted": "2026-05-08",
+"team": "Business Value Consulting",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Senior Maintenance Engineer (Night Shift)",
+"location": "Aurora, Colorado, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4858899101&gh_jid=4858899101",
+"posted": "2026-05-07",
+"company": "Ocado Group"
+},
+{
+"title": "Director Asset Backed Financing (m/f/d)",
+"location": "Germany",
+"url": "https://jobs.ashbyhq.com/sereact/1cce177d-47c6-4d48-a861-1e827569a406",
+"posted": "2026-05-05",
+"team": "Business Operations",
+"remote": true,
+"company": "Sereact"
+},
+{
+"title": "Finance Leader (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/8b4e3c71-bb45-499f-93ad-789db48d8a5c",
+"posted": "2026-05-04",
+"team": "Business Operations",
+"remote": true,
+"company": "Sereact"
+},
+{
 "title": "Performance Engineer (Inference, Training & GPU)",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/worldlabs/207875a2-d8d9-4b9c-ba9f-a19358c07575",
@@ -8465,11 +11071,39 @@
 "company": "Physical Intelligence"
 },
 {
+"title": "Buyer - Electronics",
+"location": "Wallingford UK",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4852605101",
+"posted": "2026-04-28",
+"company": "Dexory"
+},
+{
+"title": "Forward Deployed Engineer",
+"location": "Verda Park",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4853402101",
+"posted": "2026-04-28",
+"company": "Dexory"
+},
+{
+"title": "Senior Software Engineer Android (Kotlin) (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4835172101",
+"posted": "2026-04-27",
+"company": "NavVis"
+},
+{
 "title": "Staff AI Engineer, Perception",
 "location": "Hybrid- Any Office (Fremont, CA, Salem, OR, or Pittsburgh, PA)",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=5973040004",
 "posted": "2026-04-23",
 "company": "Agility Robotics"
+},
+{
+"title": "Payroll Specialist",
+"location": "Sofia, Bulgaria",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4846506101&gh_jid=4846506101",
+"posted": "2026-04-22",
+"company": "Ocado Group"
 },
 {
 "title": "Business Operations & Strategy Associate",
@@ -8479,6 +11113,29 @@
 "team": "Operations ",
 "remote": false,
 "company": "Dyna Robotics"
+},
+{
+"title": "Manufacturing Engineer",
+"location": "Zurich, Switzerland",
+"url": "https://jobs.lever.co/anybotics/41220f43-53f8-4336-94a1-eaed97c34784",
+"posted": "2026-04-20",
+"team": "Production",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "GNC Engineer",
+"location": "Arlington, Virginia",
+"url": "https://auterion.com/company/careers-open-position/8499744002?gh_jid=8499744002",
+"posted": "2026-04-09",
+"company": "Auterion"
+},
+{
+"title": "Employee Relations Advisor",
+"location": "Sofia, Bulgaria",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4829440101&gh_jid=4829440101",
+"posted": "2026-04-07",
+"company": "Ocado Group"
 },
 {
 "title": "Robot Prototype Technician",
@@ -8515,6 +11172,20 @@
 "company": "Dyna Robotics"
 },
 {
+"title": "Accounts Receivable Specialist (Fixed-Term Contract)",
+"location": "Sofia, Bulgaria",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4824912101&gh_jid=4824912101",
+"posted": "2026-03-27",
+"company": "Ocado Group"
+},
+{
+"title": "Senior Full-Stack Software Engineer (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4792456101",
+"posted": "2026-03-25",
+"company": "NavVis"
+},
+{
 "title": "Software Engineer, Data Infra",
 "location": "Redwood City, CA",
 "url": "https://jobs.ashbyhq.com/dyna-robotics/43dcc186-62b1-4641-9365-3cb9767fc653",
@@ -8522,6 +11193,70 @@
 "team": "Software",
 "remote": false,
 "company": "Dyna Robotics"
+},
+{
+"title": "Senior Angular Engineer",
+"location": "Barcelona, Catalonia",
+"url": "https://jobs.lever.co/anybotics/bfe43888-eee4-488f-817b-e674634398ee",
+"posted": "2026-03-25",
+"team": "Fleet Control",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Sales Director US",
+"location": "United States",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4816896101",
+"posted": "2026-03-19",
+"company": "Dexory"
+},
+{
+"title": "Technical Program Manager",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8470060002?gh_jid=8470060002",
+"posted": "2026-03-19",
+"company": "Auterion"
+},
+{
+"title": "Deployment Engineer",
+"location": "EMEA",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4812528101",
+"posted": "2026-03-16",
+"company": "Dexory"
+},
+{
+"title": "Senior Software Engineer, 3D Perception (C++ and Python) (F/M/D)",
+"location": "Munich Onsite (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4809045101",
+"posted": "2026-03-16",
+"company": "NavVis"
+},
+{
+"title": "Senior Manager Product Structure & Systems (PLM/MES)",
+"location": "Zurich, Switzerland",
+"url": "https://jobs.lever.co/anybotics/e893a06a-66ad-4068-a95b-3d26fa2e52a1",
+"posted": "2026-03-16",
+"team": "Industrialization",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Internship R&D",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/54f1304b-89fb-47b4-ade5-51e1c2a74f41",
+"posted": "2026-03-10",
+"team": "Software",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Senior Mechanical Engineer (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/3acc6db2-1179-43a7-9738-aa63be36b0ed",
+"posted": "2026-03-04",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
 },
 {
 "title": "Robotics Software Engineer",
@@ -8545,6 +11280,15 @@
 "url": "https://nimble.ai/careers?gh_jid=4163470009",
 "posted": "2026-03-02",
 "company": "Nimble Robotics"
+},
+{
+"title": "Speculative Application – Create your own dream job! (m/f/d)",
+"location": "Munich",
+"url": "https://jobs.ashbyhq.com/robco/f5a182f9-30c6-4567-89b2-f30983c1d090",
+"posted": "2026-02-27",
+"team": "Management",
+"remote": false,
+"company": "RobCo"
 },
 {
 "title": "Machine Learning: World Models",
@@ -8592,6 +11336,13 @@
 "company": "Dyna Robotics"
 },
 {
+"title": "Senior Embedded Performance Engineer",
+"location": "Zurich, Switzerland",
+"url": "https://auterion.com/company/careers-open-position/8425307002?gh_jid=8425307002",
+"posted": "2026-02-17",
+"company": "Auterion"
+},
+{
 "title": "Research Engineer / Scientist (SLAM)",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/worldlabs/c379f1c2-4d49-439c-ad41-98790498428b",
@@ -8608,6 +11359,13 @@
 "team": "Hardware",
 "remote": false,
 "company": "Physical Intelligence"
+},
+{
+"title": "DevOps Engineer",
+"location": "Verda Park",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4782616101",
+"posted": "2026-02-13",
+"company": "Dexory"
 },
 {
 "title": "Research Scientist: Pretraining",
@@ -8664,6 +11422,51 @@
 "company": "Generalist AI"
 },
 {
+"title": "(Senior) Account Executive - Enterprise (m/f/d)",
+"location": "Germany - Remote",
+"url": "https://jobs.ashbyhq.com/robco/bad4632d-d1e9-45fc-a5e3-5eda0219919b",
+"posted": "2026-02-09",
+"team": "Revenue",
+"remote": true,
+"company": "RobCo"
+},
+{
+"title": "Internship Hardware (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/5649e368-88e0-4c0f-b263-a007b53b4694",
+"posted": "2026-02-05",
+"team": "Engineering",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Internship Strategy & Execution (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/816245cb-3d32-4e9c-b647-c75cd40fc487",
+"posted": "2026-02-05",
+"team": "Business Operations",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Strategy & Execution Manager (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/0d1eb70a-12e1-4e0c-b4fe-66b74e0fce16",
+"posted": "2026-02-05",
+"team": "Business Operations",
+"remote": false,
+"company": "Sereact"
+},
+{
+"title": "Solutions Manager (m/f/d)",
+"location": "Stuttgart Schockenriedstr. 17",
+"url": "https://jobs.ashbyhq.com/sereact/9a79bf5b-6f9b-4350-859b-6179a450ebc5",
+"posted": "2026-02-05",
+"team": "G2M",
+"remote": true,
+"company": "Sereact"
+},
+{
 "title": "Forward Deployed Engineer (Irvine, CA)",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/6fc39622-b8e9-4aab-804a-b5fc61549dc0",
@@ -8694,6 +11497,13 @@
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=5786075004",
 "posted": "2026-01-29",
 "company": "Agility Robotics"
+},
+{
+"title": "Forward Deployed Engineering Manager",
+"location": "Munich, Germany",
+"url": "https://auterion.com/company/careers-open-position/8395634002?gh_jid=8395634002",
+"posted": "2026-01-29",
+"company": "Auterion"
 },
 {
 "title": "Research Engineer / Scientist (3D Tech Lead)",
@@ -8737,6 +11547,13 @@
 "company": "Nimble Robotics"
 },
 {
+"title": "Engineering Technician",
+"location": "Erith, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4671532101&gh_jid=4671532101",
+"posted": "2026-01-12",
+"company": "Ocado Group"
+},
+{
 "title": "Pipeline Engineer (Graphics/3D)",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/worldlabs/36cfefe5-8d34-4782-866e-7f5114c637b8",
@@ -8771,6 +11588,38 @@
 "team": "Research",
 "remote": false,
 "company": "World Labs"
+},
+{
+"title": "Software Engineer, Full-Stack",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/06d447db-9dd6-412e-881e-1b4914bfb0a3",
+"posted": "2025-12-24",
+"team": "Software Engineering",
+"remote": false,
+"company": "Monumental"
+},
+{
+"title": "Software Engineer, Autonomy/Robotics",
+"location": "Amsterdam",
+"url": "https://jobs.ashbyhq.com/monumental/e8f23c1d-ae03-49c6-b63a-cd260babeef7",
+"posted": "2025-12-19",
+"team": "Software Engineering",
+"remote": false,
+"company": "Monumental"
+},
+{
+"title": "Senior Cloud Software Engineer (Python & AWS) (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4723895101",
+"posted": "2025-12-12",
+"company": "NavVis"
+},
+{
+"title": "Senior Security Engineer (F/M/D)",
+"location": "Munich Hybrid (NavVis GmbH)",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4714167101",
+"posted": "2025-12-10",
+"company": "NavVis"
 },
 {
 "title": "Mechanical",
@@ -8827,6 +11676,13 @@
 "company": "Collaborative Robotics"
 },
 {
+"title": "Maintenance Engineer- FC04",
+"location": "Forest Park, Georgia,United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4673538101&gh_jid=4673538101",
+"posted": "2025-09-12",
+"company": "Ocado Group"
+},
+{
 "title": "Research Scientist",
 "location": "Redwood City, CA",
 "url": "https://jobs.ashbyhq.com/dyna-robotics/357b1b23-0712-489e-b336-1462f186cba7",
@@ -8834,6 +11690,13 @@
 "team": "Research",
 "remote": false,
 "company": "Dyna Robotics"
+},
+{
+"title": "Account Executive US",
+"location": "United States",
+"url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4652349101",
+"posted": "2025-08-08",
+"company": "Dexory"
 },
 {
 "title": "Senior Simulation Engineer",
@@ -8863,6 +11726,48 @@
 "company": "Physical Intelligence"
 },
 {
+"title": "Engineering Technician",
+"location": "Andover, South East, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4629180101&gh_jid=4629180101",
+"posted": "2025-07-01",
+"company": "Ocado Group"
+},
+{
+"title": "Engineer",
+"location": "Erith, United Kingdom",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4601470101&gh_jid=4601470101",
+"posted": "2025-06-05",
+"company": "Ocado Group"
+},
+{
+"title": "Join our Talent Pool - Cloud & Platform (F/M/D)",
+"location": "Talent Pool",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4539248101",
+"posted": "2025-04-04",
+"company": "NavVis"
+},
+{
+"title": "Join our Talent Pool - Hardware & Computer Vision (F/M/D)",
+"location": "Talent Pool",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4538678101",
+"posted": "2025-04-04",
+"company": "NavVis"
+},
+{
+"title": "Join our Talent Pool - Infrastructure (F/M/D)",
+"location": "Talent Pool",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4538567101",
+"posted": "2025-04-04",
+"company": "NavVis"
+},
+{
+"title": "Join our Talent Pool - Software Engineering (F/M/D)",
+"location": "Talent Pool",
+"url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4536438101",
+"posted": "2025-04-04",
+"company": "NavVis"
+},
+{
 "title": "Senior Machine Learning Researcher, Large Behavior Models & Diffusion Policy",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/68c7cb5b-c6ce-4cc0-b43b-b262253b0915",
@@ -8870,6 +11775,29 @@
 "team": "Automated Driving Advanced Development",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Maintenance Engineer",
+"location": "Monroe, Ohio, United States",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4546712101&gh_jid=4546712101",
+"posted": "2025-02-25",
+"company": "Ocado Group"
+},
+{
+"title": "IT Technical Support Specialist (Internal Title: COE Specialist)",
+"location": "Tokyo, Japan",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4427666101&gh_jid=4427666101",
+"posted": "2025-01-09",
+"company": "Ocado Group"
+},
+{
+"title": "Sr. Sales Manager Metals & Minerals - Rust Belt",
+"location": "United States",
+"url": "https://jobs.lever.co/anybotics/2d9fe888-4fdb-45e7-8aa7-6e85d1248c03",
+"posted": "2024-12-17",
+"team": "Sales, Metals Minerals & Paper",
+"remote": true,
+"company": "ANYbotics"
 },
 {
 "title": "Research Scientist",
@@ -8888,6 +11816,22 @@
 "team": "AI & Robotics Research",
 "remote": false,
 "company": "Physical Intelligence"
+},
+{
+"title": "Head of Software Infrastructure",
+"location": "Zurich, Switzerland",
+"url": "https://jobs.lever.co/anybotics/a4531e9b-c912-4a65-bab0-12304771eb77",
+"posted": "2024-01-10",
+"team": "Software Infrastructure and Reliability",
+"remote": false,
+"company": "ANYbotics"
+},
+{
+"title": "Join our Talent Community",
+"location": "Global",
+"url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4254627101&gh_jid=4254627101",
+"posted": "2023-11-28",
+"company": "Ocado Group"
 },
 {
 "title": "General Interest",
