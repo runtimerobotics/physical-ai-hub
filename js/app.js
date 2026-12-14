@@ -70,14 +70,14 @@ const fmtMoney = (f) => {
 };
 
 function defaultState() {
-  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '' };
+  return { view: 'news', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '' };
 }
 
 // URL hash <-> state. Forms: #/story?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
 function parseHash() {
   const s = defaultState();
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-  if (h.startsWith('item/')) { s.item = h.slice(5); return s; }
+  if (h.startsWith('item/')) { s.item = h.slice(5); s.view = 'story'; return s; }
   let [view, query = ''] = h.split('?');
   if (view === 'timeline') view = 'story'; // links from the first version of the site
   if (VIEWS.includes(view)) s.view = view;
@@ -146,6 +146,13 @@ function buildControls() {
   $('#key').addEventListener('change', (ev) => { state.key = ev.target.checked; commit(); });
   $('#reset').addEventListener('click', () => { state = { ...defaultState(), view: state.view }; commit(); });
 
+  document.querySelector('.mode-switch').addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[data-mode]');
+    if (!a) return;
+    ev.preventDefault();
+    state.view = a.dataset.mode;
+    commit({ push: true });
+  });
   document.querySelector('.views').addEventListener('click', (ev) => {
     const a = ev.target.closest('a[data-view]'); // body also carries data-view, so match only the nav links
     if (!a) return;
@@ -218,7 +225,9 @@ function syncControls() {
   $('#to').value = state.to;
   $('#key').checked = state.key;
   document.querySelectorAll('#cats [data-cat]').forEach((b) => b.setAttribute('aria-pressed', state.cats.has(b.dataset.cat)));
-  document.querySelectorAll('.views [data-view]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.view === state.view));
+  const tab = state.view === 'list' ? 'story' : state.view; // Story and List are two modes of the Timeline tab
+  document.querySelectorAll('.views [data-view]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.view === tab));
+  document.querySelectorAll('.mode-switch [data-mode]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.mode === state.view));
   const n = (state.q ? 1 : 0) + (state.tag ? 1 : 0) + (state.key ? 1 : 0) + (state.from !== YEARS[0] || state.to !== YEARS[1] ? 1 : 0);
   document.querySelector('.more summary').textContent = n ? `Filters (${n})` : 'Filters';
 }

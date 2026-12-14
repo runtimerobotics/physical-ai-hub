@@ -24,10 +24,9 @@
   <header class="topbar">
     <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"></span>Physical AI <span>Hub</span></a>
     <nav class="views" aria-label="Views">
-      <a href="#/story" data-view="story">Story</a>
-      <a href="#/list" data-view="list">List</a>
-      <a href="#/funding" data-view="funding">Funding</a>
       <a href="#/news" data-view="news">News</a>
+      <a href="#/story" data-view="story">Timeline</a>
+      <a href="#/funding" data-view="funding">Funding</a>
       <a href="#/papers" data-view="papers">Papers</a>
       <a href="#/robots" data-view="robots">Robots</a>
       <a href="#/models" data-view="models">Models</a>
@@ -44,12 +43,14 @@
     <h1 id="hero-title">How machines learned to <em>sense, think and act</em> in the physical world</h1>
     <p class="lede">From robot tortoises built with radio valves to humanoids run by vision-language-action models: the papers, software, robots, companies and money behind Physical AI. Every entry links to its source.</p>
     <dl class="hero-stats" id="hero-stats"></dl>
-    <div class="whats-new" id="whats-new" hidden></div>
     <a class="cta" href="#main">Start the story <span aria-hidden="true">↓</span></a>
   </section>
 
   <div class="toolbar" id="toolbar">
     <div class="toolbar-row">
+      <div class="mode-switch" role="group" aria-label="Timeline view">
+        <a href="#/story" data-mode="story">Story</a><a href="#/list" data-mode="list">List</a>
+      </div>
       <label class="search">
         <span class="visually-hidden">Search</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -101,6 +102,7 @@
       <h2 class="view-title">Latest news &amp; papers</h2>
       <p class="hint" id="news-meta">Loading…</p>
       <div class="feed-controls"><div id="news-src" class="cats" role="group" aria-label="Sources"></div></div>
+      <div class="whats-new" id="whats-new" hidden></div>
       <ul id="news-list" class="news"></ul>
     </section>
     <section id="view-papers" class="view" aria-label="Papers" hidden>
