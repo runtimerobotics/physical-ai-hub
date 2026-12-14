@@ -272,6 +272,15 @@
       "timeline_org": null
     },
     {
+      "name": "Persona AI",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://persona.ai/",
+      "summary": "Builds humanoid robots for heavy work in shipyards and industry.",
+      "logo": "https://persona.ai/wp-content/uploads/favicon-300x300.webp",
+      "timeline_org": null
+    },
+    {
       "name": "Physical Intelligence",
       "segment": "foundation",
       "country": "USA",
@@ -395,6 +404,33 @@
       "url": "https://www.cynlr.com/",
       "summary": "Builds vision systems that let robots grasp unknown objects.",
       "logo": "https://www.cynlr.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "RAI Institute",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://rai-inst.com/",
+      "summary": "Robotics and AI research institute founded by Boston Dynamics' founder Marc Raibert.",
+      "logo": "https://rai-inst.com/wp-content/uploads/2024/12/cropped-RAI-FavIcon-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Lightwheel",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.lightwheel.ai/",
+      "summary": "Builds simulation assets and synthetic data for training robot models.",
+      "logo": "https://www.lightwheel.ai/favicon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Micropsi Industries",
+      "segment": "foundation",
+      "country": "Germany",
+      "url": "https://www.micropsi-industries.com/",
+      "summary": "Makes MIRAI, AI software that lets robot arms learn tasks from demonstration.",
+      "logo": "https://www.micropsi-industries.com/apple-touch-icon.png",
       "timeline_org": null
     },
     {
@@ -596,6 +632,87 @@
       "timeline_org": null
     },
     {
+      "name": "Gatik",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://gatik.ai/",
+      "summary": "Runs autonomous box trucks for short-haul delivery.",
+      "logo": "https://www.gatik.ai/assets/images/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Torc Robotics",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://torc.ai/",
+      "summary": "Daimler Truck company developing driverless trucks.",
+      "logo": "https://torc.ai/wp-content/uploads/2024/04/torc_circle_icon-2-1.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Avride",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://www.avride.ai/",
+      "summary": "Develops robotaxis and sidewalk delivery robots.",
+      "logo": "https://cdn.prod.website-files.com/650dd89f9d632d99c3f3ec7a/6a47b15ae7a5ea8276a4a70a_favicon-light.png",
+      "timeline_org": null
+    },
+    {
+      "name": "PlusAI",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://plus.ai/",
+      "summary": "Develops self-driving software for heavy trucks.",
+      "logo": "https://www.plus.ai/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Outrider",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://www.outrider.ai/",
+      "summary": "Automates yard trucks that move trailers at distribution centres.",
+      "logo": "https://www.outrider.ai/wp-content/uploads/2020/02/outrider-apple-touch-1.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Fernride",
+      "segment": "autonomy",
+      "country": "Germany",
+      "url": "https://www.fernride.com/",
+      "summary": "Makes autonomous and remote-operated terminal tractors for logistics hubs.",
+      "logo": "https://cdn.prod.website-files.com/5fa51840490fb91334d17311/6281fc2b7980b64d5699c0f1_webclip.jpg",
+      "timeline_org": null
+    },
+    {
+      "name": "Vay",
+      "segment": "autonomy",
+      "country": "Germany",
+      "url": "https://vay.io/",
+      "summary": "Delivers rental cars driven remotely by teledrivers.",
+      "logo": "https://vay.io/wp-content/smush-webp/2025/07/vay-icon.png.webp",
+      "timeline_org": null
+    },
+    {
+      "name": "MOIA",
+      "segment": "autonomy",
+      "country": "Germany",
+      "url": "https://www.moia.io/",
+      "summary": "Volkswagen's mobility company developing autonomous ride-pooling.",
+      "logo": "https://www.moia.io/dist/assets/images/favicon-32x32.png",
+      "timeline_org": null
+    },
+    {
+      "name": "EasyMile",
+      "segment": "autonomy",
+      "country": "France",
+      "url": "https://easymile.com/",
+      "summary": "Makes driverless tow tractors and shuttles for industrial sites.",
+      "logo": "https://easymile.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
       "name": "Symbotic",
       "segment": "warehouse",
       "country": "USA",
@@ -758,6 +875,87 @@
       "timeline_org": null
     },
     {
+      "name": "Seegrid",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://seegrid.com/",
+      "summary": "Makes autonomous tow tractors and pallet trucks.",
+      "logo": "https://seegrid.com/wp-content/uploads/2020/02/cropped-seegrid-logo-1-300x300.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Vecna Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://www.vecnarobotics.com/",
+      "summary": "Makes autonomous forklifts and tuggers for warehouses.",
+      "logo": "https://www.vecnarobotics.com/wp-content/themes/vecna/assets/img/favicon/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Berkshire Grey",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://www.berkshiregrey.com/",
+      "summary": "Makes robotic picking and sorting systems for fulfilment.",
+      "logo": "https://www.berkshiregrey.com/wp-content/uploads/2026/03/cropped-bg-favicon-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "RightHand Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://righthandrobotics.com/",
+      "summary": "Makes piece-picking robots with its own grippers.",
+      "logo": "https://righthandrobotics.com/media/assets/img/Icons/RHR-favicon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Pickle Robot",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://picklerobot.com/",
+      "summary": "Makes robots that unload boxes from trucks.",
+      "logo": "https://cdn.prod.website-files.com/68c45a2873ee1a15a77f7db1/6932fc9541ffa79e7627767c_pr_webcliip.jpg",
+      "timeline_org": null
+    },
+    {
+      "name": "Ambi Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://www.ambirobotics.com/",
+      "summary": "Makes AI parcel-sorting robots, spun out of UC Berkeley's Dex-Net work.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Mytra",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://mytra.ai/",
+      "summary": "Makes a modular 3D storage system moved by robots.",
+      "logo": "https://mytra.ai/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Nomagic",
+      "segment": "warehouse",
+      "country": "Poland",
+      "url": "https://nomagic.ai/",
+      "summary": "Makes AI pick-and-place robots for e-commerce fulfilment.",
+      "logo": "https://nomagic.ai/wp-content/uploads/2026/03/cropped-nomagic_favicon_48px-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Smart Robotics",
+      "segment": "warehouse",
+      "country": "Netherlands",
+      "url": "https://www.smart-robotics.io/",
+      "summary": "Makes AI pick-and-place robots for warehouses.",
+      "logo": "https://smart-robotics.io/wp-content/uploads/2022/12/cropped-favicon-SR-180x180.jpg",
+      "timeline_org": null
+    },
+    {
       "name": "Formic",
       "segment": "industrial",
       "country": "USA",
@@ -854,6 +1052,51 @@
       "url": "https://atimotors.com/",
       "summary": "Makes autonomous electric tuggers for factories.",
       "logo": "https://www.atirobotics.ai/assets/favicon/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Miso Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://misorobotics.com/",
+      "summary": "Makes Flippy, a robot that runs fryers in restaurant kitchens.",
+      "logo": "https://www.misorobotics.com/hubfs/Miso_Logo_Mark_4C.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Chef Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.chefrobotics.ai/",
+      "summary": "Uses AI robot arms to plate and assemble meals in food factories.",
+      "logo": "https://cdn.prod.website-files.com/64b77d8a4c7f046a3e2e5feb/64d55a8b34f56de5b1506cd3_ChefLogoSquare.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Built Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.builtrobotics.com/",
+      "summary": "Makes autonomous machines for building solar farms.",
+      "logo": "https://www.builtrobotics.com/apple-touch-icon-precomposed.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Dusty Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.dustyrobotics.com/",
+      "summary": "Makes robots that print building layouts on construction-site floors.",
+      "logo": "https://framerusercontent.com/images/MszZbk82CTv1JNNCVFYUrWKHHk.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Automata",
+      "segment": "industrial",
+      "country": "UK",
+      "url": "https://automata.tech/",
+      "summary": "Makes robotic systems that automate laboratory workflows.",
+      "logo": "https://cdn.prod.website-files.com/68b56a65d0f80cfb0ab4991d/68b56cec75ae7ad1058a244e_Automata-WebClip-icon-graphite.png",
       "timeline_org": null
     },
     {
@@ -1082,6 +1325,33 @@
       "timeline_org": null
     },
     {
+      "name": "Festo",
+      "segment": "arms",
+      "country": "Germany",
+      "url": "https://www.festo.com/",
+      "summary": "Automation company known for bionic robots inspired by animals.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "SCHUNK",
+      "segment": "arms",
+      "country": "Germany",
+      "url": "https://schunk.com/",
+      "summary": "Makes grippers and tool systems for robot arms.",
+      "logo": "https://schunk.com/_ui/responsive/theme-schunk/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "igus",
+      "segment": "arms",
+      "country": "Germany",
+      "url": "https://www.igus.eu/",
+      "summary": "Makes low-cost plastic robot arms and joints (robolink).",
+      "logo": "https://www.igus.eu/favicons/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
       "name": "ANYbotics",
       "segment": "legged",
       "country": "Switzerland",
@@ -1124,6 +1394,24 @@
       "url": "https://www.rivr.ai/",
       "summary": "Builds wheeled-legged robots for last-mile delivery.",
       "logo": "https://www.rivr.ai/images/webclip.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Robotnik",
+      "segment": "legged",
+      "country": "Spain",
+      "url": "https://robotnik.eu/",
+      "summary": "Makes mobile robots and mobile manipulators for industry and research.",
+      "logo": "https://robotnik.eu/wp-content/uploads/2020/05/cropped-robotnik-icon-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Milrem Robotics",
+      "segment": "legged",
+      "country": "Estonia",
+      "url": "https://milremrobotics.com/",
+      "summary": "Makes unmanned ground vehicles for defence and civil use.",
+      "logo": "https://milremrobotics.com/wp-content/uploads/2025/02/favicon-milrem.png",
       "timeline_org": null
     },
     {
@@ -1226,6 +1514,42 @@
       "timeline_org": null
     },
     {
+      "name": "Anduril",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://www.anduril.com/",
+      "summary": "Defence company building autonomous drones and the Lattice autonomy software.",
+      "logo": "https://www.anduril.com/assets/favicon/apple-touch-icon.xxx1TpF2gg.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Wing",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://wing.com/",
+      "summary": "Alphabet's drone delivery company.",
+      "logo": "https://framerusercontent.com/images/4hjT6HpfFg7AW2Umjkev6lknk.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Matternet",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://mttr.net/",
+      "summary": "Makes drones and software for medical and package delivery.",
+      "logo": "https://images.squarespace-cdn.com/content/v1/6695c6f810dd274bb43320fb/1721091905201-M7568MIOVEDDN7XGCRQI/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Wingtra",
+      "segment": "drones",
+      "country": "Switzerland",
+      "url": "https://wingtra.com/",
+      "summary": "Makes vertical take-off mapping drones.",
+      "logo": "https://cdn-focjb.nitrocdn.com/RzUKmdHdCIStbdZtPxHaJLNXjEKZQBeM/assets/images/optimized/rev-17da123/wingtra.com/wp-content/uploads/wingtra-logo-short-300x300.png",
+      "timeline_org": null
+    },
+    {
       "name": "Intuitive Surgical",
       "segment": "medical",
       "country": "USA",
@@ -1271,6 +1595,42 @@
       "timeline_org": null
     },
     {
+      "name": "Diligent Robotics",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.diligentrobots.com/",
+      "summary": "Makes Moxi, a hospital robot that fetches and delivers supplies.",
+      "logo": "https://images.squarespace-cdn.com/content/v1/606f1bb0f7e05e3329035ff8/a4e4d3b6-4adb-494d-97d2-6473c97e2114/favicon.ico?format=100w",
+      "timeline_org": null
+    },
+    {
+      "name": "Vicarious Surgical",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.vicarioussurgical.com/",
+      "summary": "Develops a surgical robot that works inside the abdomen through a small incision.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Neocis",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.neocis.com/",
+      "summary": "Makes Yomi, a robot that guides dental implant surgery.",
+      "logo": "https://www.neocis.com/wp-content/uploads/2026/09/cropped-Crosshairs-orange-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Moon Surgical",
+      "segment": "medical",
+      "country": "France",
+      "url": "https://www.moonsurgical.com/",
+      "summary": "Makes Maestro, a robot that assists surgeons in keyhole surgery.",
+      "logo": "https://moonsurgical.com/assets/images/favicon/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
       "name": "Carbon Robotics",
       "segment": "field",
       "country": "USA",
@@ -1313,6 +1673,42 @@
       "url": "https://www.swarmfarm.com/",
       "summary": "Makes small autonomous farm robots that work in fleets.",
       "logo": "https://www.swarmfarm.com/favicon.ico?favicon.181sbi8de4_ij.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Agtonomy",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://www.agtonomy.com/",
+      "summary": "Makes autonomy kits that turn farm tractors into self-driving machines.",
+      "logo": "https://stylish-triumph-0a83d9e756.media.strapiapp.com/favicon_dc24c3c52a.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Burro",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://burro.ai/",
+      "summary": "Makes autonomous carts that follow farm workers and move crops.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Scythe Robotics",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://scytherobotics.com/",
+      "summary": "Makes autonomous commercial lawn mowers.",
+      "logo": "https://cdn.prod.website-files.com/68473c77a7a9b6c90814cd33/684c8eb3ab6d30a1041841d5_Scythe_Logo_Favicon_256.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Naïo Technologies",
+      "segment": "field",
+      "country": "France",
+      "url": "https://www.naio-technologies.com/",
+      "summary": "Makes autonomous weeding robots for farms and vineyards.",
+      "logo": "https://www.naio-technologies.com/wp-content/themes/naiotech/favicons/apple-touch-icon.png",
       "timeline_org": null
     },
     {
@@ -1385,6 +1781,42 @@
       "url": "https://ottonomy.io/",
       "summary": "Makes autonomous delivery robots for campuses and hospitals.",
       "logo": "https://ottonomy.io/wp-content/uploads/2022/12/cropped-favicon-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Simbe Robotics",
+      "segment": "home",
+      "country": "USA",
+      "url": "https://www.simberobotics.com/",
+      "summary": "Makes Tally, a robot that scans store shelves for stock and prices.",
+      "logo": "https://www.simberobotics.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Bear Robotics",
+      "segment": "home",
+      "country": "USA",
+      "url": "https://www.bearrobotics.ai/",
+      "summary": "Makes restaurant service robots.",
+      "logo": "https://images.squarespace-cdn.com/content/v1/652cbb3fb1f91809d4610dc0/74b951f7-549f-47a7-bc65-a55df6f78687/favicon.ico?format=100w",
+      "timeline_org": null
+    },
+    {
+      "name": "Serve Robotics",
+      "segment": "home",
+      "country": "USA",
+      "url": "https://www.serverobotics.com/",
+      "summary": "Runs sidewalk delivery robots for food orders.",
+      "logo": "https://www.serverobotics.com/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Cartken",
+      "segment": "home",
+      "country": "USA",
+      "url": "https://www.cartken.com/",
+      "summary": "Makes sidewalk delivery and industrial transport robots.",
+      "logo": "https://cdn.prod.website-files.com/63cee399b1ef775ba444e177/6419e6ae5539db262e231c7d_Cartken%20Webclip.png",
       "timeline_org": null
     },
     {
@@ -1502,6 +1934,96 @@
       "url": "https://www.avular.com/",
       "summary": "Makes mobile robot and drone platforms for developers.",
       "logo": "https://www.avular.com/icon.png?icon.3cw05s48pk1bm.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Duality Robotics",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://www.duality.ai/",
+      "summary": "Makes Falcon, a digital-twin simulator for training and testing robots and AI.",
+      "logo": "https://cdn.prod.website-files.com/64c93acfe8013a5bd4ea8232/64fae94a092889ca80032d0b_favicon256.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Formant",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://formant.io/",
+      "summary": "Offers cloud software to monitor and operate robot fleets.",
+      "logo": "https://framerusercontent.com/images/05gugPxZhbSbZ0OVyeIJFsanhU.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Realtime Robotics",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://rtr.ai/",
+      "summary": "Makes motion-planning hardware and software for fast collision-free robot motion.",
+      "logo": "https://rtr.ai/wp-content/uploads/2026/11/cropped-realtime-logo-e1794417763747-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Aeva",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://www.aeva.com/",
+      "summary": "Makes FMCW lidar that measures the speed of each point.",
+      "logo": "https://www.aeva.com/app/themes/aeva-2023/images/favicon/apple-icon-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Brain Corp",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://braincorp.com/",
+      "summary": "Makes autonomy software for commercial floor cleaners and delivery robots.",
+      "logo": "https://cdn.prod.website-files.com/650caff2e60146b72295e1c4/6a70cea4b293c409f1b16c25_Untitled%20design%20(4).png",
+      "timeline_org": null
+    },
+    {
+      "name": "Unchained Robotics",
+      "segment": "software",
+      "country": "Germany",
+      "url": "https://unchainedrobotics.de/",
+      "summary": "Offers software and a marketplace for planning robot automation.",
+      "logo": "https://unchainedrobotics.de/images/favicon-unchained-robotics.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Extend Robotics",
+      "segment": "software",
+      "country": "UK",
+      "url": "https://www.extendrobotics.com/",
+      "summary": "Makes VR teleoperation software for robots, also used to collect training data.",
+      "logo": "https://static.wixstatic.com/media/93e6e0_96224d03c1fb4120923e344c8e75a607%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/93e6e0_96224d03c1fb4120923e344c8e75a607%7Emv2.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Opteran",
+      "segment": "software",
+      "country": "UK",
+      "url": "https://opteran.com/",
+      "summary": "Builds insect-brain-inspired navigation for robots.",
+      "logo": "https://opteran.com/images/favicon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Robovision",
+      "segment": "software",
+      "country": "Belgium",
+      "url": "https://robovision.ai/",
+      "summary": "Makes a computer-vision AI platform for industry and agriculture.",
+      "logo": "https://robovision.ai/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Sevensense Robotics",
+      "segment": "software",
+      "country": "Switzerland",
+      "url": "https://www.sevensense.ai/",
+      "summary": "Makes visual navigation for mobile robots; part of ABB.",
+      "logo": "https://cdn.prod.website-files.com/5e2ed3c886f41759e22ec3e3/64a51e5057ec8fc7c5a05968_256x256-7s-symbol-color-RGB.png",
       "timeline_org": null
     }
   ]

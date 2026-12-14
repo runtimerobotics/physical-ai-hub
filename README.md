@@ -10,7 +10,7 @@ An interactive history of **Physical AI**, AI that senses and acts in the physic
 - **Funding**: disclosed deal totals per year, plus a table of deals
 - **News**: the latest stories from The Robot Report, IEEE Spectrum, TechCrunch and NVIDIA, plus new arXiv cs.RO papers
 - **Robots**: robots you can buy to learn and train Physical AI models (`data/robots.json`), with type, price band, supported frameworks and the maker's official page
-- **Companies**: a directory of about 170 Physical AI companies from 20 countries (`data/companies.json`) by area and country, with logos and links to their website, timeline entries and open roles
+- **Companies**: a directory of about 225 Physical AI companies from over 20 countries (`data/companies.json`) by area and country, with logos and links to their website, timeline entries and open roles
 - **Jobs**: open roles at about 25 Physical AI companies, read from their public Greenhouse, Ashby and Lever job boards
 - **Learn**: a guided tour of the field, plus the latest tutorial videos (with thumbnails) from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, read from their YouTube channel feeds into `data/tutorials.json` every 6 hours
 
