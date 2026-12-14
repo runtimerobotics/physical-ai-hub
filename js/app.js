@@ -488,6 +488,9 @@ async function renderNews() {
 }
 
 let jobsReady = false;
+// Boards often give only the city ("Bengaluru"), so match the main Indian tech hubs too.
+const INDIA = /india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|gurugram|gurgaon|noida|ahmedabad|kochi|coimbatore/i;
+
 async function renderJobs() {
   let feed;
   try { feed = await loadFeed('jobs'); } catch (err) { $('#jobs-meta').textContent = `Could not load jobs (${err.message}).`; return; }
@@ -495,11 +498,12 @@ async function renderJobs() {
     jobsReady = true;
     $('#jobs-co').insertAdjacentHTML('beforeend', feed.companies.slice().sort((a, b) => a.name.localeCompare(b.name))
       .map((c) => `<option>${esc(c.name)}</option>`).join(''));
-    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote']) $(id).addEventListener('input', renderJobs);
+    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote', '#jobs-india']) $(id).addEventListener('input', renderJobs);
   }
-  const q = $('#jobs-q').value.trim().toLowerCase(), co = $('#jobs-co').value, remote = $('#jobs-remote').checked;
+  const q = $('#jobs-q').value.trim().toLowerCase(), co = $('#jobs-co').value, remote = $('#jobs-remote').checked, india = $('#jobs-india').checked;
   const jobs = feed.jobs.filter((j) => (!co || j.company === co)
     && (!remote || j.remote || /remote/i.test(j.location))
+    && (!india || INDIA.test(j.location))
     && (!q || `${j.title} ${j.team || ''} ${j.location} ${j.company}`.toLowerCase().includes(q)));
   const total = feed.companies.reduce((s, c) => s + c.open, 0);
   const board = feed.companies.find((c) => c.name === co);

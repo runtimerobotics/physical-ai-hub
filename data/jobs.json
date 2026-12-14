@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14T09:32:13Z",
+"updated": "2026-12-14T11:53:30Z",
 "companies": [
 {
 "name": "Figure AI",
@@ -48,6 +48,18 @@
 "board": "https://job-boards.greenhouse.io/nuro",
 "open": 90,
 "logo": "https://www.nuro.ai/_nuxt/icons/icon_512x512.bccc78.png"
+},
+{
+"name": "Netradyne",
+"board": "https://job-boards.greenhouse.io/netradyne",
+"open": 26,
+"logo": "https://cdn.prod.website-files.com/691f9a539f7f4834f9f9995c/6ada443f74d60d79727ba696_Netradyne%20Logo%20Green%20Favicon.png"
+},
+{
+"name": "Gather AI",
+"board": "https://job-boards.greenhouse.io/gatherai",
+"open": 5,
+"logo": null
 },
 {
 "name": "Physical Intelligence",
@@ -114,6 +126,12 @@
 "board": "https://jobs.ashbyhq.com/wayve",
 "open": 142,
 "logo": "https://wayve.ai/wp-content/uploads/2026/06/cropped-wayve-favicon-2026-1-180x180.png"
+},
+{
+"name": "CynLr",
+"board": "https://jobs.ashbyhq.com/cynlr",
+"open": 43,
+"logo": null
 },
 {
 "name": "FieldAI",
@@ -676,6 +694,13 @@
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8472088",
 "posted": "2026-12-09",
 "company": "Waymo"
+},
+{
+"title": "Senior Security Analyst",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4762001005",
+"posted": "2026-12-09",
+"company": "Netradyne"
 },
 {
 "title": "HR Business Partner",
@@ -1323,6 +1348,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8439237",
 "posted": "2026-12-02",
 "company": "Nuro"
+},
+{
+"title": "Founding Product Engineer, Physical AI",
+"location": "San Diego, California, United States",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4760191005",
+"posted": "2026-12-02",
+"company": "Netradyne"
 },
 {
 "title": "Staff Wireless Network Engineer",
@@ -2328,6 +2360,27 @@
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8407651",
 "posted": "2026-11-20",
 "company": "Waymo"
+},
+{
+"title": "Future Opportunity - Customer, Brand and People",
+"location": "Pittsburgh, PA; Remote (India); Remote (USA)",
+"url": "https://job-boards.greenhouse.io/gatherai/jobs/5293745007",
+"posted": "2026-11-20",
+"company": "Gather AI"
+},
+{
+"title": "Future Opportunity: Product, Program and Operations",
+"location": "Pittsburgh, PA; Remote (India); Remote (USA)",
+"url": "https://job-boards.greenhouse.io/gatherai/jobs/5293748007",
+"posted": "2026-11-20",
+"company": "Gather AI"
+},
+{
+"title": "Future Opportunity: Technical",
+"location": "Pittsburgh, PA; Remote (India); Remote (USA)",
+"url": "https://job-boards.greenhouse.io/gatherai/jobs/5293629007",
+"posted": "2026-11-20",
+"company": "Gather AI"
 },
 {
 "title": "Soft Goods Technician",
@@ -3383,6 +3436,13 @@
 "company": "Nuro"
 },
 {
+"title": "Customer Success Manager",
+"location": "Office - Nuneaton, UK",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4749370005",
+"posted": "2026-11-12",
+"company": "Netradyne"
+},
+{
 "title": "Senior Technical Recruiter - Hardware Engineering",
 "location": "San Carlos, CA",
 "url": "https://jobs.ashbyhq.com/1x/fe2aaee8-a1d7-48a9-9344-fa593f56d7ac",
@@ -3435,6 +3495,33 @@
 "team": "Vehicle SW Engineering",
 "remote": true,
 "company": "Wayve"
+},
+{
+"title": "Test and Certification Engineer",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/f272aaf8-cd5f-475d-9c41-5b1325291775",
+"posted": "2026-11-12",
+"team": "Test and Certification Engineers",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Senior Engineer- Mobility & AMR",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/d6229282-8566-49a2-8ce7-3dc28119af01",
+"posted": "2026-11-12",
+"team": "Senior Engineer Battery and Power Systems",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Senior Engineer Battery and Power Systems",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/45d345bc-18fe-4db4-903a-2b70366b44e9",
+"posted": "2026-11-12",
+"team": "Senior Engineer Battery and Power Systems",
+"remote": false,
+"company": "CynLr"
 },
 {
 "title": "Robotics Intern, Prototyping and Research Operations",
@@ -3597,6 +3684,13 @@
 "company": "Nuro"
 },
 {
+"title": "Manager, Deal Desk – Pricing, Deal Strategy & Analytics",
+"location": "San Francisco, California, United States",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4752939005",
+"posted": "2026-11-09",
+"company": "Netradyne"
+},
+{
 "title": "Research Resident",
 "location": "San Francisco Bay Area (San Mateo)",
 "url": "https://jobs.ashbyhq.com/generalist/8641eb18-ca38-415c-81d2-fdfab61e0023",
@@ -3670,6 +3764,20 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8360671",
 "posted": "2026-11-06",
 "company": "Nuro"
+},
+{
+"title": "Emerging Enterprise Account Executive",
+"location": "Remote",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4751745005",
+"posted": "2026-11-06",
+"company": "Netradyne"
+},
+{
+"title": "Strategic Enterprise Sales Development Representative",
+"location": "San Diego, California, United States",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4751747005",
+"posted": "2026-11-06",
+"company": "Netradyne"
 },
 {
 "title": "Workplace Coordinator",
@@ -3926,6 +4034,13 @@
 "company": "Apptronik"
 },
 {
+"title": "Enterprise Customer Success Manager",
+"location": "Nashville, Tennessee, United States; San Diego, California, United States; San Francisco, California, United States",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4750354005",
+"posted": "2026-11-04",
+"company": "Netradyne"
+},
+{
 "title": "Forward Deployed Engineer",
 "location": "Boston (Somerville)",
 "url": "https://jobs.ashbyhq.com/generalist/88d48e83-127f-4035-a271-9592cef5402f",
@@ -4144,6 +4259,13 @@
 "team": "Operations ",
 "remote": false,
 "company": "Dyna Robotics"
+},
+{
+"title": "Staff Hardware Systems Engineer",
+"location": "Pittsburgh, PA",
+"url": "https://job-boards.greenhouse.io/gatherai/jobs/5280050007",
+"posted": "2026-10-31",
+"company": "Gather AI"
 },
 {
 "title": "Robot Service Technician (Afternoon Shift)",
@@ -4423,6 +4545,20 @@
 "company": "Nimble Robotics"
 },
 {
+"title": "Senior Staff Engineer _ Embedded Software (BSP)",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4748413005",
+"posted": "2026-10-29",
+"company": "Netradyne"
+},
+{
+"title": "Staff Engineer - Embedded Software (BSP)",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4748411005",
+"posted": "2026-10-29",
+"company": "Netradyne"
+},
+{
 "title": "Senior Mechanical Engineer (On-site)",
 "location": "Boston, MA",
 "url": "https://jobs.ashbyhq.com/StandardBots/6ebc3be6-4601-4ac9-82be-c30cc79d69f9",
@@ -4559,6 +4695,41 @@
 "url": "https://nimble.ai/careers?gh_jid=4469005009",
 "posted": "2026-10-28",
 "company": "Nimble Robotics"
+},
+{
+"title": "Staff Engineer Hardware",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4747476005",
+"posted": "2026-10-28",
+"company": "Netradyne"
+},
+{
+"title": "Staff Engineer-RF",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4747486005",
+"posted": "2026-10-28",
+"company": "Netradyne"
+},
+{
+"title": "Staff Mechanical Design Engineer",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4747490005",
+"posted": "2026-10-28",
+"company": "Netradyne"
+},
+{
+"title": "Staff PCB Layout Design Engineer",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4747488005",
+"posted": "2026-10-28",
+"company": "Netradyne"
+},
+{
+"title": "Staff/ Senior Staff Engineer - Industrial Design",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4747478005",
+"posted": "2026-10-28",
+"company": "Netradyne"
 },
 {
 "title": "Applied Scientist",
@@ -5007,6 +5178,13 @@
 "company": "Wayve"
 },
 {
+"title": "Senior Engineer - Hardware",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4741530005",
+"posted": "2026-10-19",
+"company": "Netradyne"
+},
+{
 "title": "Environment Specialist",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/physicalintelligence/daa49953-755a-40dc-9959-7a2feff7f3bb",
@@ -5143,6 +5321,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8286615",
 "posted": "2026-10-16",
 "company": "Nuro"
+},
+{
+"title": "Senior Staff Engineer - Infrastructure Software",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4744417005",
+"posted": "2026-10-16",
+"company": "Netradyne"
 },
 {
 "title": "Cloud - Staff Site Reliability Engineer",
@@ -5352,6 +5537,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8282222",
 "posted": "2026-10-14",
 "company": "Nuro"
+},
+{
+"title": "Senior Staff Engineer - Backend & Data Engineering",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4743105005",
+"posted": "2026-10-14",
+"company": "Netradyne"
 },
 {
 "title": "Recruiter, Hardware",
@@ -5566,6 +5758,78 @@
 "company": "Generalist AI"
 },
 {
+"title": "Software Engineering Roles | Switzerland",
+"location": "Switzerland",
+"url": "https://jobs.ashbyhq.com/cynlr/d5895354-3e30-4b3a-bca1-2ad368561cce",
+"posted": "2026-10-09",
+"team": "Software Development | Switzerland",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Robotics Solution Engineer | Switzerland",
+"location": "Switzerland",
+"url": "https://jobs.ashbyhq.com/cynlr/6cffb321-29cc-43a7-966e-ab138d4f858a",
+"posted": "2026-10-09",
+"team": "Solutions Engineering |  Switzerland",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Design & Research - HW & Electronics",
+"location": "Switzerland",
+"url": "https://jobs.ashbyhq.com/cynlr/c287092c-31f9-4d20-a3fe-bd93f6088a83",
+"posted": "2026-10-09",
+"team": "Engineering & Design | Switzerland",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Solution Architect - Robotics & Automation | Switzerland",
+"location": "Switzerland",
+"url": "https://jobs.ashbyhq.com/cynlr/e91fbaf6-9d9b-43b7-b738-0e92d60de523",
+"posted": "2026-10-09",
+"team": "Solutions Engineering",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Automation & Instrumentation Engineer | Switzerland",
+"location": "Switzerland",
+"url": "https://jobs.ashbyhq.com/cynlr/74de0f2d-a0f4-4e1d-9419-1fb2ec966444",
+"posted": "2026-10-09",
+"team": "Solutions Engineering |  Switzerland",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Robotics Application Engineer (Research) | Switzerland",
+"location": "Switzerland",
+"url": "https://jobs.ashbyhq.com/cynlr/e38bc4dc-ed25-4deb-9728-1bd2f9e993e7",
+"posted": "2026-10-09",
+"team": "Engineering & Design | Switzerland",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Solution Architect - Robotics & Automation | US",
+"location": "US",
+"url": "https://jobs.ashbyhq.com/cynlr/4ffc9da6-a1aa-41c4-82a5-12f94a838032",
+"posted": "2026-10-09",
+"team": "Solutions Engineering | US",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Robotics Engineering Intern",
+"location": "Switzerland",
+"url": "https://jobs.ashbyhq.com/cynlr/021e700f-e8cd-4c3c-9b99-5f0dab0581e3",
+"posted": "2026-10-09",
+"team": "Engineering & Design | Switzerland",
+"remote": false,
+"company": "CynLr"
+},
+{
 "title": "Robotics AI Engineer, Calibration, Localization, and Mapping",
 "location": "Boston, MA",
 "url": "https://jobs.lever.co/field-ai/9524c7c2-8be2-4463-afe3-7c1c60f7e6f2",
@@ -5601,6 +5865,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8263454",
 "posted": "2026-10-08",
 "company": "Nuro"
+},
+{
+"title": "Associate Sales Enablement Specialist",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4740318005",
+"posted": "2026-10-08",
+"company": "Netradyne"
 },
 {
 "title": "Executive Assistant to Founders",
@@ -5827,6 +6098,13 @@
 "company": "Path Robotics"
 },
 {
+"title": "Senior Staff Machine Learning Engineer",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4739224005",
+"posted": "2026-09-30",
+"company": "Netradyne"
+},
+{
 "title": "Welder – Aerospace Manufacturing",
 "location": "Chatsworth, CA",
 "url": "https://jobs.ashbyhq.com/machina-labs/a1d693e9-08dc-4d21-a8ff-b616fcd8aafd",
@@ -5841,6 +6119,13 @@
 "url": "https://boards.greenhouse.io/apptronik/jobs/6210369004?gh_jid=6210369004",
 "posted": "2026-09-29",
 "company": "Apptronik"
+},
+{
+"title": "Associate Technical Program Manager",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4736544005",
+"posted": "2026-09-29",
+"company": "Netradyne"
 },
 {
 "title": "Robotics Research, Humanoid Whole Body Learning Intern (Summer 2027) PhD",
@@ -6103,6 +6388,13 @@
 "url": "https://boards.greenhouse.io/pathrobotics/jobs/8817780002?gh_jid=8817780002",
 "posted": "2026-09-17",
 "company": "Path Robotics"
+},
+{
+"title": "Product Manager - Integrations",
+"location": "San Diego, California, United States; San Francisco, California, United States",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4735299005",
+"posted": "2026-09-17",
+"company": "Netradyne"
 },
 {
 "title": "Mechatronics Intern",
@@ -6441,6 +6733,13 @@
 "company": "Nuro"
 },
 {
+"title": "Head of Sales - UK & Ireland",
+"location": "Office - Nuneaton, UK",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4731685005",
+"posted": "2026-09-08",
+"company": "Netradyne"
+},
+{
 "title": "Systems Engineer, Safety",
 "location": "San Francisco, CA",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/18001e6d-4431-4da4-8484-d2a46926f625",
@@ -6537,6 +6836,33 @@
 "company": "Formic"
 },
 {
+"title": "SW & Algo - Design",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/bc04988a-20ef-4277-a526-86e2c2bb2d75",
+"posted": "2026-09-03",
+"team": "Software & Algo - Development",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Looking For Something Else?",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/7e236902-b2ff-4afc-83c2-abebe2343a24",
+"posted": "2026-09-03",
+"team": "Looking For Something Else?",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Fresher or Internship Roles",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/e49ddbc5-4de3-4d97-94ac-7b37201229d3",
+"posted": "2026-09-03",
+"team": "Freshers or Internship",
+"remote": false,
+"company": "CynLr"
+},
+{
 "title": "Robotics Deployment Project Manager",
 "location": "San Francisco || Oakland, CA",
 "url": "https://job-boards.greenhouse.io/formic/jobs/4710420006",
@@ -6549,6 +6875,20 @@
 "url": "https://job-boards.greenhouse.io/formic/jobs/4710422006",
 "posted": "2026-09-02",
 "company": "Formic"
+},
+{
+"title": "Assistant Manager – Financial Reporting, Inventory and Intercompany Accounting",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4728633005",
+"posted": "2026-09-02",
+"company": "Netradyne"
+},
+{
+"title": "Database Engineer",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4729961005",
+"posted": "2026-09-02",
+"company": "Netradyne"
 },
 {
 "title": "Research Scientist: Post-Training",
@@ -6567,6 +6907,42 @@
 "team": "Machine Production",
 "remote": false,
 "company": "Machina Labs"
+},
+{
+"title": "Software Engineering Roles",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/770171cb-9407-4903-b87a-99f39b620710",
+"posted": "2026-09-02",
+"team": "Software & Algo - Development",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Solutions Engineering",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/691a208a-1c8d-43df-b29f-af86d8a1bce8",
+"posted": "2026-09-02",
+"team": "Solutions Engineering",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Mechanical Engineer Roles",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/76eb6619-4f32-4800-923f-c50c3144528c",
+"posted": "2026-09-02",
+"team": "Mechanical",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Design & Development - Robotics",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/376f9df8-a77e-45f1-bf5c-1647506074a1",
+"posted": "2026-09-02",
+"team": "Test and Certification Engineers",
+"remote": false,
+"company": "CynLr"
 },
 {
 "title": "Senior Research Engineer, Humanoid Manipulation",
@@ -6751,6 +7127,141 @@
 "company": "Nuro"
 },
 {
+"title": "Embedded Systems Engineering - Product Design / FPGA",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/38454e0c-4c0a-470d-8c21-f452517850be",
+"posted": "2026-08-27",
+"team": "Test and Certification Engineers",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Creative Lead",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/99853697-80dd-4ded-833d-b52db179be85",
+"posted": "2026-08-27",
+"team": "Branding and Marketing",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Internal Journalist",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/bc0738dc-5c4e-4a93-b4fd-51d309536622",
+"posted": "2026-08-27",
+"team": "Branding and Marketing",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Technology Management",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/8e8d6998-0fab-40aa-bc47-411e7470a78c",
+"posted": "2026-08-27",
+"team": "IT",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "System Admin",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/38b0ec50-b9f0-4acd-b0d1-998fb4b11934",
+"posted": "2026-08-27",
+"team": "IT",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "HR/TA - Associate",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/5ee6a2df-e423-4171-9604-bc46f377cd7d",
+"posted": "2026-08-27",
+"team": "Human Resources",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Operations Generalist",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/0b4f14e9-802b-421c-bbe6-90b7ec56eed5",
+"posted": "2026-08-27",
+"team": "Operations",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Facilities Manager",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/0f8e9f16-e7b2-42be-8f0a-9560457ee110",
+"posted": "2026-08-27",
+"team": "Operations",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Web Developer",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/d0eeff10-6a1b-4be3-a4f1-eddb39511575",
+"posted": "2026-08-27",
+"team": "Branding and Marketing",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Visual Designer",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/88fb541f-31fa-4f28-b5ff-09ae0534052c",
+"posted": "2026-08-27",
+"team": "Branding and Marketing",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Business Finance Roles",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/fa46487e-2439-40b8-b7df-2bf8a5e6793f",
+"posted": "2026-08-27",
+"team": "Business Finance",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Content Designer",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/3ebaf951-a20b-4a8f-855d-211ab9b897e4",
+"posted": "2026-08-27",
+"team": "Branding and Marketing",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Lab Assistant",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/dacc16d5-a304-4b75-ae3a-cbb28a4846b6",
+"posted": "2026-08-27",
+"team": "Operations",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Founder Staff - Branding",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/0df2f2e1-8bcc-4427-9efa-0e68196cf71c",
+"posted": "2026-08-27",
+"team": "Branding and Marketing",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Talent Strategy & Acquisition - Founder's Staff",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/452672f7-e53d-4dbd-a319-2a774d3bdff9",
+"posted": "2026-08-27",
+"team": "Human Resources",
+"remote": false,
+"company": "CynLr"
+},
+{
 "title": "Senior People Operations Specialist",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4708750006",
@@ -6779,6 +7290,60 @@
 "team": "Software & IT",
 "remote": false,
 "company": "Machina Labs"
+},
+{
+"title": "PCB Design Engineer - Product Design",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/45975413-7505-4dbd-9b93-8efbe37177c6",
+"posted": "2026-08-26",
+"team": "Senior Engineer Battery and Power Systems",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Founder's Office - GTM",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/c65419d3-6b79-4155-9fc1-e5e9338e6e05",
+"posted": "2026-08-26",
+"team": "Go to Market",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Executive Assistant- Founder's Office",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/8b0c8087-c6be-4971-ad4d-f9540c6f9fd9",
+"posted": "2026-08-26",
+"team": "Operations",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Finance Manager",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/45d4d3ae-951e-4587-a523-24b3c2454bb9",
+"posted": "2026-08-26",
+"team": "Business Finance",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Founder's Staff - Talent Management",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/434c6be1-0e6c-473e-a2a3-0cd90cc74ad9",
+"posted": "2026-08-26",
+"team": "Human Resources",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Supply Chain Executive",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/105bbf59-3d8c-47be-a362-4dbc08c87b34",
+"posted": "2026-08-26",
+"team": "Operations",
+"remote": false,
+"company": "CynLr"
 },
 {
 "title": "Program Manager, Flagship Programs",
@@ -7063,6 +7628,15 @@
 "company": "Formic"
 },
 {
+"title": "Algorithm Research",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/f87863a4-5c5b-49fa-807e-a8bd9f6de18b",
+"posted": "2026-08-11",
+"team": "Research",
+"remote": false,
+"company": "CynLr"
+},
+{
 "title": "Director, Product Quality",
 "location": "Onsite- Salem, OR",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6139687004",
@@ -7082,6 +7656,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8114754",
 "posted": "2026-08-07",
 "company": "Nuro"
+},
+{
+"title": "Senior Staff Engineer - SDE",
+"location": "Bengaluru, Karnataka, India",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4722170005",
+"posted": "2026-08-07",
+"company": "Netradyne"
 },
 {
 "title": "Staff Robotics Systems Integration Engineer",
@@ -7270,6 +7851,24 @@
 "company": "Collaborative Robotics"
 },
 {
+"title": "Technology Sourcing & Partnership",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/ebdea953-362c-4d22-b6de-79df4b1928dd",
+"posted": "2026-07-31",
+"team": "Operations",
+"remote": false,
+"company": "CynLr"
+},
+{
+"title": "Engineering/Technical Program Management",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/58093866-6514-445f-b881-04cdb4df655b",
+"posted": "2026-07-31",
+"team": "Engineering Management",
+"remote": false,
+"company": "CynLr"
+},
+{
 "title": "Technical Project Manager, Reality Capture",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/becff218-8524-4482-b675-3c656c6c46bc",
@@ -7401,6 +8000,13 @@
 "company": "Agility Robotics"
 },
 {
+"title": "Account Executive, Mid-Market",
+"location": "USA",
+"url": "https://www.netradyne.com/company/careers?gh_jid=4717651005",
+"posted": "2026-07-22",
+"company": "Netradyne"
+},
+{
 "title": "Head of Data Collection Operations, Nimble Brain",
 "location": "San Francisco, CA",
 "url": "https://nimble.ai/careers?gh_jid=4327784009",
@@ -7517,6 +8123,15 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Marketing Manager",
+"location": "Bengaluru",
+"url": "https://jobs.ashbyhq.com/cynlr/deca1969-81be-42fb-b671-4def9292bf42",
+"posted": "2026-07-10",
+"team": "Branding and Marketing",
+"remote": false,
+"company": "CynLr"
+},
+{
 "title": "Data Platform Engineer, Autonomy Analytics",
 "location": "Irvine, CA",
 "url": "https://jobs.lever.co/field-ai/6b4eb49d-a515-404f-b12e-aeeb0d95ccfd",
@@ -7563,6 +8178,13 @@
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6103178004",
 "posted": "2026-06-29",
 "company": "Agility Robotics"
+},
+{
+"title": "Product Designer",
+"location": "Open to Remote (USA); Pittsburgh, PA",
+"url": "https://job-boards.greenhouse.io/gatherai/jobs/5176171007",
+"posted": "2026-06-29",
+"company": "Gather AI"
 },
 {
 "title": "Head of Systems Engineering (Senior Director)",
