@@ -46,7 +46,6 @@ scripts/validate.py    # schema check (run in CI)
 scripts/check_links.py # link check; prints arXiv/DOI titles for comparison
 assets/                # favicon, social image
 assets/img/            # entry images from Wikimedia Commons (each under its own licence)
-assets/g1/             # 3D Unitree G1 for the home page (BSD-3, Unitree Robotics; built by scripts/build_g1.py)
 ```
 
 ## Contributing
@@ -55,4 +54,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). To add a milestone, edit `data/timeline.
 
 ## License
 
-The code is under the MIT license ([LICENSE](LICENSE)). The data is under CC BY 4.0 ([data/LICENSE](data/LICENSE)). Images in `assets/img/` come from Wikimedia Commons and keep their own licences. Each entry's `image` field records the author, licence and source. The 3D G1 model in `assets/g1/` is Unitree Robotics' model from MuJoCo Menagerie, under BSD-3-Clause ([assets/g1/LICENSE](assets/g1/LICENSE)).
+The code is under the MIT license ([LICENSE](LICENSE)). The data is under CC BY 4.0 ([data/LICENSE](data/LICENSE)). Images in `assets/img/` come from Wikimedia Commons and keep their own licences. Each entry's `image` field records the author, licence and source.
