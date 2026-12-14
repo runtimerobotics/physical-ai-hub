@@ -33,6 +33,7 @@ COMPANIES = [
     ("Nuro", "greenhouse", "nuro"),
     ("Netradyne", "greenhouse", "netradyne"),
     ("Gather AI", "greenhouse", "gatherai"),
+    ("XPeng", "greenhouse", "xpengmotors"),
     ("Dexory", "greenhouse", "dexory"),
     ("Auterion", "greenhouse", "auterion"),
     ("NavVis", "greenhouse", "navvis"),
@@ -61,6 +62,9 @@ COMPANIES = [
     ("Gravis Robotics", "lever", "gravisrobotics"),
     ("Robust AI", "lever", "robust-ai"),
     ("Zoox", "lever", "zoox"),
+    ("Mujin", "lever", "mujininc"),
+    ("Woven by Toyota", "lever", "woven-by-toyota"),
+    ("WeRide", "lever", "weride"),
     ("Toyota Research Institute", "lever", "tri"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
@@ -75,6 +79,10 @@ LOGOS = {
     "Waymo": "https://waymo.com/favicon.png",
     "Nuro": "https://www.nuro.ai/_nuxt/icons/icon_512x512.bccc78.png",
     "Netradyne": "https://cdn.prod.website-files.com/691f9a539f7f4834f9f9995c/6ada443f74d60d79727ba696_Netradyne%20Logo%20Green%20Favicon.png",
+    "Mujin": "https://framerusercontent.com/images/GaWdMmVtiRxsghsJbNs6ggSBfU.png",
+    "Woven by Toyota": "https://woven.toyota/common/favicons/favicon-96x96.png",
+    "WeRide": "https://www.weride.ai/favicon.ico",
+    "XPeng": "https://a-cdn.xpeng.com/mall/public/favicon.svg",
     "RobCo": "https://cdn.prod.website-files.com/68f2341d705f07db40d6f962/68f2341d705f07db40d6ffee_mark%20dark.png",
     "Oxa": "https://oxa.tech/images/favicons/favicon.svg",
     "Monumental": "https://www.monumental.co/favicon.svg",

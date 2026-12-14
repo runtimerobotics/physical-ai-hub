@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14T12:03:05Z",
+"updated": "2026-12-14T12:10:32Z",
 "companies": [
 {
 "name": "Figure AI",
@@ -60,6 +60,12 @@
 "board": "https://job-boards.greenhouse.io/gatherai",
 "open": 5,
 "logo": null
+},
+{
+"name": "XPeng",
+"board": "https://job-boards.greenhouse.io/xpengmotors",
+"open": 14,
+"logo": "https://a-cdn.xpeng.com/mall/public/favicon.svg"
 },
 {
 "name": "Dexory",
@@ -230,6 +236,24 @@
 "logo": "https://zoox.com/common/favicons/apple-touch-icon.png"
 },
 {
+"name": "Mujin",
+"board": "https://jobs.lever.co/mujininc",
+"open": 88,
+"logo": "https://framerusercontent.com/images/GaWdMmVtiRxsghsJbNs6ggSBfU.png"
+},
+{
+"name": "Woven by Toyota",
+"board": "https://jobs.lever.co/woven-by-toyota",
+"open": 157,
+"logo": "https://woven.toyota/common/favicons/favicon-96x96.png"
+},
+{
+"name": "WeRide",
+"board": "https://jobs.lever.co/weride",
+"open": 4,
+"logo": "https://www.weride.ai/favicon.ico"
+},
+{
 "name": "Toyota Research Institute",
 "board": "https://jobs.lever.co/tri",
 "open": 53,
@@ -252,6 +276,42 @@
 "team": "Product",
 "remote": false,
 "company": "Humanoid"
+},
+{
+"title": "Assistant Manager, Circular Economy Operations, Test Course Operations",
+"location": "Susono, Shizuoka",
+"url": "https://jobs.lever.co/woven-by-toyota/f33cfa8f-2368-4d2d-919f-eca2ac1a0880",
+"posted": "2026-12-14",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "UX/UI Designer, Mobility City Development",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/15f963cc-01ef-4d41-921d-588050456599",
+"posted": "2026-12-14",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "UX/UIデザイナー・Mobility City Development",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/9646ff39-30de-41db-ae17-beae9f17e2c8",
+"posted": "2026-12-14",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "サーキュラーエコノミー・オペレーション推進 アシスタントマネジャー・Test Course Operations",
+"location": "静岡県裾野市",
+"url": "https://jobs.lever.co/woven-by-toyota/32f2ac1a-479a-4b89-a7a6-c77d504246c8",
+"posted": "2026-12-14",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Staff Technical Lead Manager,Driver Refinement and Validation",
@@ -309,6 +369,13 @@
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8415403",
 "posted": "2026-12-11",
 "company": "Waymo"
+},
+{
+"title": "Senior Machine Learning Engineer, Robotics",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8983831002",
+"posted": "2026-12-11",
+"company": "XPeng"
 },
 {
 "title": "Account Executive",
@@ -456,6 +523,51 @@
 "team": "Robotaxi Operations",
 "remote": false,
 "company": "Zoox"
+},
+{
+"title": "生産管理・業務改善担当｜事業成長を支える生産管理の仕組みづくり",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/25a6a4e1-01e1-4ff0-ab7e-f1ad1bda6c0b",
+"posted": "2026-12-11",
+"team": "Supply Chain Management Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "Business Growth Assistant Manager, POWER AGENT",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/7895da78-db42-4462-9fde-d88d6112daaa",
+"posted": "2026-12-11",
+"team": "Mobility Service",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Middle Office Assistant Manager, POWER AGENT",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/2260d1ef-abc0-4b0e-8e9e-f62119547ed5",
+"posted": "2026-12-11",
+"team": "Mobility Service",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "ビジネスグロースアシスタントマネージャー・POWER AGENT",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/a06e1643-d6bb-4f05-9ad9-e33ff68e6b6c",
+"posted": "2026-12-11",
+"team": "Mobility Service",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "ミドルオフィスアシスタントマネージャー・POWER AGENT",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/4f1bfff7-c557-4099-9073-8244ac45dc50",
+"posted": "2026-12-11",
+"team": "Mobility Service",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Human-Centered AI Research Intern, Human Computer Interaction",
@@ -789,6 +901,15 @@
 "company": "Zoox"
 },
 {
+"title": "Technical Analyst II",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/6f762f36-fd14-4b8d-bd90-9b2d1352e7f1",
+"posted": "2026-12-10",
+"team": "IT Operations",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
 "title": "Principal Accounting Strategy & Reporting",
 "location": "Hybrid- Fremont, CA",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6285295004",
@@ -977,6 +1098,15 @@
 "team": "Hardware Engineering",
 "remote": false,
 "company": "Zoox"
+},
+{
+"title": "【フルリモート可／業務委託・アルバイト】RPO／ダイレクトリクルーティング",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/e6d4f88f-ac25-4e28-9302-da4fb4f7ce8f",
+"posted": "2026-12-09",
+"team": "People Operations Dept.",
+"remote": true,
+"company": "Mujin"
 },
 {
 "title": "Customer Success Manager, Manufacturing",
@@ -1170,6 +1300,24 @@
 "company": "Zoox"
 },
 {
+"title": "Learning & Development Program Manager",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/6259046e-4d37-4e17-9a28-55c4b956c6e0",
+"posted": "2026-12-08",
+"team": "Human Resources",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Machine Learning Engineer, Vehicle Pose Sensor Fusion (Internship)",
+"location": "Palo Alto, CA",
+"url": "https://jobs.lever.co/woven-by-toyota/11749443-9b77-4ab9-8f88-3a60a73fcbcd",
+"posted": "2026-12-08",
+"team": "World Understanding",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
 "title": "Research Scientist - Mobile Manipulation, Behaviors",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/cd92d274-47d8-45e7-b0ad-d3fc2efa56ba",
@@ -1191,6 +1339,13 @@
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8458106",
 "posted": "2026-12-07",
 "company": "Waymo"
+},
+{
+"title": "Research Scientist Intern — Foundation Models, World Models, and Closed-Loop RL",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8975276002",
+"posted": "2026-12-07",
+"company": "XPeng"
 },
 {
 "title": "Director, Forward Deployed Engineering",
@@ -1318,6 +1473,33 @@
 "team": "Trim & Lighting, Fleet Support Engineering, and Sustaining Team",
 "remote": false,
 "company": "Zoox"
+},
+{
+"title": "Software Engineer, Data Search (Internship)",
+"location": "London",
+"url": "https://jobs.lever.co/woven-by-toyota/3d09d6b6-e9b8-44ae-a59e-d3aba1b8e587",
+"posted": "2026-12-07",
+"team": "Cloud and Data Engineering",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Software Engineer, Robot Platform Software (Internship)",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/262e9ed7-ea7f-4b28-abdc-8e9f3a5c4daa",
+"posted": "2026-12-07",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "ソフトウェアエンジニア・Robot Platform Software (インターンシップ)",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/87d22ffb-faa3-4169-b1b9-08eb68cf6550",
+"posted": "2026-12-07",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Electrical Engineering Manager (Onsite)",
@@ -1453,6 +1635,42 @@
 "team": "Operations",
 "remote": true,
 "company": "Sereact"
+},
+{
+"title": "Senior Fullstack Software Engineer - Data Analytics",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/f987c66a-b9bd-4dc4-88d6-f8c8d4192b9f",
+"posted": "2026-12-04",
+"team": "Development Ecosystem",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Senior Software Engineer - Platform and Reliability",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/f01f446a-d465-42e8-b495-084a57f91806",
+"posted": "2026-12-04",
+"team": "Development Ecosystem",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Systems Engineer & Software Architect, Arene Base Platform",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/992a2089-d1ef-41c9-9843-ac958ff4c0b7",
+"posted": "2026-12-04",
+"team": "Engineering",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "システムズエンジニア＆ソフトウェアアーキテクト（Areneベースプラットフォーム）",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/72d6c3ac-81f4-4193-a41d-89a11cb9d91a",
+"posted": "2026-12-04",
+"team": "Engineering",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Automated Driving Advanced Development Intern, Pre-training and Interpretability",
@@ -1635,6 +1853,15 @@
 "team": "Base Operations",
 "remote": false,
 "company": "Zoox"
+},
+{
+"title": "Project Director – Robotics",
+"location": "Best, Netherlands",
+"url": "https://jobs.lever.co/mujininc/869a5aed-fc0b-4083-ae54-529390b2b768",
+"posted": "2026-12-03",
+"team": "Project Management Team",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Postdoctoral Researcher, Trustworthy Learning under Uncertainty (TLU), Robotics",
@@ -1906,6 +2133,33 @@
 "company": "Zoox"
 },
 {
+"title": "Embedded Software Engineer, Vehicle Software Platform",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/0742d839-d0c5-4d77-b42c-bd1aa4c0c051",
+"posted": "2026-12-02",
+"team": "Arene - NA",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Machine Learning Engineer, MLOps",
+"location": "London",
+"url": "https://jobs.lever.co/woven-by-toyota/b1589c77-f6e5-417e-ae2b-d0352af60f5c",
+"posted": "2026-12-02",
+"team": "Behavior",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Senior Machine Learning Engineer, MLOps",
+"location": "London",
+"url": "https://jobs.lever.co/woven-by-toyota/68828d67-165c-470e-bab3-5d3cd531e7e1",
+"posted": "2026-12-02",
+"team": "Behavior",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
 "title": "Business Development, Field Partnerships (SP)",
 "location": "São Paulo, Brazil",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4732116006",
@@ -2086,6 +2340,24 @@
 "company": "Zoox"
 },
 {
+"title": "AI / ML Engineer, Digital Twin Platform (Internship)",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/e56cc0db-ba40-4899-b618-fc17fb82f4b8",
+"posted": "2026-12-01",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "AI/MLエンジニア・Digital Twin Platform（インターンシップ）",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/1208064c-b9d2-42c2-bbd4-a3d7ea6e5e59",
+"posted": "2026-12-01",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
 "title": "Research Scientist, Robot Dynamics & Simulation",
 "location": "Cambridge, MA",
 "url": "https://jobs.lever.co/tri/b5de260e-a136-4b17-9d92-028f08960597",
@@ -2235,6 +2507,42 @@
 "company": "Zoox"
 },
 {
+"title": "Senior Data Scientist - Automated Driving",
+"location": "London",
+"url": "https://jobs.lever.co/woven-by-toyota/32f5d60f-3eb7-4660-abb8-9e5cf6b6dc83",
+"posted": "2026-11-30",
+"team": "Cloud and Data Engineering",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Senior MLOps Engineer, ML Workflow & Evaluation",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/e734cbbe-067f-4f10-9fde-b0e97e4da6b3",
+"posted": "2026-11-30",
+"team": "World Understanding",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Sr Technical Program Manager - Product Safety and Compliance",
+"location": "Palo Alto, CA",
+"url": "https://jobs.lever.co/woven-by-toyota/cf44141e-34ca-42dd-a32c-19e30b75fd0f",
+"posted": "2026-11-30",
+"team": "Program Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "シニア MLOpsエンジニア 機械学習ワークフロー・評価",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/1bf6809e-1a97-49f9-835c-4d69245ec09c",
+"posted": "2026-11-30",
+"team": "World Understanding",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
 "title": "Robotics Intern, Mobile Manipulation",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/6bd01d1f-bad6-45f3-984a-4ec2eefa6b72",
@@ -2346,6 +2654,15 @@
 "company": "Humanoid"
 },
 {
+"title": "コンサルタントオープンポジション（キャリア登録）",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/99e3b393-f865-4b20-9e16-a5dd69398607",
+"posted": "2026-11-27",
+"team": "オープンポジション",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Manufacturing Engineer, NPI",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/thebotcompany/0d77886e-8801-4b4d-a7d4-467f15208e65",
@@ -2362,6 +2679,15 @@
 "team": "Product",
 "remote": false,
 "company": "Humanoid"
+},
+{
+"title": "SIL Environment Development Engineer, Automated Driving",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/23a6f817-a26f-48af-b320-97725c2ec56c",
+"posted": "2026-11-26",
+"team": "Development Ecosystem",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Business Development, Manager",
@@ -2404,6 +2730,13 @@
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8354601",
 "posted": "2026-11-25",
 "company": "Waymo"
+},
+{
+"title": "Software Engineer - Computing Platform (New Graduate)",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8962912002",
+"posted": "2026-11-25",
+"company": "XPeng"
 },
 {
 "title": "Maintenance Technician",
@@ -2499,6 +2832,33 @@
 "team": "Autonomy Software",
 "remote": false,
 "company": "Zoox"
+},
+{
+"title": "Mujin America Positions",
+"location": "Suwanee, GA, USA",
+"url": "https://jobs.lever.co/mujininc/4b6e9682-d1fe-41e5-9101-c7b0da374d54",
+"posted": "2026-11-25",
+"team": "Mujin USA",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "Accounting Assistant Manager",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/98914d74-e0c3-4cc1-88ce-2be94c81909e",
+"posted": "2026-11-25",
+"team": "Corporate Finance",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "アカウンティング・アシスタントマネージャー",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/027c8b7f-ce6e-4688-83e9-7248a5bb943b",
+"posted": "2026-11-25",
+"team": "Corporate Finance",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Cost Engineer",
@@ -2698,6 +3058,96 @@
 "company": "Zoox"
 },
 {
+"title": "Applied Machine Learning Engineer (Internship)",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/32514b0d-47b7-45d8-b62a-3910e7bd22f1",
+"posted": "2026-11-24",
+"team": "Cloud & AI",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "IT Ops Systems Manager",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/6265524c-4e7c-4246-a5ba-1bb3eee23c20",
+"posted": "2026-11-24",
+"team": "IT Operations",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "IT オペレーション システムマネージャー",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/1265df1d-f968-48ae-ba35-ec9037d2ce34",
+"posted": "2026-11-24",
+"team": "IT Operations",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Junior ML Platform Engineer, AD (Internship)",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/0246a3d2-2a48-4bcd-9726-876322867986",
+"posted": "2026-11-24",
+"team": "Automated Driving",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Machine Learning Engineer, Perception (Internship)",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/7314e017-bebe-4b96-b809-c6bf69a87fdb",
+"posted": "2026-11-24",
+"team": "Automated Driving",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Staff Technical Program Manager - Autonomy Features",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/0a6da2d8-5866-4949-9538-a3f54b99fd91",
+"posted": "2026-11-24",
+"team": "Program Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "アプライドMLエンジニア(インターンシップ)",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/61a13bdb-6744-4403-b12e-9e65e230a35b",
+"posted": "2026-11-24",
+"team": "Cloud & AI",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "ジュニアMLプラットフォームエンジニア・ AD（インターンシップ）",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/7ebc0525-c34d-496c-a4e2-31f44ff06836",
+"posted": "2026-11-24",
+"team": "Automated Driving",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "機械学習エンジニア・Perception (インターンシップ）",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/62ba4c39-0125-4dad-93b9-846c7cb36555",
+"posted": "2026-11-24",
+"team": "Automated Driving",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "自動運転機能担当 スタッフテクニカルプログラムマネージャー",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/bbb78eef-7b0f-4f41-8a9c-3dbab8313196",
+"posted": "2026-11-24",
+"team": "Program Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
 "title": "Senior Manager, Environmental, Health & Safety",
 "location": "Hybrid- Fremont, CA; Hybrid- Pittsburgh, PA; Hybrid- Salem, OR",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6266523004",
@@ -2752,6 +3202,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8357718",
 "posted": "2026-11-23",
 "company": "Nuro"
+},
+{
+"title": "Office Supervisor",
+"location": "Mexico City, Mexico",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8958820002",
+"posted": "2026-11-23",
+"company": "XPeng"
 },
 {
 "title": "Lead Quality Engineer",
@@ -2919,6 +3376,15 @@
 "team": "PMO",
 "remote": false,
 "company": "Zoox"
+},
+{
+"title": "Integration Software Engineer II, Arene Applied Engineering",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/beb88d3e-3f05-4e2d-9718-2a7520cce9a0",
+"posted": "2026-11-23",
+"team": "Arene - NA",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Technical Operator",
@@ -3476,6 +3942,15 @@
 "company": "Zoox"
 },
 {
+"title": "ロボティクスシステムエンジニア",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/e8ba949c-328e-4ecd-9c30-76eb6f8366d6",
+"posted": "2026-11-18",
+"team": "Project Management Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Robotics Intern, Generalist Robot Learning (GRL)",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/4cac9569-cc90-4dcd-96b8-d9777c35c943",
@@ -3712,6 +4187,42 @@
 "company": "Zoox"
 },
 {
+"title": "Administrative Assistant to HR Executive (Employment for People with Disabilities)",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/8bcaaddc-279c-4353-8983-572edc160381",
+"posted": "2026-11-17",
+"team": "Global Operations",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "HR Operations Analyst",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/e777d447-c8d5-4983-8acf-884d749d861c",
+"posted": "2026-11-17",
+"team": "Human Resources",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "HR アドミニストレイティブアシスタント（障害者雇用）",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/e74f6691-4347-49ea-a315-03f1b3d0c454",
+"posted": "2026-11-17",
+"team": "Global Operations",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "HR オペレーションアナリスト",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/e86913f4-b2cd-46c9-8868-19165a102438",
+"posted": "2026-11-17",
+"team": "Human Resources",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
 "title": "Future Product Innovation Research Intern, Computational Cognitive Science",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/0d74ff26-05cc-4616-bda0-97d821c9452b",
@@ -3920,6 +4431,24 @@
 "team": "CTO Office",
 "remote": true,
 "company": "Sereact"
+},
+{
+"title": "【立ち上げ】現場安全リード／物流・製造向け自動化プロジェクトの安全体制構築",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/9d5bb2d5-f2aa-4ae9-9d30-503f9b83c80a",
+"posted": "2026-11-16",
+"team": "Construction Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "Assistant Manager, Business Strategy & Operations",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/2a568086-c691-4331-8b2a-15cab50513ed",
+"posted": "2026-11-16",
+"team": "Business Development",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Robotics Intern, Spatial Intelligence for Robotics",
@@ -4259,6 +4788,51 @@
 "team": "Autonomy Software",
 "remote": false,
 "company": "Zoox"
+},
+{
+"title": "AI Product Engineer, People Empowerment AI",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/3251f1ce-592c-4711-b224-383ccb766f0b",
+"posted": "2026-11-13",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "AIプロダクトエンジニア・People Empowerment AI",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/174fb843-ef5b-488c-8c4f-4df9fac463b6",
+"posted": "2026-11-13",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Business Development Partner, Assistant Manager, Inventor Acceleration and Service",
+"location": "Susono, Shizuoka",
+"url": "https://jobs.lever.co/woven-by-toyota/d76d2c42-c1ec-4433-8689-a4ea42f1536f",
+"posted": "2026-11-13",
+"team": "Woven City Service",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Senior Build Engineer",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/b019fb29-6825-4e63-bc77-43e942c6ca1f",
+"posted": "2026-11-13",
+"team": "Agora",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "ビジネスデベロップメントパートナーアシスタントマネジャー・Inventor Acceleration and Service",
+"location": "静岡県裾野市",
+"url": "https://jobs.lever.co/woven-by-toyota/2f00c082-4b7e-4def-9a62-3e379bd04588",
+"posted": "2026-11-13",
+"team": "Woven City Service",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Robotics Intern, Continual Adaptation for Robotics",
@@ -4635,6 +5209,33 @@
 "company": "Wayve"
 },
 {
+"title": "Senior Backend Software Engineer (Go)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/23b45516-ff61-40de-a3ee-a4f89683be41",
+"posted": "2026-11-10",
+"team": "Portal Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "Senior Cloud Platform Engineer (Go, Kubernetes)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/21c713e9-e5b7-4267-a2b9-dd7a478941db",
+"posted": "2026-11-10",
+"team": "Portal Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "Public Policy & Government Affairs Senior Manager — EU",
+"location": "Europe",
+"url": "https://jobs.lever.co/weride/0f19452c-ba1b-4d94-ae6d-53ac530bd820",
+"posted": "2026-11-10",
+"team": "GR",
+"remote": false,
+"company": "WeRide"
+},
+{
 "title": "Human-Centered AI Research Intern, Causal Reasoning Models (Summer 2027)",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/be41a03c-460e-4ff7-b817-f012aa1c4b37",
@@ -4749,6 +5350,51 @@
 "company": "Gravis Robotics"
 },
 {
+"title": "Assistant Manager, Administration",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/63d9ff81-1aea-4b14-bccf-5eb50902e512",
+"posted": "2026-11-09",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Control Engineer, Behavior Actuation",
+"location": "Palo Alto, CA",
+"url": "https://jobs.lever.co/woven-by-toyota/f4bd3303-0dda-4538-8967-68f20d80da55",
+"posted": "2026-11-09",
+"team": "Behavior",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Senior Integration Software Engineer, Arene Applied Engineering",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/80a4941c-3905-4ee8-b706-6ff9fef739e5",
+"posted": "2026-11-09",
+"team": "Arene - NA",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Senior Software Engineer, Behavior Actuation",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/dc8f88dd-4c62-4456-99d7-2c3c4a12e97b",
+"posted": "2026-11-09",
+"team": "Behavior",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "アシスタントマネージャー・Administration",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/003be95c-64c2-49eb-b8a5-d116c638fa1b",
+"posted": "2026-11-09",
+"team": "Woven City Management",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
 "title": "Automated Driving Advanced Development Intern, ML Research",
 "location": "Los Altos, CA",
 "url": "https://jobs.lever.co/tri/9c48b236-e6ad-4b97-9380-c675e5432415",
@@ -4854,6 +5500,24 @@
 "team": "Industrialization",
 "remote": false,
 "company": "ANYbotics"
+},
+{
+"title": "Software Engineer II, Arene Applied Engineering",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/67fbf85b-6c59-4a29-ad1d-335658aaa5ae",
+"posted": "2026-11-06",
+"team": "Arene - NA",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "Verification & Validation Software Engineer, Arene Applied Engineering",
+"location": "Ann Arbor, MI",
+"url": "https://jobs.lever.co/woven-by-toyota/57330e8d-5053-4901-95a2-432f68f9bb56",
+"posted": "2026-11-06",
+"team": "Arene - NA",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Robotics Intern, World Action Models for Robot Policy",
@@ -5058,6 +5722,60 @@
 "team": "Professional Services & Customer Success",
 "remote": false,
 "company": "ANYbotics"
+},
+{
+"title": "FA・物流自動化プロジェクトマネージャー",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/f9df186e-cc40-43df-8478-0faf9bd933bc",
+"posted": "2026-11-05",
+"team": "Project Management Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "WES開発システムエンジニア（第二新卒歓迎）",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/2bf535cf-da27-474a-806d-b9eff365aab6",
+"posted": "2026-11-05",
+"team": "Solution Architect Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "WES開発シニアシステムエンジニア",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/c7bcfa56-5272-4618-b2a6-f5992d6a8ba7",
+"posted": "2026-11-05",
+"team": "Solution Architect Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "ロボティクスシステム導入プロジェクトリーダー（FA・物流自動化）",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/4c8a5b9b-921f-4050-b536-695273c84486",
+"posted": "2026-11-05",
+"team": "Project Management Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "Executive Assistant, Woven Capital",
+"location": "Tokyo",
+"url": "https://jobs.lever.co/woven-by-toyota/186fadd6-dec6-4faa-bb73-ff7b20fb8427",
+"posted": "2026-11-05",
+"team": "Woven Capital Fund",
+"remote": false,
+"company": "Woven by Toyota"
+},
+{
+"title": "エグゼクティブアシスタント・Woven Capital",
+"location": "東京都中央区",
+"url": "https://jobs.lever.co/woven-by-toyota/e3974bb1-7556-4285-96a8-8564f7875df3",
+"posted": "2026-11-05",
+"team": "Woven Capital Fund",
+"remote": false,
+"company": "Woven by Toyota"
 },
 {
 "title": "Accelerated Science Intern, Multi-Agent Learning and Coordination",
@@ -5413,6 +6131,13 @@
 "url": "https://job-boards.greenhouse.io/formic/jobs/4726500006",
 "posted": "2026-11-02",
 "company": "Formic"
+},
+{
+"title": "Office Supervisor",
+"location": "São Paulo, Brazil",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8927784002",
+"posted": "2026-11-02",
+"company": "XPeng"
 },
 {
 "title": "Lead Production Technician",
@@ -6177,6 +6902,13 @@
 "company": "Path Robotics"
 },
 {
+"title": "Senior Staff Machine Learning Performance Engineer",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8918459002",
+"posted": "2026-10-26",
+"company": "XPeng"
+},
+{
 "title": "Hardware Engineer, Autonomy Platforms",
 "location": "San Francisco, CA",
 "url": "https://jobs.ashbyhq.com/bedrock-robotics/1f1f0030-d201-428e-925a-6c2cb2c774bb",
@@ -6529,6 +7261,15 @@
 "company": "Robust AI"
 },
 {
+"title": "Software Engineer – Open Position (Robotics / Backend, C++)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/df168846-9eed-47e6-bdd5-29f26d0f7ac0",
+"posted": "2026-10-21",
+"team": "Backend System Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Senior Manufacturing Engineer",
 "location": "Columbus, Ohio",
 "url": "https://boards.greenhouse.io/pathrobotics/jobs/8902283002?gh_jid=8902283002",
@@ -6854,6 +7595,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8286707",
 "posted": "2026-10-15",
 "company": "Nuro"
+},
+{
+"title": "XPERT Specialist",
+"location": "Mexico City, Mexico",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8893357002",
+"posted": "2026-10-15",
+"company": "XPeng"
 },
 {
 "title": "Graduate Sales Development Representative (EMEA)",
@@ -7451,6 +8199,15 @@
 "company": "FieldAI"
 },
 {
+"title": "Quality Assurance Engineer (Embedded Systems, Manufacturing Process)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/6d89d83c-a33e-4818-a313-7253d22ef9f0",
+"posted": "2026-10-09",
+"team": "Embedded System QA Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Accounts Payable Specialist",
 "location": "Brazil, CDMX",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4720359006",
@@ -7513,11 +8270,29 @@
 "company": "Sereact"
 },
 {
+"title": "Group Controller - Senior Specialist / 財務報告シニアスペシャリスト",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/4ab8546d-8299-45d3-8062-62677c8e8909",
+"posted": "2026-10-08",
+"team": "Finance Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Field Service Engineer (Spanish speaking)",
 "location": "Texas with travel to client sites",
 "url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4999721101",
 "posted": "2026-10-07",
 "company": "Dexory"
+},
+{
+"title": "総務スタッフ / 英語を活かせる！IPO準備中・NEXTユニコーン5位",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/0dc33440-d959-4134-a9c1-9d9c2ee68074",
+"posted": "2026-10-07",
+"team": "General Affairs Dept.",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Commercial Operations Intern [Winter 2027]",
@@ -7762,6 +8537,15 @@
 "company": "FieldAI"
 },
 {
+"title": "Platform Engineer",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/b900ad83-0bf8-408a-98eb-3d4ad8850e5e",
+"posted": "2026-10-01",
+"team": "Release Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "PCB Layout and Interconnect Engineer",
 "location": "Hybrid- Salem, OR or Fremont, CA",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6208310004",
@@ -7884,6 +8668,15 @@
 "team": "Operations",
 "remote": false,
 "company": "ANYbotics"
+},
+{
+"title": "（夜間あり）ロボットシステムサポートエンジニア／累計資金調達額596億円！NEXTユニコーン5位",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/fc296031-2335-4dc0-a47d-a67b667610de",
+"posted": "2026-09-29",
+"team": "Field Service Team",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Production Lead",
@@ -8166,6 +8959,56 @@
 "company": "Standard Bots"
 },
 {
+"title": "オートメーションデザイナー / 設備導入の経験を、次世代の自動化構想へ",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/05f4a89a-d721-431d-8e94-70a085b7389f",
+"posted": "2026-09-22",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "ビジュアルデザイナー｜世界最先端のフィジカルAI企業のブランドを創る",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/6ffcb85f-e56f-42da-b621-151a5a0da735",
+"posted": "2026-09-22",
+"team": "Marketing & Communications Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "マニュファクチャリングイノベーションアーキテクト / 生産技術の経験を、工場全体の未来を描く力へ",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/68221b12-f108-49b5-a2a3-b6b36649557d",
+"posted": "2026-09-22",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "マニュファクチャリングイノベーションデザイナー / 生産技術で培った工程設計力を、多業界の工場改革へ",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/f70750e2-4490-4838-9bfd-5f34f4a12630",
+"posted": "2026-09-22",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "Head of World Model",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8827798002",
+"posted": "2026-09-21",
+"company": "XPeng"
+},
+{
+"title": "Tech Lead — XPENG Robotics Xplore Lab",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8827815002",
+"posted": "2026-09-21",
+"company": "XPeng"
+},
+{
 "title": "Working Student – Legal Operations (F/M/D)",
 "location": "Munich Hybrid (NavVis GmbH)",
 "url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4972247101",
@@ -8435,6 +9278,13 @@
 "url": "https://job-boards.greenhouse.io/formic/jobs/4713244006",
 "posted": "2026-09-14",
 "company": "Formic"
+},
+{
+"title": "Human Resources Supervisor",
+"location": "São Paulo, Brazil",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8806421002",
+"posted": "2026-09-14",
+"company": "XPeng"
 },
 {
 "title": "Software Engineer, Onboard Platform",
@@ -9037,6 +9887,15 @@
 "company": "Bedrock Robotics"
 },
 {
+"title": "Robotics Algorithm Engineer (Packing Algorithm & Optimization)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/7fbfb284-d3f6-468f-931c-0e31c0ae7893",
+"posted": "2026-09-01",
+"team": "Robotics System Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Data Partnerships",
 "location": "San Francisco Bay Area (San Mateo)",
 "url": "https://jobs.ashbyhq.com/generalist/d5aa97c1-fc3e-439a-9aba-b8c9aaa2dab4",
@@ -9053,6 +9912,60 @@
 "team": "Software & IT",
 "remote": false,
 "company": "Machina Labs"
+},
+{
+"title": "【FA戦略コンサルタント】モノづくり産業の構造改革・産業革命を起こす！エンドツーエンドのフィジカルAI実装！",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/aa67b5e9-eb8d-494f-a0ff-f18d1ad76f35",
+"posted": "2026-08-31",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "【ITコンサルタント】エンドツーエンドのフィジカルAI実装から現場と経営を変える",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/1731e1b6-912b-4c32-8907-1bd5ca945587",
+"posted": "2026-08-31",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "【サプライチェーン戦略コンサルタント】～物流問題の社会解決へ・未来を見据えるサプライチェーン構造改革～",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/3a799fb8-8ab4-40ba-a572-2e9a9408ec85",
+"posted": "2026-08-31",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "【シニアマネージャー（コンサル事業部）】フィジカルAI市場の拡大から事業グロース・案件Deliveryまで責任を持つ",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/9934569c-766f-4385-be04-f550526da2e4",
+"posted": "2026-08-31",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "【マネージャー（コンサル事業部）】フィジカルAI市場の拡大から事業グロース・案件Deliveryまで責任を持つ",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/fac68e1a-ec6c-4354-874e-6bd16b0828cf",
+"posted": "2026-08-31",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "【未経験採用・コンサルタントアナリスト】日本の物流・製造業の未来を創る。経営×サプライチェーン×フィジカルAIを学ぶ次世代リーダー採用",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/eab5e15b-e250-45a8-ac19-09505e8de1a6",
+"posted": "2026-08-31",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Robotics Field Service Technician",
@@ -9292,6 +10205,15 @@
 "company": "ANYbotics"
 },
 {
+"title": "営業戦略担当",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/2593614b-36af-4280-b679-89a562ecc427",
+"posted": "2026-08-27",
+"team": "Sales Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Senior People Operations Specialist",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4708750006",
@@ -9442,11 +10364,27 @@
 "company": "Sereact"
 },
 {
+"title": "グロースマーケティングディレクター｜累計564億円調達のAIロボットベンチャー。フィジカルAIの第一想起を創るマーケティングディレクター",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/a3c4b486-942b-42bd-9d58-4c2af118b8ac",
+"posted": "2026-08-25",
+"team": "Marketing & Communications Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Senior Technical Program Manager",
 "location": "Hybrid- Fremont, CA",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6154494004",
 "posted": "2026-08-24",
 "company": "Agility Robotics"
+},
+{
+"title": "Staff Machine Learning Engineer",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8743596002",
+"posted": "2026-08-24",
+"company": "XPeng"
 },
 {
 "title": "Robotics Systems Engineer",
@@ -9456,6 +10394,15 @@
 "team": "Infra & Platform Engineering",
 "remote": false,
 "company": "FieldAI"
+},
+{
+"title": "ストラテジック・コミュニケーションズ・マネージャー｜資金調達564億円したAIロボットベンチャーの技術を世界へ発信",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/337a2916-b022-4825-955f-4b56298a17e0",
+"posted": "2026-08-24",
+"team": "People Operations Dept.",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Executive Assistant",
@@ -9600,6 +10547,13 @@
 "url": "https://nuro.ai/careersitem?gh_jid=8114353",
 "posted": "2026-08-18",
 "company": "Nuro"
+},
+{
+"title": "Public Relations Manager",
+"location": "Mexico City, Mexico",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8729077002",
+"posted": "2026-08-18",
+"company": "XPeng"
 },
 {
 "title": "Forward Deployed Engineer",
@@ -10104,6 +11058,13 @@
 "company": "Apptronik"
 },
 {
+"title": "Senior Reinforcement Learning Engineer - Robotics",
+"location": "Santa Clara, CA",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8657382002",
+"posted": "2026-07-29",
+"company": "XPeng"
+},
+{
 "title": "Product Marketing Specialist",
 "location": "Arlington, Virginia",
 "url": "https://auterion.com/company/careers-open-position/8655231002?gh_jid=8655231002",
@@ -10406,6 +11367,78 @@
 "company": "Formic"
 },
 {
+"title": "Manufacturing Operations Engineer",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/0de631d8-32b5-4077-abfc-bb6bdd755aa0",
+"posted": "2026-07-17",
+"team": "Production Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "Manufacturing Operations Trainee",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/ab9089dc-3842-4443-b101-fa365a42ccbb",
+"posted": "2026-07-17",
+"team": "Production Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "オペレーションエンジニア候補（研修生採用）",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/90df4558-1a53-4706-a867-f5922986cb16",
+"posted": "2026-07-17",
+"team": "Production Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "製造オペレーションエンジニア(生産管理・品質管理)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/0d708fb7-4436-4474-a362-0620e3928610",
+"posted": "2026-07-17",
+"team": "Production Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "ロボティクス／自動化エンジニア（オープンポジション） （プロジェクトマネジメント、システムエンジニア、システムアーキテクト等）",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/998fb5da-0af7-43b1-b2d8-b6591e523a6b",
+"posted": "2026-07-16",
+"team": "オープンポジション",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "ロボティクス案件プロジェクトマネージャー（生技出身者歓迎）",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/c29fcfbe-0d23-4ab4-9e47-e84c9586a1c0",
+"posted": "2026-07-16",
+"team": "Project Management Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "物流自動化システムエンジニア（生技出身者歓迎）",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/31d31f09-56f6-46ec-9427-28568773a985",
+"posted": "2026-07-16",
+"team": "System Engineering Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "物流自動化トータルソリューション・システムエンジニア（マテハン出身者歓迎）",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/4d386cef-cd8e-4cb3-a1d8-08ee010b58d9",
+"posted": "2026-07-16",
+"team": "System Engineering Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Customer Success Manager - US (West Coast )",
 "location": "US Remote & Travel",
 "url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4928625101",
@@ -10574,6 +11607,15 @@
 "url": "https://nimble.ai/careers?gh_jid=4101356009",
 "posted": "2026-07-07",
 "company": "Nimble Robotics"
+},
+{
+"title": "ハードウェアプロダクトマネージャー（製品企画・サプライチェーン）",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/4a42c173-e2f7-4ac0-ad14-b90c22486a6a",
+"posted": "2026-07-03",
+"team": "Product Management Team",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Chief of Staff, Nuro Driver",
@@ -10754,6 +11796,24 @@
 "company": "Rerun"
 },
 {
+"title": "New Grads 2026 - Algorithm Software Engineer (Beijing/Guangzhou/Shanghai, China)",
+"location": "China",
+"url": "https://jobs.lever.co/weride/d31d6d11-be09-4469-a361-2f31de92eafa",
+"posted": "2026-06-12",
+"team": "Campus Recruiting",
+"remote": false,
+"company": "WeRide"
+},
+{
+"title": "New Grads 2026 - General Software Engineer (Beijing/Guangzhou/Shanghai, China)",
+"location": "China",
+"url": "https://jobs.lever.co/weride/012d6448-fa8c-4a68-8767-d99f4d1b9bea",
+"posted": "2026-06-12",
+"team": "Campus Recruiting",
+"remote": false,
+"company": "WeRide"
+},
+{
 "title": "Senior Manager, Release and Issue Management",
 "location": "Hybrid- Fremont, CA",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6017803004",
@@ -10773,6 +11833,24 @@
 "url": "https://nuro.ai/careersitem?gh_jid=7998327",
 "posted": "2026-06-10",
 "company": "Nuro"
+},
+{
+"title": "Electronics Design Engineer for Industrial Robot Control Unit",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/5f1f45d4-9395-4c19-854f-51972e5d230e",
+"posted": "2026-06-10",
+"team": "Embedded Hardware Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "電子回路設計エンジニア（ロボット制御コントローラ担当）",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/73dd748e-c1d7-4713-940b-97858e5938bd",
+"posted": "2026-06-10",
+"team": "Embedded Hardware Team",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Maintenance Technician (San Francisco)",
@@ -10867,6 +11945,15 @@
 "company": "Nuro"
 },
 {
+"title": "技術営業・愛知アカウントマネージャー",
+"location": "Okazaki, Aichi, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/58f88795-c795-4b2a-a8fd-2dbc35fd7852",
+"posted": "2026-06-01",
+"team": "Sales Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Staff ML Systems Engineer, Distributed Systems",
 "location": "Seattle, WA",
 "url": "https://jobs.lever.co/field-ai/b25116fc-e172-4016-80ad-3b2ce10da08b",
@@ -10881,6 +11968,15 @@
 "url": "https://nimble.ai/careers?gh_jid=4261605009",
 "posted": "2026-05-28",
 "company": "Nimble Robotics"
+},
+{
+"title": "🦄フィジカルAI×ロボット業界を席巻🦄資金調達596億円ユニコーンベンチャーで、採用リード",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/a531e24e-31da-4ea2-b3e1-93f3bdd7cff1",
+"posted": "2026-05-28",
+"team": "People Operations Dept.",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Autonomous Vehicle Operator - AM",
@@ -10933,6 +12029,15 @@
 "team": "Application",
 "remote": false,
 "company": "Gravis Robotics"
+},
+{
+"title": "Product Manager (Hardware Lifecycle & Supply Chain)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/d1f8be48-c090-4c3f-ab4a-f3efc0c3e701",
+"posted": "2026-05-20",
+"team": "Product Management Team",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Robot Integration Engineer",
@@ -11026,6 +12131,15 @@
 "company": "Ocado Group"
 },
 {
+"title": "AIコンサルタント",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/21906c0e-7553-48d0-a154-7566c16f9113",
+"posted": "2026-05-07",
+"team": "Consulting Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Director Asset Backed Financing (m/f/d)",
 "location": "Germany",
 "url": "https://jobs.ashbyhq.com/sereact/1cce177d-47c6-4d48-a861-1e827569a406",
@@ -11099,6 +12213,13 @@
 "company": "Agility Robotics"
 },
 {
+"title": "Senior Staff/ Principal Research Scientist – Dexterous Manipulation",
+"location": "Shenzhen, China",
+"url": "https://job-boards.greenhouse.io/xpengmotors/jobs/8520153002",
+"posted": "2026-04-22",
+"company": "XPeng"
+},
+{
 "title": "Payroll Specialist",
 "location": "Sofia, Bulgaria",
 "url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4846506101&gh_jid=4846506101",
@@ -11124,11 +12245,38 @@
 "company": "ANYbotics"
 },
 {
+"title": "Senior Software Engineer (Robotics OS Validation & Simulation)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/e8d03f67-65a6-441e-9226-72fc15bf53c3",
+"posted": "2026-04-14",
+"team": "QA Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "GNC Engineer",
 "location": "Arlington, Virginia",
 "url": "https://auterion.com/company/careers-open-position/8499744002?gh_jid=8499744002",
 "posted": "2026-04-09",
 "company": "Auterion"
+},
+{
+"title": "FP＆Aスペシャリスト（経営企画）スペシャリスト / IPO準備中・NEXTユニコーン5位",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/c5c04269-4e61-4246-bf0d-3cf48171a015",
+"posted": "2026-04-09",
+"team": "Finance Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "シニアFP＆A（経営企画）スペシャリスト / IPO準備中・NEXTユニコーン5位",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/4ddd763e-948e-4606-881e-6556ab3aef7c",
+"posted": "2026-04-09",
+"team": "Finance Dept.",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Employee Relations Advisor",
@@ -11170,6 +12318,15 @@
 "team": "Research",
 "remote": false,
 "company": "Dyna Robotics"
+},
+{
+"title": "Cybersecurity Engineer",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/5a1d474b-bc21-44f2-b9b4-3a8633e03b8e",
+"posted": "2026-03-31",
+"team": "Cybersecurity Team",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Accounts Receivable Specialist (Fixed-Term Contract)",
@@ -11241,6 +12398,24 @@
 "company": "ANYbotics"
 },
 {
+"title": "Senior Build Systems Engineer",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/dd95ccc3-1381-4cd3-9a71-78490feee473",
+"posted": "2026-03-16",
+"team": "DevOps Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "物流システムサービスエンジニア／1,000台超のロボット導入実績を支える！急成長中の事業で顧客満足と収益性をリード！",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/17464135-e04e-467b-b081-89e0aed2bbd4",
+"posted": "2026-03-12",
+"team": "Field Service Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "Internship R&D",
 "location": "Stuttgart Schockenriedstr. 17",
 "url": "https://jobs.ashbyhq.com/sereact/54f1304b-89fb-47b4-ade5-51e1c2a74f41",
@@ -11266,6 +12441,15 @@
 "team": "Research",
 "remote": false,
 "company": "FieldAI"
+},
+{
+"title": "Senior Robotics Algorithm Engineer (C++ / Optimization)",
+"location": "Tokyo, Japan (MJHQ)",
+"url": "https://jobs.lever.co/mujininc/209e01be-857d-474f-8dab-e421a4e2f35d",
+"posted": "2026-03-04",
+"team": "Robotics System Team",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Maintenance Technician (Haslet, TX)",
@@ -11422,6 +12606,24 @@
 "company": "Generalist AI"
 },
 {
+"title": "Robotics Application Engineer",
+"location": "Best, Netherlands",
+"url": "https://jobs.lever.co/mujininc/2e52a452-d2a5-4cdd-ab3e-2afc9ff3497a",
+"posted": "2026-02-12",
+"team": "Application Engineering Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "アルバイト・パート採用♪／毎日無料社食有・福利厚生◎",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/e43bdad7-9073-4fb4-a516-7c93a416ac50",
+"posted": "2026-02-10",
+"team": "Integration Team",
+"remote": false,
+"company": "Mujin"
+},
+{
 "title": "(Senior) Account Executive - Enterprise (m/f/d)",
 "location": "Germany - Remote",
 "url": "https://jobs.ashbyhq.com/robco/bad4632d-d1e9-45fc-a5e3-5eda0219919b",
@@ -11531,6 +12733,33 @@
 "team": "AI & Robotics Research",
 "remote": false,
 "company": "Physical Intelligence"
+},
+{
+"title": "システムエンジニア・トータルソリューション案件担当／業界最大手企業の自動倉庫案件に従事・累計資金調達596億円・NEXTユニコーン5位",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/fbe43a3e-3229-4f42-baf3-100f4f2771d3",
+"posted": "2026-01-23",
+"team": "System Engineering Team",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "技術営業（愛知・ポテンシャル重視）- 物流・製造業の自動化課題解決に手掛ける・累計資金調達額596億円！IPO準備中",
+"location": "Okazaki, Aichi, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/463c4d18-e378-46f7-9c3c-88b95a02596c",
+"posted": "2026-01-23",
+"team": "Sales Dept.",
+"remote": false,
+"company": "Mujin"
+},
+{
+"title": "電気・制御設計エンジニア - ロボット×制御×システム設計で、次世代自動化を実装する！累計資金調達額596億円！IPO準備中",
+"location": "Tokyo, Japan (MJPN)",
+"url": "https://jobs.lever.co/mujininc/6600ee3a-e1be-4e87-96a4-cdd70d8446ba",
+"posted": "2026-01-23",
+"team": "Mechatronics Design Team",
+"remote": false,
+"company": "Mujin"
 },
 {
 "title": "Member of Technical Staff",
@@ -11816,6 +13045,15 @@
 "team": "AI & Robotics Research",
 "remote": false,
 "company": "Physical Intelligence"
+},
+{
+"title": "Forward Deployed Engineer",
+"location": "One-north",
+"url": "https://jobs.lever.co/weride/012c818d-4ad8-4096-80b0-386cdf79f8d5",
+"posted": "2024-03-27",
+"team": "Software Engineering",
+"remote": false,
+"company": "WeRide"
 },
 {
 "title": "Head of Software Infrastructure",

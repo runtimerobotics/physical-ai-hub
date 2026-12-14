@@ -493,6 +493,9 @@ let jobsReady = false;
 const REGIONS = {
   india: /\b(india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|gurugram|gurgaon|noida|ahmedabad|kochi|coimbatore)\b/i,
   europe: /\b(europe|emea|eu|uk|united kingdom|england|scotland|london|oxford|edinburgh|bristol|ireland|dublin|germany|deutschland|munich|münchen|berlin|hamburg|stuttgart|france|paris|lyon|toulouse|switzerland|zurich|zürich|lausanne|netherlands|amsterdam|eindhoven|delft|denmark|copenhagen|odense|sweden|stockholm|gothenburg|norway|oslo|finland|helsinki|poland|warsaw|krakow|spain|madrid|barcelona|italy|milan|turin|portugal|lisbon|austria|vienna|belgium|brussels|czechia|czech republic|prague|estonia|tallinn|slovenia|ljubljana)\b/i,
+  // CJK place names sit outside \b, which only knows ASCII word characters.
+  japan: /\b(japan|tokyo|osaka|yokohama|kyoto|nagoya|fukuoka|aichi|okazaki|shizuoka|susono|kanagawa)\b|日本|東京|大阪|横浜|京都|名古屋|愛知|静岡|神奈川/i,
+  china: /\b(china|shanghai|beijing|shenzhen|hangzhou|guangzhou|suzhou|hong kong|wuhan|chengdu|nanjing)\b|中国|上海|北京|深圳|杭州|广州|苏州/i,
 };
 
 async function renderJobs() {
