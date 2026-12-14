@@ -61,6 +61,17 @@
    "timeline": null
   },
   {
+   "title": "Interactive World Simulation with Cosmos for Physical AI",
+   "authors": "NVIDIA et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "Adapts Cosmos world models into real-time interactive simulators that stream video in response to actions, demonstrated on robot manipulation, controllable video transfer and multi-view driving, with code and checkpoints released.",
+   "url": "https://arxiv.org/abs/2611.06627",
+   "code": "https://github.com/NVIDIA/cosmos",
+   "timeline": null
+  },
+  {
    "title": "LeRobot: An Open-Source Library for End-to-End Robot Learning",
    "authors": "Remi Cadene et al.",
    "year": 2026,
@@ -69,6 +80,17 @@
    "summary": "The LeRobot paper: Hugging Face's open library for robot datasets, policies, training and low-cost hardware.",
    "url": "https://arxiv.org/abs/2602.22818",
    "code": "https://github.com/huggingface/lerobot",
+   "timeline": null
+  },
+  {
+   "title": "Meituan-Robotics-0: A Vision-Language-Action Foundation Model for Desktop Manipulation",
+   "authors": "Meituan Robotics Team et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "Open VLA for tabletop manipulation trained on 147 million vision-language samples and about 15,000 hours of robot data from 12 embodiments, moving from discrete action tokens to flow-matching control and then real-world post-training.",
+   "url": "https://arxiv.org/abs/2611.08577",
+   "code": "https://github.com/Meituan-Robotics/Meituan-Robotics-0",
    "timeline": null
   },
   {
@@ -113,6 +135,28 @@
    "summary": "Qwen-RobotManip, a manipulation foundation model report arguing that aligning the VLM with robot data is what lets it scale.",
    "url": "https://arxiv.org/abs/2606.17846",
    "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RoboTTT: Context Scaling for Robot Policies",
+   "authors": "Yunfan Jiang et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "imitation",
+   "summary": "Adds test-time-training layers to robot foundation models so a policy can use 8K timesteps of visuomotor context without extra latency, enabling one-shot imitation from human video and on-the-fly improvement.",
+   "url": "https://arxiv.org/abs/2607.15275",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+   "authors": "Qiayuan Liao et al.",
+   "year": 2026,
+   "venue": "CoRL",
+   "topic": "locomotion",
+   "summary": "Trains a single humanoid motion-tracking policy over a whole motion library by learning a differentiable world model of the simulator and backpropagating through short imagined rollouts; it beats a baseline trained for 7 days on 128 GPUs after 3 hours on one GPU.",
+   "url": "https://arxiv.org/abs/2610.28480",
+   "code": "https://github.com/HybridRobotics/supermimic",
    "timeline": null
   },
   {
@@ -1873,6 +1917,17 @@
    "summary": "PlaNet learns a latent dynamics model from pixels and plans in it, solving control tasks with far fewer interactions.",
    "url": "https://arxiv.org/abs/1811.04551",
    "code": null,
+   "timeline": null
+  },
+  {
+   "title": "PoseCNN: A Convolutional Neural Network for 6D Object Pose Estimation in Cluttered Scenes",
+   "authors": "Yu Xiang et al.",
+   "year": 2018,
+   "venue": "RSS",
+   "topic": "perception",
+   "summary": "CNN that estimates an object's 6D pose by locating its center and depth in the image and regressing its rotation, handling clutter and occlusion, and introduces the large YCB-Video dataset for 6D pose estimation.",
+   "url": "https://arxiv.org/abs/1711.00199",
+   "code": "https://github.com/yuxng/PoseCNN",
    "timeline": null
   },
   {

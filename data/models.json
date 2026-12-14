@@ -2,6 +2,56 @@
   "checked": "2026-12-14",
   "models": [
     {
+      "name": "Alpamayo 2 Edge for Robotics",
+      "org": "NVIDIA",
+      "type": "navigation",
+      "year": 2026,
+      "summary": "Compact 2.6B-parameter vision-language-action model on a Cosmos 3 Edge backbone that predicts navigation waypoints from camera frames and a goal, indoors and outdoors.",
+      "paper": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
+      "code": "https://github.com/NVlabs/alpamayo2-edge-robotics",
+      "timeline": null
+    },
+    {
+      "name": "GR00T 2",
+      "org": "NVIDIA GEAR Lab",
+      "type": "vla",
+      "year": 2026,
+      "summary": "World action model that denoises future video and robot actions together, pretrained on about 400,000 hours of egocentric human video, UMI gripper demonstrations and 23,500 hours of teleoperation; code was announced for December.",
+      "paper": "https://research.nvidia.com/labs/gear/gr00t-2/",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "Meituan-Robotics-0",
+      "org": "Meituan",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Open VLA for tabletop manipulation pre-trained on vision-language data and about 15,000 hours of robot trajectories from 12 embodiments.",
+      "paper": "https://arxiv.org/abs/2611.08577",
+      "code": "https://github.com/Meituan-Robotics/Meituan-Robotics-0",
+      "timeline": null
+    },
+    {
+      "name": "Gemini Robotics 2",
+      "org": "Google DeepMind",
+      "type": "vla",
+      "year": 2026,
+      "summary": "VLA that adds whole-body control of humanoids such as Apptronik's Apollo 2 and dexterous five-finger manipulation, paired with the ER 2 reasoning model and an On-Device 2 version; available to early-access partners.",
+      "paper": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "π0.7",
+      "org": "Physical Intelligence",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Steerable generalist model conditioned on rich prompts (instructions, strategy metadata, subgoal images) that handles unseen kitchens and transfers tasks such as laundry folding to new robots zero-shot.",
+      "paper": "https://arxiv.org/abs/2604.15483",
+      "code": null,
+      "timeline": null
+    },
+    {
       "name": "DreamZero",
       "org": "NVIDIA GEAR Lab",
       "type": "vla",
@@ -271,7 +321,7 @@
       "org": "NVIDIA",
       "type": "vla",
       "year": 2025,
-      "summary": "Open foundation model for humanoid robots with a fast action module and a slower vision-language module.",
+      "summary": "Open foundation model for humanoid robots with a fast action module and a slower vision-language module; the latest open release, N1.7, swaps in a new VLM backbone (Cosmos-Reason2-2B / Qwen3-VL).",
       "paper": "https://arxiv.org/abs/2503.14734",
       "code": "https://github.com/NVIDIA/Isaac-GR00T",
       "timeline": "gr00t-n1-2025"
