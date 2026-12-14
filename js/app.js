@@ -73,7 +73,7 @@ const fmtMoney = (f) => {
 };
 
 function defaultState() {
-  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '', order: 'new' };
+  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '', order: 'new', paperOrder: 'new' };
 }
 
 // URL hash <-> state. Forms: #/story?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
@@ -92,6 +92,7 @@ function parseHash() {
   if (p.has('to')) s.to = +p.get('to') || s.to;
   s.key = p.get('key') === '1';
   if (p.get('order') === 'old') s.order = 'old';
+  if (p.get('sort') === 'old') s.paperOrder = 'old';
   if (p.has('item')) s.item = p.get('item');
   return s;
 }
@@ -105,6 +106,7 @@ function hashFor(s) {
   if (s.to !== d.to) p.set('to', s.to);
   if (s.key) p.set('key', '1');
   if (s.order !== d.order) p.set('order', s.order);
+  if (s.view === 'papers' && s.paperOrder !== d.paperOrder) p.set('sort', s.paperOrder);
   if (s.item) p.set('item', s.item);
   const qs = p.toString();
   return `#/${s.view}${qs ? '?' + qs : ''}`;
@@ -736,7 +738,8 @@ async function renderPapers() {
     feed.papers.forEach((p) => (n[p.topic] = (n[p.topic] || 0) + 1));
     $('#papers-topic').insertAdjacentHTML('beforeend', Object.entries(feed.topics).filter(([k]) => n[k])
       .map(([k, v]) => `<option value="${k}">${esc(v)} (${n[k]})</option>`).join(''));
-    for (const id of ['#papers-q', '#papers-topic', '#papers-sort', '#papers-code']) $(id).addEventListener('input', renderPapers);
+    for (const id of ['#papers-q', '#papers-topic', '#papers-code']) $(id).addEventListener('input', renderPapers);
+    $('#papers-sort').addEventListener('input', (ev) => { state.paperOrder = ev.target.value; commit(); });
     loadFeed('news').then((news) => {  // the deploy pulls the newest arXiv cs.RO papers into news.json every 6 hours
       const latest = news.items.filter((i) => i.source === 'arXiv cs.RO');
       if (!latest.length) return;
@@ -745,7 +748,8 @@ async function renderPapers() {
     }).catch(() => {});
   }
   const q = $('#papers-q').value.trim().toLowerCase(), topic = $('#papers-topic').value, code = $('#papers-code').checked;
-  const dir = $('#papers-sort').value === 'old' ? -1 : 1;
+  $('#papers-sort').value = state.paperOrder;
+  const dir = state.paperOrder === 'old' ? -1 : 1;
   const list = feed.papers.filter((p) => (!topic || p.topic === topic) && (!code || p.code)
     && (!q || `${p.title} ${p.authors} ${p.venue} ${p.summary} ${p.year}`.toLowerCase().includes(q)))
     .sort((a, b) => (b.year - a.year) * dir);
