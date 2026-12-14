@@ -481,3 +481,7 @@ td.co { white-space: nowrap; }
 .mode-switch a[aria-current] { background: var(--fg); color: var(--bg); }
 .mode-switch svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 body:not([data-view="story"]):not([data-view="list"]) .mode-switch { display: none; }
+
+/* news thumbnails */
+.news-thumb { display: block; margin: -1.1rem -1.25rem .9rem; border-radius: 14px 14px 0 0; overflow: hidden; background: var(--card-2); }
+.news-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }

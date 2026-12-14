@@ -263,6 +263,29 @@ def jobs_for(name, kind, board):
     return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs), "logo": LOGOS.get(name)}, jobs[:JOBS_PER_COMPANY]
 
 
+MEDIA = "{http://search.yahoo.com/mrss/}"
+
+
+def feed_image(it):
+    """The item's own picture from media:content / media:thumbnail / an image enclosure, or ''."""
+    for el in [*it.iter(MEDIA + "content"), *it.iter(MEDIA + "thumbnail"), *it.iter("enclosure")]:
+        url = el.get("url") or ""
+        if url.startswith("https://") and (el.tag != "enclosure" or (el.get("type") or "").startswith("image/")):
+            return url
+    return ""
+
+
+def page_image(url):
+    """The article's og:image (its social preview picture), or ''."""
+    head = get(url)[:300_000].decode("utf-8", "replace")
+    m = (re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', head)
+         or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', head))
+    img = html.unescape(m.group(1)) if m else ""
+    # some WordPress sites point og:image at their password-protected WP Engine staging host
+    img = re.sub(r"^https://[^/]+\.wpenginepowered\.com/", "https://" + url.split("/")[2] + "/", img)
+    return img if img.startswith("https://") else ""
+
+
 def parse_feed(source, body):
     root = ET.fromstring(body)
     atom = "{http://www.w3.org/2005/Atom}"
@@ -270,6 +293,8 @@ def parse_feed(source, body):
     for it in root.iter("item"):
         items.append(dict(title=text(it.findtext("title"), 200), url=(it.findtext("link") or "").strip(),
                           date=day(it.findtext("pubDate")), summary=text(it.findtext("description")), source=source))
+        if feed_image(it):
+            items[-1]["thumb"] = feed_image(it)
     for it in root.iter(atom + "entry"):  # arXiv API is Atom
         items.append(dict(title=text(it.findtext(atom + "title"), 200), url=(it.findtext(atom + "id") or "").strip().replace("http://", "https://", 1),
                           date=day(it.findtext(atom + "published")), summary=text(it.findtext(atom + "summary")), source=source))
@@ -329,6 +354,16 @@ def run():
             news += [i for i in old_news if i["source"] == source]
     seen = set()
     news = [i for i in sorted(news, key=lambda i: i["date"], reverse=True) if not (i["url"] in seen or seen.add(i["url"]))]
+    known = {i["url"]: i["thumb"] for i in old_news if i.get("thumb")}  # an article page is fetched until it gives a picture
+    for i in news:
+        if i.get("thumb") or i["source"] == ARXIV[0]:
+            continue
+        try:
+            thumb = known.get(i["url"]) or page_image(i["url"])
+        except Exception:
+            thumb = ""
+        if thumb:
+            i["thumb"] = thumb
     news_path.write_text(json.dumps({"updated": now, "items": news}, ensure_ascii=False, indent=0) + "\n")
 
     tut_path = ROOT / "data/tutorials.json"
@@ -366,6 +401,8 @@ def self_check():
                                             "date": "2026-12-01", "source": "V", "thumb": "https://i.ytimg.com/vi/abcdefghijk/mqdefault.jpg"}]
     assert len(parse_videos("V", yt, False)) == 2
     assert parse_feed("S", rss) == [{"title": "T", "url": "https://x.org/a", "date": "2026-12-11", "summary": "Hi", "source": "S"}]
+    media = b'<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><item><title>T</title><link>https://x.org/b</link><media:content url="https://x.org/p.jpg"/></item></channel></rss>'
+    assert parse_feed("S", media)[0]["thumb"] == "https://x.org/p.jpg"
     global get
     real_get, fake = get, {
         "https://apply.workable.com/api/v1/widget/accounts/w": {"jobs": [{"title": "Robot  Engineer", "city": "Chennai", "country": "India",
@@ -380,6 +417,10 @@ def self_check():
         info, jobs = jobs_for("S", "smartrecruiters", "S")
         assert info["board"] == "https://careers.smartrecruiters.com/S" and jobs[0]["url"] == "https://jobs.smartrecruiters.com/S/7"
         assert jobs[0]["posted"] == "2026-12-02" and jobs[0]["team"] == "Engineering" and jobs[0]["remote"] is True
+        get = lambda url: b'<head><meta content="https://x.org/a.jpg?w=1&amp;h=2" property="og:image"></head>'
+        assert page_image("https://x.org/post") == "https://x.org/a.jpg?w=1&h=2"
+        get = lambda url: b'<meta property="og:image" content="https://stage1.wpenginepowered.com/wp-content/uploads/p.jpg" />'
+        assert page_image("https://www.site.com/post") == "https://www.site.com/wp-content/uploads/p.jpg"
     finally:
         get = real_get
 

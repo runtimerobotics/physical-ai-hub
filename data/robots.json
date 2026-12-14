@@ -19,7 +19,7 @@
       "summary": "Open-source 6-DoF arm, 3D-printed or bought as a kit, with a leader arm for teleoperation. The cheapest way to collect data and train imitation and VLA policies.",
       "url": "https://huggingface.co/docs/lerobot/so101",
       "timeline": "lerobot-2024",
-      "image": null
+      "image": "assets/img/so101.webp"
     },
     {
       "name": "LeKiwi",
@@ -36,7 +36,7 @@
       "summary": "Open-source three-wheeled mobile base that carries an SO-101 arm, for learning mobile manipulation on a budget.",
       "url": "https://huggingface.co/docs/lerobot/lekiwi",
       "timeline": null,
-      "image": null
+      "image": "assets/img/lekiwi.webp"
     },
     {
       "name": "Reachy Mini",
@@ -124,7 +124,7 @@
       "summary": "The standard ROS 2 teaching robot: a mobile base with lidar and a depth camera for SLAM, navigation and perception.",
       "url": "https://clearpathrobotics.com/turtlebot-4/",
       "timeline": "nav2-2020",
-      "image": null
+      "image": "https://raw.githubusercontent.com/turtlebot/turtlebot4-user-manual/gh-pages/media/TurtleBot4.jpg"
     },
     {
       "name": "WidowX 250",
@@ -249,7 +249,7 @@
       "summary": "Lightweight 7-DoF research arm with built-in vision and torque sensing, also used on mobile manipulators.",
       "url": "https://www.kinovarobotics.com/product/gen3-robots",
       "timeline": null,
-      "image": null
+      "image": "https://www.kinovarobotics.com/uploads/_1000xAUTO_crop_center-center_none/419439/Kinova_Gen3.webp"
     },
     {
       "name": "Universal Robots UR series",
