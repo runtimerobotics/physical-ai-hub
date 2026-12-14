@@ -1,6 +1,6 @@
 # Physical AI Hub
 
-*Everything about AI that sees, thinks and moves, in one place.* Live at https://runtimerobotics.github.io/physical-ai-hub/, built by [RUNTIME Robotics](https://runtimerobotics.com/).
+*Everything about AI that sees, thinks and moves, in one place.* Live at https://physicalaihub.in/, built by [RUNTIME Robotics](https://runtimerobotics.com/).
 
 An interactive history of **Physical AI**, AI that senses and acts in the physical world. It runs from Grey Walter's robot tortoises (1948) to today's vision-language-action models and humanoids. It covers papers, software frameworks, robots, companies and funding, and every entry links to its source.
 
