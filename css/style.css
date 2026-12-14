@@ -507,3 +507,4 @@ body:not([data-view="story"]):not([data-view="list"]) .mode-switch { display: no
 .res-facts b { color: var(--fg); font-weight: 600; margin-right: .25rem; }
 .latest-videos h3 { font-family: var(--display); margin: 1rem 0 .2rem; }
 #res-level-wrap[hidden] { display: none; }
+.lvl-new { color: var(--accent); border-color: var(--accent); }

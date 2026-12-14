@@ -13,6 +13,539 @@
   "items": [
     {
       "category": "tutorial",
+      "title": "Hugging Face Robotics Course",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/learn/robotics-course/unit0/1",
+      "topic": "learning",
+      "summary": "New free course on robot learning with LeRobot; the first units are out and more are being released.",
+      "level": "beginner",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Robot Learning: A Tutorial",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/spaces/lerobot/robot-learning-tutorial",
+      "topic": "learning",
+      "summary": "A 2025 hands-on guide from classical robotics to RL, imitation learning and VLAs, with LeRobot code.",
+      "level": "intermediate",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "NVIDIA Physical AI learning paths",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/learning/physical-ai/",
+      "topic": "simulation",
+      "summary": "Free self-paced courses: Isaac Sim, Isaac Lab, Newton, Isaac ROS, SO-101 sim-to-real and GR00T humanoid workflows.",
+      "level": "beginner",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Getting Started With Isaac Lab",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html",
+      "topic": "simulation",
+      "summary": "NVIDIA's free course on training robot policies with reinforcement learning in Isaac Lab.",
+      "level": "intermediate",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Stanford CS 224R: Deep Reinforcement Learning",
+      "by": "Stanford",
+      "url": "https://cs224r.stanford.edu/",
+      "topic": "learning",
+      "summary": "Deep RL and imitation learning for robots, including sim-to-real and VLA lectures (Spring 2026).",
+      "level": "advanced",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Berkeley CS 285: Deep Reinforcement Learning",
+      "by": "UC Berkeley",
+      "url": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+      "topic": "learning",
+      "summary": "Sergey Levine's deep RL course with free lecture videos and homework.",
+      "level": "advanced",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "CMU 16-831: Introduction to Robot Learning",
+      "by": "Carnegie Mellon University",
+      "url": "https://16-831.github.io/fall24/",
+      "topic": "learning",
+      "summary": "Imitation learning, RL and model-based control for robots, with slides and assignments.",
+      "level": "intermediate",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Stanford CS 237B: Principles of Robot Autonomy II",
+      "by": "Stanford",
+      "url": "https://web.stanford.edu/class/cs237b/",
+      "topic": "learning",
+      "summary": "Robot learning, perception and decision-making for autonomous robots.",
+      "level": "advanced",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Train a Unitree G1 humanoid to walk",
+      "by": "Unitree Robotics",
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab",
+      "topic": "locomotion",
+      "summary": "Unitree's official Isaac Lab tasks: train a G1, H1 or Go2 locomotion policy, check it in MuJoCo, then deploy with unitree_sdk2.",
+      "level": "intermediate",
+      "robot": "Unitree G1 / H1 / Go2, or simulation",
+      "cost": "Free in sim, needs an NVIDIA GPU",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Teach a humanoid to dance with motion tracking",
+      "by": "mjlab (BeyondMimic)",
+      "url": "https://github.com/mujocolab/mjlab/tree/main/src/mjlab/tasks/tracking",
+      "topic": "locomotion",
+      "summary": "Train a policy that tracks human motion-capture clips on a Unitree G1, using the BeyondMimic tracking task in mjlab.",
+      "level": "advanced",
+      "robot": "Unitree G1, or simulation",
+      "cost": "Free in sim, needs an NVIDIA GPU",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Retarget human motion to a humanoid robot",
+      "by": "Yanjie Ze et al.",
+      "url": "https://github.com/YanjieZe/GMR",
+      "topic": "locomotion",
+      "summary": "Turn human motion-capture or video poses into motions for 17 humanoids in real time with GMR.",
+      "level": "intermediate",
+      "robot": "Unitree G1, Booster T1 and 15 more (sim)",
+      "cost": "Free",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Sim-to-real with an SO-101 arm",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/index.html",
+      "topic": "simulation",
+      "summary": "NVIDIA's free course: train an SO-101 policy in Isaac Lab and run it on the real arm.",
+      "level": "intermediate",
+      "robot": "SO-101",
+      "cost": "<$500, needs an NVIDIA GPU",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Control a Unitree G1 with LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/unitree_g1",
+      "topic": "learning",
+      "summary": "Set up a G1 humanoid in LeRobot to record data and run learned policies.",
+      "level": "intermediate",
+      "robot": "Unitree G1",
+      "cost": "$10k+",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "GR00T humanoid end-to-end workflow",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/learning/physical-ai/gr00t-e2e-workflow/latest/index.html",
+      "topic": "foundation",
+      "summary": "Collect data, fine-tune GR00T and deploy whole-body control on a Unitree humanoid, step by step.",
+      "level": "advanced",
+      "robot": "Unitree G1 / H2, or simulation",
+      "cost": "Free in sim, needs an NVIDIA GPU",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Fine-tune a VLA with reinforcement learning",
+      "by": "RLinf",
+      "url": "https://github.com/RLinf/RLinf",
+      "topic": "foundation",
+      "summary": "Improve OpenVLA, π0 or GR00T policies with RL in simulation using the RLinf framework.",
+      "level": "advanced",
+      "robot": "Simulation (ManiSkill, LIBERO)",
+      "cost": "Free, needs large GPUs",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "mjlab documentation",
+      "by": "mujocolab",
+      "url": "https://mujocolab.github.io/mjlab/",
+      "topic": "simulation",
+      "summary": "Isaac Lab-style RL environments on MuJoCo Warp: install, tasks, training and sim-to-real.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "rsl_rl documentation",
+      "by": "ETH Zurich RSL",
+      "url": "https://leggedrobotics.github.io/rsl_rl/",
+      "topic": "learning",
+      "summary": "The PPO library most legged and humanoid RL stacks train with.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "LeRobotDataset v3 format",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/lerobot-dataset-v3",
+      "topic": "learning",
+      "summary": "How robot episodes, videos and metadata are stored and shared on the Hugging Face Hub.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Gemini Robotics-ER docs",
+      "by": "Google DeepMind",
+      "url": "https://aistudio.google.com/docs/robotics-overview",
+      "topic": "foundation",
+      "summary": "Use Gemini's embodied-reasoning model for pointing, detection and task planning on robots.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "LocoMuJoCo documentation",
+      "by": "LocoMuJoCo",
+      "url": "https://loco-mujoco.readthedocs.io/",
+      "topic": "locomotion",
+      "summary": "Imitation learning benchmark and datasets for humanoid and legged locomotion.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "GR00T Whole-Body Control (SONIC)",
+      "by": "NVIDIA",
+      "url": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+      "topic": "locomotion",
+      "summary": "Whole-body control for humanoids, including the SONIC motion-tracking foundation controller and teleoperation.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "mjlab",
+      "by": "mujocolab",
+      "url": "https://github.com/mujocolab/mjlab",
+      "topic": "locomotion",
+      "summary": "Isaac Lab's API on MuJoCo Warp: fast GPU RL for humanoids and quadrupeds, home of BeyondMimic tracking.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "ProtoMotions",
+      "by": "NVIDIA",
+      "url": "https://github.com/NVlabs/ProtoMotions",
+      "topic": "locomotion",
+      "summary": "GPU simulation and learning framework for physically simulated humanoids and motion imitation.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "holosoma",
+      "by": "Amazon FAR",
+      "url": "https://github.com/amazon-far/holosoma",
+      "topic": "locomotion",
+      "summary": "Humanoid training and deployment stack: locomotion, whole-body tracking and retargeting, for Unitree G1 and Booster T1.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "GMR (General Motion Retargeting)",
+      "by": "Yanjie Ze et al.",
+      "url": "https://github.com/YanjieZe/GMR",
+      "topic": "locomotion",
+      "summary": "Real-time retargeting of human motion to 17 humanoid robots.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "ASAP",
+      "by": "CMU LeCAR Lab",
+      "url": "https://github.com/LeCAR-Lab/ASAP",
+      "topic": "locomotion",
+      "summary": "Learns agile humanoid skills and aligns simulation with real-world physics.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "TWIST2",
+      "by": "Amazon FAR",
+      "url": "https://github.com/amazon-far/TWIST2",
+      "topic": "locomotion",
+      "summary": "Portable whole-body teleoperation and data collection for humanoids.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "BeyondMimic motion tracking controller",
+      "by": "UC Berkeley Hybrid Robotics",
+      "url": "https://github.com/HybridRobotics/motion_tracking_controller",
+      "topic": "locomotion",
+      "summary": "Deploys BeyondMimic motion-tracking policies on a real Unitree G1.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Unitree xr_teleoperate",
+      "by": "Unitree Robotics",
+      "url": "https://github.com/unitreerobotics/xr_teleoperate",
+      "topic": "locomotion",
+      "summary": "Teleoperate Unitree humanoids with Apple Vision Pro, Quest or PICO headsets to collect data.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "rsl_rl",
+      "by": "ETH Zurich RSL",
+      "url": "https://github.com/leggedrobotics/rsl_rl",
+      "topic": "learning",
+      "summary": "Fast, simple PPO and learning algorithms used by Isaac Lab and most locomotion work.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "MuJoCo Warp",
+      "by": "Google DeepMind / NVIDIA",
+      "url": "https://github.com/google-deepmind/mujoco_warp",
+      "topic": "simulation",
+      "summary": "GPU-accelerated MuJoCo on NVIDIA Warp for massively parallel training.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "unitree_rl_lab",
+      "by": "Unitree Robotics",
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab",
+      "topic": "locomotion",
+      "summary": "Official RL tasks for Unitree G1, H1 and Go2 on Isaac Lab, replacing unitree_rl_gym.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "unitree_rl_mjlab",
+      "by": "Unitree Robotics",
+      "url": "https://github.com/unitreerobotics/unitree_rl_mjlab",
+      "topic": "locomotion",
+      "summary": "Unitree's RL tasks on mjlab and MuJoCo Warp.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "unitree_sdk2",
+      "by": "Unitree Robotics",
+      "url": "https://github.com/unitreerobotics/unitree_sdk2",
+      "topic": "locomotion",
+      "summary": "Official SDK to read sensors and command Unitree robots.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "unitree_mujoco",
+      "by": "Unitree Robotics",
+      "url": "https://github.com/unitreerobotics/unitree_mujoco",
+      "topic": "simulation",
+      "summary": "MuJoCo simulator for Unitree robots with the same SDK interface, for sim-to-sim checks.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "robot_lab",
+      "by": "fan-ziqi",
+      "url": "https://github.com/fan-ziqi/robot_lab",
+      "topic": "locomotion",
+      "summary": "Isaac Lab RL extension with tasks for many quadrupeds, humanoids and wheeled robots.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "rl_sar",
+      "by": "fan-ziqi",
+      "url": "https://github.com/fan-ziqi/rl_sar",
+      "topic": "locomotion",
+      "summary": "Sim-to-sim checks and real-robot deployment of RL locomotion policies.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "LocoMuJoCo",
+      "by": "LocoMuJoCo",
+      "url": "https://github.com/robfiras/loco-mujoco",
+      "topic": "locomotion",
+      "summary": "Imitation learning benchmark with humanoid and quadruped locomotion datasets.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "RLinf",
+      "by": "RLinf",
+      "url": "https://github.com/RLinf/RLinf",
+      "topic": "foundation",
+      "summary": "Reinforcement-learning infrastructure for fine-tuning VLAs and embodied agents at scale.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "StarVLA",
+      "by": "StarVLA",
+      "url": "https://github.com/starVLA/starVLA",
+      "topic": "foundation",
+      "summary": "Lego-like codebase for building and training vision-language-action models.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Dexbotic",
+      "by": "Dexmal",
+      "url": "https://github.com/dexmal/dexbotic",
+      "topic": "foundation",
+      "summary": "Open-source VLA toolbox for training and deploying many policy types.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "DreamZero",
+      "by": "DreamZero team",
+      "url": "https://github.com/dreamzero0/dreamzero",
+      "topic": "foundation",
+      "summary": "World-action model: pretrain, fine-tune and evaluate on simulated and real robots.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "X-VLA",
+      "by": "X-VLA team",
+      "url": "https://github.com/2toinf/X-VLA",
+      "topic": "foundation",
+      "summary": "Soft-prompted transformer VLA that works across many robot embodiments.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "VLA-Adapter",
+      "by": "OpenHelix",
+      "url": "https://github.com/OpenHelix-Team/VLA-Adapter",
+      "topic": "foundation",
+      "summary": "Tiny-scale VLA recipe that trains on a single consumer GPU.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Cosmos Policy",
+      "by": "NVIDIA",
+      "url": "https://github.com/NVlabs/cosmos-policy",
+      "topic": "foundation",
+      "summary": "Robot policies fine-tuned from the Cosmos video world model.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Cosmos-Predict2.5",
+      "by": "NVIDIA",
+      "url": "https://github.com/nvidia-cosmos/cosmos-predict2.5",
+      "topic": "simulation",
+      "summary": "World foundation model that generates future video for synthetic robot data.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "robomimic",
+      "by": "ARISE Initiative",
+      "url": "https://github.com/ARISE-Initiative/robomimic",
+      "topic": "learning",
+      "summary": "Modular framework for learning robot policies from demonstrations.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "HIL-SERL",
+      "by": "UC Berkeley RAIL",
+      "url": "https://github.com/rail-berkeley/hil-serl",
+      "topic": "learning",
+      "summary": "Real-world robot RL with human interventions that learns precise tasks in hours.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "BEHAVIOR-1K",
+      "by": "Stanford Vision and Learning Lab",
+      "url": "https://github.com/StanfordVL/BEHAVIOR-1K",
+      "topic": "simulation",
+      "summary": "1,000 household activities in the OmniGibson simulator, with datasets and a challenge.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "RoboCasa",
+      "by": "RoboCasa team",
+      "url": "https://github.com/robocasa/robocasa",
+      "topic": "simulation",
+      "summary": "Large-scale simulation of everyday kitchen tasks for generalist robots.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "RoboVerse",
+      "by": "RoboVerse",
+      "url": "https://github.com/RoboVerseOrg/RoboVerse",
+      "topic": "simulation",
+      "summary": "Unified platform, dataset and benchmark across many simulators.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "SimplerEnv",
+      "by": "SimplerEnv team",
+      "url": "https://github.com/simpler-env/SimplerEnv",
+      "topic": "foundation",
+      "summary": "Simulated evaluation that tracks real-world results for policies such as RT-1, Octo and OpenVLA.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Universal Manipulation Interface (UMI)",
+      "by": "Stanford / Columbia",
+      "url": "https://github.com/real-stanford/universal_manipulation_interface",
+      "topic": "learning",
+      "summary": "Handheld gripper and pipeline to collect robot demonstrations without a robot.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "GELLO",
+      "by": "UC Berkeley",
+      "url": "https://github.com/wuphilipp/gello_software",
+      "topic": "learning",
+      "summary": "Low-cost 3D-printed teleoperation controllers for collecting arm demonstrations.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Open X-Embodiment",
+      "by": "Google DeepMind and partners",
+      "url": "https://github.com/google-deepmind/open_x_embodiment",
+      "topic": "learning",
+      "summary": "The largest open robot dataset collection, from 22 robot types, and RT-X models.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "MCAP",
+      "by": "Foxglove",
+      "url": "https://github.com/foxglove/mcap",
+      "topic": "software",
+      "summary": "Open container file format for recording multimodal robot data and ROS logs.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
       "title": "ROS 2 tutorials",
       "by": "Open Robotics",
       "url": "https://docs.ros.org/en/jazzy/Tutorials.html",

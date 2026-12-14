@@ -290,7 +290,7 @@
         && (!q || `${i.title} ${i.by} ${i.summary} ${i.robot || ''}`.toLowerCase().includes(q)));
       $('res-meta').textContent = `${all.length} ${NAMES[cat]}, links checked ${data.checked}.${list.length !== all.length ? ` Showing ${list.length}.` : ''}`;
       $('res-list').innerHTML = list.map((i) => `<li class="res-card">
-        <p class="res-tags"><a href="#${esc(i.topic)}">${esc(data.topics[i.topic])}</a>${i.level ? ` <span class="lvl lvl-${esc(i.level)}">${esc(i.level)}</span>` : ''}</p>
+        <p class="res-tags"><a href="#${esc(i.topic)}">${esc(data.topics[i.topic])}</a>${i.level ? ` <span class="lvl lvl-${esc(i.level)}">${esc(i.level)}</span>` : ''}${i.added ? ' <span class="lvl lvl-new">New</span>' : ''}</p>
         <h3><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)} ↗</a></h3>
         <p class="res-by">${esc(i.by)}</p>
         <p>${esc(i.summary)}</p>
