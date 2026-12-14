@@ -17,6 +17,182 @@
  },
  "papers": [
   {
+   "title": "Cosmos 3: Omnimodal World Models for Physical AI",
+   "authors": "NVIDIA et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "NVIDIA Cosmos 3, omnimodal world foundation models for physical AI.",
+   "url": "https://arxiv.org/abs/2606.02800",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+   "authors": "Moo Jin Kim et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "Cosmos Policy fine-tunes a pretrained video model into a robot policy that also predicts future states and values for planning.",
+   "url": "https://arxiv.org/abs/2601.16163",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ECHO: In-Context Behavior foundation model for Humanoid Whole-Body Control",
+   "authors": "Xingyi Wang et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "locomotion",
+   "summary": "ECHO, a behavior foundation model for humanoids that adapts in context to changing dynamics such as payloads.",
+   "url": "https://arxiv.org/abs/2611.25778",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "FlashSAC: Fast and Stable Off-Policy Reinforcement Learning for High-Dimensional Robot Control",
+   "authors": "Donghu Kim et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "rl",
+   "summary": "FlashSAC makes off-policy RL fast and stable for high-dimensional robot control, outstanding paper at RSS 2026.",
+   "url": "https://arxiv.org/abs/2604.04539",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "LeRobot: An Open-Source Library for End-to-End Robot Learning",
+   "authors": "Remi Cadene et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "imitation",
+   "summary": "The LeRobot paper: Hugging Face's open library for robot datasets, policies, training and low-cost hardware.",
+   "url": "https://arxiv.org/abs/2602.22818",
+   "code": "https://github.com/huggingface/lerobot",
+   "timeline": null
+  },
+  {
+   "title": "Muninn: Your Trajectory Diffusion Model But Faster",
+   "authors": "Gokul Puthumanaillam et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "planning-control",
+   "summary": "Muninn speeds up trajectory diffusion models for planning, outstanding student paper at RSS 2026.",
+   "url": "https://arxiv.org/abs/2605.09999",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "NeuralActuator: Neural Actuation Modeling for Robot Dynamics and External Force Perception",
+   "authors": "Zhiyang Dou et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "planning-control",
+   "summary": "NeuralActuator learns actuator models for accurate robot dynamics and sensing external forces without force sensors.",
+   "url": "https://arxiv.org/abs/2607.11734",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "OMG: Omni-Modal Motion Generation for Generalist Humanoid Control",
+   "authors": "Siqiao Huang et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "locomotion",
+   "summary": "OMG generates humanoid motion from many input types (text, video, audio and more) for generalist control.",
+   "url": "https://arxiv.org/abs/2606.10340",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models",
+   "authors": "Haoqi Yuan et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "Qwen-RobotManip, a manipulation foundation model report arguing that aligning the VLM with robot data is what lets it scale.",
+   "url": "https://arxiv.org/abs/2606.17846",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning",
+   "authors": "Lorenzo Mur-Labadia et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "perception",
+   "summary": "V-JEPA 2.1 adds dense features to Meta's self-supervised video model, improving zero-shot robot planning from image goals.",
+   "url": "https://arxiv.org/abs/2603.14482",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model",
+   "authors": "Jingwen Sun et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "VLA-JEPA adds a latent world model, trained JEPA-style, to a vision-language-action policy.",
+   "url": "https://arxiv.org/abs/2602.10098",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "World Action Models are Zero-shot Policies",
+   "authors": "Seonghyeon Ye et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "Shows that world action models, which jointly predict video and actions, can act as zero-shot robot policies.",
+   "url": "https://arxiv.org/abs/2602.15922",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "X-WBC: A Cross-Embodiment Foundation Model for Humanoid Whole-Body Control",
+   "authors": "Juntong Zhang, Chun Gu and Li Zhang",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "locomotion",
+   "summary": "X-WBC trains one whole-body control model across humanoid bodies by separating shared motion meaning from each robot's physics.",
+   "url": "https://arxiv.org/abs/2609.15213",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "λ0: Scaling Open-World Egocentric Human Data for Humanoid Loco-Manipulation",
+   "authors": "Lambda-humanoid Team et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "datasets",
+   "summary": "λ0 scales open-world egocentric human video to teach humanoids loco-manipulation.",
+   "url": "https://arxiv.org/abs/2610.18950",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+   "authors": "Physical Intelligence et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "Physical Intelligence's π0.7 can be steered with language and shows early zero-shot transfer to new tasks and robot bodies.",
+   "url": "https://arxiv.org/abs/2604.15483",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation",
+   "authors": "TRI LBM Team et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "imitation",
+   "summary": "Toyota Research Institute's careful, statistically rigorous study of large behavior models for multitask dexterous manipulation.",
+   "url": "https://arxiv.org/abs/2507.05331",
+   "code": null,
+   "timeline": null
+  },
+  {
    "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
    "authors": "AgiBot World Contributors et al.",
    "year": 2025,
@@ -25,6 +201,17 @@
    "summary": "Generalist policy trained on the large AgiBot World real-robot dataset.",
    "url": "https://arxiv.org/abs/2503.06669",
    "code": "https://github.com/OpenDriveLab/AgiBot-World",
+   "timeline": null
+  },
+  {
+   "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+   "authors": "Qiayuan Liao et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "locomotion",
+   "summary": "BeyondMimic tracks human motions on a real humanoid and composes them with guided diffusion for versatile control.",
+   "url": "https://arxiv.org/abs/2508.08241",
+   "code": null,
    "timeline": null
   },
   {
@@ -50,6 +237,39 @@
    "timeline": null
   },
   {
+   "title": "DreamGen: Unlocking Generalization in Robot Learning through Video World Models",
+   "authors": "Joel Jang et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "DreamGen fine-tunes video world models on a robot, generates synthetic trajectories and recovers their actions to teach new tasks.",
+   "url": "https://arxiv.org/abs/2505.12705",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "EgoDex: Learning Dexterous Manipulation from Large-Scale Egocentric Video",
+   "authors": "Ryan Hoque et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "datasets",
+   "summary": "EgoDex, Apple's 829-hour egocentric video dataset of dexterous human manipulation with 3D hand poses.",
+   "url": "https://arxiv.org/abs/2505.11709",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Fabrica: Dual-Arm Assembly of General Multi-Part Objects via Integrated Planning and Learning",
+   "authors": "Yunsheng Tian et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "manipulation",
+   "summary": "Fabrica assembles general multi-part objects with two arms by combining planning and learning, a best paper at CoRL 2025.",
+   "url": "https://arxiv.org/abs/2506.05168",
+   "code": null,
+   "timeline": null
+  },
+  {
    "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
    "authors": "Karl Pertsch et al.",
    "year": 2025,
@@ -72,6 +292,17 @@
    "timeline": null
   },
   {
+   "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+   "authors": "Gemini Robotics Team et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "Gemini Robotics 1.5 adds thinking before acting and motion transfer between robot bodies; ER 1.5 plans multi-step tasks.",
+   "url": "https://arxiv.org/abs/2510.03342",
+   "code": null,
+   "timeline": null
+  },
+  {
    "title": "Gemini Robotics: Bringing AI into the Physical World",
    "authors": "Gemini Robotics Team et al.",
    "year": 2025,
@@ -83,6 +314,17 @@
    "timeline": "gemini-robotics-2025"
   },
   {
+   "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
+   "authors": "Yue Liao et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "Genie Envisioner, AgiBot's video world model platform that unifies policy learning, evaluation and simulation for manipulation.",
+   "url": "https://arxiv.org/abs/2508.05635",
+   "code": null,
+   "timeline": null
+  },
+  {
    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
    "authors": "NVIDIA et al.",
    "year": 2025,
@@ -92,6 +334,28 @@
    "url": "https://arxiv.org/abs/2503.14734",
    "code": "https://github.com/NVIDIA/Isaac-GR00T",
    "timeline": "gr00t-n1-2025"
+  },
+  {
+   "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
+   "authors": "Lucy Xiaoyang Shi et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "Hi Robot splits control into a high-level VLM that reasons over open-ended instructions and feedback, and a low-level VLA.",
+   "url": "https://arxiv.org/abs/2502.19417",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning a Unified Policy for Position and Force Control in Legged Loco-Manipulation",
+   "authors": "Peiyuan Zhi et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "locomotion",
+   "summary": "One policy for position and force control in legged loco-manipulation, a best paper at CoRL 2025.",
+   "url": "https://arxiv.org/abs/2505.20829",
+   "code": null,
+   "timeline": null
   },
   {
    "title": "Magma: A Foundation Model for Multimodal AI Agents",
@@ -113,6 +377,17 @@
    "summary": "MuJoCo Playground trains locomotion and manipulation policies on GPU in minutes and transfers them to real robots.",
    "url": "https://arxiv.org/abs/2502.08844",
    "code": "https://github.com/google-deepmind/mujoco_playground",
+   "timeline": null
+  },
+  {
+   "title": "OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction",
+   "authors": "Lujie Yang et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "locomotion",
+   "summary": "OmniRetarget turns human demonstrations into humanoid motions that keep contacts with objects and terrain, for whole-body loco-manipulation.",
+   "url": "https://arxiv.org/abs/2509.26633",
+   "code": null,
    "timeline": null
   },
   {
@@ -149,6 +424,17 @@
    "timeline": null
   },
   {
+   "title": "TWIST: Teleoperated Whole-Body Imitation System",
+   "authors": "Yanjie Ze et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "locomotion",
+   "summary": "TWIST teleoperates a humanoid's whole body from human motion capture through a single learned controller.",
+   "url": "https://arxiv.org/abs/2505.02833",
+   "code": "https://github.com/YanjieZe/TWIST",
+   "timeline": null
+  },
+  {
    "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
    "authors": "Mido Assran et al.",
    "year": 2025,
@@ -158,6 +444,28 @@
    "url": "https://arxiv.org/abs/2506.09985",
    "code": "https://github.com/facebookresearch/vjepa2",
    "timeline": "v-jepa-2-2025"
+  },
+  {
+   "title": "VGGT: Visual Geometry Grounded Transformer",
+   "authors": "Jianyuan Wang et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "perception",
+   "summary": "VGGT predicts cameras, depth, point maps and tracks for a whole scene in one feed-forward pass, best paper at CVPR 2025.",
+   "url": "https://arxiv.org/abs/2503.11651",
+   "code": "https://github.com/facebookresearch/vggt",
+   "timeline": null
+  },
+  {
+   "title": "Visual Imitation Enables Contextual Humanoid Control",
+   "authors": "Arthur Allshire et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "locomotion",
+   "summary": "VideoMimic learns contextual humanoid skills such as climbing stairs and sitting from everyday videos, best student paper at CoRL 2025.",
+   "url": "https://arxiv.org/abs/2505.03729",
+   "code": null,
+   "timeline": null
   },
   {
    "title": "π*0.6: a VLA That Learns From Experience",

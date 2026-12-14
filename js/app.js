@@ -702,6 +702,12 @@ async function renderPapers() {
     $('#papers-topic').insertAdjacentHTML('beforeend', Object.entries(feed.topics).filter(([k]) => n[k])
       .map(([k, v]) => `<option value="${k}">${esc(v)} (${n[k]})</option>`).join(''));
     for (const id of ['#papers-q', '#papers-topic', '#papers-sort', '#papers-code']) $(id).addEventListener('input', renderPapers);
+    loadFeed('news').then((news) => {  // the deploy pulls the newest arXiv cs.RO papers into news.json every 6 hours
+      const latest = news.items.filter((i) => i.source === 'arXiv cs.RO');
+      if (!latest.length) return;
+      $('#papers-latest ul').innerHTML = latest.map((i) => `<li><span class="meta">${esc(i.date)}</span> ${ext(i.url.replace(/v\d+$/, ''), esc(i.title))}</li>`).join('');
+      $('#papers-latest').hidden = false;
+    }).catch(() => {});
   }
   const q = $('#papers-q').value.trim().toLowerCase(), topic = $('#papers-topic').value, code = $('#papers-code').checked;
   const dir = $('#papers-sort').value === 'old' ? -1 : 1;

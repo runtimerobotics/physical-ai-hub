@@ -114,6 +114,11 @@
         <label>Order <select id="papers-sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
         <label class="check"><input id="papers-code" type="checkbox"> With code</label>
       </div>
+      <details class="latest-papers" id="papers-latest" hidden open>
+        <summary>Latest on arXiv: new robotics papers, refreshed every 6 hours</summary>
+        <ul class="latest-list"></ul>
+      </details>
+      <h3 class="view-sub">Landmark papers</h3>
       <ul id="papers-list" class="news models papers"></ul>
     </section>
     <section id="view-robots" class="view" aria-label="Robots" hidden>

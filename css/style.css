@@ -466,3 +466,9 @@ td.co { white-space: nowrap; }
 .paper .robot-actions { margin-top: auto !important; display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; font-weight: 600; }
 .feed-controls label { max-width: 100%; }
 .feed-controls select { min-width: 0; max-width: 100%; }
+.latest-papers { margin: 0 0 1.5rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.latest-papers summary { cursor: pointer; font-weight: 600; }
+.latest-list { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .45rem; }
+.latest-list li { overflow-wrap: anywhere; }
+.latest-list .meta { color: var(--muted); font-size: .8rem; margin-right: .4rem; }
+.view-sub { margin: 0 0 .8rem; }
