@@ -11,7 +11,7 @@ import json, re, sys, time, pathlib, urllib.request, urllib.parse, urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
-UA = {"User-Agent": "physical-ai-timeline-linkcheck/1.0"}
+UA = {"User-Agent": "physical-ai-hub-linkcheck/1.0"}
 
 def get(url, timeout=25, tries=4):
     for n in range(tries):

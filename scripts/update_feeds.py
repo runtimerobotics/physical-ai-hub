@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-UA = {"User-Agent": "physical-ai-timeline-feeds/1.0 (+https://github.com/runtimerobotics/physical-ai-timeline)"}
+UA = {"User-Agent": "physical-ai-hub-feeds/1.0 (+https://github.com/runtimerobotics/physical-ai-hub)"}
 JOBS_PER_COMPANY = 60
 NEWS_PER_SOURCE = 20
 
