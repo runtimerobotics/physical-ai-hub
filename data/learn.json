@@ -1,0 +1,648 @@
+{
+  "checked": "2026-12-14",
+  "topics": {
+    "perception": "Perception",
+    "navigation": "Navigation and SLAM",
+    "manipulation": "Manipulation",
+    "locomotion": "Legged robots and humanoids",
+    "learning": "Robot learning",
+    "simulation": "Simulation",
+    "foundation": "Foundation models and VLAs",
+    "software": "ROS 2 and the software stack"
+  },
+  "items": [
+    {
+      "category": "tutorial",
+      "title": "ROS 2 tutorials",
+      "by": "Open Robotics",
+      "url": "https://docs.ros.org/en/jazzy/Tutorials.html",
+      "topic": "software",
+      "summary": "The official step-by-step path: nodes, topics, services, launch files, tf2 and URDF.",
+      "level": "beginner"
+    },
+    {
+      "category": "tutorial",
+      "title": "Hugging Face Deep RL course",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+      "topic": "learning",
+      "summary": "Free hands-on course from Q-learning to PPO, with notebooks and trained agents to share.",
+      "level": "beginner"
+    },
+    {
+      "category": "tutorial",
+      "title": "Spinning Up in Deep RL",
+      "by": "OpenAI",
+      "url": "https://spinningup.openai.com/en/latest/",
+      "topic": "learning",
+      "summary": "Clear explanations and clean reference code for the core deep RL algorithms.",
+      "level": "intermediate"
+    },
+    {
+      "category": "tutorial",
+      "title": "Robotic Manipulation (MIT 6.4210)",
+      "by": "Russ Tedrake, MIT",
+      "url": "https://manipulation.csail.mit.edu/",
+      "topic": "manipulation",
+      "summary": "Free online textbook and course on perception, planning and control for manipulation, with Drake notebooks.",
+      "level": "advanced"
+    },
+    {
+      "category": "tutorial",
+      "title": "Underactuated Robotics (MIT 6.8210)",
+      "by": "Russ Tedrake, MIT",
+      "url": "https://underactuated.mit.edu/",
+      "topic": "locomotion",
+      "summary": "Free textbook and course on dynamics, optimal control and walking robots.",
+      "level": "advanced"
+    },
+    {
+      "category": "tutorial",
+      "title": "Modern Robotics",
+      "by": "Kevin Lynch and Frank Park, Northwestern",
+      "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+      "topic": "manipulation",
+      "summary": "Free textbook, videos and software on kinematics, dynamics, planning and control of robot arms.",
+      "level": "intermediate"
+    },
+    {
+      "category": "tutorial",
+      "title": "Isaac Lab how-to guides",
+      "by": "NVIDIA",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/source/how-to/index.html",
+      "topic": "simulation",
+      "summary": "Step-by-step guides to building scenes, robots and RL environments in Isaac Lab.",
+      "level": "intermediate"
+    },
+    {
+      "category": "tutorial",
+      "title": "MuJoCo Python tutorial (Colab)",
+      "by": "Google DeepMind",
+      "url": "https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/tutorial.ipynb",
+      "topic": "simulation",
+      "summary": "Runs in the browser: load models, simulate, render and control robots with MuJoCo's Python bindings.",
+      "level": "beginner"
+    },
+    {
+      "category": "tutorial",
+      "title": "LeRobot: imitation learning on real robots",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/il_robots",
+      "topic": "learning",
+      "summary": "Record demonstrations with a leader arm, train a policy such as ACT, and run it on your robot.",
+      "level": "beginner"
+    },
+    {
+      "category": "tutorial",
+      "title": "Nav2 tutorials",
+      "by": "Open Navigation",
+      "url": "https://docs.nav2.org/rolling/tutorials/index.html",
+      "topic": "navigation",
+      "summary": "Navigation with ROS 2: SLAM, costmaps, behaviour trees and following waypoints.",
+      "level": "intermediate"
+    },
+    {
+      "category": "tutorial",
+      "title": "MoveIt 2 tutorials",
+      "by": "PickNik Robotics",
+      "url": "https://moveit.picknik.ai/main/doc/tutorials/tutorials.html",
+      "topic": "manipulation",
+      "summary": "Motion planning for arms with ROS 2, from your first plan to pick and place.",
+      "level": "intermediate"
+    },
+    {
+      "category": "tutorial",
+      "title": "CS231n: Deep Learning for Computer Vision",
+      "by": "Stanford",
+      "url": "https://cs231n.stanford.edu/",
+      "topic": "perception",
+      "summary": "The classic course on neural networks for vision, with free notes and assignments.",
+      "level": "intermediate"
+    },
+    {
+      "category": "tutorial",
+      "title": "Articulated Robotics: build a mobile robot with ROS 2",
+      "by": "Articulated Robotics",
+      "url": "https://articulatedrobotics.xyz/",
+      "topic": "software",
+      "summary": "Friendly written and video guides to building and simulating a real ROS 2 robot.",
+      "level": "beginner"
+    },
+    {
+      "category": "tutorial",
+      "title": "Robocademy",
+      "by": "Robocademy",
+      "url": "https://robocademy.com/",
+      "topic": "software",
+      "summary": "Courses on ROS, ROS 2 and robotics software for beginners and professionals.",
+      "level": "beginner"
+    },
+    {
+      "category": "tutorial",
+      "title": "The Construct",
+      "by": "The Construct",
+      "url": "https://www.theconstruct.ai/",
+      "topic": "software",
+      "summary": "Online ROS and ROS 2 courses with simulated robots that run in the browser.",
+      "level": "beginner"
+    },
+    {
+      "category": "project",
+      "title": "Teach an SO-101 arm a task with ACT",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/il_robots",
+      "topic": "learning",
+      "summary": "Build or buy the low-cost SO-101, record 50 or so demonstrations, train ACT and watch the arm repeat the task.",
+      "level": "beginner",
+      "robot": "SO-101",
+      "cost": "<$500"
+    },
+    {
+      "category": "project",
+      "title": "Build the LeKiwi mobile manipulator",
+      "by": "SIGRobotics UIUC / Hugging Face",
+      "url": "https://github.com/SIGRobotics-UIUC/LeKiwi",
+      "topic": "learning",
+      "summary": "Put an SO-101 arm on a 3D-printed three-wheel base and control it with LeRobot.",
+      "level": "intermediate",
+      "robot": "LeKiwi",
+      "cost": "<$1k"
+    },
+    {
+      "category": "project",
+      "title": "Map a room and navigate with TurtleBot 4",
+      "by": "Clearpath Robotics",
+      "url": "https://turtlebot.github.io/turtlebot4-user-manual/tutorials/generate_map.html",
+      "topic": "navigation",
+      "summary": "Drive the robot to build a map with SLAM, then send it goals with Nav2. Works in simulation too.",
+      "level": "beginner",
+      "robot": "TurtleBot 4",
+      "cost": "$1k–10k or free in sim"
+    },
+    {
+      "category": "project",
+      "title": "Nav2 in simulation, no robot needed",
+      "by": "Open Navigation",
+      "url": "https://docs.nav2.org/rolling/getting_started/index.html",
+      "topic": "navigation",
+      "summary": "Install ROS 2 and Nav2, launch a simulated robot in Gazebo and send it navigation goals.",
+      "level": "beginner",
+      "robot": "Simulation",
+      "cost": "Free"
+    },
+    {
+      "category": "project",
+      "title": "Train a robot dog to walk with RL",
+      "by": "NVIDIA Isaac Lab",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/source/how-to/run_rl_training.html",
+      "topic": "locomotion",
+      "summary": "Train a legged-robot locomotion policy with thousands of parallel environments on one GPU using Isaac Lab's ready-made RL scripts, then play it back.",
+      "level": "intermediate",
+      "robot": "Simulation (Unitree, ANYmal)",
+      "cost": "Free, needs an NVIDIA GPU"
+    },
+    {
+      "category": "project",
+      "title": "Locomotion and manipulation in MuJoCo Playground",
+      "by": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/mujoco_playground",
+      "topic": "locomotion",
+      "summary": "GPU-accelerated MuJoCo environments with Colab notebooks: train a humanoid, quadruped or hand policy in minutes.",
+      "level": "intermediate",
+      "robot": "Simulation",
+      "cost": "Free (Colab)"
+    },
+    {
+      "category": "project",
+      "title": "Diffusion Policy on the Push-T task",
+      "by": "Columbia / Stanford",
+      "url": "https://github.com/real-stanford/diffusion_policy",
+      "topic": "learning",
+      "summary": "Reproduce Diffusion Policy in simulation with the authors' Colab notebook, then try it on real data.",
+      "level": "intermediate",
+      "robot": "Simulation",
+      "cost": "Free"
+    },
+    {
+      "category": "project",
+      "title": "Fine-tune OpenVLA on your own robot data",
+      "by": "OpenVLA team",
+      "url": "https://github.com/openvla/openvla",
+      "topic": "foundation",
+      "summary": "Adapt an open 7B vision-language-action model to a new robot with LoRA fine-tuning.",
+      "level": "advanced",
+      "robot": "Any arm with recorded data",
+      "cost": "Free, needs a large GPU"
+    },
+    {
+      "category": "project",
+      "title": "Fine-tune π0 with openpi",
+      "by": "Physical Intelligence",
+      "url": "https://github.com/Physical-Intelligence/openpi",
+      "topic": "foundation",
+      "summary": "Run and fine-tune the open π0 and π0.5 models, with examples for ALOHA, DROID and LIBERO.",
+      "level": "advanced",
+      "robot": "ALOHA, DROID, or simulation",
+      "cost": "Free, needs a large GPU"
+    },
+    {
+      "category": "project",
+      "title": "Fine-tune GR00T on a low-cost arm",
+      "by": "NVIDIA",
+      "url": "https://github.com/NVIDIA/Isaac-GR00T",
+      "topic": "foundation",
+      "summary": "Post-train NVIDIA's open GR00T foundation model on your own demonstrations, with a worked SO-100 arm example.",
+      "level": "advanced",
+      "robot": "SO-100 / SO-101 or simulation",
+      "cost": "Free, needs an NVIDIA GPU"
+    },
+    {
+      "category": "project",
+      "title": "Pick and place with MoveIt Task Constructor",
+      "by": "PickNik Robotics",
+      "url": "https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html",
+      "topic": "manipulation",
+      "summary": "Plan a full pick-and-place sequence for a simulated Panda arm with ROS 2.",
+      "level": "intermediate",
+      "robot": "Simulation (Franka Panda)",
+      "cost": "Free"
+    },
+    {
+      "category": "project",
+      "title": "Real-time object detection on a Jetson",
+      "by": "Ultralytics",
+      "url": "https://docs.ultralytics.com/guides/nvidia-jetson",
+      "topic": "perception",
+      "summary": "Run YOLO on an NVIDIA Jetson with TensorRT for fast on-robot perception.",
+      "level": "beginner",
+      "robot": "NVIDIA Jetson",
+      "cost": "$250+"
+    },
+    {
+      "category": "project",
+      "title": "Fly a simulated drone with PX4",
+      "by": "PX4",
+      "url": "https://docs.px4.io/main/en/sim_gazebo_gz/",
+      "topic": "navigation",
+      "summary": "Run the PX4 autopilot in Gazebo and fly missions without hardware.",
+      "level": "beginner",
+      "robot": "Simulation",
+      "cost": "Free"
+    },
+    {
+      "category": "project",
+      "title": "Self-driving with Duckietown",
+      "by": "Duckietown",
+      "url": "https://duckietown.com/",
+      "topic": "navigation",
+      "summary": "Build a small camera-driven car and follow a university course on lane following and autonomy.",
+      "level": "beginner",
+      "robot": "Duckiebot",
+      "cost": "<$1k"
+    },
+    {
+      "category": "docs",
+      "title": "ROS 2 documentation",
+      "by": "Open Robotics",
+      "url": "https://docs.ros.org/en/jazzy/",
+      "topic": "software",
+      "summary": "Install guides, concepts, tutorials and API reference for ROS 2 Jazzy."
+    },
+    {
+      "category": "docs",
+      "title": "Nav2 documentation",
+      "by": "Open Navigation",
+      "url": "https://docs.nav2.org/rolling/",
+      "topic": "navigation",
+      "summary": "Configuration, plugins and concepts for ROS 2 navigation."
+    },
+    {
+      "category": "docs",
+      "title": "MoveIt 2 documentation",
+      "by": "PickNik Robotics",
+      "url": "https://moveit.picknik.ai/main/index.html",
+      "topic": "manipulation",
+      "summary": "Concepts, tutorials and how-to guides for motion planning with ROS 2."
+    },
+    {
+      "category": "docs",
+      "title": "ros2_control documentation",
+      "by": "ros-controls",
+      "url": "https://control.ros.org/",
+      "topic": "software",
+      "summary": "Hardware interfaces and controllers for real-time robot control in ROS 2."
+    },
+    {
+      "category": "docs",
+      "title": "Gazebo documentation",
+      "by": "Open Robotics",
+      "url": "https://gazebosim.org/docs",
+      "topic": "simulation",
+      "summary": "Install and use the Gazebo simulator, alone or with ROS 2."
+    },
+    {
+      "category": "docs",
+      "title": "MuJoCo documentation",
+      "by": "Google DeepMind",
+      "url": "https://mujoco.readthedocs.io/en/stable/overview.html",
+      "topic": "simulation",
+      "summary": "Modelling (MJCF), simulation, Python bindings and MJX on GPUs."
+    },
+    {
+      "category": "docs",
+      "title": "Isaac Sim documentation",
+      "by": "NVIDIA",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/index.html",
+      "topic": "simulation",
+      "summary": "Install, robot import, sensors, synthetic data and ROS 2 bridge for Isaac Sim."
+    },
+    {
+      "category": "docs",
+      "title": "Isaac Lab documentation",
+      "by": "NVIDIA",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/index.html",
+      "topic": "simulation",
+      "summary": "Robot learning framework on Isaac Sim: environments, RL and imitation workflows."
+    },
+    {
+      "category": "docs",
+      "title": "LeRobot documentation",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/index",
+      "topic": "learning",
+      "summary": "Hardware guides, dataset format, training and evaluation for LeRobot."
+    },
+    {
+      "category": "docs",
+      "title": "PyTorch documentation",
+      "by": "PyTorch Foundation",
+      "url": "https://docs.pytorch.org/docs/stable/index.html",
+      "topic": "learning",
+      "summary": "Reference for the deep learning framework most robot-learning code is written in."
+    },
+    {
+      "category": "docs",
+      "title": "OpenCV documentation",
+      "by": "OpenCV",
+      "url": "https://docs.opencv.org/4.x/",
+      "topic": "perception",
+      "summary": "Tutorials and reference for classical computer vision: cameras, calibration, features."
+    },
+    {
+      "category": "docs",
+      "title": "NVIDIA Jetson documentation",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/jetson/",
+      "topic": "software",
+      "summary": "JetPack, Linux for Tegra and developer guides for Jetson edge AI computers."
+    },
+    {
+      "category": "docs",
+      "title": "Drake documentation",
+      "by": "Toyota Research Institute / MIT",
+      "url": "https://drake.mit.edu/",
+      "topic": "manipulation",
+      "summary": "Model-based design, simulation and optimisation toolbox used in MIT's robotics courses."
+    },
+    {
+      "category": "docs",
+      "title": "PX4 user guide",
+      "by": "PX4",
+      "url": "https://docs.px4.io/main/en/",
+      "topic": "navigation",
+      "summary": "Setup, flight modes, simulation and development for the PX4 drone autopilot."
+    },
+    {
+      "category": "docs",
+      "title": "TurtleBot 4 user manual",
+      "by": "Clearpath Robotics",
+      "url": "https://turtlebot.github.io/turtlebot4-user-manual/",
+      "topic": "navigation",
+      "summary": "Setup, ROS 2 packages and tutorials for TurtleBot 4."
+    },
+    {
+      "category": "docs",
+      "title": "Unitree developer documentation",
+      "by": "Unitree Robotics",
+      "url": "https://support.unitree.com/home/en/developer",
+      "topic": "locomotion",
+      "summary": "SDKs and guides for Go2, G1, H1 and other Unitree robots."
+    },
+    {
+      "category": "framework",
+      "title": "ROS 2",
+      "by": "Open Robotics",
+      "url": "https://github.com/ros2/ros2",
+      "topic": "software",
+      "summary": "The standard middleware and tool set for robot software."
+    },
+    {
+      "category": "framework",
+      "title": "Nav2",
+      "by": "Open Navigation",
+      "url": "https://github.com/ros-navigation/navigation2",
+      "topic": "navigation",
+      "summary": "ROS 2 navigation stack: planning, control, recovery and localisation."
+    },
+    {
+      "category": "framework",
+      "title": "MoveIt 2",
+      "by": "PickNik Robotics",
+      "url": "https://github.com/moveit/moveit2",
+      "topic": "manipulation",
+      "summary": "Motion planning, kinematics and collision checking for robot arms in ROS 2."
+    },
+    {
+      "category": "framework",
+      "title": "slam_toolbox",
+      "by": "Steve Macenski",
+      "url": "https://github.com/SteveMacenski/slam_toolbox",
+      "topic": "navigation",
+      "summary": "2D lidar SLAM for ROS 2, the default mapper in Nav2."
+    },
+    {
+      "category": "framework",
+      "title": "Gazebo",
+      "by": "Open Robotics",
+      "url": "https://github.com/gazebosim/gz-sim",
+      "topic": "simulation",
+      "summary": "Open-source robot simulator with ROS 2 integration."
+    },
+    {
+      "category": "framework",
+      "title": "MuJoCo",
+      "by": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "topic": "simulation",
+      "summary": "Fast, accurate physics for robotics and RL, with MJX for GPUs."
+    },
+    {
+      "category": "framework",
+      "title": "Isaac Sim",
+      "by": "NVIDIA",
+      "url": "https://github.com/isaac-sim/IsaacSim",
+      "topic": "simulation",
+      "summary": "Photorealistic, GPU-based robot simulator built on Omniverse."
+    },
+    {
+      "category": "framework",
+      "title": "Isaac Lab",
+      "by": "NVIDIA",
+      "url": "https://github.com/isaac-sim/IsaacLab",
+      "topic": "simulation",
+      "summary": "Robot-learning framework on Isaac Sim for RL and imitation at scale."
+    },
+    {
+      "category": "framework",
+      "title": "Newton",
+      "by": "Newton Physics (Linux Foundation)",
+      "url": "https://github.com/newton-physics/newton",
+      "topic": "simulation",
+      "summary": "Open GPU physics engine for robotics from NVIDIA, Google DeepMind and Disney Research."
+    },
+    {
+      "category": "framework",
+      "title": "Genesis",
+      "by": "Genesis Embodied AI",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+      "topic": "simulation",
+      "summary": "Python physics platform for robotics and embodied AI, built for speed."
+    },
+    {
+      "category": "framework",
+      "title": "ManiSkill",
+      "by": "Hillbot / UC San Diego",
+      "url": "https://github.com/mani-skill/ManiSkill",
+      "topic": "simulation",
+      "summary": "GPU-parallel manipulation simulation and benchmarks."
+    },
+    {
+      "category": "framework",
+      "title": "robosuite",
+      "by": "ARISE Initiative",
+      "url": "https://github.com/ARISE-Initiative/robosuite",
+      "topic": "simulation",
+      "summary": "Modular MuJoCo-based simulation framework and benchmark for manipulation."
+    },
+    {
+      "category": "framework",
+      "title": "Drake",
+      "by": "Toyota Research Institute",
+      "url": "https://github.com/RobotLocomotion/drake",
+      "topic": "manipulation",
+      "summary": "Model-based design and verification for robotics: dynamics, optimisation, planning."
+    },
+    {
+      "category": "framework",
+      "title": "Pinocchio",
+      "by": "Stack of Tasks",
+      "url": "https://github.com/stack-of-tasks/pinocchio",
+      "topic": "locomotion",
+      "summary": "Fast rigid-body dynamics and kinematics, widely used for legged robots."
+    },
+    {
+      "category": "framework",
+      "title": "LeRobot",
+      "by": "Hugging Face",
+      "url": "https://github.com/huggingface/lerobot",
+      "topic": "learning",
+      "summary": "Datasets, policies (ACT, Diffusion, π0, SmolVLA) and tools for real-world robot learning in PyTorch."
+    },
+    {
+      "category": "framework",
+      "title": "Stable-Baselines3",
+      "by": "DLR",
+      "url": "https://github.com/DLR-RM/stable-baselines3",
+      "topic": "learning",
+      "summary": "Reliable PyTorch implementations of standard RL algorithms."
+    },
+    {
+      "category": "framework",
+      "title": "openpi",
+      "by": "Physical Intelligence",
+      "url": "https://github.com/Physical-Intelligence/openpi",
+      "topic": "foundation",
+      "summary": "Open weights and code for the π0 and π0.5 vision-language-action models."
+    },
+    {
+      "category": "framework",
+      "title": "Isaac GR00T",
+      "by": "NVIDIA",
+      "url": "https://github.com/NVIDIA/Isaac-GR00T",
+      "topic": "foundation",
+      "summary": "Open foundation models for generalist humanoid and robot control."
+    },
+    {
+      "category": "framework",
+      "title": "OpenVLA",
+      "by": "OpenVLA team",
+      "url": "https://github.com/openvla/openvla",
+      "topic": "foundation",
+      "summary": "Open 7B vision-language-action model with training and fine-tuning code."
+    },
+    {
+      "category": "framework",
+      "title": "PyTorch",
+      "by": "PyTorch Foundation",
+      "url": "https://github.com/pytorch/pytorch",
+      "topic": "learning",
+      "summary": "The deep learning framework behind most robot-learning research."
+    },
+    {
+      "category": "framework",
+      "title": "OpenCV",
+      "by": "OpenCV",
+      "url": "https://github.com/opencv/opencv",
+      "topic": "perception",
+      "summary": "The standard computer vision library."
+    },
+    {
+      "category": "framework",
+      "title": "Open3D",
+      "by": "Intel ISL",
+      "url": "https://github.com/isl-org/Open3D",
+      "topic": "perception",
+      "summary": "3D data processing: point clouds, meshes and reconstruction."
+    },
+    {
+      "category": "framework",
+      "title": "Ultralytics YOLO",
+      "by": "Ultralytics",
+      "url": "https://github.com/ultralytics/ultralytics",
+      "topic": "perception",
+      "summary": "Real-time object detection, segmentation and pose models."
+    },
+    {
+      "category": "framework",
+      "title": "Rerun",
+      "by": "Rerun",
+      "url": "https://github.com/rerun-io/rerun",
+      "topic": "software",
+      "summary": "Visualise and log multimodal robot data: images, point clouds, poses over time."
+    },
+    {
+      "category": "framework",
+      "title": "PX4 Autopilot",
+      "by": "PX4 / Dronecode",
+      "url": "https://github.com/PX4/PX4-Autopilot",
+      "topic": "navigation",
+      "summary": "Open-source flight control software for drones and other vehicles."
+    },
+    {
+      "category": "framework",
+      "title": "Autoware",
+      "by": "Autoware Foundation",
+      "url": "https://github.com/autowarefoundation/autoware",
+      "topic": "navigation",
+      "summary": "Open-source self-driving software built on ROS 2."
+    },
+    {
+      "category": "framework",
+      "title": "CARLA",
+      "by": "CARLA team",
+      "url": "https://github.com/carla-simulator/carla",
+      "topic": "simulation",
+      "summary": "Open-source simulator for autonomous driving research."
+    }
+  ]
+}

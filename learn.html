@@ -36,7 +36,7 @@
         <div class="progress-bar"><span id="progress-fill"></span></div>
         <p id="progress-text">0 of 10 topics done</p>
       </div>
-      <p class="hero-actions"><a class="cta" href="#big-picture">Start the path ↓</a> <a class="cta cta-ghost" href="#tutorials">Watch the latest tutorials</a></p>
+      <p class="hero-actions"><a class="cta" href="#big-picture">Start the path ↓</a> <a class="cta cta-ghost" href="#resources">Tutorials, projects and tools</a></p>
     </header>
 
     <nav aria-label="Learning path">
@@ -74,11 +74,32 @@
       </ol>
     </nav>
 
-    <section id="tutorials" class="topic tutorials-sec" aria-labelledby="tutorials-h">
-      <h2 id="tutorials-h">Latest tutorials</h2>
-      <p class="learn-links">New videos from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, refreshed every 6 hours. Videos open on YouTube.</p>
-      <label class="tut-filter">Channel <select id="tut-src"><option value="">All channels</option></select></label>
-      <ul class="tutorials" id="tut-list"><li class="learn-links">Loading tutorials…</li></ul>
+    <section id="resources" class="topic tutorials-sec" aria-labelledby="resources-h">
+      <h2 id="resources-h">Tutorials, projects and tools</h2>
+      <p class="learn-links">Free courses, hands-on projects, official documentation and the open-source software Physical AI is built with. Every link goes to the official source.</p>
+      <div class="res-tabs" role="tablist" aria-label="Resource type">
+        <button type="button" role="tab" id="tab-tutorial" data-cat="tutorial" aria-selected="true" aria-controls="res-panel">Tutorials</button>
+        <button type="button" role="tab" id="tab-project" data-cat="project" aria-selected="false" aria-controls="res-panel">Projects</button>
+        <button type="button" role="tab" id="tab-docs" data-cat="docs" aria-selected="false" aria-controls="res-panel">Documentation</button>
+        <button type="button" role="tab" id="tab-framework" data-cat="framework" aria-selected="false" aria-controls="res-panel">Software frameworks</button>
+      </div>
+      <div id="res-panel" role="tabpanel" aria-labelledby="tab-tutorial">
+        <div class="feed-controls res-controls">
+          <label class="search"><span class="visually-hidden">Search resources</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="res-q" type="search" placeholder="Search…" autocomplete="off"></label>
+          <label>Topic <select id="res-topic"><option value="">All topics</option></select></label>
+          <label id="res-level-wrap">Level <select id="res-level"><option value="">Any level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+        </div>
+        <p class="hint" id="res-meta"></p>
+        <ul class="res-list" id="res-list"><li class="learn-links">Loading…</li></ul>
+        <div id="tutorials" class="latest-videos">
+          <h3>Latest tutorial videos</h3>
+          <p class="learn-links">New videos from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, refreshed every 6 hours. Videos open on YouTube.</p>
+          <label class="tut-filter">Channel <select id="tut-src"><option value="">All channels</option></select></label>
+          <ul class="tutorials" id="tut-list"><li class="learn-links">Loading tutorials…</li></ul>
+        </div>
+      </div>
     </section>
 
     <section class="topic" id="big-picture" style="--t: var(--c-event)" aria-labelledby="big-picture-h">
@@ -242,6 +263,55 @@
         if (y) a.insertAdjacentHTML('afterbegin', `<span class="yr">${y}</span>`);
       });
     }).catch(() => { /* chips still work without years */ });
+  })();
+
+  // Tutorials, projects, documentation and frameworks from data/learn.json. #projects, #docs, #frameworks open a tab.
+  (async () => {
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const $ = (id) => document.getElementById(id);
+    const NAMES = { tutorial: 'tutorials and courses', project: 'hands-on projects', docs: 'documentation sites', framework: 'open-source frameworks' };
+    const HASH = { '#tutorials': 'tutorial', '#projects': 'project', '#docs': 'docs', '#frameworks': 'framework' };
+    let data;
+    try { data = await (await fetch('data/learn.json')).json(); } catch { $('res-list').innerHTML = '<li class="learn-links">Could not load resources.</li>'; return; }
+    let cat = HASH[location.hash] || 'tutorial';
+    Object.entries(data.topics).forEach(([k, v]) => $('res-topic').add(new Option(v, k)));
+    const show = () => {
+      document.querySelectorAll('.res-tabs [role=tab]').forEach((b) => {
+        const on = b.dataset.cat === cat;
+        b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+        if (on) $('res-panel').setAttribute('aria-labelledby', b.id);
+      });
+      const leveled = cat === 'tutorial' || cat === 'project';
+      $('res-level-wrap').hidden = !leveled;
+      $('tutorials').hidden = cat !== 'tutorial';
+      const q = $('res-q').value.trim().toLowerCase(), topic = $('res-topic').value, level = leveled ? $('res-level').value : '';
+      const all = data.items.filter((i) => i.category === cat);
+      const list = all.filter((i) => (!topic || i.topic === topic) && (!level || i.level === level)
+        && (!q || `${i.title} ${i.by} ${i.summary} ${i.robot || ''}`.toLowerCase().includes(q)));
+      $('res-meta').textContent = `${all.length} ${NAMES[cat]}, links checked ${data.checked}.${list.length !== all.length ? ` Showing ${list.length}.` : ''}`;
+      $('res-list').innerHTML = list.map((i) => `<li class="res-card">
+        <p class="res-tags"><a href="#${esc(i.topic)}">${esc(data.topics[i.topic])}</a>${i.level ? ` <span class="lvl lvl-${esc(i.level)}">${esc(i.level)}</span>` : ''}</p>
+        <h3><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)} ↗</a></h3>
+        <p class="res-by">${esc(i.by)}</p>
+        <p>${esc(i.summary)}</p>
+        ${i.robot ? `<p class="res-facts"><span><b>Uses</b> ${esc(i.robot)}</span><span><b>Cost</b> ${esc(i.cost)}</span></p>` : ''}
+      </li>`).join('') || '<li class="learn-links">Nothing matches. Try another topic or level.</li>';
+    };
+    document.querySelector('.res-tabs').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[role=tab]');
+      if (b) { cat = b.dataset.cat; show(); }
+    });
+    document.querySelector('.res-tabs').addEventListener('keydown', (ev) => {  // arrow keys move between tabs
+      const tabs = [...document.querySelectorAll('.res-tabs [role=tab]')], i = tabs.findIndex((b) => b.dataset.cat === cat);
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+      if (!d) return;
+      const next = tabs[(i + d + tabs.length) % tabs.length];
+      cat = next.dataset.cat; show(); next.focus();
+    });
+    for (const id of ['res-q', 'res-topic', 'res-level']) $(id).addEventListener('input', show);
+    window.addEventListener('hashchange', () => { if (HASH[location.hash]) { cat = HASH[location.hash]; show(); $('resources').scrollIntoView(); } });
+    show();
+    if (HASH[location.hash]) $('resources').scrollIntoView();
   })();
 
   // Latest tutorials from data/tutorials.json (written by scripts/update_feeds.py).

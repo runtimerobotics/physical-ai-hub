@@ -149,6 +149,31 @@ def validate_papers(data, ids):
     return errors
 
 
+LEARN_CATS = {"tutorial", "project", "docs", "framework"}
+
+
+def validate_learn(data):
+    """data/learn.json: tutorials, projects, documentation and frameworks on the Learn page."""
+    errors, seen = [], set()
+    for i in data.get("items", []):
+        where = f"{i.get('category', '?')} {i.get('title', '?')}"
+        for k in ("title", "by", "url", "summary"):
+            if not i.get(k):
+                errors.append(f"learn {where}: missing {k}")
+        if i.get("category") not in LEARN_CATS:
+            errors.append(f"learn {where}: category must be one of {sorted(LEARN_CATS)}")
+        if i.get("topic") not in data.get("topics", {}):
+            errors.append(f"learn {where}: topic must be one of {sorted(data.get('topics', {}))}")
+        if i.get("level") not in (None, "beginner", "intermediate", "advanced"):
+            errors.append(f"learn {where}: level must be beginner, intermediate or advanced")
+        if not str(i.get("url", "")).startswith("https://"):
+            errors.append(f"learn {where}: url must be https")
+        if (i.get("category"), i.get("title")) in seen:
+            errors.append(f"learn {where}: duplicate")
+        seen.add((i.get("category"), i.get("title")))
+    return errors
+
+
 if __name__ == "__main__":
     path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent.parent / "data/timeline.json")
     items = json.loads(path.read_text())
@@ -165,6 +190,10 @@ if __name__ == "__main__":
     papers_path = ROOT / "data/papers.json"
     if len(sys.argv) == 1 and papers_path.exists():
         errs += validate_papers(json.loads(papers_path.read_text()), {e["id"] for e in items})
+    learn_path = ROOT / "data/learn.json"
+    if len(sys.argv) == 1 and learn_path.exists():
+        errs += validate_learn(json.loads(learn_path.read_text()))
+    assert len(validate_learn({"topics": {"a": "A"}, "items": [{"category": "x", "title": "t", "topic": "b", "level": "pro", "url": "http://x"}] * 2})) >= 6
     assert len(validate_papers({"topics": {"a": "A"}, "papers": [{"title": "t", "topic": "b", "year": "1", "url": "http://x"}] * 2}, set())) >= 5
     assert len(validate_models([{"name": "x", "type": "llm", "year": "2024", "paper": "http://x"}], set())) >= 4
     assert len(validate_companies([{"name": "x", "segment": "y", "url": "http://x"}, {"name": "x", "timeline_org": "nobody"}], set())) >= 5
