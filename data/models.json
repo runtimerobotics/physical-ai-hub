@@ -39,7 +39,7 @@
       "summary": "VLA that adds whole-body control of humanoids such as Apptronik's Apollo 2 and dexterous five-finger manipulation, paired with the ER 2 reasoning model and an On-Device 2 version; available to early-access partners.",
       "paper": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
       "code": null,
-      "timeline": null
+      "timeline": "gemini-robotics-2-2026"
     },
     {
       "name": "π0.7",

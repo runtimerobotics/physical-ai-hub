@@ -212,7 +212,7 @@
         "ROS"
       ],
       "summary": "Commercial version of the Mobile ALOHA hardware: two arms on a wheeled base with teleoperation leader arms.",
-      "url": "https://global.agilex.ai/products/cobot-magic",
+      "url": "https://global.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
       "timeline": "mobile-aloha-2024",
       "image": "https://global.agilex.ai/cdn/shop/files/CobotMagic-_45.jpg?v=1792651084&width=1200"
     },
@@ -295,7 +295,7 @@
       "use": [
         "research"
       ],
-      "price": null,
+      "price": "$10k–50k",
       "stack": [
         "ROS 2",
         "Stretch AI",
@@ -380,7 +380,7 @@
       "image": "assets/img/unitree-g1-2024.webp"
     },
     {
-      "name": "Booster T1 and K1",
+      "name": "Booster T2 and K1",
       "maker": "Booster Robotics",
       "type": "humanoid",
       "use": [
@@ -391,10 +391,26 @@
       "stack": [
         "ROS 2"
       ],
-      "summary": "Developer humanoids from China used in RoboCup and robot-learning research.",
+      "summary": "Developer humanoids from China, the full-size T2 and the smaller K1, used in RoboCup and robot-learning research.",
       "url": "https://www.booster.tech/",
       "timeline": null,
       "image": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.28/og/booster-robotics.webp"
+    },
+    {
+      "name": "Unitree H2",
+      "maker": "Unitree Robotics",
+      "type": "humanoid",
+      "use": [
+        "research"
+      ],
+      "price": "$10k–50k",
+      "stack": [
+        "MuJoCo"
+      ],
+      "summary": "Unitree's newer full-size humanoid with 31 degrees of freedom; the base model is listed at $29,900, while the H2 EDU research version adds extra compute and is priced on request. Supported in Unitree's unitree_rl_mjlab training code.",
+      "url": "https://www.unitree.com/H2/",
+      "timeline": null,
+      "image": null
     },
     {
       "name": "Unitree H1",

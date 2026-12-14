@@ -1604,15 +1604,6 @@
       "timeline_org": null
     },
     {
-      "name": "Vicarious Surgical",
-      "segment": "medical",
-      "country": "USA",
-      "url": "https://www.vicarioussurgical.com/",
-      "summary": "Develops a surgical robot that works inside the abdomen through a small incision.",
-      "logo": null,
-      "timeline_org": null
-    },
-    {
       "name": "Neocis",
       "segment": "medical",
       "country": "USA",
@@ -2024,6 +2015,51 @@
       "url": "https://www.sevensense.ai/",
       "summary": "Makes visual navigation for mobile robots; part of ABB.",
       "logo": "https://cdn.prod.website-files.com/5e2ed3c886f41759e22ec3e3/64a51e5057ec8fc7c5a05968_256x256-7s-symbol-color-RGB.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Galaxea AI",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.galaxea-ai.com/",
+      "summary": "Builds wheeled dual-arm robots such as the R1 series together with its own G-series vision-language-action models, and releases open datasets and models.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "LimX Dynamics",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.limxdynamics.com/en",
+      "summary": "Makes the Oli and Luna full-size humanoids and the TRON multi-form robots, running on its COSA agentic operating system.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Genesis AI",
+      "segment": "foundation",
+      "country": "USA / France",
+      "url": "https://www.genesis.ai/",
+      "summary": "Trains a physical-AI model on simulation and on data from sensor gloves worn by people at work, and is building its own wheeled robot, Eno; it also leads the open-source Genesis simulator.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "X Square Robot",
+      "segment": "foundation",
+      "country": "China",
+      "url": "https://x2robot.com/",
+      "summary": "Develops end-to-end embodied foundation models, including the open-source WALL-OSS VLA, along with its own Quanta robots.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Tutor Intelligence",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://tutorintelligence.com/",
+      "summary": "Rents out remotely supervised robot workers for packing and palletizing, paid by the hour, and uses that work to train its models.",
+      "logo": null,
       "timeline_org": null
     }
   ]
