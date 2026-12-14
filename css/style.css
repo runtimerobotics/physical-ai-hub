@@ -321,6 +321,7 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .learn-links { font-size: .92rem; color: var(--muted); }
 .learn-links strong { color: var(--fg); }
 .prose a { color: var(--accent); }
+.prose a.cta { color: var(--bg); }
 
 /* robots */
 body[data-view="robots"] .toolbar, body[data-view="companies"] .toolbar, body[data-view="models"] .toolbar, body[data-view="papers"] .toolbar { display: none; }

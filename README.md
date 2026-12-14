@@ -4,15 +4,17 @@
 
 An interactive history of **Physical AI**, AI that senses and acts in the physical world. It runs from Grey Walter's robot tortoises (1948) to today's vision-language-action models and humanoids. It covers papers, software frameworks, robots, companies and funding, and every entry links to its source.
 
-- **Story**: a scrolling timeline in five eras. Cards sit on either side of a central spine, and key milestones and funding amounts are highlighted
-- **Overview strip**: a mini chart of entries per year that stays at the top of the page. Click a year to jump to it, and it shows where you are as you scroll
-- **List**: a sortable table that becomes stacked cards on phones
+- **Timeline** (the home page), with a Story / List switch:
+  - **Story**: a scrolling timeline in five eras. Cards sit on either side of a central spine, and key milestones and funding amounts are highlighted
+  - **List**: a sortable table that becomes stacked cards on phones
+  - **Overview strip**: a mini chart of entries per year that stays at the top of the page. Click a year to jump to it, and it shows where you are as you scroll
 - **Funding**: disclosed deal totals per year, plus a table of deals
 - **News**: the latest stories from The Robot Report, IEEE Spectrum, TechCrunch and NVIDIA, plus new arXiv cs.RO papers
+- **Papers**: about 230 important research papers (`data/papers.json`) by topic, with titles, authors and years from arXiv and Crossref, code links, and a live list of the newest arXiv cs.RO papers
 - **Robots**: robots you can buy to learn and train Physical AI models (`data/robots.json`), with type, price band, supported frameworks and the maker's official page
 - **Models**: AI models for robots (`data/models.json`): VLAs, imitation-learning policies, vision-language and reasoning models, world models, perception and navigation models, each with its paper and official code or weights
 - **Companies**: a directory of about 225 Physical AI companies from over 20 countries (`data/companies.json`) by area and country, with logos and links to their website, timeline entries and open roles
-- **Jobs**: open roles at about 25 Physical AI companies, read from their public Greenhouse, Ashby and Lever job boards
+- **Jobs**: open roles at about 80 Physical AI companies, read from their public Greenhouse, Ashby, Lever, Workable and SmartRecruiters job boards
 - **Learn**: a guided tour of the field, plus the latest tutorial videos (with thumbnails) from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, read from their YouTube channel feeds into `data/tutorials.json` every 6 hours
 
 News and jobs (`data/news.json`, `data/jobs.json`) are refreshed every 6 hours by the Pages workflow, which runs `scripts/update_feeds.py` and redeploys. Add a company or feed by editing the lists at the top of that script. Timeline entries are still added by hand, because each one needs a checked source.

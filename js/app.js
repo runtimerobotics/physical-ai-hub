@@ -23,6 +23,7 @@ const ERAS = [
   { id: 'foundation', n: '05', name: 'Foundation models & humanoids', label: '2022–today', from: 2022, to: 9999,
     intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
+const TITLE = document.title;
 const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -238,6 +239,8 @@ function render() {
   filtered = DATA.filter((e) => matches(e));
   $('#stats').textContent = `${filtered.length} of ${DATA.length} entries`;
   document.body.dataset.view = state.view;
+  const tabName = { story: 'Timeline', list: 'Timeline' }[state.view] || document.querySelector(`.views [data-view="${state.view}"]`)?.textContent;
+  document.title = state.view === 'story' ? TITLE : `${tabName} · Physical AI Hub`;
   for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view;
   renderOverview();
   if (state.view === 'story') renderStory();
@@ -562,8 +565,8 @@ async function renderJobs() {
   const total = feed.companies.reduce((s, c) => s + c.open, 0);
   const board = feed.companies.find((c) => c.name === co);
   const logo = Object.fromEntries(feed.companies.filter((c) => c.logo).map((c) => [c.name, c.logo]));
-  $('#jobs-meta').innerHTML = `${total.toLocaleString('en')} open roles at ${feed.companies.length} Physical AI companies, newest first (up to 60 per company). `
-    + `Updated ${esc(ago(feed.updated))}; refreshed automatically every 6 hours. Showing ${jobs.length.toLocaleString('en')}.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
+  $('#jobs-meta').innerHTML = `${total.toLocaleString('en')} open roles at ${feed.companies.length} Physical AI companies. This list keeps the newest 60 per company. `
+    + `Updated ${esc(ago(feed.updated))}; refreshed automatically every 6 hours. Showing ${jobs.length.toLocaleString('en')} roles.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
   $('#jobs-body').innerHTML = jobs.map((j) => `
     <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
       <td class="co">${logo[j.company] ? `<img class="co-logo" src="${esc(logo[j.company])}" alt="" loading="lazy" width="20" height="20" onerror="this.remove()">` : ''}${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
