@@ -192,6 +192,13 @@ function buildControls() {
   }));
   $('#list-body').addEventListener('click', onOpenClick);
   $('#funding-body').addEventListener('click', onOpenClick);
+  $('#funding-tl').addEventListener('click', onOpenClick);
+  document.querySelector('#view-funding .view-switch').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-funding-view]');
+    if (!b) return;
+    document.querySelectorAll('[data-funding-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    renderFunding();
+  });
   $('#funding-chart').addEventListener('click', (ev) => {
     const bar = ev.target.closest('[data-year]');
     if (bar) { state.from = state.to = +bar.dataset.year; state.view = 'list'; state.cats = new Set(['funding']); commit({ push: true }); }
@@ -469,6 +476,17 @@ function renderFunding() {
       <td><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button></td>
       <td>${esc(e.funding?.round || '')}${e.funding?.completed === false ? ' · not in totals' : ''}</td><td class="num">${esc(fmtMoney(e.funding))}</td></tr>`).join('')
     : '<tr><td colspan="4">No deals match these filters.</td></tr>';
+  const asTimeline = document.querySelector('[data-funding-view="timeline"]').getAttribute('aria-pressed') === 'true';
+  $('.funding-table').hidden = asTimeline;
+  $('#funding-tl').hidden = !asTimeline;
+  if (!asTimeline) return;
+  const newest = [...deals].sort((a, b) => (state.order === 'old' ? a._date - b._date : b._date - a._date));
+  $('#funding-tl').innerHTML = [...new Set(newest.map(yr))].map((y) => {
+    const g = newest.filter((e) => yr(e) === y), total = byYear.get(y);
+    return `<li class="tl-year"><h3 class="tl-year-label">${y} <small>${g.length} ${g.length === 1 ? 'deal' : 'deals'}${total ? ` · ${esc(fmtMoney({ amount: total, currency: 'USD' }))} disclosed` : ''}</small></h3>
+      <ul class="news">${g.map((e) => `<li class="news-item"><p class="meta"><span>${esc(fmtDate(e))}</span>${e.funding?.round ? ` · ${esc(e.funding.round)}` : ''}${e.funding?.amount != null ? ` · <b>${esc(fmtMoney(e.funding))}</b>` : ''}${e.funding?.completed === false ? ' · not in totals' : ''}</p>
+        <h3><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button></h3><p>${esc(e.summary)}</p></li>`).join('')}</ul></li>`;
+  }).join('') || '<li class="hint">No deals match these filters.</li>';
 }
 
 function renderDetail() {

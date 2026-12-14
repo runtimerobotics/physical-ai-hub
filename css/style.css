@@ -514,10 +514,11 @@ body:not([data-view="story"]):not([data-view="list"]) .mode-switch:not(.view-swi
 .news-thumb-ph { text-decoration: none; }
 .view-switch { margin-left: auto; }
 .view-switch button { font: inherit; font-weight: 600; font-size: .9rem; border: 0; background: none; cursor: pointer; }
-#models-list.models-tl, #news-list.models-tl { display: block; list-style: none; padding: 0; }
+#models-list.models-tl, #news-list.models-tl, #funding-tl { display: block; list-style: none; padding: 0; }
 .models-tl .tl-year { position: relative; padding: 0 0 1.5rem 2rem; border-left: 2px solid var(--border-2); margin-left: .6rem; }
 .models-tl .tl-year::before { content: ""; position: absolute; left: -8px; top: .35rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
 .models-tl .tl-year-label { font-family: var(--display); font-size: 1.6rem; margin: 0 0 .8rem; line-height: 1; }
+.funding-table[hidden], #funding-tl[hidden] { display: none; }
 .models-tl .tl-year-label small { font-family: var(--font); font-size: .8rem; color: var(--muted); font-weight: 400; margin-left: .4rem; }
 .models-tl .tl-year > ul { margin: 0; }
 

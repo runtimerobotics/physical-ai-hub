@@ -99,7 +99,13 @@
       <h2 class="view-title">Follow the money</h2>
       <p class="hint">Disclosed funding and acquisitions per year. Totals cover only the deals in this dataset that have a disclosed amount and that went through, so they show notable deals, not the whole market. Click a bar to list that year's deals.</p>
       <div id="funding-chart"></div>
-      <table class="list funding-table">
+      <div class="feed-controls">
+        <div class="mode-switch view-switch" role="group" aria-label="Funding view">
+          <button type="button" data-funding-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
+          <button type="button" data-funding-view="timeline" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 7h6M6 12h6M12 17h6"/></svg>Timeline</button>
+        </div></div>
+      <ul id="funding-tl" class="news models-tl"></ul>
+      <table class="list funding-table" hidden>
         <thead><tr><th scope="col">Date</th><th scope="col">Deal</th><th scope="col">Round</th><th scope="col" class="num">Amount</th></tr></thead>
         <tbody id="funding-body"></tbody>
       </table>

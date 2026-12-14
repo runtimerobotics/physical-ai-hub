@@ -8,7 +8,7 @@ An interactive history of **Physical AI**, AI that senses and acts in the physic
   - **Story**: a scrolling timeline in five eras. Cards sit on either side of a central spine, and key milestones and funding amounts are highlighted
   - **List**: a sortable table that becomes stacked cards on phones
   - **Overview strip**: a mini chart of entries per year that stays at the top of the page. Click a year to jump to it, and it shows where you are as you scroll
-- **Funding**: disclosed deal totals per year, plus a table of deals
+- **Funding**: disclosed deal totals per year, plus the deals as a timeline by year (following the Newest / Oldest first order) or a table
 - **News**: the latest stories from The Robot Report, IEEE Spectrum, TechCrunch and NVIDIA, plus new arXiv cs.RO papers, as a newest-first timeline (by day, then by month) or a list
 - **Papers**: about 230 important research papers (`data/papers.json`) by topic, with titles, authors and years from arXiv and Crossref, code links, and a live list of the newest arXiv cs.RO papers; shown as a scrolling timeline by era (or a list), newest or oldest first
 - **Robots**: robots you can buy to learn and train Physical AI models (`data/robots.json`), with type, price band, supported frameworks and the maker's official page
