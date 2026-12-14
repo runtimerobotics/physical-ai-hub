@@ -2,6 +2,241 @@
   "checked": "2026-12-14",
   "models": [
     {
+      "name": "DreamZero",
+      "org": "NVIDIA GEAR Lab",
+      "type": "vla",
+      "year": 2026,
+      "summary": "World action model that predicts video and actions together, adapting to a new robot from about 30 minutes of play data.",
+      "paper": "https://arxiv.org/abs/2602.15922",
+      "code": "https://github.com/dreamzero0/dreamzero",
+      "timeline": null
+    },
+    {
+      "name": "Cosmos Policy",
+      "org": "NVIDIA",
+      "type": "policy",
+      "year": 2026,
+      "summary": "Fine-tunes the Cosmos video world model into a visuomotor policy that can also plan by imagining outcomes.",
+      "paper": "https://arxiv.org/abs/2601.16163",
+      "code": "https://github.com/NVlabs/cosmos-policy",
+      "timeline": null
+    },
+    {
+      "name": "LingBot-VLA",
+      "org": "Robbyant (Ant Group)",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Pragmatic open VLA built on Qwen-VL and trained on large real-robot data; version 2.0 adds hands, waist and mobile base.",
+      "paper": "https://arxiv.org/abs/2601.18692",
+      "code": "https://github.com/Robbyant/lingbot-vla",
+      "timeline": null
+    },
+    {
+      "name": "Being-H0.5",
+      "org": "BeingBeyond",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Human-centric VLA pre-trained on human hand videos, transferring across arms and dexterous hands.",
+      "paper": "https://arxiv.org/abs/2601.12993",
+      "code": "https://github.com/BeingBeyond/Being-H",
+      "timeline": null
+    },
+    {
+      "name": "InternVLA-A1",
+      "org": "Shanghai AI Lab",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Unifies scene understanding, future-image generation and action in one manipulation model.",
+      "paper": "https://arxiv.org/abs/2601.02456",
+      "code": "https://github.com/Sage-PhysicalAI/SageVLA-A-series",
+      "timeline": null
+    },
+    {
+      "name": "UnifoLM-VLA-0",
+      "org": "Unitree Robotics",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Unitree's open VLA for humanoid manipulation, released with code and weights.",
+      "code": "https://github.com/unitreerobotics/unifolm-vla",
+      "timeline": null
+    },
+    {
+      "name": "DM0",
+      "org": "Dexmal",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Embodied-native VLA; its DM0.5 successor is supported directly in LeRobot.",
+      "paper": "https://arxiv.org/abs/2602.14974",
+      "code": "https://github.com/dexmal/opendm",
+      "timeline": null
+    },
+    {
+      "name": "Xiaomi-Robotics-0",
+      "org": "Xiaomi",
+      "type": "vla",
+      "year": 2026,
+      "summary": "4.7B open VLA built for real-time execution, with strong LIBERO and CALVIN results.",
+      "paper": "https://arxiv.org/abs/2602.12684",
+      "code": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-0",
+      "timeline": null
+    },
+    {
+      "name": "G0.5",
+      "org": "Galaxea AI",
+      "type": "vla",
+      "year": 2026,
+      "summary": "One autoregressive stream for robot reasoning and action, with an SO-101 checkpoint.",
+      "paper": "https://arxiv.org/abs/2608.11739",
+      "code": "https://github.com/OpenGalaxea/GalaxeaVLA",
+      "timeline": null
+    },
+    {
+      "name": "τ0-VLA",
+      "org": "Shanghai Innovation Institute",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Hierarchical robot foundation model that uses a world model to think more at test time.",
+      "paper": "https://arxiv.org/abs/2608.16885",
+      "code": "https://github.com/sii-research/tau-0-vla",
+      "timeline": null
+    },
+    {
+      "name": "SageVLA-A2",
+      "org": "Sage-PhysicalAI",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Zero-shot instruction following with unified autoregressive reasoning, successor to InternVLA-A1.",
+      "paper": "https://arxiv.org/abs/2612.06090",
+      "code": "https://github.com/Sage-PhysicalAI/SageVLA-A-series",
+      "timeline": null
+    },
+    {
+      "name": "SONIC",
+      "org": "NVIDIA GEAR Lab",
+      "type": "policy",
+      "year": 2025,
+      "summary": "Supersized motion-tracking controller for natural humanoid whole-body control, driven by teleoperation, video or a VLA.",
+      "paper": "https://arxiv.org/abs/2511.07820",
+      "code": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+      "timeline": null
+    },
+    {
+      "name": "BFM-Zero",
+      "org": "CMU LeCAR Lab",
+      "type": "policy",
+      "year": 2025,
+      "summary": "Promptable behavioural foundation model for humanoids learned with unsupervised RL.",
+      "paper": "https://arxiv.org/abs/2511.04131",
+      "code": "https://github.com/LeCAR-Lab/BFM-Zero",
+      "timeline": null
+    },
+    {
+      "name": "π*0.6",
+      "org": "Physical Intelligence",
+      "type": "vla",
+      "year": 2025,
+      "summary": "π0.6 improved with RL from its own experience and corrections (the Recap method).",
+      "paper": "https://arxiv.org/abs/2511.14759",
+      "timeline": null
+    },
+    {
+      "name": "X-VLA",
+      "org": "Tsinghua AIR et al.",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Soft-prompted transformer that scales one VLA across many robot embodiments.",
+      "paper": "https://arxiv.org/abs/2510.10274",
+      "code": "https://github.com/2toinf/X-VLA",
+      "timeline": null
+    },
+    {
+      "name": "Gemini Robotics 1.5",
+      "org": "Google DeepMind",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Thinks before acting and transfers motions across robots; paired with the Gemini Robotics-ER 1.5 reasoning model.",
+      "paper": "https://arxiv.org/abs/2510.03342",
+      "timeline": null
+    },
+    {
+      "name": "GigaBrain-0",
+      "org": "GigaAI",
+      "type": "vla",
+      "year": 2025,
+      "summary": "World-model-powered VLA trained largely on generated data.",
+      "paper": "https://arxiv.org/abs/2510.19430",
+      "code": "https://github.com/open-gigaai/giga-brain-0",
+      "timeline": null
+    },
+    {
+      "name": "Cosmos-Predict2.5",
+      "org": "NVIDIA",
+      "type": "world-model",
+      "year": 2025,
+      "summary": "World foundation model that simulates future video for robots and driving, used to generate training data.",
+      "paper": "https://arxiv.org/abs/2511.00062",
+      "code": "https://github.com/nvidia-cosmos/cosmos-predict2.5",
+      "timeline": null
+    },
+    {
+      "name": "RDT2",
+      "org": "Tsinghua University",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Successor to RDT-1B trained on UMI data for zero-shot use on new robot bodies.",
+      "paper": "https://arxiv.org/abs/2602.03310",
+      "code": "https://github.com/thu-ml/RDT2",
+      "timeline": null
+    },
+    {
+      "name": "WALL-OSS",
+      "org": "X Square Robot",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Open embodied foundation model with chain-of-thought and action output.",
+      "paper": "https://arxiv.org/abs/2605.30877",
+      "code": "https://github.com/X-Square-Robot/wall-x",
+      "timeline": null
+    },
+    {
+      "name": "MolmoAct",
+      "org": "Allen Institute for AI",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Action reasoning model that plans in space (depth and trajectory) before acting.",
+      "paper": "https://arxiv.org/abs/2508.07917",
+      "code": "https://github.com/allenai/molmoact",
+      "timeline": null
+    },
+    {
+      "name": "Genie Envisioner",
+      "org": "AgiBot",
+      "type": "world-model",
+      "year": 2025,
+      "summary": "Unified world foundation platform: video world model, action decoder and simulator for manipulation.",
+      "paper": "https://arxiv.org/abs/2508.05635",
+      "code": "https://github.com/AgibotTech/Genie-Envisioner-V1",
+      "timeline": null
+    },
+    {
+      "name": "GR-3",
+      "org": "ByteDance Seed",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Large VLA that generalises to new objects and long, dexterous bimanual tasks.",
+      "paper": "https://arxiv.org/abs/2507.15493",
+      "timeline": null
+    },
+    {
+      "name": "Large Behavior Models (TRI)",
+      "org": "Toyota Research Institute",
+      "type": "policy",
+      "year": 2025,
+      "summary": "Careful study of multitask diffusion policies pre-trained on large robot data.",
+      "paper": "https://arxiv.org/abs/2507.05331",
+      "timeline": null
+    },
+    {
       "name": "OpenVLA-OFT",
       "org": "Stanford",
       "type": "vla",
