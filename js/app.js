@@ -24,6 +24,8 @@ const ERAS = [
     intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
 const TITLE = document.title;
+// Placeholder tint for news items with no picture (arXiv has none; some sites block image lookups).
+const THUMB_TINT = { 'arXiv cs.RO': '--c-publication', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
 const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -516,7 +518,7 @@ async function renderNews() {
   const items = feed.items.filter((i) => newsSrc.has(i.source));
   $('#news-meta').textContent = `${items.length} recent stories and papers from ${sources.length} sources. Updated ${ago(feed.updated)}; refreshed automatically every 6 hours.`;
   $('#news-list').innerHTML = items.map((i) => `
-    <li class="news-item">${i.thumb ? `<a class="news-thumb" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${esc(i.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ''}<p class="meta"><span>${esc(i.source)}</span>${i.date ? ` · <time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>` : ''}</p>
+    <li class="news-item"><a class="news-thumb${i.thumb ? '' : ' news-thumb-ph'}" style="--t: var(${THUMB_TINT[i.source] || '--accent'})" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('news-thumb-ph'); this.remove()">` : ''}<span>${esc(i.source)}</span></a><p class="meta"><span>${esc(i.source)}</span>${i.date ? ` · <time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>` : ''}</p>
       <h3>${ext(i.url, esc(i.title))}</h3>${i.summary ? `<p>${esc(i.summary)}</p>` : ''}</li>`).join('') || '<li class="hint">No stories from the selected sources.</li>';
 }
 

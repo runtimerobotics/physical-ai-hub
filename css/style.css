@@ -508,3 +508,7 @@ body:not([data-view="story"]):not([data-view="list"]) .mode-switch { display: no
 .latest-videos h3 { font-family: var(--display); margin: 1rem 0 .2rem; }
 #res-level-wrap[hidden] { display: none; }
 .lvl-new { color: var(--accent); border-color: var(--accent); }
+.news-thumb > span { display: none; }
+.news-thumb-ph { aspect-ratio: 16 / 9; display: grid; place-items: center; background: radial-gradient(120% 90% at 15% 10%, color-mix(in srgb, var(--t) 45%, transparent), transparent 60%), linear-gradient(135deg, var(--card-2), color-mix(in srgb, var(--t) 18%, var(--card))); }
+.news-thumb-ph > span { display: block; font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--fg); opacity: .85; padding: 0 1rem; text-align: center; }
+.news-thumb-ph { text-decoration: none; }
