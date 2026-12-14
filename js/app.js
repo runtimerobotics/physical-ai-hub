@@ -1,4 +1,4 @@
-// Physical AI Timeline: loads data/timeline.json and renders the story, list and funding views,
+// Physical AI Hub: loads data/timeline.json and renders the story, list and funding views,
 // plus news and jobs from data/news.json and data/jobs.json (refreshed daily by scripts/update_feeds.py).
 const ICON = {
   publication: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
