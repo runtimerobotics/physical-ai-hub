@@ -176,7 +176,8 @@ BOARD_URL = {
     "smartrecruiters": "https://careers.smartrecruiters.com/{}",
 }
 FEEDS = [
-    ("The Robot Report", "https://www.therobotreport.com/feed/"),
+    # The Robot Report answers the feed script with HTTP 403 since Dec 2026, so Humanoids Daily replaces it.
+    ("Humanoids Daily", "https://www.humanoidsdaily.com/feed.xml"),
     ("IEEE Spectrum", "https://spectrum.ieee.org/feeds/topic/robotics.rss"),
     ("TechCrunch", "https://techcrunch.com/category/robotics/feed/"),
     ("NVIDIA Blog", "https://blogs.nvidia.com/blog/category/robotics/feed/"),
@@ -287,7 +288,7 @@ def page_image(url):
 
 
 def parse_feed(source, body):
-    root = ET.fromstring(body)
+    root = ET.fromstring(re.sub(rb"&(?!#?\w+;)", b"&amp;", body))  # some feeds leave a bare "&" in a tag (Humanoids Daily: "FM&M")
     atom = "{http://www.w3.org/2005/Atom}"
     items = []
     for it in root.iter("item"):
@@ -392,6 +393,7 @@ def self_check():
     assert day("garbage") == ""
     assert text("<p>A &amp; B</p>") == "A & B"
     assert text("Body. The post X appeared first on The Robot Report .") == "Body."
+    assert parse_feed("T", b"<rss><channel><item><title>A&B &amp; C</title><link>https://x.y/1</link></item></channel></rss>")[0]["title"] == "A&B & C"
     assert text("word " * 100, 20).endswith("…")
     rss = b"<rss><channel><item><title>T</title><link>https://x.org/a</link><pubDate>Fri, 11 Dec 2026 22:37:08 +0000</pubDate><description>&lt;b&gt;Hi&lt;/b&gt;</description></item><item><title>N</title><link>http://insecure</link></item></channel></rss>"
     yt = (b'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">'

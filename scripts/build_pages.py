@@ -16,9 +16,11 @@ import re
 import subprocess
 from datetime import datetime, timezone
 from email.utils import format_datetime
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://physicalaihub.in/"
+REPO = "https://github.com/runtimerobotics/physical-ai-hub"
 FEED_SIZE = 30
 CATS = {"publication": "Paper", "software": "Software", "robot": "Robot", "company": "Company", "funding": "Funding", "event": "Event"}
 esc = html.escape
@@ -113,6 +115,7 @@ def page(e):
     <ul>{''.join(f'<li><a href="{esc(l["url"])}" rel="noopener">{esc(l["label"])}</a></li>' for l in e['links'])}</ul>
     {f'<p class="tags">{" ".join(f"#{esc(t)}" for t in e["tags"])}</p>' if e['tags'] else ''}
     <p><a class="cta" href="../#/item/{esc(e['id'])}">See it on the interactive timeline →</a></p>
+    <p class="hint"><a href="{esc(REPO + '/issues/new?template=correction.yml&title=' + quote('Correction: ' + e['title']) + '&page=' + quote(url))}" rel="noopener">Report a mistake on this page</a></p>
   </main>
 </body>
 </html>
@@ -134,7 +137,9 @@ def main():
     for e in data:
         (out / f"{e['id']}.html").write_text(page(e))
 
-    urls = [(SITE, today), (SITE + "learn.html", None), (SITE + "about.html", None)]
+    # lastmod must be true, or Google ignores it: home changes when an entry is added, learn when learn.json is re-checked
+    learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
+    urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None)]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{esc(u)}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)

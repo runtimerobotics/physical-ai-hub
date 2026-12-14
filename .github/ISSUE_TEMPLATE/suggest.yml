@@ -1,0 +1,44 @@
+name: Suggest an addition
+description: Propose a timeline entry, robot, AI model, paper, company or learning resource.
+title: "Add: "
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of item
+      options:
+        - Timeline entry (milestone, paper, robot launch, funding round, event)
+        - Robot you can buy
+        - AI model for robots
+        - Research paper
+        - Company
+        - Tutorial, project, documentation or framework (Learn page)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: "e.g. Unitree H2, or Genesis AI raises $500M Series A"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: When it happened or was released, as exact as you know it (YYYY, YYYY-MM or YYYY-MM-DD).
+  - type: textarea
+    id: summary
+    attributes:
+      label: One or two sentences on what it is and why it matters
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source links
+      description: At least one primary source. Every item on the site links to its sources.
+      placeholder: https://
+    validations:
+      required: true

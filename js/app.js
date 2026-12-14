@@ -25,7 +25,7 @@ const ERAS = [
 ];
 const TITLE = document.title;
 // Placeholder tint for news items with no picture (arXiv has none; some sites block image lookups).
-const THUMB_TINT = { 'arXiv cs.RO': '--c-publication', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
+const THUMB_TINT = { 'arXiv cs.RO': '--c-publication', 'Humanoids Daily': '--c-robot', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
 const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,8 +40,8 @@ const credit = (img) => `Image: <a href="${esc(img.source)}" target="_blank" rel
 const eraOf = (y) => ERAS.find((er) => y >= er.from && y <= er.to);
 const REPO = 'https://github.com/runtimerobotics/physical-ai-hub';
 // opens a pre-filled GitHub issue, so readers can send corrections with a source
-const report = (kind, name) => `<a class="report" href="${esc(`${REPO}/issues/new?labels=correction&title=${encodeURIComponent(`Correction: ${name}`)}&body=${
-  encodeURIComponent(`${kind}: ${name}\nPage: ${location.href}\n\nWhat is wrong:\n\nWhat it should say, with a source link:\n`)}`)}" target="_blank" rel="noopener noreferrer">Report a mistake</a>`;
+const report = (kind, name) => `<a class="report" href="${esc(`${REPO}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${name}`)}&page=${
+  encodeURIComponent(`${kind}: ${name} (${location.href})`)}`)}" target="_blank" rel="noopener noreferrer">Report a mistake</a>`;
 // static copy of an entry built at deploy by scripts/build_pages.py: shares with a proper preview and is what search engines index
 const entryPage = (id) => `${location.origin}${location.pathname.replace(/[^/]*$/, '')}e/${id}.html`;
 
@@ -199,10 +199,14 @@ function buildControls() {
     document.querySelectorAll('[data-funding-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
     renderFunding();
   });
-  $('#funding-chart').addEventListener('click', (ev) => {
+  const openYear = (ev) => {
     const bar = ev.target.closest('[data-year]');
-    if (bar) { state.from = state.to = +bar.dataset.year; state.view = 'list'; state.cats = new Set(['funding']); commit({ push: true }); }
-  });
+    if (!bar || (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ')) return;
+    ev.preventDefault();
+    state.from = state.to = +bar.dataset.year; state.view = 'list'; state.cats = new Set(['funding']); commit({ push: true });
+  };
+  $('#funding-chart').addEventListener('click', openYear);
+  $('#funding-chart').addEventListener('keydown', openYear);
 
   $('#detail-close').addEventListener('click', closeDetail);
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && state.item) closeDetail(); });
@@ -243,8 +247,8 @@ function syncControls() {
   $('#order').value = state.order;
   document.querySelectorAll('#cats [data-cat]').forEach((b) => b.setAttribute('aria-pressed', state.cats.has(b.dataset.cat)));
   const tab = state.view === 'list' ? 'story' : state.view; // Story and List are two modes of the Timeline tab
-  document.querySelectorAll('.views [data-view]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.view === tab));
-  document.querySelectorAll('.mode-switch [data-mode]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.mode === state.view));
+  document.querySelectorAll('.views [data-view]').forEach((a) => a.dataset.view === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('.mode-switch [data-mode]').forEach((a) => a.dataset.mode === state.view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const n = (state.q ? 1 : 0) + (state.tag ? 1 : 0) + (state.key ? 1 : 0) + (state.from !== YEARS[0] || state.to !== YEARS[1] ? 1 : 0);
   document.querySelector('.more summary').textContent = n ? `Filters (${n})` : 'Filters';
 }
@@ -312,7 +316,7 @@ function renderOverview() {
     const cats = byYear.get(y) || [];
     const segs = Object.keys(CATS).map((k) => { const n = cats.filter((c) => c === k).length; return n ? `<i class="cat-${k}" style="flex:${n}"></i>` : ''; }).join('');
     bars += cats.length
-      ? `<button type="button" class="ov-year" data-year="${y}" style="--h:${(0.25 + 0.75 * cats.length / max).toFixed(3)}" aria-label="${y}: ${cats.length} ${cats.length === 1 ? 'entry' : 'entries'}" title="${y} · ${cats.length}"><span class="bar">${segs}</span></button>`
+      ? `<button type="button" class="ov-year" tabindex="-1" data-year="${y}" style="--h:${(0.25 + 0.75 * cats.length / max).toFixed(3)}" aria-label="${y}: ${cats.length} ${cats.length === 1 ? 'entry' : 'entries'}" title="${y} · ${cats.length}"><span class="bar">${segs}</span></button>`
       : `<span class="ov-year ov-none" data-year="${y}"></span>`;
   }
   $('#ov-bars').innerHTML = bars;
@@ -460,14 +464,14 @@ function renderFunding() {
     const step = [0.25, 0.5, 1, 2, 5, 10].map((s) => s * 1e9).find((s) => max / s <= 5) || 1e10;
     const ticks = [];
     for (let v = 0; v <= max; v += step) ticks.push(v);
-    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of disclosed funding per year">
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Bar chart of disclosed funding per year. Choose a bar to list that year's deals.">
       <defs><linearGradient id="barg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--c-funding)"/><stop offset="1" stop-color="var(--c-company)"/></linearGradient></defs>
       ${ticks.map((v) => { const y = H - pad.b - (v / max) * (H - pad.b - pad.t); return `<line class="grid" x1="${pad.l}" x2="${W}" y1="${y}" y2="${y}"/><text class="tick" x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${fmtMoney({ amount: v, currency: 'USD' })}</text>`; }).join('')}
       ${years.map((y, i) => {
         const v = byYear.get(y) || 0, h = (v / max) * (H - pad.b - pad.t), x = pad.l + i * bw;
         const label = years.length > 16 && i % 2 ? '' : `<text class="tick" x="${x + bw / 2}" y="${H - 10}" text-anchor="middle">${y}</text>`;
         const val = v ? `<text class="val" x="${x + bw / 2}" y="${H - pad.b - h - 6}" text-anchor="middle">${fmtMoney({ amount: v, currency: 'USD' })}</text>` : '';
-        return (v ? `<rect class="bar" data-year="${y}" tabindex="0" rx="4" x="${x + bw * 0.18}" y="${H - pad.b - h}" width="${bw * 0.64}" height="${h}"><title>${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. Click to list these deals.</title></rect>` : '') + val + label;
+        return (v ? `<rect class="bar" data-year="${y}" tabindex="0" role="button" aria-label="${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. List these deals." rx="4" x="${x + bw * 0.18}" y="${H - pad.b - h}" width="${bw * 0.64}" height="${h}"><title>${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. Click to list these deals.</title></rect>` : '') + val + label;
       }).join('')}
     </svg>`;
   }
@@ -896,6 +900,7 @@ async function main() {
   renderHeroStats();
   renderWhatsNew();
   const route = () => {
+    if (location.hash && !location.hash.startsWith('#/')) return; // in-page anchors like the #main skip link are not views
     const prev = state;
     state = parseHash();
     // back/forward that only opens or closes an entry should not rebuild the story

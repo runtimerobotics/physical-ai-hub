@@ -9,10 +9,14 @@
   <meta property="og:site_name" content="Physical AI Hub">
   <meta property="og:title" content="Physical AI Hub: history, learning, news, jobs and robots for embodied AI">
   <meta property="og:description" content="Everything about AI that sees, thinks and moves, in one place: the papers, robots, companies and funding that built Physical AI, plus a learning guide, daily news, jobs and robots you can buy.">
+  <meta property="og:url" content="https://physicalaihub.in/">
   <meta property="og:image" content="https://physicalaihub.in/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://physicalaihub.in/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","@id":"https://physicalaihub.in/#site","name":"Physical AI Hub","url":"https://physicalaihub.in/","publisher":{"@id":"https://physicalaihub.in/#org"}},
+    {"@type":"Organization","@id":"https://physicalaihub.in/#org","name":"RUNTIME Robotics","url":"https://runtimerobotics.com/","sameAs":["https://github.com/runtimerobotics"]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="Physical AI Hub: new entries" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +62,7 @@
       <label class="search">
         <span class="visually-hidden">Search</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search robots, papers, people, companies…" autocomplete="off">
+        <input id="q" type="search" placeholder="Search the timeline…" autocomplete="off">
       </label>
       <div id="cats" class="cats" role="group" aria-label="Categories"></div>
       <label class="era-jump"><span class="visually-hidden">Order</span><select id="order"><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
@@ -75,7 +79,7 @@
       </details>
     </div>
     <div class="overview">
-      <div id="ov-bars" class="ov-bars" role="group" aria-label="Entries per year. Choose a year to jump to it."></div>
+      <div id="ov-bars" class="ov-bars" aria-hidden="true"></div>
       <div id="ov-axis" class="ov-axis" aria-hidden="true"></div>
     </div>
     <p class="now"><span id="now-year" aria-hidden="true"></span><span id="now-era" aria-hidden="true"></span><span id="stats" class="stats" aria-live="polite"></span></p>
@@ -84,7 +88,7 @@
   <main id="main" tabindex="-1">
     <section id="view-story" class="view" aria-label="Story"><div id="story"></div></section>
     <section id="view-list" class="view" aria-label="List" hidden>
-      <h2 class="visually-hidden">Timeline as a list</h2>
+      <h1 class="visually-hidden">Timeline as a list</h1>
       <table class="list">
         <thead><tr>
           <th scope="col" data-sort="date" aria-sort="ascending"><button type="button">Date</button></th>
@@ -96,7 +100,7 @@
       </table>
     </section>
     <section id="view-funding" class="view" aria-label="Funding" hidden>
-      <h2 class="view-title">Follow the money</h2>
+      <h1 class="view-title">Follow the money</h1>
       <p class="hint">Disclosed funding and acquisitions per year. Totals cover only the deals in this dataset that have a disclosed amount and that went through, so they show notable deals, not the whole market. Click a bar to list that year's deals.</p>
       <div id="funding-chart"></div>
       <div class="feed-controls">
@@ -111,8 +115,8 @@
       </table>
     </section>
     <section id="view-news" class="view" aria-label="News" hidden>
-      <h2 class="view-title">Latest news &amp; papers</h2>
-      <p class="hint" id="news-meta">Loading…</p>
+      <h1 class="view-title">Latest news &amp; papers</h1>
+      <p class="hint" id="news-meta" role="status">Loading…</p>
       <div class="feed-controls"><div id="news-src" class="cats" role="group" aria-label="Sources"></div>
         <div class="mode-switch view-switch" role="group" aria-label="News view">
           <button type="button" data-news-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
@@ -121,8 +125,8 @@
       <ul id="news-list" class="news"></ul>
     </section>
     <section id="view-papers" class="view" aria-label="Papers" hidden>
-      <h2 class="view-title">Important research papers</h2>
-      <p class="hint" id="papers-meta">Loading…</p>
+      <h1 class="view-title">Important research papers</h1>
+      <p class="hint" id="papers-meta" role="status">Loading…</p>
       <div class="feed-controls">
         <label class="search"><span class="visually-hidden">Search papers</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -145,8 +149,8 @@
       <ul id="papers-list" class="news models papers" hidden></ul>
     </section>
     <section id="view-robots" class="view" aria-label="Robots" hidden>
-      <h2 class="view-title">Robots for learning Physical AI</h2>
-      <p class="hint" id="robots-meta">Loading…</p>
+      <h1 class="view-title">Robots for learning Physical AI</h1>
+      <p class="hint" id="robots-meta" role="status">Loading…</p>
       <div class="feed-controls">
         <label class="search"><span class="visually-hidden">Search robots</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -159,8 +163,8 @@
       <ul id="robots-list" class="news robots"></ul>
     </section>
     <section id="view-models" class="view" aria-label="Models" hidden>
-      <h2 class="view-title">AI models for robots</h2>
-      <p class="hint" id="models-meta">Loading…</p>
+      <h1 class="view-title">AI models for robots</h1>
+      <p class="hint" id="models-meta" role="status">Loading…</p>
       <div class="feed-controls">
         <label class="search"><span class="visually-hidden">Search models</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -175,8 +179,8 @@
       <ul id="models-list" class="news models"></ul>
     </section>
     <section id="view-companies" class="view" aria-label="Companies" hidden>
-      <h2 class="view-title">Physical AI companies</h2>
-      <p class="hint" id="companies-meta">Loading…</p>
+      <h1 class="view-title">Physical AI companies</h1>
+      <p class="hint" id="companies-meta" role="status">Loading…</p>
       <div class="feed-controls">
         <label class="search"><span class="visually-hidden">Search companies</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -188,8 +192,8 @@
       <ul id="companies-list" class="news companies"></ul>
     </section>
     <section id="view-jobs" class="view" aria-label="Jobs" hidden>
-      <h2 class="view-title">Jobs in Physical AI</h2>
-      <p class="hint" id="jobs-meta">Loading…</p>
+      <h1 class="view-title">Jobs in Physical AI</h1>
+      <p class="hint" id="jobs-meta" role="status">Loading…</p>
       <div class="feed-controls">
         <label class="search"><span class="visually-hidden">Search jobs</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

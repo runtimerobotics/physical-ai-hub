@@ -1,0 +1,33 @@
+name: Report a mistake
+description: Something on Physical AI Hub is wrong, out of date or has a broken link.
+title: "Correction: "
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or item
+      description: The link to the page, or the name of the entry, robot, model, paper or company.
+      placeholder: https://physicalaihub.in/e/ros-2007.html
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: A primary source (company page, paper, filing or a reliable news report) that backs the fix.
+      placeholder: https://
+    validations:
+      required: true

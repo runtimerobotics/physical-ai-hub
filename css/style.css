@@ -15,8 +15,8 @@
   :root {
     --bg: #f6f5f1; --bg-2: #eeece6; --card: #ffffff; --card-2: #fbfaf7; --border: #e2dfd6; --border-2: #cfcbbf;
     --fg: #15171c; --muted: #5a606b; --accent: #2852c9;
-    --c-publication: #2e5bd6; --c-software: #8a3fd1; --c-robot: #0a8a5c;
-    --c-company: #b8650a; --c-funding: #d1344c; --c-event: #0a7f99;
+    --c-publication: #2e5bd6; --c-software: #8a3fd1; --c-robot: #087a51;
+    --c-company: #9a5408; --c-funding: #c42a42; --c-event: #08718a;
     --e-foundations: #b8650a; --e-behaviour: #d1344c; --e-probabilistic: #8a3fd1; --e-deep: #2e5bd6; --e-foundation: #0a8a5c;
     --shadow: 0 8px 24px rgba(40, 36, 20, .08);
     color-scheme: light;
@@ -90,7 +90,7 @@ body:not([data-view="story"]) .hero { display: none; }
   border: 1px solid var(--border); background: var(--card); color: var(--muted); transition: background .15s, color .15s, border-color .15s; }
 .chip .icon { color: var(--cat); }
 .chip[aria-pressed="true"] { color: var(--fg); border-color: color-mix(in srgb, var(--cat) 55%, transparent); background: color-mix(in srgb, var(--cat) 14%, var(--card)); }
-.chip[aria-pressed="false"] { opacity: .55; }
+.chip[aria-pressed="false"] { border-style: dashed; }
 .chip[aria-pressed="false"] .icon { color: var(--muted); }
 .more { position: relative; }
 .more summary { list-style: none; cursor: pointer; font-size: .85rem; font-weight: 500; padding: .38rem .85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
@@ -263,7 +263,7 @@ table.list { width: 100%; border-collapse: collapse; font-size: .93rem; margin-t
   .chip { white-space: nowrap; }
   .more-panel { right: 0; }
   .ov-axis b + * { display: none; }
-  .now .stats { display: none; }
+  .now .stats { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still read out as a live region */
   .era-head { grid-template-columns: 1fr; }
   .era-num { font-size: 4rem; margin-bottom: .4rem; }
   .track { grid-template-columns: 44px 1fr; row-gap: 1rem; }
