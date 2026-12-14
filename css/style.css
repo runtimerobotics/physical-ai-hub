@@ -405,3 +405,30 @@ td.co { white-space: nowrap; }
 .tutorials-sec { --t: var(--accent); }
 .tutorials-sec h2 { font-family: var(--display); margin-top: 0; }
 @media (max-width: 560px) { .topic-head { flex-wrap: wrap; } .done-btn { width: 100%; } }
+
+/* ---------- hero: animated humanoid (Unitree G1 illustration), wide screens only ---------- */
+.g1 { display: none; }
+@media (min-width: 1100px) {
+  .hero > .g1 { display: block; position: absolute; right: clamp(1rem, 4vw, 3rem); top: 50%; translate: 0 -50%; margin: 0; width: clamp(230px, 24vw, 320px); pointer-events: none; }
+}
+.g1 svg { display: block; width: 100%; height: auto; overflow: visible; }
+.g1 figcaption { text-align: center; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .4rem; }
+.g1 g, .g1 ellipse, .g1 rect { transform-box: view-box; }
+.g1-body { animation: g1-bob 4s ease-in-out infinite; }
+.g1-head { transform-origin: 150px 118px; animation: g1-look 8s ease-in-out infinite; }
+.g1-arm-rest { transform-origin: 92px 140px; animation: g1-sway 4s ease-in-out infinite; }
+.g1-arm-wave { transform-origin: 208px 140px; animation: g1-raise 6s ease-in-out infinite; }
+.g1-arm-wave .g1-fore { transform-origin: 208px 232px; animation: g1-wave 6s ease-in-out infinite; }
+.g1-visor { animation: g1-pulse 2.6s ease-in-out infinite; }
+.g1-eye { transform-origin: 150px 68px; animation: g1-blink 5s infinite; }
+.g1-floor { transform-origin: 150px 510px; animation: g1-ring 4s ease-in-out infinite; }
+@keyframes g1-bob { 50% { transform: translateY(-6px); } }
+@keyframes g1-look { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 60% { transform: rotate(6deg); } }
+@keyframes g1-sway { 50% { transform: rotate(4deg); } }
+/* raise the arm, wave three times, lower it */
+@keyframes g1-raise { 0%, 8%, 92%, 100% { transform: rotate(-6deg); } 20%, 80% { transform: rotate(-78deg); } }
+@keyframes g1-wave { 0%, 14%, 86%, 100% { transform: rotate(0); } 24%, 44%, 64% { transform: rotate(-110deg); } 34%, 54%, 74% { transform: rotate(-60deg); } }
+@keyframes g1-pulse { 50% { stroke-opacity: .45; } }
+@keyframes g1-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.15); } }
+@keyframes g1-ring { 0%, 100% { opacity: .35; transform: scale(.92); } 50% { opacity: .8; transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .g1 * { animation: none !important; } }
