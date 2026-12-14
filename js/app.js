@@ -740,6 +740,12 @@ async function renderPapers() {
       .map(([k, v]) => `<option value="${k}">${esc(v)} (${n[k]})</option>`).join(''));
     for (const id of ['#papers-q', '#papers-topic', '#papers-code']) $(id).addEventListener('input', renderPapers);
     $('#papers-sort').addEventListener('input', (ev) => { state.paperOrder = ev.target.value; commit(); });
+    document.querySelector('#view-papers .view-switch').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-papers-view]');
+      if (!b) return;
+      document.querySelectorAll('[data-papers-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      renderPapers();
+    });
     loadFeed('news').then((news) => {  // the deploy pulls the newest arXiv cs.RO papers into news.json every 6 hours
       const latest = news.items.filter((i) => i.source === 'arXiv cs.RO');
       if (!latest.length) return;
@@ -756,14 +762,20 @@ async function renderPapers() {
   $('#papers-meta').textContent = `${feed.papers.length} important research papers in Physical AI, from Turing (1950) to today's vision-language-action models: `
     + `foundations, perception, SLAM, control, manipulation, locomotion, learning, simulation, datasets and self-driving. `
     + `Titles, authors and years come from arXiv and Crossref; last checked ${feed.checked}. Showing ${list.length}.`;
-  $('#papers-list').innerHTML = list.map((p) => `
+  const card = (p) => `
     <li class="news-item paper">
       <p class="meta"><span>${esc(feed.topics[p.topic] || p.topic)}</span> · ${p.year}${p.code ? ' <b class="open-badge">Code</b>' : ''}</p>
       <h3>${ext(p.url, esc(p.title))}</h3>
       <p class="maker">${esc(p.authors)}${p.venue && p.venue !== 'arXiv' ? ` · <i>${esc(p.venue)}</i>` : ''}</p>
       <p>${esc(p.summary)}</p>
       <p class="robot-actions">${ext(p.url, p.url.includes('arxiv.org') ? 'arXiv ↗' : 'Paper ↗')}${p.code ? ` ${ext(p.code, 'Code ↗')}` : ''}${p.timeline ? ` <a href="#/item/${esc(p.timeline)}">On the timeline</a>` : ''}${report('Paper', p.title)}</p>
-    </li>`).join('') || '<li class="hint">No papers match.</li>';
+    </li>`;
+  const asTimeline = document.querySelector('[data-papers-view="timeline"]').getAttribute('aria-pressed') === 'true';
+  const years = [...new Set(list.map((p) => p.year))];  // already in the chosen order
+  $('#papers-list').classList.toggle('models-tl', asTimeline);
+  $('#papers-list').innerHTML = (asTimeline
+    ? years.map((y) => `<li class="tl-year"><h3 class="tl-year-label">${y}</h3><ul class="news models papers">${list.filter((p) => p.year === y).map(card).join('')}</ul></li>`).join('')
+    : list.map(card).join('')) || '<li class="hint">No papers match.</li>';
 }
 
 // ---------- boot ----------
