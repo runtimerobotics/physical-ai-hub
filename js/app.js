@@ -141,7 +141,7 @@ function buildControls() {
   $('#reset').addEventListener('click', () => { state = { ...defaultState(), view: state.view }; commit(); });
 
   document.querySelector('.views').addEventListener('click', (ev) => {
-    const a = ev.target.closest('[data-view]');
+    const a = ev.target.closest('a[data-view]'); // body also carries data-view, so match only the nav links
     if (!a) return;
     ev.preventDefault();
     state.view = a.dataset.view;
