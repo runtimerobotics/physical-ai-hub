@@ -1,0 +1,334 @@
+{
+"updated": "2026-12-14T09:26:23Z",
+"items": [
+{
+"title": "Video Reasoning and Model Fine-Tuning with Roboflow and NVIDIA Cosmos 3",
+"url": "https://www.youtube.com/watch?v=IvNCYllEBZw",
+"date": "2026-12-11",
+"source": "NVIDIA Developer",
+"thumb": "https://i.ytimg.com/vi/IvNCYllEBZw/mqdefault.jpg"
+},
+{
+"title": "Why a messy table is harder for a robot than a backflip",
+"url": "https://www.youtube.com/watch?v=660frlJUsBM",
+"date": "2026-12-11",
+"source": "Google DeepMind",
+"thumb": "https://i.ytimg.com/vi/660frlJUsBM/mqdefault.jpg"
+},
+{
+"title": "EP3. How to Debug ROS 2 Applications with AI Coding Agents | Vibe Coding with ROS 2",
+"url": "https://www.youtube.com/watch?v=Wrk6h3wzmB0",
+"date": "2026-12-11",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/Wrk6h3wzmB0/mqdefault.jpg"
+},
+{
+"title": "Learn Isaac Sim: Course Updates and Demos | Robotics Office Hours",
+"url": "https://www.youtube.com/watch?v=nV-JLJMR7cE",
+"date": "2026-12-10",
+"source": "NVIDIA Omniverse",
+"thumb": "https://i.ytimg.com/vi/nV-JLJMR7cE/mqdefault.jpg"
+},
+{
+"title": "What Is Point Cloud Toolbox?",
+"url": "https://www.youtube.com/watch?v=P2Bu3SOAFzo",
+"date": "2026-12-10",
+"source": "MATLAB",
+"thumb": "https://i.ytimg.com/vi/P2Bu3SOAFzo/mqdefault.jpg"
+},
+{
+"title": "Robotics Developer Masterclass Live Q&A: Ask Your Questions!",
+"url": "https://www.youtube.com/watch?v=Guq-ps0GvOs",
+"date": "2026-12-09",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/Guq-ps0GvOs/mqdefault.jpg"
+},
+{
+"title": "Humanoid Teleoperation in Action: Real-Time Robot Control with VR",
+"url": "https://www.youtube.com/watch?v=3ZAZknQpvEE",
+"date": "2026-12-07",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/3ZAZknQpvEE/mqdefault.jpg"
+},
+{
+"title": "Are LLMs All Robots Need? 👀",
+"url": "https://www.youtube.com/watch?v=T_Ogaup4wOc",
+"date": "2026-12-04",
+"source": "NVIDIA Developer",
+"thumb": "https://i.ytimg.com/vi/T_Ogaup4wOc/mqdefault.jpg"
+},
+{
+"title": "How 1 photo can teach a robot a brand-new task",
+"url": "https://www.youtube.com/watch?v=3fdXzARBH3s",
+"date": "2026-12-04",
+"source": "Google DeepMind",
+"thumb": "https://i.ytimg.com/vi/3fdXzARBH3s/mqdefault.jpg"
+},
+{
+"title": "What's it like to work at a robotics company?",
+"url": "https://www.youtube.com/watch?v=F3Rj4iXJaow",
+"date": "2026-12-03",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/F3Rj4iXJaow/mqdefault.jpg"
+},
+{
+"title": "Students Final Project Presentation - Robotics Developer Masterclass",
+"url": "https://www.youtube.com/watch?v=x_A_kr5oES8",
+"date": "2026-11-30",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/x_A_kr5oES8/mqdefault.jpg"
+},
+{
+"title": "🤖 Teaching a Humanoid Robot to Dance in Just 1 Hour!",
+"url": "https://www.youtube.com/watch?v=yDu2zy8U7z0",
+"date": "2026-11-27",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/yDu2zy8U7z0/mqdefault.jpg"
+},
+{
+"title": "AI Agent Skills for NVIDIA Isaac ROS 5.1 | Robotics Office Hours",
+"url": "https://www.youtube.com/watch?v=hDAZ7JtOpo8",
+"date": "2026-11-26",
+"source": "NVIDIA Omniverse",
+"thumb": "https://i.ytimg.com/vi/hDAZ7JtOpo8/mqdefault.jpg"
+},
+{
+"title": "Teaching a Humanoid Robot to Follow You",
+"url": "https://www.youtube.com/watch?v=0PGhRgbpGzE",
+"date": "2026-11-26",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/0PGhRgbpGzE/mqdefault.jpg"
+},
+{
+"title": "From Zero Setup to a Real Humanoid Demo in 3 Days",
+"url": "https://www.youtube.com/watch?v=jKbs_-0Dk4I",
+"date": "2026-11-25",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/jKbs_-0Dk4I/mqdefault.jpg"
+},
+{
+"title": "Meet Our Humanoid Robot Family!",
+"url": "https://www.youtube.com/watch?v=IhJ4udXDLVE",
+"date": "2026-11-25",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/IhJ4udXDLVE/mqdefault.jpg"
+},
+{
+"title": "Reinforcement Learning-Based Motion Tracking for Humanoid Robots",
+"url": "https://www.youtube.com/watch?v=T45sQmKU6Xc",
+"date": "2026-11-24",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/T45sQmKU6Xc/mqdefault.jpg"
+},
+{
+"title": "What Nobody Tells You About Buying a Humanoid Robot",
+"url": "https://www.youtube.com/watch?v=JEK_yLx-SwM",
+"date": "2026-11-20",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/JEK_yLx-SwM/mqdefault.jpg"
+},
+{
+"title": "How to Build ROS 2 Applications with AI Coding Agents | Vibe Coding with ROS 2",
+"url": "https://www.youtube.com/watch?v=RexHEs1xcOE",
+"date": "2026-11-19",
+"source": "The Construct",
+"thumb": "https://i.ytimg.com/vi/RexHEs1xcOE/mqdefault.jpg"
+},
+{
+"title": "Develop a Robot Policy with Agent Skills and NVIDIA Cosmos 3 Edge on Viam | Cosmos Labs",
+"url": "https://www.youtube.com/watch?v=BgUyBNihImg",
+"date": "2026-11-06",
+"source": "NVIDIA Omniverse",
+"thumb": "https://i.ytimg.com/vi/BgUyBNihImg/mqdefault.jpg"
+},
+{
+"title": "Physical AI at NVIDIA GTC Berlin",
+"url": "https://www.youtube.com/watch?v=HVidRj4dxUA",
+"date": "2026-11-04",
+"source": "NVIDIA Omniverse",
+"thumb": "https://i.ytimg.com/vi/HVidRj4dxUA/mqdefault.jpg"
+},
+{
+"title": "The Physical AI Playbook for Factory Robotics and Autonomous Vehicles",
+"url": "https://www.youtube.com/watch?v=2Ea7g9z6FOo",
+"date": "2026-11-03",
+"source": "NVIDIA Omniverse",
+"thumb": "https://i.ytimg.com/vi/2Ea7g9z6FOo/mqdefault.jpg"
+},
+{
+"title": "Teaching a humanoid robot to play cornhole with Gemini 4 Argon",
+"url": "https://www.youtube.com/watch?v=9PICEmtfpWU",
+"date": "2026-10-13",
+"source": "Google DeepMind",
+"thumb": "https://i.ytimg.com/vi/9PICEmtfpWU/mqdefault.jpg"
+},
+{
+"title": "How to add Battery Monitoring to any robot",
+"url": "https://www.youtube.com/watch?v=iWyUaSFRExg",
+"date": "2026-03-17",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/iWyUaSFRExg/mqdefault.jpg"
+},
+{
+"title": "-02-How-to-build-robots?",
+"url": "https://www.youtube.com/watch?v=O8lcU3gy7F8",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/O8lcU3gy7F8/mqdefault.jpg"
+},
+{
+"title": "Application of Robots",
+"url": "https://www.youtube.com/watch?v=NNItNzMfyHA",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/NNItNzMfyHA/mqdefault.jpg"
+},
+{
+"title": "Core Areas and Branches of Robotics",
+"url": "https://www.youtube.com/watch?v=CTg9ZjAjpYo",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/CTg9ZjAjpYo/mqdefault.jpg"
+},
+{
+"title": "Types-of-Robots",
+"url": "https://www.youtube.com/watch?v=5rw12BEiCxE",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/5rw12BEiCxE/mqdefault.jpg"
+},
+{
+"title": "-Evolution and History of Robots",
+"url": "https://www.youtube.com/watch?v=llL9CDezOlw",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/llL9CDezOlw/mqdefault.jpg"
+},
+{
+"title": "What-is-a-Robot-Robotics-Robotics-Engineering",
+"url": "https://www.youtube.com/watch?v=z0EBDGbGaqo",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/z0EBDGbGaqo/mqdefault.jpg"
+},
+{
+"title": "-What-is-a-Robot?",
+"url": "https://www.youtube.com/watch?v=GxcFGgiE34E",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/GxcFGgiE34E/mqdefault.jpg"
+},
+{
+"title": "Course-01-Introduction-to-Modern-Robotics-AI",
+"url": "https://www.youtube.com/watch?v=zOGjFePe04g",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/zOGjFePe04g/mqdefault.jpg"
+},
+{
+"title": "-02-Robot-Requirement-Designing",
+"url": "https://www.youtube.com/watch?v=40_MMfqcbJI",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/40_MMfqcbJI/mqdefault.jpg"
+},
+{
+"title": "-02-Robot-3D-Modeling",
+"url": "https://www.youtube.com/watch?v=zyxxfCHZ61M",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/zyxxfCHZ61M/mqdefault.jpg"
+},
+{
+"title": "-02-Robot-Simulation",
+"url": "https://www.youtube.com/watch?v=tVPk3RIekJY",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/tVPk3RIekJY/mqdefault.jpg"
+},
+{
+"title": "-02-Choosing-Robot-Sensor-Computer-Actuators",
+"url": "https://www.youtube.com/watch?v=tJp7krVVkKY",
+"date": "2026-03-17",
+"source": "Robocademy",
+"thumb": "https://i.ytimg.com/vi/tJp7krVVkKY/mqdefault.jpg"
+},
+{
+"title": "ROSConversations '25",
+"url": "https://www.youtube.com/watch?v=-c2e5jkZc6s",
+"date": "2025-11-11",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/-c2e5jkZc6s/mqdefault.jpg"
+},
+{
+"title": "Why would you use a video game to simulate robots?",
+"url": "https://www.youtube.com/watch?v=nzflOKnVsNs",
+"date": "2025-10-14",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/nzflOKnVsNs/mqdefault.jpg"
+},
+{
+"title": "How to make a Raspberry Pi 5 actually work",
+"url": "https://www.youtube.com/watch?v=PddIeZP-wgw",
+"date": "2025-09-22",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/PddIeZP-wgw/mqdefault.jpg"
+},
+{
+"title": "Channel Update - 2025",
+"url": "https://www.youtube.com/watch?v=KU-AST7d048",
+"date": "2025-09-05",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/KU-AST7d048/mqdefault.jpg"
+},
+{
+"title": "Isaac Sim in under half an hour",
+"url": "https://www.youtube.com/watch?v=SjVqOqEXXrY",
+"date": "2025-04-09",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/SjVqOqEXXrY/mqdefault.jpg"
+},
+{
+"title": "GPUs & Robots - The Easy Way",
+"url": "https://www.youtube.com/watch?v=V_JVNkAoDzI",
+"date": "2025-03-10",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/V_JVNkAoDzI/mqdefault.jpg"
+},
+{
+"title": "How to make custom Gazebo worlds for your robot",
+"url": "https://www.youtube.com/watch?v=K4rHglJW7Hg",
+"date": "2025-02-02",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/K4rHglJW7Hg/mqdefault.jpg"
+},
+{
+"title": "Building GPU-powered robots just got cheaper!",
+"url": "https://www.youtube.com/watch?v=yLpHgxMIwGQ",
+"date": "2025-01-07",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/yLpHgxMIwGQ/mqdefault.jpg"
+},
+{
+"title": "I somehow missed this VS Code Feature",
+"url": "https://www.youtube.com/watch?v=0bIU-5JkHr0",
+"date": "2024-10-31",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/0bIU-5JkHr0/mqdefault.jpg"
+},
+{
+"title": "How to upgrade your ROS project to the New Gazebo",
+"url": "https://www.youtube.com/watch?v=fH4gkIFZ6W8",
+"date": "2024-10-15",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/fH4gkIFZ6W8/mqdefault.jpg"
+},
+{
+"title": "No more broken comms! (ROS 2 + rmw_zenoh)",
+"url": "https://www.youtube.com/watch?v=fS0_rbQ6KKA",
+"date": "2024-08-27",
+"source": "Articulated Robotics",
+"thumb": "https://i.ytimg.com/vi/fS0_rbQ6KKA/mqdefault.jpg"
+}
+]
+}

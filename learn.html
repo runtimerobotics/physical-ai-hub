@@ -43,6 +43,13 @@
       </ol>
     </nav>
 
+    <section id="tutorials" aria-labelledby="tutorials-h">
+      <h2 id="tutorials-h">Latest tutorials</h2>
+      <p class="learn-links">New videos from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, refreshed every 6 hours. Videos open on YouTube.</p>
+      <label class="tut-filter">Channel <select id="tut-src"><option value="">All channels</option></select></label>
+      <ul class="tutorials" id="tut-list"><li class="learn-links">Loading tutorials…</li></ul>
+    </section>
+
     <h2 id="big-picture">1. The big picture</h2>
     <p>Every robot runs a loop: <strong>sense</strong> (cameras, lidar, touch, joint encoders), <strong>think</strong> (estimate where it is, decide what to do) and <strong>act</strong> (send commands to motors). For decades each part was engineered by hand. Since about 2015, more and more of the loop is learned from data, and since 2023 large models trained on web data and robot data have started to handle the "think" and even the "act" parts together.</p>
     <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/wiener-cybernetics-1948">Cybernetics (1948)</a> · <a href="./#/item/shakey-1966">Shakey</a> · <a href="./#/item/brooks-subsumption-1986">Subsumption</a> · <a href="./#/item/moravec-paradox-1988">Moravec's paradox</a> · <a href="./#/item/rt2-2023">RT-2</a></p>
@@ -92,6 +99,23 @@
     <p>Physical AI moved from labs to industry in waves: industrial arms (1960s on), warehouse robots and robot vacuums (2000s), self-driving cars (2010s) and now humanoids and robot foundation-model companies, some valued in the tens of billions. The skills in demand mix robotics fundamentals (ROS, control, perception) with machine learning (imitation learning, RL, large models).</p>
     <p class="learn-links"><strong>Explore:</strong> <a href="./#/funding">Funding chart</a> · <a href="./#/jobs">Open jobs at Physical AI companies</a> · <a href="./#/news">Latest news and papers</a></p>
   </main>
+  <script>
+  // Latest tutorials from data/tutorials.json (written by scripts/update_feeds.py).
+  (async () => {
+    const list = document.getElementById('tut-list'), src = document.getElementById('tut-src');
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let items = [];
+    try { items = (await (await fetch('data/tutorials.json')).json()).items; } catch { list.innerHTML = '<li class="learn-links">Tutorials could not be loaded.</li>'; return; }
+    [...new Set(items.map((i) => i.source))].sort().forEach((s) => src.add(new Option(s, s)));
+    const show = () => {
+      list.innerHTML = items.filter((i) => !src.value || i.source === src.value).slice(0, 24).map((i) => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">
+        <img src="${esc(i.thumb)}" alt="" loading="lazy" width="320" height="180"><span class="tut-title">${esc(i.title)}</span>
+        <span class="tut-meta">${esc(i.source)} · ${esc(i.date)}</span></a></li>`).join('');
+    };
+    src.addEventListener('change', show);
+    show();
+  })();
+  </script>
   <footer class="site-footer"><p><a href="./">Back to the timeline</a> · Missing a topic or resource? <a href="about.html#contribute">Contribute</a>.</p></footer>
 </body>
 </html>

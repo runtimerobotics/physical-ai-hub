@@ -11,6 +11,7 @@ An interactive history of **Physical AI**, AI that senses and acts in the physic
 - **News**: the latest stories from The Robot Report, IEEE Spectrum, TechCrunch and NVIDIA, plus new arXiv cs.RO papers
 - **Robots**: robots you can buy to learn and train Physical AI models (`data/robots.json`), with type, price band, supported frameworks and the maker's official page
 - **Jobs**: open roles at about 25 Physical AI companies, read from their public Greenhouse, Ashby and Lever job boards
+- **Learn**: a guided tour of the field, plus the latest tutorial videos (with thumbnails) from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, read from their YouTube channel feeds into `data/tutorials.json` every 6 hours
 
 News and jobs (`data/news.json`, `data/jobs.json`) are refreshed every 6 hours by the Pages workflow, which runs `scripts/update_feeds.py` and redeploys. Add a company or feed by editing the lists at the top of that script. Timeline entries are still added by hand, because each one needs a checked source.
 - Search, category, tag and year filters, and a "key milestones only" toggle. The filter state is kept in the URL so views can be shared, and each entry has its own link (`#/item/<id>`)

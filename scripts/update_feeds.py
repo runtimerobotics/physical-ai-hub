@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Refresh data/jobs.json and data/news.json from public job boards and news feeds.
+"""Refresh data/jobs.json, data/news.json and data/tutorials.json from public job boards, news feeds
+and vendors' YouTube channel feeds.
 
 Run daily by .github/workflows/pages.yml. Standard library only. If a source fails,
 its items from the previous run are kept, so one bad source never empties the page.
@@ -58,6 +59,21 @@ FEEDS = [
     ("TechCrunch", "https://techcrunch.com/category/robotics/feed/"),
     ("NVIDIA Blog", "https://blogs.nvidia.com/blog/category/robotics/feed/"),
 ]
+# (display name, YouTube channel id, only_physical_ai). Channels that also post non-robotics videos
+# are filtered by PHYSICAL_AI so the Learn page shows only robotics tutorials.
+CHANNELS = [
+    ("NVIDIA Developer", "UCBHcMCGaiJhv-ESTcWGJPcw", True),
+    ("NVIDIA Omniverse", "UCSKUoczbGAcMld7HjpCR8OA", True),
+    ("Hugging Face", "UCHlNU7kIZhRgSbhHvFoy72w", True),
+    ("Google DeepMind", "UCP7jMXSY2xbc3KCAE0MHQ-A", True),
+    ("MATLAB", "UCgdHSFcXvkN6O3NXvif0-pA", True),
+    ("The Construct", "UCt6Lag-vv25fTX3e11mVY1Q", True),
+    ("Articulated Robotics", "UCx9vSJTSZGFrErfPtut5GNQ", False),
+    ("Robocademy", "UCcq36rtM7vxkSom0lmHBsmQ", False),
+]
+PHYSICAL_AI = re.compile(r"robot|isaac|gr00t|groot|cosmos|jetson|\bros ?2?\b|humanoid|lerobot|manipulat|locomot|sim.?to.?real|"
+                         r"embodied|physical ai|\bvla\b|grasp|slam|lidar|drone|autonomous|mujoco|newton|point cloud|navigation", re.I)
+VIDEOS_PER_CHANNEL = 12
 ARXIV = ("arXiv cs.RO", "https://export.arxiv.org/api/query?search_query=cat:cs.RO&sortBy=submittedDate&sortOrder=descending&max_results=20")
 
 
@@ -121,6 +137,19 @@ def parse_feed(source, body):
     return [i for i in items if i["title"] and i["url"].startswith("https://")][:NEWS_PER_SOURCE]
 
 
+def parse_videos(source, body, only_physical_ai):
+    """YouTube channel Atom feed -> [{title, url, date, source, thumb}]."""
+    atom, yt = "{http://www.w3.org/2005/Atom}", "{http://www.youtube.com/xml/schemas/2015}"
+    items = []
+    for it in ET.fromstring(body).iter(atom + "entry"):
+        vid = it.findtext(yt + "videoId") or ""
+        title = text(re.sub(r"\s*#\w+", "", it.findtext(atom + "title") or ""), 160)  # drop hashtags
+        if re.fullmatch(r"[\w-]{11}", vid) and title and (not only_physical_ai or PHYSICAL_AI.search(title)):
+            items.append(dict(title=title, url=f"https://www.youtube.com/watch?v={vid}", date=day(it.findtext(atom + "published")),
+                              source=source, thumb=f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg"))
+    return items[:VIDEOS_PER_CHANNEL]
+
+
 def previous(path, key):
     try:
         return json.loads(path.read_text())[key]
@@ -163,11 +192,23 @@ def run():
     news = [i for i in sorted(news, key=lambda i: i["date"], reverse=True) if not (i["url"] in seen or seen.add(i["url"]))]
     news_path.write_text(json.dumps({"updated": now, "items": news}, ensure_ascii=False, indent=0) + "\n")
 
-    print(f"{len(jobs)} jobs from {len(companies)} companies, {len(news)} news items")
+    tut_path = ROOT / "data/tutorials.json"
+    old_tut = previous(tut_path, "items")
+    tutorials = []
+    for source, cid, only in CHANNELS:
+        try:
+            tutorials += parse_videos(source, get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"), only)
+        except Exception as err:
+            failed.append(f"{source}: {err}")
+            tutorials += [i for i in old_tut if i["source"] == source]
+    tutorials.sort(key=lambda i: i["date"], reverse=True)
+    tut_path.write_text(json.dumps({"updated": now, "items": tutorials}, ensure_ascii=False, indent=0) + "\n")
+
+    print(f"{len(jobs)} jobs from {len(companies)} companies, {len(news)} news items, {len(tutorials)} tutorials")
     for f in failed:
         print("WARN", f, file=sys.stderr)
     # fail the job only if nearly everything broke, which means the runner has no network
-    return 1 if len(failed) > (len(COMPANIES) + len(FEEDS)) // 2 else 0
+    return 1 if len(failed) > (len(COMPANIES) + len(FEEDS) + len(CHANNELS)) // 2 else 0
 
 
 def self_check():
@@ -179,6 +220,12 @@ def self_check():
     assert text("Body. The post X appeared first on The Robot Report .") == "Body."
     assert text("word " * 100, 20).endswith("…")
     rss = b"<rss><channel><item><title>T</title><link>https://x.org/a</link><pubDate>Fri, 11 Dec 2026 22:37:08 +0000</pubDate><description>&lt;b&gt;Hi&lt;/b&gt;</description></item><item><title>N</title><link>http://insecure</link></item></channel></rss>"
+    yt = (b'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">'
+          b'<entry><yt:videoId>abcdefghijk</yt:videoId><title>Isaac Lab tutorial</title><published>2026-12-01T10:00:00+00:00</published></entry>'
+          b'<entry><yt:videoId>bcdefghijkl</yt:videoId><title>What is new in CUDA</title></entry></feed>')
+    assert parse_videos("V", yt, True) == [{"title": "Isaac Lab tutorial", "url": "https://www.youtube.com/watch?v=abcdefghijk",
+                                            "date": "2026-12-01", "source": "V", "thumb": "https://i.ytimg.com/vi/abcdefghijk/mqdefault.jpg"}]
+    assert len(parse_videos("V", yt, False)) == 2
     assert parse_feed("S", rss) == [{"title": "T", "url": "https://x.org/a", "date": "2026-12-11", "summary": "Hi", "source": "S"}]
 
 
