@@ -525,12 +525,32 @@ async function renderNews() {
       b.setAttribute('aria-pressed', newsSrc.has(b.dataset.src));
       renderNews();
     });
+    document.querySelector('#view-news .view-switch').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-news-view]');
+      if (!b) return;
+      document.querySelectorAll('[data-news-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      renderNews();
+    });
   }
-  const items = feed.items.filter((i) => newsSrc.has(i.source));
+  const asTimeline = document.querySelector('[data-news-view="timeline"]').getAttribute('aria-pressed') === 'true';
+  const items = feed.items.filter((i) => newsSrc.has(i.source)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   $('#news-meta').textContent = `${items.length} recent stories and papers from ${sources.length} sources. Updated ${ago(feed.updated)}; refreshed automatically every 6 hours.`;
-  $('#news-list').innerHTML = items.map((i) => `
+  const card = (i) => `
     <li class="news-item"><a class="news-thumb${i.thumb ? '' : ' news-thumb-ph'}" style="--t: var(${THUMB_TINT[i.source] || '--accent'})" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('news-thumb-ph'); this.remove()">` : ''}<span>${esc(i.source)}</span></a><p class="meta"><span>${esc(i.source)}</span>${i.date ? ` · <time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>` : ''}</p>
-      <h3>${ext(i.url, esc(i.title))}</h3>${i.summary ? `<p>${esc(i.summary)}</p>` : ''}</li>`).join('') || '<li class="hint">No stories from the selected sources.</li>';
+      <h3>${ext(i.url, esc(i.title))}</h3>${i.summary ? `<p>${esc(i.summary)}</p>` : ''}</li>`;
+  // Timeline: one stop per day for the last week, then one per month, so old stories don't make a long run of single-day stops.
+  const stop = (iso) => {
+    if (!iso) return 'Undated';
+    const d = new Date(`${iso.slice(0, 10)}T12:00`), days = Math.round((Date.now() - d) / 864e5);
+    return days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : days < 7 ? d.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'short' })
+      : d.toLocaleDateString('en', { month: 'long', year: 'numeric' });
+  };
+  const groups = new Map();
+  if (asTimeline) items.forEach((i) => { const k = stop(i.date); groups.set(k, [...(groups.get(k) || []), i]); });
+  $('#news-list').classList.toggle('models-tl', asTimeline);
+  $('#news-list').innerHTML = (asTimeline
+    ? [...groups].map(([k, g]) => `<li class="tl-year"><h3 class="tl-year-label">${esc(k)} <small>${g.length} ${g.length === 1 ? 'story' : 'stories'}</small></h3><ul class="news">${g.map(card).join('')}</ul></li>`).join('')
+    : items.map(card).join('')) || '<li class="hint">No stories from the selected sources.</li>';
 }
 
 let jobsReady = false;
