@@ -70,14 +70,14 @@ const fmtMoney = (f) => {
 };
 
 function defaultState() {
-  return { view: 'news', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '' };
+  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '' };
 }
 
 // URL hash <-> state. Forms: #/story?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
 function parseHash() {
   const s = defaultState();
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-  if (h.startsWith('item/')) { s.item = h.slice(5); s.view = 'story'; return s; }
+  if (h.startsWith('item/')) { s.item = h.slice(5); return s; }
   let [view, query = ''] = h.split('?');
   if (view === 'timeline') view = 'story'; // links from the first version of the site
   if (VIEWS.includes(view)) s.view = view;
