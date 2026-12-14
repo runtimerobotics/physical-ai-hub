@@ -61,6 +61,7 @@
         <input id="q" type="search" placeholder="Search robots, papers, people, companies…" autocomplete="off">
       </label>
       <div id="cats" class="cats" role="group" aria-label="Categories"></div>
+      <label class="era-jump"><span class="visually-hidden">Order</span><select id="order"><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
       <label class="era-jump"><span class="visually-hidden">Jump to era</span><select id="era-jump"><option value="">Jump to era…</option></select></label>
       <details class="more">
         <summary>Filters</summary>
@@ -151,8 +152,8 @@
         <label>Kind <select id="models-type"><option value="">All kinds</option></select></label>
         <label><input id="models-code" type="checkbox"> Code or weights available</label>
         <div class="mode-switch view-switch" role="group" aria-label="Models view">
-          <button type="button" data-models-view="list" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
-          <button type="button" data-models-view="timeline" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 7h6M6 12h6M12 17h6"/></svg>Timeline</button>
+          <button type="button" data-models-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
+          <button type="button" data-models-view="timeline" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 7h6M6 12h6M12 17h6"/></svg>Timeline</button>
         </div>
       </div>
       <ul id="models-list" class="news models"></ul>

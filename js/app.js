@@ -50,7 +50,7 @@ let BY_ID = new Map();
 let YEARS = [1940, 2030];
 let state;
 let filtered = [];
-let listSort = { key: 'date', dir: 1 };
+let listSort = { key: 'date', dir: -1 };
 let observers = [];
 
 const toDate = (e) => {
@@ -73,7 +73,7 @@ const fmtMoney = (f) => {
 };
 
 function defaultState() {
-  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '' };
+  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '', order: 'new' };
 }
 
 // URL hash <-> state. Forms: #/story?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
@@ -91,6 +91,7 @@ function parseHash() {
   if (p.has('from')) s.from = +p.get('from') || s.from;
   if (p.has('to')) s.to = +p.get('to') || s.to;
   s.key = p.get('key') === '1';
+  if (p.get('order') === 'old') s.order = 'old';
   if (p.has('item')) s.item = p.get('item');
   return s;
 }
@@ -103,6 +104,7 @@ function hashFor(s) {
   if (s.from !== d.from) p.set('from', s.from);
   if (s.to !== d.to) p.set('to', s.to);
   if (s.key) p.set('key', '1');
+  if (s.order !== d.order) p.set('order', s.order);
   if (s.item) p.set('item', s.item);
   const qs = p.toString();
   return `#/${s.view}${qs ? '?' + qs : ''}`;
@@ -165,6 +167,7 @@ function buildControls() {
   });
 
   $('#era-jump').insertAdjacentHTML('beforeend', ERAS.map((er) => `<option value="${Math.max(er.from, FIRST_YEAR)}">${er.n} ${esc(er.name)} (${er.label})</option>`).join(''));
+  $('#order').addEventListener('change', (ev) => { state.order = ev.target.value; commit(); });
   $('#era-jump').addEventListener('change', (ev) => { if (ev.target.value) jumpToYear(+ev.target.value); ev.target.value = ''; });
 
   $('#ov-bars').addEventListener('click', (ev) => {
@@ -181,6 +184,7 @@ function buildControls() {
 
   document.querySelectorAll('#view-list th[data-sort] button').forEach((b) => b.addEventListener('click', () => {
     const key = b.parentElement.dataset.sort;
+    if (key === 'date') { state.order = state.order === 'new' ? 'old' : 'new'; commit(); return; }  // date order is shared with the story
     listSort = { key, dir: listSort.key === key ? -listSort.dir : 1 };
     render();
   }));
@@ -227,6 +231,7 @@ function syncControls() {
   $('#from').value = state.from;
   $('#to').value = state.to;
   $('#key').checked = state.key;
+  $('#order').value = state.order;
   document.querySelectorAll('#cats [data-cat]').forEach((b) => b.setAttribute('aria-pressed', state.cats.has(b.dataset.cat)));
   const tab = state.view === 'list' ? 'story' : state.view; // Story and List are two modes of the Timeline tab
   document.querySelectorAll('.views [data-view]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.view === tab));
@@ -311,7 +316,8 @@ function renderOverview() {
 function jumpToYear(y) {
   if (state.view !== 'story') { state.view = 'story'; commit({ push: true }); }
   const marks = [...document.querySelectorAll('#story .year-mark')];
-  const target = marks.find((m) => +m.dataset.year >= y) || marks[marks.length - 1];
+  const ge = marks.filter((m) => +m.dataset.year >= y);  // the earliest year on or after y, whichever way the story runs
+  const target = ge.sort((a, b) => a.dataset.year - b.dataset.year)[0] || marks.sort((a, b) => b.dataset.year - a.dataset.year)[0];
   if (!target) return;
   target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
   setCurrentYear(+target.dataset.year);
@@ -343,8 +349,10 @@ function card(e) {
 
 function renderStory() {
   const out = [];
-  for (const era of ERAS) {
+  const newest = state.order === 'new';
+  for (const era of newest ? [...ERAS].reverse() : ERAS) {
     const items = filtered.filter((e) => yr(e) >= era.from && yr(e) <= era.to);
+    if (newest) items.reverse();
     if (!items.length) continue;
     out.push(`<section class="era era-${era.id}" aria-labelledby="era-${era.id}">
       <header class="era-head">
@@ -390,7 +398,7 @@ function observeStory() {
   if (!('IntersectionObserver' in window)) return;
   const track = new IntersectionObserver((list) => {
     const vis = list.filter((it) => it.isIntersecting).map((it) => +it.target.dataset.year);
-    if (vis.length) setCurrentYear(Math.min(...vis));
+    if (vis.length) setCurrentYear(state.order === 'new' ? Math.max(...vis) : Math.min(...vis));
   }, { rootMargin: '-180px 0px -55% 0px' });
   document.querySelectorAll('#story .year-mark').forEach((el) => track.observe(el));
   observers.push(track);
@@ -411,6 +419,7 @@ function renderList() {
     date: (e) => e._date.getTime(), title: (e) => e.title.toLowerCase(),
     category: (e) => e.category, org: (e) => (e.organizations[0] || '').toLowerCase(),
   }[listSort.key];
+  if (listSort.key === 'date') listSort.dir = state.order === 'new' ? -1 : 1;
   const rows = [...filtered].sort((a, b) => (keyFn(a) > keyFn(b) ? 1 : keyFn(a) < keyFn(b) ? -1 : 0) * listSort.dir);
   document.querySelectorAll('#view-list th[data-sort]').forEach((th) =>
     th.setAttribute('aria-sort', th.dataset.sort === listSort.key ? (listSort.dir > 0 ? 'ascending' : 'descending') : 'none'));
