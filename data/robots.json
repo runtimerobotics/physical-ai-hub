@@ -143,7 +143,7 @@
       "summary": "6-DoF research arm used to collect BridgeData V2, so many open VLA models can be tested on it directly.",
       "url": "https://www.trossenrobotics.com/widowx-250",
       "timeline": "bridgedata-v2-2023",
-      "image": null
+      "image": "https://static.wixstatic.com/media/d3716d_92240307898643d6bda98199fef615b6~mv2.png/v1/fill/w_800,h_800,al_c,q_85/WidowX%20250%20Square%201000x1000.png"
     },
     {
       "name": "Trossen AI kits (ALOHA)",
@@ -213,7 +213,7 @@
       "summary": "Affordable 6- and 7-DoF arms with open SDKs, common in university labs and robot-learning demos.",
       "url": "https://www.ufactory.cc/products/ufactory-xarm-series",
       "timeline": null,
-      "image": null
+      "image": "assets/img/ufactory-xarm.webp"
     },
     {
       "name": "Franka Research 3",
@@ -339,7 +339,7 @@
       "summary": "Small, low-cost humanoid aimed at developers and education.",
       "url": "https://www.unitree.com/R1",
       "timeline": null,
-      "image": null
+      "image": "https://www.unitree.com/images/0cb8f3b624f4427b935ab4a3d1a63ab3.PNG?x-oss-process=image/resize,w_1200/format,webp"
     },
     {
       "name": "Unitree G1",
@@ -392,7 +392,7 @@
       "summary": "Full-size humanoid for locomotion and whole-body control research.",
       "url": "https://www.unitree.com/h1",
       "timeline": "unitree-h1-2023",
-      "image": null
+      "image": "https://shop.unitree.com/cdn/shop/files/1_deeaa3cc-08f5-454f-bfcb-1a477b30adb4_1200x1200.jpg?v=1718359355"
     },
     {
       "name": "Reachy 2",

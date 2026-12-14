@@ -605,7 +605,7 @@ async function renderRobots() {
     + `Prices are rough bands from public list prices, last checked ${feed.checked}; check the maker's site for current prices and availability. Listing is not an endorsement.`;
   $('#robots-list').innerHTML = list.map((r) => `
     <li class="news-item robot">
-      ${r.image ? `<a class="robot-img" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="${esc(r.image)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ''}
+      ${r.image ? `<a class="robot-img" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="${esc(r.image)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer" onload="if (this.naturalWidth < this.naturalHeight * 1.4) this.classList.add('fit')" onerror="this.parentNode.remove()"></a>` : ''}
       <p class="meta"><span>${esc(ROBOT_TYPES[r.type] || r.type)}</span> · ${esc(r.use.map((u) => u[0].toUpperCase() + u.slice(1)).join(' & '))}<b class="price">${esc(r.price || 'Price on request')}</b></p>
       <h3>${esc(r.name)}</h3><p class="maker">${esc(r.maker)}</p>
       <p>${esc(r.summary)}</p>

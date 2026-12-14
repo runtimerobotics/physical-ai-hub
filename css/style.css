@@ -485,3 +485,4 @@ body:not([data-view="story"]):not([data-view="list"]) .mode-switch { display: no
 /* news thumbnails */
 .news-thumb { display: block; margin: -1.1rem -1.25rem .9rem; border-radius: 14px 14px 0 0; overflow: hidden; background: var(--card-2); }
 .news-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.robot-img img.fit { object-fit: contain; }  /* tall product shots: show the whole robot */
