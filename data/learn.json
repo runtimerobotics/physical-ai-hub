@@ -12,6 +12,52 @@
   },
   "items": [
     {
+      "category": "docs",
+      "title": "Isaac ROS documentation",
+      "by": "NVIDIA",
+      "url": "https://nvidia-isaac-ros.github.io/",
+      "topic": "perception",
+      "summary": "Documentation for NVIDIA's GPU-accelerated ROS 2 packages, which moved to ROS 2 Lyrical in version 5.0: stereo depth, detection, object pose, visual SLAM, 3D reconstruction and grasping on Jetson.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Real-time 3D mapping with nvblox and a RealSense camera",
+      "by": "NVIDIA",
+      "url": "https://nvidia-isaac-ros.github.io/concepts/scene_reconstruction/nvblox/tutorials/tutorial_realsense.html",
+      "topic": "perception",
+      "summary": "Build a live 3D reconstruction from a depth camera with Isaac ROS nvblox and turn it into a costmap that Nav2 can plan on.",
+      "level": "intermediate",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "FoundationPose Inference Library",
+      "by": "NVIDIA",
+      "url": "https://github.com/nvidia-isaac/foundation-pose-inference-library",
+      "topic": "perception",
+      "summary": "Open-source GPU runtime for FoundationPose that estimates and tracks the 6-DoF pose of objects in RGB-D video, from Python, C++ or ROS.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "SAM 3 (Segment Anything with Concepts)",
+      "by": "Meta",
+      "url": "https://github.com/facebookresearch/sam3",
+      "topic": "perception",
+      "summary": "Model with public weights that detects, segments and tracks every instance of an object in images and video from a short text phrase or an example.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "LingBot-Map",
+      "by": "Robbyant (Ant Group)",
+      "url": "https://github.com/Robbyant/lingbot-map",
+      "topic": "perception",
+      "summary": "Open-source streaming 3D reconstruction model that recovers scene geometry and camera poses from a single moving camera at about 20 frames per second; a 2.0 base model is also out.",
+      "added": "2026-12"
+    },
+    {
       "category": "tutorial",
       "title": "Hugging Face Robotics Course",
       "by": "Hugging Face",
