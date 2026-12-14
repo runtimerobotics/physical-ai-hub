@@ -305,3 +305,10 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .news-item h3 a:hover { text-decoration: underline; }
 .news-item p:last-child { margin: 0; font-size: .88rem; color: var(--muted); }
 .muted { color: var(--muted); }
+
+/* learn page */
+.toc { columns: 2 220px; padding-left: 1.2rem; }
+.toc li { margin: .2rem 0; }
+.learn-links { font-size: .92rem; color: var(--muted); }
+.learn-links strong { color: var(--fg); }
+.prose a { color: var(--accent); }

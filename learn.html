@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn · Physical AI Timeline</title>
+  <meta name="description" content="A guided tour of Physical AI: perception, navigation, manipulation, locomotion, robot learning, simulation, foundation models and the software stack, with milestones and free resources.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"></span>Physical AI <span>Timeline</span></a>
+    <nav class="views" aria-label="Views">
+      <a href="./#/story">Story</a>
+      <a href="./#/list">List</a>
+      <a href="./#/funding">Funding</a>
+      <a href="./#/news">News</a>
+      <a href="./#/jobs">Jobs</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+  <main class="prose" id="main">
+    <h1>Learn Physical AI</h1>
+    <p>Physical AI is AI with a body: robots and vehicles that sense the world, decide what to do and act on it. It draws on many fields. This page walks through the main ones in a sensible order, links each to the milestones on the timeline, and points to free courses, books and tools to go deeper.</p>
+    <nav aria-label="Topics">
+      <ol class="toc">
+        <li><a href="#big-picture">The big picture</a></li>
+        <li><a href="#perception">Perception</a></li>
+        <li><a href="#navigation">Localisation, mapping and navigation</a></li>
+        <li><a href="#manipulation">Planning and manipulation</a></li>
+        <li><a href="#locomotion">Legged robots and humanoids</a></li>
+        <li><a href="#learning">Robot learning: RL and imitation</a></li>
+        <li><a href="#simulation">Simulation, sim-to-real and synthetic data</a></li>
+        <li><a href="#foundation">Foundation models, VLAs and world models</a></li>
+        <li><a href="#software">The software stack</a></li>
+        <li><a href="#industry">Industry, funding and careers</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="big-picture">1. The big picture</h2>
+    <p>Every robot runs a loop: <strong>sense</strong> (cameras, lidar, touch, joint encoders), <strong>think</strong> (estimate where it is, decide what to do) and <strong>act</strong> (send commands to motors). For decades each part was engineered by hand. Since about 2015, more and more of the loop is learned from data, and since 2023 large models trained on web data and robot data have started to handle the "think" and even the "act" parts together.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/wiener-cybernetics-1948">Cybernetics (1948)</a> · <a href="./#/item/shakey-1966">Shakey</a> · <a href="./#/item/brooks-subsumption-1986">Subsumption</a> · <a href="./#/item/moravec-paradox-1988">Moravec's paradox</a> · <a href="./#/item/rt2-2023">RT-2</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://hades.mech.northwestern.edu/index.php/Modern_Robotics" target="_blank" rel="noopener noreferrer">Modern Robotics (Lynch &amp; Park), free book and videos</a></p>
+
+    <h2 id="perception">2. Perception</h2>
+    <p>Perception turns raw sensor data into things a robot can use: objects and their positions, free space, people, surfaces to grasp. Deep learning took over in the 2010s with detectors like YOLO and backbones like ResNet. Today's vision foundation models (CLIP, SAM) recognise and outline objects they were never trained on, and 3D methods such as NeRF and Gaussian splatting rebuild whole scenes from photos.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/alexnet-2012">AlexNet</a> · <a href="./#/item/yolo-2015">YOLO</a> · <a href="./#/item/clip-2021">CLIP</a> · <a href="./#/item/sam-2023">Segment Anything</a> · <a href="./#/item/gaussian-splatting-2023">Gaussian splatting</a> · <a href="./#/list?tag=vision">all vision entries</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://cs231n.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford CS231n: deep learning for computer vision</a></p>
+
+    <h2 id="navigation">3. Localisation, mapping and navigation</h2>
+    <p>A mobile robot must know where it is, build a map and plan a safe route. Because sensors are noisy, robots keep a probability distribution over where they might be and update it as they move: Kalman filters, particle filters and SLAM (simultaneous localisation and mapping). This "probabilistic robotics" carried Stanley across the desert and runs on almost every warehouse robot and robot vacuum today, often through the ROS 2 Nav2 stack.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/kalman-1960">Kalman filter</a> · <a href="./#/item/slam-1986">SLAM</a> · <a href="./#/item/mcl-1999">Monte Carlo localisation</a> · <a href="./#/item/probabilistic-robotics-2005">Probabilistic Robotics</a> · <a href="./#/item/stanley-2005">Stanley</a> · <a href="./#/item/orb-slam-2015">ORB-SLAM</a> · <a href="./#/item/nav2-2020">Nav2</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://docs.nav2.org/" target="_blank" rel="noopener noreferrer">Nav2 documentation and tutorials</a></p>
+
+    <h2 id="manipulation">4. Planning and manipulation</h2>
+    <p>Manipulation means using arms and hands to change the world: picking, placing, assembling, folding. Classic methods describe the robot with kinematics, plan collision-free motions in configuration space with sampling planners like PRM and RRT, then control forces at contact. Grasping and dexterous handling of messy, deformable objects proved hard to hand-code, and they are now the main testbed for learned policies.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/denavit-hartenberg-1955">Denavit–Hartenberg</a> · <a href="./#/item/lozano-perez-cspace-1983">Configuration space</a> · <a href="./#/item/rrt-1998">RRT</a> · <a href="./#/item/dexnet-2017">Dex-Net</a> · <a href="./#/item/dactyl-2018">Dactyl</a> · <a href="./#/item/aloha-act-2023">ALOHA</a> · <a href="./#/list?tag=manipulation">all manipulation entries</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://manipulation.mit.edu/" target="_blank" rel="noopener noreferrer">Robotic Manipulation (MIT, Russ Tedrake)</a> · <a href="https://lavalle.pl/planning/" target="_blank" rel="noopener noreferrer">Planning Algorithms (LaValle), free book</a> · <a href="https://moveit.picknik.ai/" target="_blank" rel="noopener noreferrer">MoveIt 2</a></p>
+
+    <h2 id="locomotion">5. Legged robots and humanoids</h2>
+    <p>Walking and running need constant balance control. Early work used careful models and simple rules (Raibert's hoppers, Honda's ASIMO). Since about 2019, quadrupeds and humanoids learn to walk with reinforcement learning in massively parallel simulation, then transfer to real hardware. Humanoids are now the focus of billions in investment because they fit spaces built for people.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/raibert-legged-1986">Legged Robots That Balance</a> · <a href="./#/item/asimo-2000">ASIMO</a> · <a href="./#/item/bigdog-2005">BigDog</a> · <a href="./#/item/anymal-sim2real-2019">ANYmal sim-to-real</a> · <a href="./#/item/legged-gym-2021">Legged Gym</a> · <a href="./#/item/atlas-product-ces-2026">Production Atlas</a> · <a href="./#/list?tag=humanoid">all humanoid entries</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://underactuated.mit.edu/" target="_blank" rel="noopener noreferrer">Underactuated Robotics (MIT, Russ Tedrake)</a></p>
+
+    <h2 id="learning">6. Robot learning: reinforcement and imitation</h2>
+    <p>There are two main ways for a robot to learn a skill. <strong>Reinforcement learning</strong> (RL) improves a policy by trial and error against a reward, usually in simulation; it works well for locomotion. <strong>Imitation learning</strong> copies human demonstrations, often collected by teleoperation; it is the main way manipulation skills are taught today, with methods like ACT and Diffusion Policy. The newest systems combine both: imitate first, then improve with RL from real experience.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/dqn-2015">DQN</a> · <a href="./#/item/visuomotor-2015">Visuomotor policies</a> · <a href="./#/item/ppo-2017">PPO</a> · <a href="./#/item/sac-2018">SAC</a> · <a href="./#/item/diffusion-policy-2023">Diffusion Policy</a> · <a href="./#/item/pi-star-06-2025">π*0.6</a> · <a href="./#/list?tag=reinforcement-learning">all RL entries</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://huggingface.co/learn/deep-rl-course" target="_blank" rel="noopener noreferrer">Hugging Face Deep RL course</a> · <a href="https://spinningup.openai.com/" target="_blank" rel="noopener noreferrer">OpenAI Spinning Up</a> · <a href="https://rail.eecs.berkeley.edu/deeprlcourse/" target="_blank" rel="noopener noreferrer">Berkeley CS285</a> · <a href="https://huggingface.co/docs/lerobot" target="_blank" rel="noopener noreferrer">LeRobot</a></p>
+
+    <h2 id="simulation">7. Simulation, sim-to-real and synthetic data</h2>
+    <p>Real robots are slow, expensive and break. Simulators let thousands of virtual robots practise in parallel on a GPU, and domain randomisation (varying physics and visuals) helps policies survive the jump to reality. Simulation also generates labelled training data, and learned world models are starting to act as simulators themselves.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/gazebo-2004">Gazebo</a> · <a href="./#/item/mujoco-2012">MuJoCo</a> · <a href="./#/item/domain-randomization-2017">Domain randomisation</a> · <a href="./#/item/isaac-gym-2021">Isaac Gym</a> · <a href="./#/item/isaac-lab-2024">Isaac Lab</a> · <a href="./#/item/mimicgen-2023">MimicGen</a> · <a href="./#/item/cosmos-2025">Cosmos</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://isaac-sim.github.io/IsaacLab/" target="_blank" rel="noopener noreferrer">Isaac Lab docs</a> · <a href="https://docs.isaacsim.omniverse.nvidia.com/" target="_blank" rel="noopener noreferrer">Isaac Sim docs</a> · <a href="https://mujoco.readthedocs.io/" target="_blank" rel="noopener noreferrer">MuJoCo docs</a> · <a href="https://gazebosim.org/" target="_blank" rel="noopener noreferrer">Gazebo</a></p>
+
+    <h2 id="foundation">8. Foundation models, VLAs and world models</h2>
+    <p>Large models trained on internet data know a lot about objects and tasks. <strong>Vision-language-action (VLA)</strong> models fine-tune them to output robot actions, so one model can follow open-ended instructions across many tasks and robot bodies. Their progress depends on shared robot datasets (Open X-Embodiment, DROID). <strong>World models</strong> predict how a scene will change, for planning and for generating training data.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/saycan-2022">SayCan</a> · <a href="./#/item/rt1-2022">RT-1</a> · <a href="./#/item/rt2-2023">RT-2</a> · <a href="./#/item/open-x-embodiment-2023">Open X-Embodiment</a> · <a href="./#/item/openvla-2024">OpenVLA</a> · <a href="./#/item/pi0-2024">π0</a> · <a href="./#/item/gr00t-n1-2025">GR00T N1</a> · <a href="./#/item/gemini-robotics-2-2026">Gemini Robotics 2</a> · <a href="./#/list?tag=vla">all VLA entries</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://huggingface.co/docs/lerobot" target="_blank" rel="noopener noreferrer">LeRobot (train SmolVLA, ACT and π0 on your own data)</a> · <a href="https://runtimerobotics.com/blog/" target="_blank" rel="noopener noreferrer">Runtime Robotics blog: VLA and GR00T guides for beginners</a></p>
+
+    <h2 id="software">9. The software stack</h2>
+    <p>Most robots run on <strong>ROS 2</strong>, which connects drivers, perception, planning and control as separate programs that exchange messages, plus a huge library of shared packages (Nav2, MoveIt 2). Around it sit simulators, learning frameworks (PyTorch, Isaac Lab, LeRobot) and edge AI hardware such as NVIDIA Jetson.</p>
+    <p class="learn-links"><strong>On the timeline:</strong> <a href="./#/item/ros-2007">ROS</a> · <a href="./#/item/opencv-2000">OpenCV</a> · <a href="./#/item/pcl-2011">PCL</a> · <a href="./#/item/ros2-ardent-2017">ROS 2</a> · <a href="./#/item/pytorch-2016">PyTorch</a> · <a href="./#/item/lerobot-2024">LeRobot</a> · <a href="./#/list?tag=open-source">all open-source entries</a></p>
+    <p class="learn-links"><strong>Start learning:</strong> <a href="https://docs.ros.org/en/jazzy/" target="_blank" rel="noopener noreferrer">ROS 2 documentation and tutorials</a> · <a href="https://www.amazon.com/stores/author/B07JX5VX17/allbooks" target="_blank" rel="noopener noreferrer">ROS books by Lentin Joseph</a>, including <em>Mastering ROS 2 for Robotics Programming</em> · <a href="https://robocademy.com/" target="_blank" rel="noopener noreferrer">Robocademy</a></p>
+
+    <h2 id="industry">10. Industry, funding and careers</h2>
+    <p>Physical AI moved from labs to industry in waves: industrial arms (1960s on), warehouse robots and robot vacuums (2000s), self-driving cars (2010s) and now humanoids and robot foundation-model companies, some valued in the tens of billions. The skills in demand mix robotics fundamentals (ROS, control, perception) with machine learning (imitation learning, RL, large models).</p>
+    <p class="learn-links"><strong>Explore:</strong> <a href="./#/funding">Funding chart</a> · <a href="./#/jobs">Open jobs at Physical AI companies</a> · <a href="./#/news">Latest news and papers</a></p>
+  </main>
+  <footer class="site-footer"><p><a href="./">Back to the timeline</a> · Missing a topic or resource? <a href="about.html#contribute">Contribute</a>.</p></footer>
+</body>
+</html>
