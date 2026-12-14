@@ -72,6 +72,30 @@ def validate_robots(robots, ids):
     return errors
 
 
+SEGMENTS = {"humanoids", "foundation", "autonomy", "warehouse", "industrial", "arms", "legged", "drones", "medical", "field", "home", "software"}
+
+
+def validate_companies(companies, orgs):
+    """data/companies.json: the Companies tab."""
+    errors, seen = [], set()
+    for c in companies:
+        where = c.get("name", "?")
+        for k in ("name", "country", "summary", "url"):
+            if not c.get(k):
+                errors.append(f"company {where}: missing {k}")
+        if where in seen:
+            errors.append(f"company {where}: duplicate")
+        seen.add(where)
+        if c.get("segment") not in SEGMENTS:
+            errors.append(f"company {where}: segment must be one of {sorted(SEGMENTS)}")
+        for k in ("url", "logo"):
+            if c.get(k) and not c[k].startswith("https://"):
+                errors.append(f"company {where}: {k} must be https")
+        if c.get("timeline_org") and c["timeline_org"] not in orgs:
+            errors.append(f"company {where}: timeline_org {c['timeline_org']} is not an organization on the timeline")
+    return errors
+
+
 if __name__ == "__main__":
     path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent.parent / "data/timeline.json")
     items = json.loads(path.read_text())
@@ -79,6 +103,10 @@ if __name__ == "__main__":
     robots_path = ROOT / "data/robots.json"
     if len(sys.argv) == 1 and robots_path.exists():
         errs += validate_robots(json.loads(robots_path.read_text())["robots"], {e["id"] for e in items})
+    companies_path = ROOT / "data/companies.json"
+    if len(sys.argv) == 1 and companies_path.exists():
+        errs += validate_companies(json.loads(companies_path.read_text())["companies"], {o for e in items for o in e.get("organizations", [])})
+    assert len(validate_companies([{"name": "x", "segment": "y", "url": "http://x"}, {"name": "x", "timeline_org": "nobody"}], set())) >= 5
     assert validate_robots([{"name": "x", "type": "car", "use": [], "price": "cheap", "url": "http://x"}], set())
     # self-check: the validator must catch an obviously broken entry
     assert validate([{"id": "Bad Id", "date": "20", "date_precision": "day", "title": "", "category": "x", "summary": "", "links": [], "significance": 9}])

@@ -314,7 +314,7 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .prose a { color: var(--accent); }
 
 /* robots */
-body[data-view="robots"] .toolbar { display: none; }
+body[data-view="robots"] .toolbar, body[data-view="companies"] .toolbar { display: none; }
 .robot { display: flex; flex-direction: column; }
 .robot .price { float: right; color: var(--fg); font-weight: 600; }
 .robot .maker { margin: -.2rem 0 .5rem; font-size: .85rem; color: var(--muted); }

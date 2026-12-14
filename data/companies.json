@@ -1,0 +1,842 @@
+{
+  "checked": "2026-12-14",
+  "companies": [
+    {
+      "name": "Figure AI",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://www.figure.ai/",
+      "summary": "Builds general-purpose humanoid robots driven by its own vision-language-action model, Helix.",
+      "logo": "https://www.figure.ai/favicon.png",
+      "timeline_org": "Figure AI"
+    },
+    {
+      "name": "Agility Robotics",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://www.agilityrobotics.com/",
+      "summary": "Makes Digit, a bipedal humanoid deployed in warehouses and factories to move totes.",
+      "logo": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/699377afd9048d7c92197d1b_Favicon-1.png",
+      "timeline_org": "Agility Robotics"
+    },
+    {
+      "name": "Apptronik",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://apptronik.com/",
+      "summary": "Develops the Apollo humanoid for logistics and manufacturing work.",
+      "logo": "https://cdn.prod.website-files.com/6a0dd86942776facbc2f6ba4/6a0dd86942776facbc2f6e8f_apptronik-webclip.png",
+      "timeline_org": "Apptronik"
+    },
+    {
+      "name": "1X",
+      "segment": "humanoids",
+      "country": "Norway / USA",
+      "url": "https://www.1x.tech/",
+      "summary": "Builds humanoid robots for the home, including the NEO robot.",
+      "logo": null,
+      "timeline_org": "1X Technologies"
+    },
+    {
+      "name": "Tesla Optimus",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://www.tesla.com/AI",
+      "summary": "Tesla's humanoid robot programme, built on its self-driving AI and hardware work.",
+      "logo": null,
+      "timeline_org": "Tesla"
+    },
+    {
+      "name": "Boston Dynamics",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://bostondynamics.com/",
+      "summary": "Pioneer of dynamic legged robots: the Spot quadruped, the Stretch warehouse robot and the electric Atlas humanoid.",
+      "logo": "https://bostondynamics.com/wp-content/uploads/2023/06/cropped-Boston-Dynamic_favicon-180x180.jpg",
+      "timeline_org": "Boston Dynamics"
+    },
+    {
+      "name": "Unitree Robotics",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.unitree.com/",
+      "summary": "Makes low-cost quadrupeds and humanoids (Go2, G1, H1, R1) widely used in research.",
+      "logo": "https://www.unitree.com/unitree-favicon.svg",
+      "timeline_org": "Unitree Robotics"
+    },
+    {
+      "name": "UBTech Robotics",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.ubtrobot.com/",
+      "summary": "Builds Walker humanoids for factories and service and education robots.",
+      "logo": "https://owebsite-cdn.ubtrobot.com/zhandian.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Fourier",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.fftai.com/",
+      "summary": "Makes the GR series of humanoid robots and rehabilitation robots.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "AgiBot",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.agibot.com/",
+      "summary": "Builds humanoid and wheeled general-purpose robots and releases large robot-learning datasets.",
+      "logo": "https://www.agibot.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Galbot",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.galbot.com/",
+      "summary": "Develops wheeled humanoid robots trained largely on synthetic data for retail and factories.",
+      "logo": "https://www.galbot.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Sanctuary AI",
+      "segment": "humanoids",
+      "country": "Canada",
+      "url": "https://www.sanctuary.ai/",
+      "summary": "Works on general-purpose humanoids with dexterous hydraulic hands.",
+      "logo": "https://sanctuary.ai/wp-content/uploads/2026/03/cropped-sanctuary-emblem-favicon-dark-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "NEURA Robotics",
+      "segment": "humanoids",
+      "country": "Germany",
+      "url": "https://neura-robotics.com/",
+      "summary": "Builds cognitive cobots and the 4NE1 humanoid.",
+      "logo": "https://neura-robotics.com/apple-touch-icon.png",
+      "timeline_org": "NEURA Robotics"
+    },
+    {
+      "name": "Booster Robotics",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.booster.tech/",
+      "summary": "Makes compact humanoids (T1, K1) for research, education and robot football.",
+      "logo": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.28/favicon.svg",
+      "timeline_org": null
+    },
+    {
+      "name": "Pollen Robotics",
+      "segment": "humanoids",
+      "country": "France",
+      "url": "https://www.pollen-robotics.com/",
+      "summary": "Open-source robot maker behind Reachy 2 and Reachy Mini, now part of Hugging Face.",
+      "logo": "https://pollen-robotics.com/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Engineered Arts",
+      "segment": "humanoids",
+      "country": "UK",
+      "url": "https://engineeredarts.com/",
+      "summary": "Builds the expressive Ameca humanoid for human-robot interaction.",
+      "logo": "https://engineeredarts.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Mentee Robotics",
+      "segment": "humanoids",
+      "country": "Israel",
+      "url": "https://www.menteebot.com/",
+      "summary": "Develops the MenteeBot humanoid with sim-to-real learning.",
+      "logo": "https://www.menteebot.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Humanoid",
+      "segment": "humanoids",
+      "country": "UK",
+      "url": "https://thehumanoid.ai/",
+      "summary": "Builds general-purpose humanoid robots for industrial work.",
+      "logo": "https://thehumanoid.ai/wp-content/uploads/2024/12/cropped-DARK_W_BG_ROUNDED-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "The Bot Company",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://bot.company/",
+      "summary": "Develops a household robot for everyday chores.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Hello Robot",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://hello-robot.com/",
+      "summary": "Makes the Stretch mobile manipulator for homes, assistive care and research.",
+      "logo": "https://hello-robot.com/wp-content/uploads/2026/04/hello-robot-favicon.webp",
+      "timeline_org": null
+    },
+    {
+      "name": "Physical Intelligence",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.physicalintelligence.company/",
+      "summary": "Builds general robot foundation models (π0, π0.5) and open-sources openpi.",
+      "logo": null,
+      "timeline_org": "Physical Intelligence"
+    },
+    {
+      "name": "Skild AI",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.skild.ai/",
+      "summary": "Trains a general-purpose robot brain meant to work across many robot bodies.",
+      "logo": "https://www.skild.ai/favicon.ico?favicon.31q1c8icfy2ph.ico",
+      "timeline_org": "Skild AI"
+    },
+    {
+      "name": "FieldAI",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.fieldai.com/",
+      "summary": "Builds field foundation models for robots working in unstructured outdoor and industrial sites.",
+      "logo": "https://cdn.prod.website-files.com/66f60ba0b55a2bf61129d179/69b5f837f86ed7221ee9a84c_FAI_favicon_256x256.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Generalist AI",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://generalistai.com/",
+      "summary": "Trains large robot models on its own large-scale manipulation data.",
+      "logo": "https://generalistai.com/assets/favicon/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Dyna Robotics",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.dyna.co/",
+      "summary": "Builds robot foundation models aimed at commercial tasks with high reliability.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "World Labs",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.worldlabs.ai/",
+      "summary": "Builds large world models that generate explorable 3D worlds.",
+      "logo": "https://worldlabs.ai/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Google DeepMind",
+      "segment": "foundation",
+      "country": "UK / USA",
+      "url": "https://deepmind.google/",
+      "summary": "Research lab behind RT-2, Gemini Robotics and the MuJoCo simulator.",
+      "logo": "https://deepmind.google/favicon.ico",
+      "timeline_org": "Google DeepMind"
+    },
+    {
+      "name": "NVIDIA",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.nvidia.com/en-us/industries/robotics/",
+      "summary": "Supplies robot compute (Jetson) and software: Isaac Sim, Isaac Lab, Cosmos world models and GR00T humanoid models.",
+      "logo": "https://www.nvidia.com/favicon.ico",
+      "timeline_org": "NVIDIA"
+    },
+    {
+      "name": "Hugging Face",
+      "segment": "foundation",
+      "country": "USA / France",
+      "url": "https://huggingface.co/lerobot",
+      "summary": "Open-source AI platform; its LeRobot library and SmolVLA model make robot learning accessible.",
+      "logo": "https://huggingface.co/favicon.ico",
+      "timeline_org": "Hugging Face"
+    },
+    {
+      "name": "Toyota Research Institute",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.tri.global/",
+      "summary": "Research institute behind diffusion policy and large behaviour models for manipulation.",
+      "logo": "https://www.tri.global/sites/default/files/favicon-32x32.png",
+      "timeline_org": "Toyota Research Institute"
+    },
+    {
+      "name": "Mecka",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.mecka.ai/",
+      "summary": "Collects real-world human and robot data for training robot models.",
+      "logo": "https://www.mecka.ai/apple-touch-icon.png?v=7518fb7f",
+      "timeline_org": "Mecka"
+    },
+    {
+      "name": "Waymo",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://waymo.com/",
+      "summary": "Runs fully driverless robotaxi services in several US cities.",
+      "logo": "https://waymo.com/favicon.png",
+      "timeline_org": "Waymo"
+    },
+    {
+      "name": "Zoox",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://zoox.com/",
+      "summary": "Amazon-owned company building a purpose-built robotaxi with no steering wheel.",
+      "logo": "https://zoox.com/common/favicons/apple-touch-icon.png",
+      "timeline_org": "Zoox"
+    },
+    {
+      "name": "Nuro",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://www.nuro.ai/",
+      "summary": "Develops self-driving software it licenses to carmakers and mobility companies.",
+      "logo": "https://www.nuro.ai/_nuxt/icons/icon_512x512.bccc78.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Wayve",
+      "segment": "autonomy",
+      "country": "UK",
+      "url": "https://wayve.ai/",
+      "summary": "Builds end-to-end learned driving models for carmakers.",
+      "logo": "https://wayve.ai/wp-content/uploads/2026/06/cropped-wayve-favicon-2026-1-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Aurora",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://aurora.tech/",
+      "summary": "Runs driverless heavy trucks on Texas highways.",
+      "logo": "https://aurora.tech/assets/favicons/apple-touch-icon.png",
+      "timeline_org": "Aurora Innovation"
+    },
+    {
+      "name": "Pony.ai",
+      "segment": "autonomy",
+      "country": "China / USA",
+      "url": "https://www.pony.ai/",
+      "summary": "Operates robotaxi and robotruck services in China.",
+      "logo": "https://pony.ai/icon/icon-logo-152.png",
+      "timeline_org": null
+    },
+    {
+      "name": "WeRide",
+      "segment": "autonomy",
+      "country": "China",
+      "url": "https://www.weride.ai/",
+      "summary": "Operates robotaxis, robobuses and robosweepers in several countries.",
+      "logo": "https://www.weride.ai/favicon.ico?favicon.409c1bbb.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Baidu Apollo",
+      "segment": "autonomy",
+      "country": "China",
+      "url": "https://www.apollo.auto/",
+      "summary": "Baidu's autonomous driving platform and the Apollo Go robotaxi service.",
+      "logo": "https://www.apollo.auto/abolo/images/favicon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Mobileye",
+      "segment": "autonomy",
+      "country": "Israel",
+      "url": "https://www.mobileye.com/",
+      "summary": "Supplies driver-assistance and self-driving chips and software to carmakers.",
+      "logo": "https://www.mobileye.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Kodiak",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://kodiak.ai/",
+      "summary": "Builds self-driving trucks, including driverless trucks in industrial sites.",
+      "logo": "https://kodiak.ai/apple-icon.png?apple-icon.3inl_-lrr-mzm.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Waabi",
+      "segment": "autonomy",
+      "country": "Canada",
+      "url": "https://waabi.ai/",
+      "summary": "Develops self-driving trucks trained heavily in its own generative simulator.",
+      "logo": "https://waabi.ai/favicon.ico?favicon.0x3dzn~oxb6tn.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Motional",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://motional.com/",
+      "summary": "Develops driverless robotaxis.",
+      "logo": "https://motional.com/themes/custom/motional/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "May Mobility",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://maymobility.com/",
+      "summary": "Runs autonomous shuttle and ride-hailing services.",
+      "logo": "https://maymobility.com/apple-touch-icon.png?v=2",
+      "timeline_org": null
+    },
+    {
+      "name": "Symbotic",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://www.symbotic.com/",
+      "summary": "Builds AI-driven robotic warehouse systems for large retailers.",
+      "logo": "https://www.symbotic.com/wp-content/uploads/2026/03/favicon@3x.webp",
+      "timeline_org": null
+    },
+    {
+      "name": "Locus Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://locusrobotics.com/",
+      "summary": "Makes autonomous mobile robots that help pickers in fulfilment centres.",
+      "logo": "https://locusrobotics.com/wp-content/uploads/2026/09/locus-fav-300x300.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Dexterity",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://www.dexterity.ai/",
+      "summary": "Builds AI robots for truck loading, parcel handling and palletising.",
+      "logo": "https://dexterity.ai/apple-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Nimble Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://nimble.ai/",
+      "summary": "Runs autonomous fulfilment centres with its own picking robots.",
+      "logo": "https://nimble.ai/assets/logos/mark-t125-black.svg",
+      "timeline_org": null
+    },
+    {
+      "name": "AutoStore",
+      "segment": "warehouse",
+      "country": "Norway",
+      "url": "https://www.autostoresystem.com/",
+      "summary": "Makes cube-storage warehouse systems served by robots on a grid.",
+      "logo": "https://www.autostoresystem.com/hubfs/01%20AutoStore%20Logos%20(2025%20Update)/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Geek+",
+      "segment": "warehouse",
+      "country": "China",
+      "url": "https://www.geekplus.com/",
+      "summary": "Makes warehouse robots for goods-to-person picking and sorting.",
+      "logo": "https://www.geekplus.com/hubfs/raw_assets/public/Geek%20Plus%202025/images/module-icons/favicon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Plus One Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://plusonerobotics.com/",
+      "summary": "Builds vision software for parcel-picking robots with remote human help.",
+      "logo": "https://cdn.prod.website-files.com/62992f497b7940e88b2b200d/62ca95fce45b2d1b52a7e252_webclip.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Covariant",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://covariant.ai/",
+      "summary": "Built the RFM-1 robot foundation model for warehouse picking; its founders joined Amazon in 2024.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Formic",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://formic.co/",
+      "summary": "Offers factory robots as a pay-per-use service.",
+      "logo": "https://formic.co/favicon.svg?v=2",
+      "timeline_org": null
+    },
+    {
+      "name": "Path Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.path-robotics.com/",
+      "summary": "Builds AI welding robots that learn and adapt to parts.",
+      "logo": "https://www.path-robotics.com/icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Machina Labs",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://machinalabs.ai/",
+      "summary": "Uses robot arms and AI to form sheet-metal parts without dies.",
+      "logo": "https://machinalabs.ai/hubfs/Machina-Labs_Brandmark-Logo.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Standard Bots",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://standardbots.com/",
+      "summary": "Makes the RO1 robot arm with no-code and AI programming.",
+      "logo": "https://cdn.prod.website-files.com/6a79c2eee1f5842051c44586/6a7da982c54bf3baff2db784_standard-bots_icon_256w.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Collaborative Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.co.bot/",
+      "summary": "Builds mobile collaborative robots for moving goods.",
+      "logo": "https://www.co.bot/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Robust AI",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.robust.ai/",
+      "summary": "Builds the Carter warehouse robot with human-in-the-loop software.",
+      "logo": "https://images.squarespace-cdn.com/content/v1/6658c5126fe477069fe8a5ed/96bbee7b-d581-44e1-845b-b13d394ac232/favicon.ico?format=100w",
+      "timeline_org": null
+    },
+    {
+      "name": "Bedrock Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://bedrockrobotics.com/",
+      "summary": "Retrofits construction machines such as excavators with autonomy.",
+      "logo": "https://bedrockrobotics.com/favicon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Gecko Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.geckorobotics.com/",
+      "summary": "Uses wall-climbing robots and AI to inspect industrial assets.",
+      "logo": "https://www.geckorobotics.com/apple-icon.png?apple-icon.2nfu9bh1yh8up.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Intrinsic",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.intrinsic.ai/",
+      "summary": "Alphabet company building AI software for industrial robots; home of the ROS team.",
+      "logo": "https://cdn.prod.website-files.com/65ef6590d3b13c549fc95d9b/66171366b35d848d5b87d141_favicon-256x256.png",
+      "timeline_org": "Intrinsic"
+    },
+    {
+      "name": "Universal Robots",
+      "segment": "arms",
+      "country": "Denmark",
+      "url": "https://www.universal-robots.com/",
+      "summary": "Pioneer of collaborative robot arms (UR3e to UR30).",
+      "logo": "https://www.universal-robots.com/assets/favicon/apple-touch-icon.png",
+      "timeline_org": "Universal Robots"
+    },
+    {
+      "name": "FANUC",
+      "segment": "arms",
+      "country": "Japan",
+      "url": "https://www.fanuc.co.jp/eindex.html",
+      "summary": "One of the largest makers of industrial robots and CNC systems.",
+      "logo": "https://www.fanuc.co.jp/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "ABB Robotics",
+      "segment": "arms",
+      "country": "Switzerland",
+      "url": "https://www.abb.com/global/en/areas/robotics",
+      "summary": "Major industrial robot maker, including the YuMi two-arm cobot.",
+      "logo": "https://www.abb.com/etc.clientlibs/aot/clientlibs/clientlib-resources/resources/icon-180x180.png",
+      "timeline_org": "ABB"
+    },
+    {
+      "name": "KUKA",
+      "segment": "arms",
+      "country": "Germany",
+      "url": "https://www.kuka.com/",
+      "summary": "Industrial robot maker; its LBR iiwa arm is common in research.",
+      "logo": "https://www.kuka.com/-/media/kuka-corporate/images/home/logos/kuka_touchicon-152.png?rev=-1&amp;hash=5135E265176254D8D1CACD2DB725D193",
+      "timeline_org": "KUKA"
+    },
+    {
+      "name": "Yaskawa",
+      "segment": "arms",
+      "country": "Japan",
+      "url": "https://www.yaskawa-global.com/",
+      "summary": "Makes Motoman industrial robots and motion control systems.",
+      "logo": "https://www.yaskawa-global.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Franka Robotics",
+      "segment": "arms",
+      "country": "Germany",
+      "url": "https://franka.de/",
+      "summary": "Makes the Franka Research 3 arm, a standard in robot-learning labs.",
+      "logo": "https://franka.de/hubfs/fe.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Kinova",
+      "segment": "arms",
+      "country": "Canada",
+      "url": "https://www.kinovarobotics.com/",
+      "summary": "Makes lightweight arms for research, medical and assistive use.",
+      "logo": "https://www.kinovarobotics.com/favicon/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "UFactory",
+      "segment": "arms",
+      "country": "China",
+      "url": "https://www.ufactory.cc/",
+      "summary": "Makes low-cost xArm and Lite 6 robot arms.",
+      "logo": "https://www.ufactory.cc/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Elephant Robotics",
+      "segment": "arms",
+      "country": "China",
+      "url": "https://www.elephantrobotics.com/en/",
+      "summary": "Makes small desktop arms such as myCobot for education.",
+      "logo": "https://static.elephantrobotics.com/wp-content/uploads/2018/07/cropped-site_id-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "AgileX Robotics",
+      "segment": "arms",
+      "country": "China",
+      "url": "https://global.agilex.ai/",
+      "summary": "Makes mobile bases, the PiPER arm and Cobot Magic data-collection kits.",
+      "logo": "https://global.agilex.ai/cdn/shop/files/agilexrobotics_official_website_favicon_logo.png?crop=center&height=32&v=1787729560&width=32",
+      "timeline_org": null
+    },
+    {
+      "name": "Trossen Robotics",
+      "segment": "arms",
+      "country": "USA",
+      "url": "https://www.trossenrobotics.com/",
+      "summary": "Sells WidowX arms and the ALOHA bimanual teleoperation kits.",
+      "logo": "https://static.wixstatic.com/media/d3716d_634838f511dd4a3ca990e9ba55b96ea6%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/d3716d_634838f511dd4a3ca990e9ba55b96ea6%7Emv2.jpg",
+      "timeline_org": null
+    },
+    {
+      "name": "Doosan Robotics",
+      "segment": "arms",
+      "country": "South Korea",
+      "url": "https://www.doosanrobotics.com/",
+      "summary": "Makes collaborative robot arms for manufacturing and food service.",
+      "logo": "https://www.doosanrobotics.com/images/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "ANYbotics",
+      "segment": "legged",
+      "country": "Switzerland",
+      "url": "https://www.anybotics.com/",
+      "summary": "Makes the ANYmal quadruped for industrial inspection.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Ghost Robotics",
+      "segment": "legged",
+      "country": "USA",
+      "url": "https://www.ghostrobotics.io/",
+      "summary": "Makes rugged quadrupeds for defence and industry.",
+      "logo": "https://cdn.prod.website-files.com/67b418349cd29a4f7829b4a5/6814f240e534d6a965c39024_Frame%201.jpg",
+      "timeline_org": null
+    },
+    {
+      "name": "DEEP Robotics",
+      "segment": "legged",
+      "country": "China",
+      "url": "https://www.deeprobotics.cn/en",
+      "summary": "Makes industrial quadrupeds and humanoids.",
+      "logo": "https://www.deeprobotics.cn/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Clearpath Robotics",
+      "segment": "legged",
+      "country": "Canada",
+      "url": "https://clearpathrobotics.com/",
+      "summary": "Makes research mobile robots such as Husky, Jackal and TurtleBot 4.",
+      "logo": "https://s3.amazonaws.com/assets.clearpathrobotics.com/wp-content/uploads/2018/06/06141802/CPR-logo-square.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Skydio",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://www.skydio.com/",
+      "summary": "Makes autonomous drones that navigate with onboard vision.",
+      "logo": "https://www.skydio.com/assets/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "DJI",
+      "segment": "drones",
+      "country": "China",
+      "url": "https://www.dji.com/",
+      "summary": "The largest maker of consumer and enterprise drones.",
+      "logo": "https://www-cdn.djiits.com/dps/5622076973f439e11ffdac3c57b73558.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Zipline",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://www.flyzipline.com/",
+      "summary": "Delivers medical supplies and packages by autonomous drone.",
+      "logo": "https://www.zipline.com/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Shield AI",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://shield.ai/",
+      "summary": "Builds Hivemind autonomy software for aircraft and drones.",
+      "logo": "https://shield.ai/wp-content/uploads/2025/03/favicon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Intuitive Surgical",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.intuitive.com/",
+      "summary": "Maker of the da Vinci surgical robot.",
+      "logo": null,
+      "timeline_org": "Intuitive Surgical"
+    },
+    {
+      "name": "CMR Surgical",
+      "segment": "medical",
+      "country": "UK",
+      "url": "https://cmrsurgical.com/",
+      "summary": "Makes the Versius modular surgical robot.",
+      "logo": "https://cmrsurgical.com/wp-content/uploads/2022/04/cropped-cmr-surgical-favicon-180x180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Carbon Robotics",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://carbonrobotics.com/",
+      "summary": "Makes LaserWeeder machines that use vision AI to kill weeds with lasers.",
+      "logo": "https://images.squarespace-cdn.com/content/v1/606b788e71df0270bd2616de/66f91225-96fc-49f8-a940-ef0243f88d86/favicon.ico?format=100w",
+      "timeline_org": null
+    },
+    {
+      "name": "iRobot",
+      "segment": "home",
+      "country": "USA",
+      "url": "https://www.irobot.com/",
+      "summary": "Maker of the Roomba robot vacuum.",
+      "logo": "https://www.irobot.com/on/demandware.static/Sites-iRobotUS-Site/-/default/dwcd023831/images/favicons/favicon-196x196.png",
+      "timeline_org": "iRobot"
+    },
+    {
+      "name": "Matic",
+      "segment": "home",
+      "country": "USA",
+      "url": "https://maticrobots.com/",
+      "summary": "Makes a home floor-cleaning robot that maps rooms with cameras.",
+      "logo": "https://dt8esguquqvs0.cloudfront.net/assets/favicons/192x192.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Ouster",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://ouster.com/",
+      "summary": "Makes digital lidar sensors for robots and vehicles.",
+      "logo": "https://ouster.com/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Hesai",
+      "segment": "software",
+      "country": "China",
+      "url": "https://www.hesaitech.com/",
+      "summary": "Makes lidar sensors for cars and robots.",
+      "logo": "https://www.hesaitech.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Applied Intuition",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://www.appliedintuition.com/",
+      "summary": "Makes simulation and software tools for autonomous vehicles.",
+      "logo": "https://www.appliedintuition.com/apple-icon.png?apple-icon.2fsmttxfzk3j5.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Foxglove",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://foxglove.dev/",
+      "summary": "Makes data visualisation and debugging tools for robotics.",
+      "logo": "https://foxglove.dev/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Viam",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://www.viam.com/",
+      "summary": "Offers a software platform for building and managing robots.",
+      "logo": "https://cdn.prod.website-files.com/62fba5686b6d47fe2a1ed2a6/62fba8f4a8ca05f38a2b497f_viam-logo-webclip.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Open Robotics",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://www.openrobotics.org/",
+      "summary": "Maintains ROS and Gazebo; its team joined Intrinsic in 2022.",
+      "logo": "https://images.squarespace-cdn.com/content/v1/606d378755a86f589aa297b7/c2ff31eb-d7bd-4f63-be11-89b532ff5340/favicon.ico",
+      "timeline_org": "Open Robotics"
+    },
+    {
+      "name": "RUNTIME Robotics",
+      "segment": "software",
+      "country": "India",
+      "url": "https://runtimerobotics.com/",
+      "summary": "Robot software engineering and Physical AI training company; builds this site.",
+      "logo": "https://runtimerobotics.com/images/runtime_robotics_logo.webp",
+      "timeline_org": null
+    }
+  ]
+}

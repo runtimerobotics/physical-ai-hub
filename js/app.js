@@ -23,7 +23,7 @@ const ERAS = [
   { id: 'foundation', n: '05', name: 'Foundation models & humanoids', label: '2022–today', from: 2022, to: 9999,
     intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
-const VIEWS = ['story', 'list', 'funding', 'news', 'jobs', 'robots'];
+const VIEWS = ['story', 'list', 'funding', 'news', 'jobs', 'robots', 'companies'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -228,6 +228,7 @@ function render() {
   if (state.view === 'news') renderNews();
   if (state.view === 'jobs') renderJobs();
   if (state.view === 'robots') renderRobots();
+  if (state.view === 'companies') renderCompanies();
   renderDetail();
 }
 
@@ -537,6 +538,41 @@ async function renderRobots() {
       <p class="tags">${r.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
       <p class="robot-actions">${ext(r.url, 'Buy / official page ↗')}${r.timeline ? ` <a href="#/item/${esc(r.timeline)}">On the timeline</a>` : ''}</p>
     </li>`).join('') || '<li class="hint">No robots match.</li>';
+}
+
+const SEGMENTS = { humanoids: 'Humanoids & general-purpose robots', foundation: 'Robot AI & foundation models', autonomy: 'Autonomous vehicles',
+  warehouse: 'Warehouse & logistics', industrial: 'Industrial & construction automation', arms: 'Robot arms & cobots', legged: 'Legged & mobile robots',
+  drones: 'Drones', medical: 'Medical & surgical', field: 'Agriculture', home: 'Home robots', software: 'Sensors, simulation & software' };
+let companiesReady = false;
+async function renderCompanies() {
+  let feed, jobs = { companies: [] };
+  try { feed = await loadFeed('companies'); } catch (err) { $('#companies-meta').textContent = `Could not load companies (${err.message}).`; return; }
+  try { jobs = await loadFeed('jobs'); } catch { /* the list still works without job links */ }
+  if (!companiesReady) {
+    companiesReady = true;
+    const segs = new Set(feed.companies.map((c) => c.segment));
+    $('#companies-seg').insertAdjacentHTML('beforeend', Object.entries(SEGMENTS).filter(([k]) => segs.has(k)).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join(''));
+    $('#companies-country').insertAdjacentHTML('beforeend', [...new Set(feed.companies.flatMap((c) => c.country.split(' / ')))].sort()
+      .map((c) => `<option>${esc(c)}</option>`).join(''));
+    for (const id of ['#companies-q', '#companies-seg', '#companies-country']) $(id).addEventListener('input', renderCompanies);
+  }
+  const q = $('#companies-q').value.trim().toLowerCase(), seg = $('#companies-seg').value, country = $('#companies-country').value;
+  const boards = Object.fromEntries(jobs.companies.map((c) => [c.name, c]));
+  const list = feed.companies.filter((c) => (!seg || c.segment === seg) && (!country || c.country.split(' / ').includes(country))
+    && (!q || `${c.name} ${c.summary} ${c.country}`.toLowerCase().includes(q)));
+  $('#companies-meta').textContent = `${feed.companies.length} companies building Physical AI: robots, robot AI, self-driving, drones, sensors and software. `
+    + `Each links to its official website. Last checked ${feed.checked}; listing is not an endorsement.`;
+  $('#companies-list').innerHTML = list.map((c) => {
+    const board = boards[c.name];
+    return `
+    <li class="news-item company">
+      <p class="meta"><span>${esc(SEGMENTS[c.segment] || c.segment)}</span> · ${esc(c.country)}</p>
+      <h3>${c.logo ? `<img class="co-logo" src="${esc(c.logo)}" alt="" loading="lazy" width="20" height="20" onerror="this.remove()">` : ''}${esc(c.name)}</h3>
+      <p>${esc(c.summary)}</p>
+      <p class="robot-actions">${ext(c.url, 'Website ↗')}${c.timeline_org ? ` <a href="#/list?q=${encodeURIComponent(c.timeline_org)}">On the timeline</a>` : ''}`
+      + `${board ? ` ${ext(board.board, `${board.open} open roles ↗`)}` : ''}</p>
+    </li>`;
+  }).join('') || '<li class="hint">No companies match.</li>';
 }
 
 // ---------- boot ----------
