@@ -690,19 +690,31 @@ async function renderModels() {
     modelsReady = true;
     $('#models-type').insertAdjacentHTML('beforeend', Object.entries(MODEL_TYPES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join(''));
     for (const id of ['#models-q', '#models-type', '#models-code']) $(id).addEventListener('input', renderModels);
+    document.querySelector('#view-models .view-switch').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-models-view]');
+      if (!b) return;
+      document.querySelectorAll('[data-models-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      renderModels();
+    });
   }
+  const asTimeline = document.querySelector('[data-models-view="timeline"]').getAttribute('aria-pressed') === 'true';
   const q = $('#models-q').value.trim().toLowerCase(), type = $('#models-type').value, code = $('#models-code').checked;
   const list = feed.models.filter((m) => (!type || m.type === type) && (!code || m.code)
     && (!q || `${m.name} ${m.org} ${m.summary}`.toLowerCase().includes(q)));
   $('#models-meta').textContent = `${feed.models.length} AI models used to give robots perception, reasoning and control: vision-language-action models, `
     + `imitation-learning policies, vision-language models, world models, perception and navigation models. Newest first; each links to its paper and, where released, its code or weights. Last checked ${feed.checked}.`;
-  $('#models-list').innerHTML = list.map((m) => `
+  const card = (m) => `
     <li class="news-item model">
       <p class="meta"><span>${esc(MODEL_TYPES[m.type] || m.type)}</span> · ${m.year}${m.code ? ' <b class="open-badge">Open</b>' : ''}</p>
       <h3>${esc(m.name)}</h3><p class="maker">${esc(m.org)}</p>
       <p>${esc(m.summary)}</p>
       <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, m.code.includes('huggingface.co') ? 'Weights on Hugging Face ↗' : 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}${report('Model', m.name)}</p>
-    </li>`).join('') || '<li class="hint">No models match.</li>';
+    </li>`;
+  const years = [...new Set(list.map((m) => m.year))].sort((a, b) => b - a);
+  $('#models-list').classList.toggle('models-tl', asTimeline);
+  $('#models-list').innerHTML = (asTimeline
+    ? years.map((y) => `<li class="tl-year"><h3 class="tl-year-label">${y}</h3><ul class="news models">${list.filter((m) => m.year === y).map(card).join('')}</ul></li>`).join('')
+    : list.map(card).join('')) || '<li class="hint">No models match.</li>';
 }
 
 let papersReady = false;

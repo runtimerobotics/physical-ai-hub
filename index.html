@@ -150,6 +150,10 @@
           <input id="models-q" type="search" placeholder="Model, lab or idea…" autocomplete="off"></label>
         <label>Kind <select id="models-type"><option value="">All kinds</option></select></label>
         <label><input id="models-code" type="checkbox"> Code or weights available</label>
+        <div class="mode-switch view-switch" role="group" aria-label="Models view">
+          <button type="button" data-models-view="list" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
+          <button type="button" data-models-view="timeline" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 7h6M6 12h6M12 17h6"/></svg>Timeline</button>
+        </div>
       </div>
       <ul id="models-list" class="news models"></ul>
     </section>
