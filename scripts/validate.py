@@ -96,6 +96,34 @@ def validate_companies(companies, orgs):
     return errors
 
 
+MODEL_TYPES = {"vla", "policy", "vlm", "world-model", "perception", "navigation"}
+
+
+def validate_models(models, ids):
+    """data/models.json: the Models tab."""
+    errors, seen = [], set()
+    for m in models:
+        where = m.get("name", "?")
+        for k in ("name", "org", "summary"):
+            if not m.get(k):
+                errors.append(f"model {where}: missing {k}")
+        if where in seen:
+            errors.append(f"model {where}: duplicate")
+        seen.add(where)
+        if m.get("type") not in MODEL_TYPES:
+            errors.append(f"model {where}: type must be one of {sorted(MODEL_TYPES)}")
+        if not isinstance(m.get("year"), int) or not 1948 <= m["year"] <= 2100:
+            errors.append(f"model {where}: year must be a number")
+        if not (m.get("paper") or m.get("code")):
+            errors.append(f"model {where}: needs a paper or code link")
+        for k in ("paper", "code"):
+            if m.get(k) and not m[k].startswith("https://"):
+                errors.append(f"model {where}: {k} must be https")
+        if m.get("timeline") and m["timeline"] not in ids:
+            errors.append(f"model {where}: timeline id {m['timeline']} not found")
+    return errors
+
+
 if __name__ == "__main__":
     path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent.parent / "data/timeline.json")
     items = json.loads(path.read_text())
@@ -106,6 +134,10 @@ if __name__ == "__main__":
     companies_path = ROOT / "data/companies.json"
     if len(sys.argv) == 1 and companies_path.exists():
         errs += validate_companies(json.loads(companies_path.read_text())["companies"], {o for e in items for o in e.get("organizations", [])})
+    models_path = ROOT / "data/models.json"
+    if len(sys.argv) == 1 and models_path.exists():
+        errs += validate_models(json.loads(models_path.read_text())["models"], {e["id"] for e in items})
+    assert len(validate_models([{"name": "x", "type": "llm", "year": "2024", "paper": "http://x"}], set())) >= 4
     assert len(validate_companies([{"name": "x", "segment": "y", "url": "http://x"}, {"name": "x", "timeline_org": "nobody"}], set())) >= 5
     assert validate_robots([{"name": "x", "type": "car", "use": [], "price": "cheap", "url": "http://x"}], set())
     # self-check: the validator must catch an obviously broken entry

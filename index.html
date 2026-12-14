@@ -27,6 +27,7 @@
       <a href="#/funding" data-view="funding">Funding</a>
       <a href="#/news" data-view="news">News</a>
       <a href="#/robots" data-view="robots">Robots</a>
+      <a href="#/models" data-view="models">Models</a>
       <a href="#/companies" data-view="companies">Companies</a>
       <a href="#/jobs" data-view="jobs">Jobs</a>
       <a href="learn.html">Learn</a>
@@ -109,6 +110,18 @@
         <label>Price <select id="robots-price"><option value="">Any price</option></select></label>
       </div>
       <ul id="robots-list" class="news robots"></ul>
+    </section>
+    <section id="view-models" class="view" aria-label="Models" hidden>
+      <h2 class="view-title">AI models for robots</h2>
+      <p class="hint" id="models-meta">Loading…</p>
+      <div class="feed-controls">
+        <label class="search"><span class="visually-hidden">Search models</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="models-q" type="search" placeholder="Model, lab or idea…" autocomplete="off"></label>
+        <label>Kind <select id="models-type"><option value="">All kinds</option></select></label>
+        <label><input id="models-code" type="checkbox"> Code or weights available</label>
+      </div>
+      <ul id="models-list" class="news models"></ul>
     </section>
     <section id="view-companies" class="view" aria-label="Companies" hidden>
       <h2 class="view-title">Physical AI companies</h2>

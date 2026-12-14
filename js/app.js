@@ -23,7 +23,7 @@ const ERAS = [
   { id: 'foundation', n: '05', name: 'Foundation models & humanoids', label: '2022–today', from: 2022, to: 9999,
     intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
-const VIEWS = ['story', 'list', 'funding', 'news', 'jobs', 'robots', 'companies'];
+const VIEWS = ['story', 'list', 'funding', 'news', 'jobs', 'robots', 'companies', 'models'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -229,6 +229,7 @@ function render() {
   if (state.view === 'jobs') renderJobs();
   if (state.view === 'robots') renderRobots();
   if (state.view === 'companies') renderCompanies();
+  if (state.view === 'models') renderModels();
   renderDetail();
 }
 
@@ -573,6 +574,31 @@ async function renderCompanies() {
       + `${board ? ` ${ext(board.board, `${board.open} open roles ↗`)}` : ''}</p>
     </li>`;
   }).join('') || '<li class="hint">No companies match.</li>';
+}
+
+const MODEL_TYPES = { vla: 'Vision-language-action (VLA)', policy: 'Imitation-learning policy', vlm: 'Vision-language & reasoning',
+  'world-model': 'World model', perception: 'Perception & 3D vision', navigation: 'Navigation' };
+let modelsReady = false;
+async function renderModels() {
+  let feed;
+  try { feed = await loadFeed('models'); } catch (err) { $('#models-meta').textContent = `Could not load models (${err.message}).`; return; }
+  if (!modelsReady) {
+    modelsReady = true;
+    $('#models-type').insertAdjacentHTML('beforeend', Object.entries(MODEL_TYPES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join(''));
+    for (const id of ['#models-q', '#models-type', '#models-code']) $(id).addEventListener('input', renderModels);
+  }
+  const q = $('#models-q').value.trim().toLowerCase(), type = $('#models-type').value, code = $('#models-code').checked;
+  const list = feed.models.filter((m) => (!type || m.type === type) && (!code || m.code)
+    && (!q || `${m.name} ${m.org} ${m.summary}`.toLowerCase().includes(q)));
+  $('#models-meta').textContent = `${feed.models.length} AI models used to give robots perception, reasoning and control: vision-language-action models, `
+    + `imitation-learning policies, vision-language models, world models, perception and navigation models. Newest first; each links to its paper and, where released, its code or weights. Last checked ${feed.checked}.`;
+  $('#models-list').innerHTML = list.map((m) => `
+    <li class="news-item model">
+      <p class="meta"><span>${esc(MODEL_TYPES[m.type] || m.type)}</span> · ${m.year}</p>
+      <h3>${esc(m.name)}</h3><p class="maker">${esc(m.org)}</p>
+      <p>${esc(m.summary)}</p>
+      <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}</p>
+    </li>`).join('') || '<li class="hint">No models match.</li>';
 }
 
 // ---------- boot ----------

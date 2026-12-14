@@ -1,0 +1,675 @@
+{
+  "checked": "2026-12-14",
+  "models": [
+    {
+      "name": "OpenVLA-OFT",
+      "org": "Stanford",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Fine-tuning recipe for OpenVLA with parallel decoding and action chunks for faster, more accurate control.",
+      "paper": "https://arxiv.org/abs/2502.19645",
+      "code": "https://github.com/moojink/openvla-oft",
+      "timeline": null
+    },
+    {
+      "name": "π0-FAST",
+      "org": "Physical Intelligence",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Variant of π0 that uses the FAST action tokenizer for efficient autoregressive training.",
+      "paper": "https://arxiv.org/abs/2501.09747",
+      "code": "https://github.com/Physical-Intelligence/openpi",
+      "timeline": null
+    },
+    {
+      "name": "π0.5",
+      "org": "Physical Intelligence",
+      "type": "vla",
+      "year": 2025,
+      "summary": "VLA trained on mixed data to generalise to cleaning tasks in new homes.",
+      "paper": "https://arxiv.org/abs/2504.16054",
+      "code": "https://github.com/Physical-Intelligence/openpi",
+      "timeline": "pi05-2025"
+    },
+    {
+      "name": "GR00T N1",
+      "org": "NVIDIA",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Open foundation model for humanoid robots with a fast action module and a slower vision-language module.",
+      "paper": "https://arxiv.org/abs/2503.14734",
+      "code": "https://github.com/NVIDIA/Isaac-GR00T",
+      "timeline": "gr00t-n1-2025"
+    },
+    {
+      "name": "Gemini Robotics",
+      "org": "Google DeepMind",
+      "type": "vla",
+      "year": 2025,
+      "summary": "VLA built on Gemini 2.0, with a companion embodied-reasoning model (Gemini Robotics-ER).",
+      "paper": "https://arxiv.org/abs/2503.20020",
+      "code": null,
+      "timeline": "gemini-robotics-2025"
+    },
+    {
+      "name": "Helix",
+      "org": "Figure AI",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Figure's VLA that controls the whole upper body of its humanoid with a fast and a slow system.",
+      "paper": "https://www.figure.ai/news/helix",
+      "code": null,
+      "timeline": "helix-2025"
+    },
+    {
+      "name": "SmolVLA",
+      "org": "Hugging Face",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Small open VLA trained on community LeRobot datasets that runs on consumer hardware.",
+      "paper": "https://arxiv.org/abs/2506.01844",
+      "code": "https://huggingface.co/lerobot/smolvla_base",
+      "timeline": "smolvla-2025"
+    },
+    {
+      "name": "SpatialVLA",
+      "org": "Shanghai AI Lab",
+      "type": "vla",
+      "year": 2025,
+      "summary": "VLA with 3D spatial position encodings and adaptive action grids.",
+      "paper": "https://arxiv.org/abs/2501.15830",
+      "code": "https://github.com/SpatialVLA/SpatialVLA",
+      "timeline": null
+    },
+    {
+      "name": "GO-1 (AgiBot World)",
+      "org": "AgiBot",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Generalist policy trained on the large AgiBot World real-robot dataset.",
+      "paper": "https://arxiv.org/abs/2503.06669",
+      "code": "https://github.com/OpenDriveLab/AgiBot-World",
+      "timeline": null
+    },
+    {
+      "name": "Magma",
+      "org": "Microsoft Research",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Multimodal foundation model for both digital (UI) and physical (robot) agents.",
+      "paper": "https://arxiv.org/abs/2502.13130",
+      "code": "https://github.com/microsoft/Magma",
+      "timeline": null
+    },
+    {
+      "name": "Cosmos-Reason1",
+      "org": "NVIDIA",
+      "type": "vlm",
+      "year": 2025,
+      "summary": "Vision-language model trained for physical common sense and embodied reasoning.",
+      "paper": "https://arxiv.org/abs/2503.15558",
+      "code": "https://github.com/nvidia-cosmos/cosmos-reason1",
+      "timeline": null
+    },
+    {
+      "name": "Qwen2.5-VL",
+      "org": "Alibaba",
+      "type": "vlm",
+      "year": 2025,
+      "summary": "Open vision-language model family with strong grounding, used as a backbone in many VLAs.",
+      "paper": "https://arxiv.org/abs/2502.13923",
+      "code": "https://github.com/QwenLM/Qwen2.5-VL",
+      "timeline": null
+    },
+    {
+      "name": "Cosmos World Foundation Models",
+      "org": "NVIDIA",
+      "type": "world-model",
+      "year": 2025,
+      "summary": "Open world foundation models that generate physics-aware video for synthetic robot and AV data.",
+      "paper": "https://arxiv.org/abs/2501.03575",
+      "code": "https://github.com/nvidia-cosmos",
+      "timeline": "cosmos-2025"
+    },
+    {
+      "name": "V-JEPA 2",
+      "org": "Meta",
+      "type": "world-model",
+      "year": 2025,
+      "summary": "Self-supervised video world model used for zero-shot robot planning.",
+      "paper": "https://arxiv.org/abs/2506.09985",
+      "code": "https://github.com/facebookresearch/vjepa2",
+      "timeline": "v-jepa-2-2025"
+    },
+    {
+      "name": "Octo",
+      "org": "UC Berkeley, Stanford, CMU",
+      "type": "vla",
+      "year": 2024,
+      "summary": "Open-source generalist transformer policy trained on Open X-Embodiment data, built for fine-tuning.",
+      "paper": "https://arxiv.org/abs/2405.12213",
+      "code": "https://github.com/octo-models/octo",
+      "timeline": "octo-2024"
+    },
+    {
+      "name": "OpenVLA",
+      "org": "Stanford, UC Berkeley, TRI",
+      "type": "vla",
+      "year": 2024,
+      "summary": "Open 7B vision-language-action model built on a Llama 2 backbone.",
+      "paper": "https://arxiv.org/abs/2406.09246",
+      "code": "https://github.com/openvla/openvla",
+      "timeline": "openvla-2024"
+    },
+    {
+      "name": "π0",
+      "org": "Physical Intelligence",
+      "type": "vla",
+      "year": 2024,
+      "summary": "Vision-language-action flow-matching model for dexterous tasks such as folding laundry; open weights in openpi.",
+      "paper": "https://arxiv.org/abs/2410.24164",
+      "code": "https://github.com/Physical-Intelligence/openpi",
+      "timeline": "pi0-2024"
+    },
+    {
+      "name": "RDT-1B",
+      "org": "Tsinghua University",
+      "type": "vla",
+      "year": 2024,
+      "summary": "1.2B-parameter diffusion transformer for bimanual manipulation.",
+      "paper": "https://arxiv.org/abs/2410.07864",
+      "code": "https://github.com/thu-ml/RoboticsDiffusionTransformer",
+      "timeline": null
+    },
+    {
+      "name": "CogACT",
+      "org": "Microsoft Research, Tsinghua",
+      "type": "vla",
+      "year": 2024,
+      "summary": "VLA that pairs a vision-language model with a diffusion action module.",
+      "paper": "https://arxiv.org/abs/2411.19650",
+      "code": "https://github.com/microsoft/CogACT",
+      "timeline": null
+    },
+    {
+      "name": "GR-2",
+      "org": "ByteDance",
+      "type": "vla",
+      "year": 2024,
+      "summary": "Video-language-action model pre-trained on large amounts of internet video before robot fine-tuning.",
+      "paper": "https://arxiv.org/abs/2410.06158",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "HPT",
+      "org": "MIT, Meta",
+      "type": "vla",
+      "year": 2024,
+      "summary": "Heterogeneous Pre-trained Transformers: a shared trunk pre-trained across many robot bodies and sensors.",
+      "paper": "https://arxiv.org/abs/2409.20537",
+      "code": "https://github.com/liruiw/HPT",
+      "timeline": null
+    },
+    {
+      "name": "TinyVLA",
+      "org": "Midea, East China Normal University",
+      "type": "vla",
+      "year": 2024,
+      "summary": "Compact VLA designed for fast inference and data-efficient training.",
+      "paper": "https://arxiv.org/abs/2409.12514",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "RVT-2",
+      "org": "NVIDIA",
+      "type": "vla",
+      "year": 2024,
+      "summary": "Multi-view transformer that learns precise 3D manipulation from few demonstrations.",
+      "paper": "https://arxiv.org/abs/2406.08545",
+      "code": "https://github.com/NVlabs/RVT",
+      "timeline": null
+    },
+    {
+      "name": "3D Diffusion Policy",
+      "org": "Shanghai Qi Zhi Institute, Tsinghua",
+      "type": "policy",
+      "year": 2024,
+      "summary": "Diffusion policy conditioned on compact 3D point-cloud features.",
+      "paper": "https://arxiv.org/abs/2403.03954",
+      "code": "https://github.com/YanjieZe/3D-Diffusion-Policy",
+      "timeline": null
+    },
+    {
+      "name": "VQ-BeT",
+      "org": "NYU",
+      "type": "policy",
+      "year": 2024,
+      "summary": "Behavior transformer that tokenises actions with residual vector quantisation.",
+      "paper": "https://arxiv.org/abs/2403.03181",
+      "code": "https://github.com/jayLEE0301/vq_bet_official",
+      "timeline": null
+    },
+    {
+      "name": "PaliGemma",
+      "org": "Google",
+      "type": "vlm",
+      "year": 2024,
+      "summary": "Open 3B vision-language model; the backbone of π0.",
+      "paper": "https://arxiv.org/abs/2407.07726",
+      "code": "https://huggingface.co/google/paligemma-3b-pt-224",
+      "timeline": null
+    },
+    {
+      "name": "Molmo",
+      "org": "Allen Institute for AI",
+      "type": "vlm",
+      "year": 2024,
+      "summary": "Open vision-language model that can point to objects in images, useful for robot targets.",
+      "paper": "https://arxiv.org/abs/2409.17146",
+      "code": "https://huggingface.co/allenai/Molmo-7B-D-0924",
+      "timeline": null
+    },
+    {
+      "name": "Genie",
+      "org": "Google DeepMind",
+      "type": "world-model",
+      "year": 2024,
+      "summary": "Generates playable, action-controllable worlds learned from unlabelled internet videos.",
+      "paper": "https://arxiv.org/abs/2402.15391",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "SAM 2",
+      "org": "Meta",
+      "type": "perception",
+      "year": 2024,
+      "summary": "Extends Segment Anything to video with object tracking.",
+      "paper": "https://arxiv.org/abs/2408.00714",
+      "code": "https://github.com/facebookresearch/sam2",
+      "timeline": null
+    },
+    {
+      "name": "Depth Anything",
+      "org": "HKU, TikTok",
+      "type": "perception",
+      "year": 2024,
+      "summary": "Monocular depth estimation model trained on large unlabelled image sets.",
+      "paper": "https://arxiv.org/abs/2401.10891",
+      "code": "https://github.com/LiheYoung/Depth-Anything",
+      "timeline": null
+    },
+    {
+      "name": "RT-2",
+      "org": "Google DeepMind",
+      "type": "vla",
+      "year": 2023,
+      "summary": "Turns a web-scale vision-language model into a robot policy by outputting actions as text tokens.",
+      "paper": "https://arxiv.org/abs/2307.15818",
+      "code": null,
+      "timeline": "rt2-2023"
+    },
+    {
+      "name": "RT-X (Open X-Embodiment)",
+      "org": "Open X-Embodiment Collaboration",
+      "type": "vla",
+      "year": 2023,
+      "summary": "Policies trained on a pooled dataset from 22 robot types, showing transfer across robots.",
+      "paper": "https://arxiv.org/abs/2310.08864",
+      "code": "https://robotics-transformer-x.github.io/",
+      "timeline": "open-x-embodiment-2023"
+    },
+    {
+      "name": "RoboFlamingo",
+      "org": "ByteDance, Tsinghua",
+      "type": "vla",
+      "year": 2023,
+      "summary": "Adapts the OpenFlamingo vision-language model into a robot policy.",
+      "paper": "https://arxiv.org/abs/2311.01378",
+      "code": "https://github.com/RoboFlamingo/RoboFlamingo",
+      "timeline": null
+    },
+    {
+      "name": "RoboCat",
+      "org": "Google DeepMind",
+      "type": "vla",
+      "year": 2023,
+      "summary": "Self-improving agent that learns new manipulation tasks and robots from few demonstrations.",
+      "paper": "https://arxiv.org/abs/2306.11706",
+      "code": null,
+      "timeline": "robocat-2023"
+    },
+    {
+      "name": "Diffusion Policy",
+      "org": "Columbia, TRI, MIT",
+      "type": "policy",
+      "year": 2023,
+      "summary": "Generates robot actions with a denoising diffusion model; a standard baseline for imitation learning.",
+      "paper": "https://arxiv.org/abs/2303.04137",
+      "code": "https://github.com/real-stanford/diffusion_policy",
+      "timeline": "diffusion-policy-2023"
+    },
+    {
+      "name": "ACT (ALOHA)",
+      "org": "Stanford",
+      "type": "policy",
+      "year": 2023,
+      "summary": "Action Chunking with Transformers, trained on low-cost ALOHA teleoperation data for fine bimanual tasks.",
+      "paper": "https://arxiv.org/abs/2304.13705",
+      "code": "https://github.com/tonyzhaozh/act",
+      "timeline": "aloha-act-2023"
+    },
+    {
+      "name": "PaLM-E",
+      "org": "Google",
+      "type": "vlm",
+      "year": 2023,
+      "summary": "Embodied multimodal language model that reasons over images and robot state to plan.",
+      "paper": "https://arxiv.org/abs/2303.03378",
+      "code": null,
+      "timeline": "palm-e-2023"
+    },
+    {
+      "name": "VoxPoser",
+      "org": "Stanford",
+      "type": "vlm",
+      "year": 2023,
+      "summary": "Composes 3D value maps with language and vision models to plan manipulation without training.",
+      "paper": "https://arxiv.org/abs/2307.05973",
+      "code": "https://github.com/huangwl18/VoxPoser",
+      "timeline": "voxposer-2023"
+    },
+    {
+      "name": "LLaVA",
+      "org": "University of Wisconsin-Madison, Microsoft",
+      "type": "vlm",
+      "year": 2023,
+      "summary": "Visual instruction tuning: an early open recipe for chat-style vision-language models.",
+      "paper": "https://arxiv.org/abs/2304.08485",
+      "code": "https://github.com/haotian-liu/LLaVA",
+      "timeline": null
+    },
+    {
+      "name": "SigLIP",
+      "org": "Google",
+      "type": "vlm",
+      "year": 2023,
+      "summary": "Image-text encoder trained with a sigmoid loss; the vision encoder in many VLAs.",
+      "paper": "https://arxiv.org/abs/2303.15343",
+      "code": "https://github.com/google-research/big_vision",
+      "timeline": null
+    },
+    {
+      "name": "DreamerV3",
+      "org": "Google DeepMind",
+      "type": "world-model",
+      "year": 2023,
+      "summary": "General model-based RL agent that learns a world model and masters many domains with one setup.",
+      "paper": "https://arxiv.org/abs/2301.04104",
+      "code": "https://github.com/danijar/dreamerv3",
+      "timeline": null
+    },
+    {
+      "name": "TD-MPC2",
+      "org": "UC San Diego",
+      "type": "world-model",
+      "year": 2023,
+      "summary": "Scalable model-based RL with a learned latent world model for continuous control.",
+      "paper": "https://arxiv.org/abs/2310.16828",
+      "code": "https://github.com/nicklashansen/tdmpc2",
+      "timeline": null
+    },
+    {
+      "name": "UniSim",
+      "org": "Google DeepMind, UC Berkeley",
+      "type": "world-model",
+      "year": 2023,
+      "summary": "Learned interactive simulator of the real world from video, used to train robot policies.",
+      "paper": "https://arxiv.org/abs/2310.06114",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "GAIA-1",
+      "org": "Wayve",
+      "type": "world-model",
+      "year": 2023,
+      "summary": "Generative world model for driving that produces realistic video from actions and text.",
+      "paper": "https://arxiv.org/abs/2309.17080",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "SAM",
+      "org": "Meta",
+      "type": "perception",
+      "year": 2023,
+      "summary": "Segment Anything: promptable segmentation for any object in an image.",
+      "paper": "https://arxiv.org/abs/2304.02643",
+      "code": "https://github.com/facebookresearch/segment-anything",
+      "timeline": "sam-2023"
+    },
+    {
+      "name": "Grounding DINO",
+      "org": "IDEA Research",
+      "type": "perception",
+      "year": 2023,
+      "summary": "Open-set object detector that finds objects from text descriptions.",
+      "paper": "https://arxiv.org/abs/2303.05499",
+      "code": "https://github.com/IDEA-Research/GroundingDINO",
+      "timeline": null
+    },
+    {
+      "name": "DINOv2",
+      "org": "Meta",
+      "type": "perception",
+      "year": 2023,
+      "summary": "Self-supervised visual features used by many robot policies.",
+      "paper": "https://arxiv.org/abs/2304.07193",
+      "code": "https://github.com/facebookresearch/dinov2",
+      "timeline": "dinov2-2023"
+    },
+    {
+      "name": "FoundationPose",
+      "org": "NVIDIA",
+      "type": "perception",
+      "year": 2023,
+      "summary": "Unified 6D pose estimation and tracking for novel objects.",
+      "paper": "https://arxiv.org/abs/2312.08344",
+      "code": "https://github.com/NVlabs/FoundationPose",
+      "timeline": null
+    },
+    {
+      "name": "DUSt3R",
+      "org": "Naver Labs Europe",
+      "type": "perception",
+      "year": 2023,
+      "summary": "Reconstructs 3D scenes from uncalibrated image pairs without known camera poses.",
+      "paper": "https://arxiv.org/abs/2312.14132",
+      "code": "https://github.com/naver/dust3r",
+      "timeline": "dust3r-2023"
+    },
+    {
+      "name": "VC-1",
+      "org": "Meta",
+      "type": "perception",
+      "year": 2023,
+      "summary": "Visual cortex model for embodied AI, pre-trained on egocentric video and images.",
+      "paper": "https://arxiv.org/abs/2303.18240",
+      "code": "https://github.com/facebookresearch/eai-vc",
+      "timeline": null
+    },
+    {
+      "name": "ViNT",
+      "org": "UC Berkeley",
+      "type": "navigation",
+      "year": 2023,
+      "summary": "Visual Navigation Transformer: a foundation model for image-goal navigation.",
+      "paper": "https://arxiv.org/abs/2306.14846",
+      "code": "https://github.com/robodhruv/visualnav-transformer",
+      "timeline": null
+    },
+    {
+      "name": "NoMaD",
+      "org": "UC Berkeley",
+      "type": "navigation",
+      "year": 2023,
+      "summary": "Diffusion policy for both goal-directed navigation and exploration.",
+      "paper": "https://arxiv.org/abs/2310.07896",
+      "code": "https://github.com/robodhruv/visualnav-transformer",
+      "timeline": null
+    },
+    {
+      "name": "RT-1",
+      "org": "Google",
+      "type": "vla",
+      "year": 2022,
+      "summary": "Transformer that maps camera images and text instructions to robot actions, trained on 130k real demonstrations.",
+      "paper": "https://arxiv.org/abs/2212.06817",
+      "code": "https://github.com/google-research/robotics_transformer",
+      "timeline": "rt1-2022"
+    },
+    {
+      "name": "Gato",
+      "org": "DeepMind",
+      "type": "vla",
+      "year": 2022,
+      "summary": "A single transformer that plays games, captions images and stacks blocks with a real robot arm.",
+      "paper": "https://arxiv.org/abs/2205.06175",
+      "code": null,
+      "timeline": "gato-2022"
+    },
+    {
+      "name": "VIMA",
+      "org": "Stanford, NVIDIA",
+      "type": "vla",
+      "year": 2022,
+      "summary": "Robot agent that follows multimodal prompts mixing text and images.",
+      "paper": "https://arxiv.org/abs/2210.03094",
+      "code": "https://github.com/vimalabs/VIMA",
+      "timeline": null
+    },
+    {
+      "name": "PerAct",
+      "org": "University of Washington, NVIDIA",
+      "type": "vla",
+      "year": 2022,
+      "summary": "Perceiver-Actor: language-conditioned 3D voxel policy for multi-task manipulation.",
+      "paper": "https://arxiv.org/abs/2209.05451",
+      "code": "https://github.com/peract/peract",
+      "timeline": null
+    },
+    {
+      "name": "BC-Z",
+      "org": "Google",
+      "type": "policy",
+      "year": 2022,
+      "summary": "Zero-shot task generalisation from language or video conditioning, trained on 100 tasks.",
+      "paper": "https://arxiv.org/abs/2202.02005",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "SayCan",
+      "org": "Google",
+      "type": "vlm",
+      "year": 2022,
+      "summary": "Grounds a language model's plans in what the robot's skills can actually do.",
+      "paper": "https://arxiv.org/abs/2204.01691",
+      "code": null,
+      "timeline": "saycan-2022"
+    },
+    {
+      "name": "Code as Policies",
+      "org": "Google",
+      "type": "vlm",
+      "year": 2022,
+      "summary": "Uses a language model to write Python code that controls a robot.",
+      "paper": "https://arxiv.org/abs/2209.07753",
+      "code": "https://code-as-policies.github.io/",
+      "timeline": "code-as-policies-2022"
+    },
+    {
+      "name": "DayDreamer",
+      "org": "UC Berkeley",
+      "type": "world-model",
+      "year": 2022,
+      "summary": "Dreamer world models trained directly on physical robots, learning to walk in about an hour.",
+      "paper": "https://arxiv.org/abs/2206.14176",
+      "code": "https://github.com/danijar/daydreamer",
+      "timeline": null
+    },
+    {
+      "name": "R3M",
+      "org": "Meta, Stanford",
+      "type": "perception",
+      "year": 2022,
+      "summary": "Visual representation for robot manipulation pre-trained on human videos.",
+      "paper": "https://arxiv.org/abs/2203.12601",
+      "code": "https://github.com/facebookresearch/r3m",
+      "timeline": null
+    },
+    {
+      "name": "AnyGrasp",
+      "org": "Shanghai Jiao Tong University",
+      "type": "perception",
+      "year": 2022,
+      "summary": "Dense grasp detection that works on cluttered and moving objects.",
+      "paper": "https://arxiv.org/abs/2212.08333",
+      "code": "https://github.com/graspnet/anygrasp_sdk",
+      "timeline": null
+    },
+    {
+      "name": "GNM",
+      "org": "UC Berkeley",
+      "type": "navigation",
+      "year": 2022,
+      "summary": "General Navigation Model trained on data from many robots to drive any of them.",
+      "paper": "https://arxiv.org/abs/2210.03370",
+      "code": "https://github.com/robodhruv/visualnav-transformer",
+      "timeline": null
+    },
+    {
+      "name": "LM-Nav",
+      "org": "UC Berkeley, Google",
+      "type": "navigation",
+      "year": 2022,
+      "summary": "Combines language, vision and navigation models to follow route instructions without new training.",
+      "paper": "https://arxiv.org/abs/2207.04429",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "CLIP",
+      "org": "OpenAI",
+      "type": "vlm",
+      "year": 2021,
+      "summary": "Learns joint image and text embeddings from 400M web pairs; widely used for open-vocabulary robot perception.",
+      "paper": "https://arxiv.org/abs/2103.00020",
+      "code": "https://github.com/openai/CLIP",
+      "timeline": "clip-2021"
+    },
+    {
+      "name": "Contact-GraspNet",
+      "org": "NVIDIA",
+      "type": "perception",
+      "year": 2021,
+      "summary": "Generates 6-DoF grasps directly from depth point clouds in cluttered scenes.",
+      "paper": "https://arxiv.org/abs/2103.14127",
+      "code": "https://github.com/NVlabs/contact_graspnet",
+      "timeline": null
+    },
+    {
+      "name": "World Models",
+      "org": "Google Brain, IDSIA",
+      "type": "world-model",
+      "year": 2018,
+      "summary": "Agent that learns a compressed model of its environment and trains inside its own dream.",
+      "paper": "https://arxiv.org/abs/1803.10122",
+      "code": "https://worldmodels.github.io/",
+      "timeline": "world-models-2018"
+    }
+  ]
+}
