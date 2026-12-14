@@ -42,7 +42,7 @@ index.html, about.html, 404.html
 css/style.css
 js/app.js              # data loading, filters, routing, story/list/funding views
 data/timeline.json     # all content (CC BY 4.0)
-scripts/validate.py    # schema check (run in CI)
+scripts/validate.py    # schema check (run in CI): timeline, robots, companies, models, papers
 scripts/check_links.py # link check; prints arXiv/DOI titles for comparison
 scripts/build_pages.py # at deploy: e/<id>.html entry pages, sitemap.xml, feed.xml (RSS) and data/added.json
 assets/                # favicon, social image

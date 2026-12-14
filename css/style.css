@@ -323,7 +323,7 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .prose a { color: var(--accent); }
 
 /* robots */
-body[data-view="robots"] .toolbar, body[data-view="companies"] .toolbar, body[data-view="models"] .toolbar { display: none; }
+body[data-view="robots"] .toolbar, body[data-view="companies"] .toolbar, body[data-view="models"] .toolbar, body[data-view="papers"] .toolbar { display: none; }
 .robot { display: flex; flex-direction: column; }
 .robot .price { float: right; color: var(--fg); font-weight: 600; }
 .robot .maker { margin: -.2rem 0 .5rem; font-size: .85rem; color: var(--muted); }
@@ -457,3 +457,12 @@ td.co { white-space: nowrap; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 1.5rem 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
+
+/* papers */
+.paper { display: flex; flex-direction: column; }
+.paper h3 a { color: var(--fg); }
+.paper .maker { margin: -.1rem 0 .5rem; font-size: .82rem; color: var(--muted); }
+.paper p:not(.meta) { margin: 0 0 .6rem; }
+.paper .robot-actions { margin-top: auto !important; display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; font-weight: 600; }
+.feed-controls label { max-width: 100%; }
+.feed-controls select { min-width: 0; max-width: 100%; }

@@ -23,7 +23,7 @@ const ERAS = [
   { id: 'foundation', n: '05', name: 'Foundation models & humanoids', label: '2022–today', from: 2022, to: 9999,
     intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
-const VIEWS = ['story', 'list', 'funding', 'news', 'jobs', 'robots', 'companies', 'models'];
+const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -239,6 +239,7 @@ function render() {
   if (state.view === 'robots') renderRobots();
   if (state.view === 'companies') renderCompanies();
   if (state.view === 'models') renderModels();
+  if (state.view === 'papers') renderPapers();
   renderDetail();
 }
 
@@ -688,6 +689,36 @@ async function renderModels() {
       <p>${esc(m.summary)}</p>
       <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, m.code.includes('huggingface.co') ? 'Weights on Hugging Face ↗' : 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}${report('Model', m.name)}</p>
     </li>`).join('') || '<li class="hint">No models match.</li>';
+}
+
+let papersReady = false;
+async function renderPapers() {
+  let feed;
+  try { feed = await loadFeed('papers'); } catch (err) { $('#papers-meta').textContent = `Could not load papers (${err.message}).`; return; }
+  if (!papersReady) {
+    papersReady = true;
+    const n = {};
+    feed.papers.forEach((p) => (n[p.topic] = (n[p.topic] || 0) + 1));
+    $('#papers-topic').insertAdjacentHTML('beforeend', Object.entries(feed.topics).filter(([k]) => n[k])
+      .map(([k, v]) => `<option value="${k}">${esc(v)} (${n[k]})</option>`).join(''));
+    for (const id of ['#papers-q', '#papers-topic', '#papers-sort', '#papers-code']) $(id).addEventListener('input', renderPapers);
+  }
+  const q = $('#papers-q').value.trim().toLowerCase(), topic = $('#papers-topic').value, code = $('#papers-code').checked;
+  const dir = $('#papers-sort').value === 'old' ? -1 : 1;
+  const list = feed.papers.filter((p) => (!topic || p.topic === topic) && (!code || p.code)
+    && (!q || `${p.title} ${p.authors} ${p.venue} ${p.summary} ${p.year}`.toLowerCase().includes(q)))
+    .sort((a, b) => (b.year - a.year) * dir);
+  $('#papers-meta').textContent = `${feed.papers.length} important research papers in Physical AI, from Turing (1950) to today's vision-language-action models: `
+    + `foundations, perception, SLAM, control, manipulation, locomotion, learning, simulation, datasets and self-driving. `
+    + `Titles, authors and years come from arXiv and Crossref; last checked ${feed.checked}. Showing ${list.length}.`;
+  $('#papers-list').innerHTML = list.map((p) => `
+    <li class="news-item paper">
+      <p class="meta"><span>${esc(feed.topics[p.topic] || p.topic)}</span> · ${p.year}${p.code ? ' <b class="open-badge">Code</b>' : ''}</p>
+      <h3>${ext(p.url, esc(p.title))}</h3>
+      <p class="maker">${esc(p.authors)}${p.venue && p.venue !== 'arXiv' ? ` · <i>${esc(p.venue)}</i>` : ''}</p>
+      <p>${esc(p.summary)}</p>
+      <p class="robot-actions">${ext(p.url, p.url.includes('arxiv.org') ? 'arXiv ↗' : 'Paper ↗')}${p.code ? ` ${ext(p.code, 'Code ↗')}` : ''}${p.timeline ? ` <a href="#/item/${esc(p.timeline)}">On the timeline</a>` : ''}${report('Paper', p.title)}</p>
+    </li>`).join('') || '<li class="hint">No papers match.</li>';
 }
 
 // ---------- boot ----------
