@@ -146,6 +146,25 @@
       "image": "https://static.wixstatic.com/media/d3716d_92240307898643d6bda98199fef615b6~mv2.png/v1/fill/w_800,h_800,al_c,q_85/WidowX%20250%20Square%201000x1000.png"
     },
     {
+      "name": "i2RT YAM",
+      "maker": "i2RT Robotics",
+      "type": "arm",
+      "use": [
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "LeRobot",
+        "i2rt SDK",
+        "ABC",
+        "π0"
+      ],
+      "summary": "6-DoF arm (2 kg payload, 750 mm reach) widely used in bimanual teleoperation stations to collect data for robot foundation models, from Physical Intelligence to NVIDIA's DreamZero.",
+      "url": "https://i2rt.com/products/yam-6-dof-arm",
+      "timeline": null,
+      "image": "https://i2rt.com/cdn/shop/files/st0_768396f1-edfb-4839-96c1-f7b5dffa214a.png?v=1788854436&width=1200"
+    },
+    {
       "name": "Trossen AI kits (ALOHA)",
       "maker": "Trossen Robotics",
       "type": "bimanual",
