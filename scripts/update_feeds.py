@@ -91,6 +91,17 @@ COMPANIES = [
     ("Woven by Toyota", "lever", "woven-by-toyota"),
     ("WeRide", "lever", "weride"),
     ("Toyota Research Institute", "lever", "tri"),
+    ("Exotec", "workable", "exotec"),
+    ("Rapyuta Robotics", "workable", "rapyuta-robotics"),
+    ("Origin", "workable", "origin-10x"),
+    ("Andromeda Robotics", "workable", "andromeda-robotics"),
+    ("Agile Robots", "workable", "agile-robots"),
+    ("Prime Robotics", "workable", "prime-robotics-1"),
+    ("Sorting Robotics", "workable", "sorting-robotics"),
+    ("Octavian Robotics", "workable", "octavian-robotics"),
+    ("Rovex Technologies", "workable", "rovex-technologies-corporation"),
+    ("Intuitive Surgical", "smartrecruiters", "Intuitive"),
+    ("AeroVect", "smartrecruiters", "AeroVect"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
@@ -147,11 +158,22 @@ LOGOS = {
     "Robust AI": "https://images.squarespace-cdn.com/content/v1/6658c5126fe477069fe8a5ed/96bbee7b-d581-44e1-845b-b13d394ac232/favicon.ico?format=100w",
     "Zoox": "https://zoox.com/common/favicons/apple-touch-icon.png",
     "Toyota Research Institute": "https://www.tri.global/sites/default/files/favicon-32x32.png",
+    "Exotec": "https://www.exotec.com/apple-touch-icon.png",
+    "Rapyuta Robotics": "https://www.rapyuta-robotics.com/wp-content/uploads/2022/03/rr-favicon2022-150x150.png",
+    "Origin": "https://cdn.prod.website-files.com/696078aa3ca6c4aceece5d00/699813e4ff3cfe0c4aba4267_origin_autonomy_logo_imresizer.jpg",
+    "Andromeda Robotics": "https://cdn.prod.website-files.com/68df6f147a002d319954fff7/68df6f147a002d3199550096_Webclip.jpg",
+    "Agile Robots": "https://www.agile-robots.com/_assets/b9df004e7f37d8e39e1f5da3327f12bc/Icons/Meta/AgileRobots/apple-touch-icon.1770275987.png",
+    "Prime Robotics": "https://www.primerobotics.com/wp-content/uploads/2024/09/cropped-favicons-02-192x192-1.webp",
+    "Sorting Robotics": "https://www.sortingrobotics.com/apple-icon.png",
+    "Octavian Robotics": "https://octavianrobotics.ai/assets/favicon.svg",
+    "AeroVect": "https://cdn.prod.website-files.com/6880effe7ef02352de43642a/688a6abfb4612d20b4a49e52_LogoSq-HiRes_imresizer.jpg",
 }
 BOARD_URL = {
     "greenhouse": "https://job-boards.greenhouse.io/{}",
     "ashby": "https://jobs.ashbyhq.com/{}",
     "lever": "https://jobs.lever.co/{}",
+    "workable": "https://apply.workable.com/{}/",
+    "smartrecruiters": "https://careers.smartrecruiters.com/{}",
 }
 FEEDS = [
     ("The Robot Report", "https://www.therobotreport.com/feed/"),
@@ -212,6 +234,23 @@ def jobs_for(name, kind, board):
         raw = json.loads(get(f"https://api.ashbyhq.com/posting-api/job-board/{board}"))["jobs"]
         jobs = [dict(title=j["title"], location=j.get("location") or "", url=j["jobUrl"], posted=day(j.get("publishedAt")),
                      team=j.get("department") or "", remote=bool(j.get("isRemote"))) for j in raw if j.get("isListed", True)]
+    elif kind == "workable":  # public embed ("widget") API: all published jobs in one response
+        raw = json.loads(get(f"https://apply.workable.com/api/v1/widget/accounts/{board}"))["jobs"]
+        jobs = [dict(title=j["title"], location=", ".join(x for x in (j.get("city"), j.get("country")) if x), url=j.get("url") or j["shortlink"],
+                     posted=day(j.get("published_on") or j.get("created_at")), team=j.get("department") or "",
+                     remote=bool(j.get("telecommuting"))) for j in raw]
+    elif kind == "smartrecruiters":  # public Posting API, 100 per page
+        raw, offset = [], 0
+        while offset < 2000:
+            page = json.loads(get(f"https://api.smartrecruiters.com/v1/companies/{board}/postings?limit=100&offset={offset}"))
+            raw += page["content"]
+            offset += 100
+            if offset >= page["totalFound"] or not page["content"]:
+                break
+        jobs = [dict(title=j["name"], location=(j.get("location") or {}).get("fullLocation") or "",
+                     url=f"https://jobs.smartrecruiters.com/{board}/{j['id']}", posted=day(j.get("releasedDate")),
+                     team=(j.get("department") or {}).get("label") or (j.get("function") or {}).get("label") or "",
+                     remote=bool((j.get("location") or {}).get("remote"))) for j in raw]
     else:
         raw = json.loads(get(f"https://api.lever.co/v0/postings/{board}?mode=json"))
         jobs = [dict(title=j["text"], location=(j.get("categories") or {}).get("location") or "", url=j["hostedUrl"],
@@ -327,6 +366,22 @@ def self_check():
                                             "date": "2026-12-01", "source": "V", "thumb": "https://i.ytimg.com/vi/abcdefghijk/mqdefault.jpg"}]
     assert len(parse_videos("V", yt, False)) == 2
     assert parse_feed("S", rss) == [{"title": "T", "url": "https://x.org/a", "date": "2026-12-11", "summary": "Hi", "source": "S"}]
+    global get
+    real_get, fake = get, {
+        "https://apply.workable.com/api/v1/widget/accounts/w": {"jobs": [{"title": "Robot  Engineer", "city": "Chennai", "country": "India",
+            "url": "https://apply.workable.com/j/AB12", "published_on": "2026-12-01", "department": "R&D", "telecommuting": False}]},
+        "https://api.smartrecruiters.com/v1/companies/S/postings?limit=100&offset=0": {"totalFound": 1, "content": [{"id": "7", "name": "Controls Engineer",
+            "releasedDate": "2026-12-02T10:00:00.000Z", "location": {"fullLocation": "Austin, TX, United States", "remote": True}, "department": {}, "function": {"label": "Engineering"}}]},
+    }
+    get = lambda url: json.dumps(fake[url]).encode()
+    try:
+        assert jobs_for("W", "workable", "w")[1] == [{"title": "Robot Engineer", "location": "Chennai, India", "url": "https://apply.workable.com/j/AB12",
+                                                      "posted": "2026-12-01", "team": "R&D", "remote": False, "company": "W"}]
+        info, jobs = jobs_for("S", "smartrecruiters", "S")
+        assert info["board"] == "https://careers.smartrecruiters.com/S" and jobs[0]["url"] == "https://jobs.smartrecruiters.com/S/7"
+        assert jobs[0]["posted"] == "2026-12-02" and jobs[0]["team"] == "Engineering" and jobs[0]["remote"] is True
+    finally:
+        get = real_get
 
 
 if __name__ == "__main__":

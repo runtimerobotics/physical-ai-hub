@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14T12:43:08Z",
+"updated": "2026-12-14T14:05:58Z",
 "companies": [
 {
 "name": "Figure AI",
@@ -16,7 +16,7 @@
 {
 "name": "Apptronik",
 "board": "https://job-boards.greenhouse.io/apptronik",
-"open": 77,
+"open": 76,
 "logo": "https://cdn.prod.website-files.com/6a0dd86942776facbc2f6ba4/6a0dd86942776facbc2f6e8f_apptronik-webclip.png"
 },
 {
@@ -70,7 +70,7 @@
 {
 "name": "Motional",
 "board": "https://job-boards.greenhouse.io/motional",
-"open": 73,
+"open": 72,
 "logo": "https://motional.com/themes/custom/motional/favicon.ico"
 },
 {
@@ -364,7 +364,7 @@
 {
 "name": "ANYbotics",
 "board": "https://jobs.lever.co/anybotics",
-"open": 29,
+"open": 28,
 "logo": null
 },
 {
@@ -408,6 +408,72 @@
 "board": "https://jobs.lever.co/tri",
 "open": 53,
 "logo": "https://www.tri.global/sites/default/files/favicon-32x32.png"
+},
+{
+"name": "Exotec",
+"board": "https://apply.workable.com/exotec/",
+"open": 79,
+"logo": "https://www.exotec.com/apple-touch-icon.png"
+},
+{
+"name": "Rapyuta Robotics",
+"board": "https://apply.workable.com/rapyuta-robotics/",
+"open": 33,
+"logo": "https://www.rapyuta-robotics.com/wp-content/uploads/2022/03/rr-favicon2022-150x150.png"
+},
+{
+"name": "Origin",
+"board": "https://apply.workable.com/origin-10x/",
+"open": 18,
+"logo": "https://cdn.prod.website-files.com/696078aa3ca6c4aceece5d00/699813e4ff3cfe0c4aba4267_origin_autonomy_logo_imresizer.jpg"
+},
+{
+"name": "Andromeda Robotics",
+"board": "https://apply.workable.com/andromeda-robotics/",
+"open": 17,
+"logo": "https://cdn.prod.website-files.com/68df6f147a002d319954fff7/68df6f147a002d3199550096_Webclip.jpg"
+},
+{
+"name": "Agile Robots",
+"board": "https://apply.workable.com/agile-robots/",
+"open": 2,
+"logo": "https://www.agile-robots.com/_assets/b9df004e7f37d8e39e1f5da3327f12bc/Icons/Meta/AgileRobots/apple-touch-icon.1770275987.png"
+},
+{
+"name": "Prime Robotics",
+"board": "https://apply.workable.com/prime-robotics-1/",
+"open": 3,
+"logo": "https://www.primerobotics.com/wp-content/uploads/2024/09/cropped-favicons-02-192x192-1.webp"
+},
+{
+"name": "Sorting Robotics",
+"board": "https://apply.workable.com/sorting-robotics/",
+"open": 12,
+"logo": "https://www.sortingrobotics.com/apple-icon.png"
+},
+{
+"name": "Octavian Robotics",
+"board": "https://apply.workable.com/octavian-robotics/",
+"open": 2,
+"logo": "https://octavianrobotics.ai/assets/favicon.svg"
+},
+{
+"name": "Rovex Technologies",
+"board": "https://apply.workable.com/rovex-technologies-corporation/",
+"open": 4,
+"logo": null
+},
+{
+"name": "Intuitive Surgical",
+"board": "https://careers.smartrecruiters.com/Intuitive",
+"open": 861,
+"logo": null
+},
+{
+"name": "AeroVect",
+"board": "https://careers.smartrecruiters.com/AeroVect",
+"open": 6,
+"logo": "https://cdn.prod.website-files.com/6880effe7ef02352de43642a/688a6abfb4612d20b4a49e52_LogoSq-HiRes_imresizer.jpg"
 }
 ],
 "jobs": [
@@ -464,11 +530,101 @@
 "company": "Woven by Toyota"
 },
 {
+"title": "Maintenance Technician - Warehouse Automation",
+"location": "Nijmegen, Netherlands",
+"url": "https://apply.workable.com/j/4C211EDFEC",
+"posted": "2026-12-14",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Maintenance Technician - Warehouse Automation",
+"location": "Dublin, Ireland",
+"url": "https://apply.workable.com/j/2A30C3D886",
+"posted": "2026-12-14",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Maintenance Technician - Warehouse Automation",
+"location": "Swords, Ireland",
+"url": "https://apply.workable.com/j/2A30C3D886",
+"posted": "2026-12-14",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Onderhoudsmonteur Logistieke Automatisering & Robotica",
+"location": "Nijmegen, Netherlands",
+"url": "https://apply.workable.com/j/114FE54C24",
+"posted": "2026-12-14",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Lead Engineer - Embedded Hardware, Power & Safety",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/1C34EC23E7",
+"posted": "2026-12-14",
+"team": "Embedded",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Director APAC Service Enablement",
+"location": "Osaka, JAPAN, Japan",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166933930",
+"posted": "2026-12-14",
+"team": "Customer Service",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Territory Associate",
+"location": "Bari, Apulia, Italy",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166922089",
+"posted": "2026-12-14",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Senior Manager, Global Procurement - APAC",
+"location": "George Town, Penang, Malaysia",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166840740",
+"posted": "2026-12-14",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Area Sales Manager",
+"location": "Tokyo, JAPAN, Japan",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166834969",
+"posted": "2026-12-14",
+"team": "Sales",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
 "title": "Staff Technical Lead Manager,Driver Refinement and Validation",
 "location": "Mountain View, California",
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8474462",
 "posted": "2026-12-13",
 "company": "Waymo"
+},
+{
+"title": "Clinical Sales Representative",
+"location": "Daegu, KOREA, Korea, republic of",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166833299",
+"posted": "2026-12-13",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
 },
 {
 "title": "Executive Protection Specialist- Receptionist",
@@ -790,6 +946,510 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Planning Director - Warehouse Robotics & Automation",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/42E6D03222",
+"posted": "2026-12-11",
+"team": "Supply Chain",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Clinical Sales Representative - NE Pennsylvania",
+"location": "Danville, PA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166754379",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Sales Representative - Dayton, OH",
+"location": "Dayton, OH, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166747584",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Sales Representative - Louisville, KY",
+"location": "Louisville, KY, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166748149",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Commercial Enablement Manager",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166744951",
+"posted": "2026-12-11",
+"team": "Training",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Commercial Enablement Manager",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166744610",
+"posted": "2026-12-11",
+"team": "Training",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Staff Supplier Manufacturing Engineer, Machining",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166740014",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Senior Clinical Development Engineer - Incubator",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166739659",
+"posted": "2026-12-11",
+"team": "Engineering",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Sales Representative",
+"location": "Melville, NY, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166738219",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Sales Representative",
+"location": "Providence, RI, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166737829",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Sales Representative",
+"location": "Fredericksburg, VA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166737609",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Platform & Solutions Architect - ServiceNow",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166735020",
+"posted": "2026-12-11",
+"team": "Information Technology",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Staff Mechanical Design Engineer",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166732149",
+"posted": "2026-12-11",
+"team": "Engineering",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "IT Sourcing Manager",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166725319",
+"posted": "2026-12-11",
+"team": "Accounting/Auditing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Sr. Frontend Software Developer",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166723889",
+"posted": "2026-12-11",
+"team": "Engineering",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Sales Representative",
+"location": "Detroit, MI, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166722831",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Sales Representative",
+"location": "West Palm Beach, FL, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166712129",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Sr. Product Manager, Portfolio Management",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166709195",
+"posted": "2026-12-11",
+"team": "Engineering",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operation Technician 2 - Graveyard",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166701849",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operations Technician 2 - Graveyard",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166699964",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operation Technician 2- Graveyard",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166701369",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Field Service Engineer 2 - Weekend Shift",
+"location": "Cincinnati, OH, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166698134",
+"posted": "2026-12-11",
+"team": "Customer Service",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Field Service Engineer 2 - 2nd Shift",
+"location": "New York, NY, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166697549",
+"posted": "2026-12-11",
+"team": "Customer Service",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operations Technician 2 - Graveyard",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166695561",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Sales Representative - Future Opportunity",
+"location": "Ventura, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166693439",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Territory Sales Associate",
+"location": "Riverside, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166691107",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Product Portfolio & Digital Marketing Manager",
+"location": "Milan, ITALY, Italy",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166678085",
+"posted": "2026-12-11",
+"team": "Marketing",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Specialty Sales Manager",
+"location": "Seattle, WA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166674875",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Specialty Sales Manager",
+"location": "Cleveland, OH, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166674180",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Sr. Biological Process Engineer",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166668778",
+"posted": "2026-12-11",
+"team": "Engineering",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Sr Supplier Manufacturing Engineer",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166662471",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Sr. Indirect Procurement Operations Analyst",
+"location": "Freiburg, GERMANY, Germany",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166626799",
+"posted": "2026-12-11",
+"team": "Accounting/Auditing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Ion Endoluminal Territory Associate",
+"location": "Düsseldorf, GERMANY, Germany",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166625829",
+"posted": "2026-12-11",
+"team": "Sales",
+"remote": true,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Student Design Engineering",
+"location": "Freiburg, GERMANY, Germany",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166625309",
+"posted": "2026-12-11",
+"team": "General Business",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Car Fleet Analyst",
+"location": "Freiburg, GERMANY, Germany",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166623818",
+"posted": "2026-12-11",
+"team": "Accounting/Auditing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Clinical Marketing Manager - Cardiac",
+"location": "Bengaluru, INDIA, India",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166590893",
+"posted": "2026-12-11",
+"team": "Marketing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Integrated Marketing Communications Manager",
+"location": "Bengaluru, INDIA, India",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166590539",
+"posted": "2026-12-11",
+"team": "Marketing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Marketing Manager - Patient Education",
+"location": "Bengaluru, INDIA, India",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166588561",
+"posted": "2026-12-11",
+"team": "Marketing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Administrative Assistant",
+"location": "Parvomay, BULGARIA, Bulgaria",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166589789",
+"posted": "2026-12-11",
+"team": "General Business",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Field Service Engineer (FSE)-Kansai",
+"location": "Osaka, JAPAN, Japan",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166585739",
+"posted": "2026-12-11",
+"team": "Customer Service",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Technical Support Engineer",
+"location": "Tokyo, JAPAN, Japan",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166585210",
+"posted": "2026-12-11",
+"team": "Customer Service",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Services Learning Mgr",
+"location": "Tokyo, JAPAN, Japan",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166585679",
+"posted": "2026-12-11",
+"team": "Training",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Digital Support Associate II",
+"location": "Tokyo, JAPAN, Japan",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166585609",
+"posted": "2026-12-11",
+"team": "Customer Service",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Customer Service Representative 2",
+"location": "Tokyo, JAPAN, Japan",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166585569",
+"posted": "2026-12-11",
+"team": "Customer Service",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "APAC Digital Product Support & Training Specialist",
+"location": "Osaka, JAPAN, Japan",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166585389",
+"posted": "2026-12-11",
+"team": "Engineering",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "IQC Inspector 1",
+"location": "Gilroy, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166580239",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "APAC Total Rewards Analyst",
+"location": "Bengaluru, INDIA, India",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166579709",
+"posted": "2026-12-11",
+"team": "Human Resources",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Senior Logistics Manager",
+"location": "Kuala Lumpur, MALAYSIA, Malaysia",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166577219",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operation Technician 2 - Swing",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166573357",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operation Technician 2 - Swing",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166573859",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operations Technician 2 - Swing",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166573479",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operations Technician 2 - Swing",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166571736",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operations Technician 2- Swing",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166561609",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Sr Web Producer - Digital Marketing",
+"location": "Sunnyvale, CA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166552689",
+"posted": "2026-12-11",
+"team": "Marketing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operations Technician 2",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166552359",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
+},
+{
+"title": "Service Operations Technician 2",
+"location": "Peachtree Corners, GA, United States",
+"url": "https://jobs.smartrecruiters.com/Intuitive/744000166552129",
+"posted": "2026-12-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Intuitive Surgical"
 },
 {
 "title": "Product Counsel",
@@ -1185,6 +1845,24 @@
 "company": "Woven by Toyota"
 },
 {
+"title": "Stage - Technicien(ne) mise en service robotique (F/H)",
+"location": "Ajaccio, France",
+"url": "https://apply.workable.com/j/E45238F415",
+"posted": "2026-12-10",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Talent Acquisition Executive",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/D5C86120DB",
+"posted": "2026-12-10",
+"team": "Operations",
+"remote": false,
+"company": "Origin"
+},
+{
 "title": "Principal Accounting Strategy & Reporting",
 "location": "Hybrid- Fremont, CA",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6285295004",
@@ -1469,6 +2147,24 @@
 "team": "People Operations Dept.",
 "remote": true,
 "company": "Mujin"
+},
+{
+"title": "Purchasing Director",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/368EE11950",
+"posted": "2026-12-09",
+"team": "Supply Chain",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Forward Deployment Engineer",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/D7AF5CFBD6",
+"posted": "2026-12-09",
+"team": "Deployment",
+"remote": false,
+"company": "Origin"
 },
 {
 "title": "Customer Success Manager, Manufacturing",
@@ -1795,6 +2491,24 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Senior Autonomy Engineer (SLAM and Localization)",
+"location": "Gainesville, United States",
+"url": "https://apply.workable.com/j/07A71CC67A",
+"posted": "2026-12-08",
+"team": "",
+"remote": false,
+"company": "Rovex Technologies"
+},
+{
+"title": "Senior Autonomy Engineer (SLAM and Localization)",
+"location": "St. Petersburg, United States",
+"url": "https://apply.workable.com/j/07A71CC67A",
+"posted": "2026-12-08",
+"team": "",
+"remote": false,
+"company": "Rovex Technologies"
+},
+{
 "title": "2027 Summer Intern, MS/PhD, Waymo Planner Technology - Machine Learning Engineer",
 "location": "Mountain View, California",
 "url": "https://careers.withwaymo.com/jobs?gh_jid=8458009",
@@ -2011,6 +2725,33 @@
 "team": "Woven City Management",
 "remote": false,
 "company": "Woven by Toyota"
+},
+{
+"title": "Integrator Performance Technician",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/969CCED5DC",
+"posted": "2026-12-07",
+"team": "Integrator Success",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "AI Research Engineer",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/29D4934B27",
+"posted": "2026-12-07",
+"team": "Computer Visions & AI",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Senior Software Engineer - Data Platforms",
+"location": "Southbank, Australia",
+"url": "https://apply.workable.com/j/3DC4B4D991",
+"posted": "2026-12-07",
+"team": "Engineering",
+"remote": false,
+"company": "Andromeda Robotics"
 },
 {
 "title": "Senior Software Engineer, Remote Vehicle Assistance",
@@ -2293,6 +3034,24 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Senior Business Development Specialist",
+"location": "Munich, Germany",
+"url": "https://apply.workable.com/j/58EDFEA6F5",
+"posted": "2026-12-04",
+"team": "Marketing & Sales",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Senior Business Development Specialist",
+"location": "Graz, Austria",
+"url": "https://apply.workable.com/j/58EDFEA6F5",
+"posted": "2026-12-04",
+"team": "Marketing & Sales",
+"remote": false,
+"company": "Exotec"
+},
+{
 "title": "Senior/Staff Software Engineer, Development Productivity",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4733823006",
@@ -2533,6 +3292,15 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Staff ML Engineer, Speech Modeling",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/0F022D01CE",
+"posted": "2026-12-03",
+"team": "Engineering",
+"remote": false,
+"company": "Andromeda Robotics"
 },
 {
 "title": "Director, Functional Safety Engineering",
@@ -2834,6 +3602,33 @@
 "company": "Woven by Toyota"
 },
 {
+"title": "CVAT Annotator",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/4B8E3A0B33",
+"posted": "2026-12-02",
+"team": "Computer Visions & AI",
+"remote": true,
+"company": "Origin"
+},
+{
+"title": "Senior Communications & Content Manager",
+"location": "Palo Ato, United States",
+"url": "https://apply.workable.com/j/10E7794FBC",
+"posted": "2026-12-02",
+"team": "",
+"remote": false,
+"company": "Agile Robots"
+},
+{
+"title": "Senior Program Manager- Robotics & Automation",
+"location": "Palo Ato, United States",
+"url": "https://apply.workable.com/j/3F73B65B99",
+"posted": "2026-12-02",
+"team": "",
+"remote": false,
+"company": "Agile Robots"
+},
+{
 "title": "Business Development, Field Partnerships (SP)",
 "location": "São Paulo, Brazil",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4732116006",
@@ -3108,6 +3903,42 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Business Operations Lead",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/2B14928226",
+"posted": "2026-12-01",
+"team": "Operations",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Founding Enterprise Sales Executive",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/31C1E2A4E3",
+"posted": "2026-12-01",
+"team": "Commercial",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Modeling & Simulation Engineer, Robotics",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/C701F95C7C",
+"posted": "2026-12-01",
+"team": "Engineering",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Robotics SW Engineer, Mission Autonomy",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/9DC8822060",
+"posted": "2026-12-01",
+"team": "Engineering",
+"remote": false,
+"company": "Andromeda Robotics"
 },
 {
 "title": "Field Service Technician",
@@ -3400,6 +4231,15 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Stores Executive",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/9CCD93B333",
+"posted": "2026-11-30",
+"team": "Operations",
+"remote": false,
+"company": "Origin"
 },
 {
 "title": "Staff Vehicle Controls Engineer, Steering",
@@ -3798,6 +4638,15 @@
 "team": "Corporate Finance",
 "remote": false,
 "company": "Woven by Toyota"
+},
+{
+"title": "AP and AR Specialist",
+"location": "Chennai, India",
+"url": "https://apply.workable.com/j/4754039087",
+"posted": "2026-11-25",
+"team": "Corporate",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Cost Engineer",
@@ -4200,6 +5049,15 @@
 "company": "Woven by Toyota"
 },
 {
+"title": "Comptable Fournisseurs Senior",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/B9385A993C",
+"posted": "2026-11-24",
+"team": "Finance",
+"remote": false,
+"company": "Exotec"
+},
+{
 "title": "Senior Manager, Environmental, Health & Safety",
 "location": "Hybrid- Fremont, CA; Hybrid- Pittsburgh, PA; Hybrid- Salem, OR",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6266523004",
@@ -4508,6 +5366,33 @@
 "company": "Woven by Toyota"
 },
 {
+"title": "Senior Account Manager - Warehouse Automation - BENELUX",
+"location": "Netherlands",
+"url": "https://apply.workable.com/j/2DD0B09250",
+"posted": "2026-11-23",
+"team": "Maintenance",
+"remote": true,
+"company": "Exotec"
+},
+{
+"title": "Senior Account Manager - Warehouse Automation - BENELUX",
+"location": "Belgium",
+"url": "https://apply.workable.com/j/2DD0B09250",
+"posted": "2026-11-23",
+"team": "Maintenance",
+"remote": true,
+"company": "Exotec"
+},
+{
+"title": "Senior Product Manager - ASRS",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/8452769222",
+"posted": "2026-11-23",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
+},
+{
 "title": "Senior Machine Learning Engineer - Perception",
 "location": "Singapore, Central, Singapore",
 "url": "https://motional.com/open-positions/?gh_jid=8213834003#/8213834003",
@@ -4520,6 +5405,15 @@
 "url": "https://careers.ocadogroup.com/jobs/details?gh_jid=5044160101&gh_jid=5044160101",
 "posted": "2026-11-22",
 "company": "Ocado Group"
+},
+{
+"title": "Senior ML Platform Engineer, Robotics",
+"location": "Southbank, Australia",
+"url": "https://apply.workable.com/j/27F20D0979",
+"posted": "2026-11-22",
+"team": "Engineering",
+"remote": false,
+"company": "Andromeda Robotics"
 },
 {
 "title": "Staff Mechanical Engineer – Torso",
@@ -4747,6 +5641,24 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Project Operations Director - Warehouse Robotics & Automation",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/0D5247CB4A",
+"posted": "2026-11-20",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Senior ML Platform Engineer, Robotics",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/EB5D9A91BD",
+"posted": "2026-11-20",
+"team": "Engineering",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
 "title": "Engineering Manager - Dexterous Manipulation",
 "location": "Sunnyvale, CA",
 "url": "https://boards.greenhouse.io/apptronik/jobs/6266166004?gh_jid=6266166004",
@@ -4938,6 +5850,15 @@
 "team": "Product Operations",
 "remote": false,
 "company": "Pickle Robot"
+},
+{
+"title": "Alternance - Talent Acquisition",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/88AC7E4E81",
+"posted": "2026-11-19",
+"team": "People",
+"remote": false,
+"company": "Exotec"
 },
 {
 "title": "Head of Sales",
@@ -5375,6 +6296,33 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Senior Account Manager - Warehouse Automation (Japanese Speaking) - BENELUX",
+"location": "Netherlands",
+"url": "https://apply.workable.com/j/A278DC6572",
+"posted": "2026-11-18",
+"team": "Maintenance",
+"remote": true,
+"company": "Exotec"
+},
+{
+"title": "Senior Account Manager - Warehouse Automation (Japanese Speaking) - BENELUX",
+"location": "Belgium",
+"url": "https://apply.workable.com/j/A278DC6572",
+"posted": "2026-11-18",
+"team": "Maintenance",
+"remote": true,
+"company": "Exotec"
+},
+{
+"title": "Senior Account Manager - Warehouse Automation (Japanese Speaking) - BENELUX",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/A278DC6572",
+"posted": "2026-11-18",
+"team": "Maintenance",
+"remote": true,
+"company": "Exotec"
+},
+{
 "title": "Inside Sales Representative",
 "location": "Remote",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6263459004",
@@ -5726,6 +6674,24 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Field Maintenance Technician | Netherlands",
+"location": "Netherlands",
+"url": "https://apply.workable.com/j/3043A3E072",
+"posted": "2026-11-17",
+"team": "Maintenance",
+"remote": true,
+"company": "Exotec"
+},
+{
+"title": "Installation Supervisor - Warehouse Automation & Robotics",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/764ACC07D1",
+"posted": "2026-11-17",
+"team": "Deployment",
+"remote": true,
+"company": "Exotec"
+},
+{
 "title": "Driver, Commercial Operations",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4730030006",
@@ -6019,6 +6985,15 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Cyber Operations Manager",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/B0E22A9928",
+"posted": "2026-11-16",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
 },
 {
 "title": "Senior Financial Analyst, Strategic Finance",
@@ -6745,6 +7720,15 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Procurement Officer",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/BD191D1D33",
+"posted": "2026-11-12",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
+},
+{
 "title": "Flight Technician, North Central Region, Nigeria",
 "location": "North Central, Nigeria",
 "url": "https://www.zipline.com/open-roles/8200237003?gh_jid=8200237003",
@@ -6837,6 +7821,96 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Ingénieur Infrastructure Cloud & DevOps",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/8EFEBFFA4D",
+"posted": "2026-11-11",
+"team": "IT",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Senior Software Engineer - Robotic Arm Systems",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/CE691CF2B2",
+"posted": "2026-11-11",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Senior Software Engineer - Robotics Perception",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/5C63CFFE56",
+"posted": "2026-11-11",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Casual Robot Companion Facilitator - Metro Based",
+"location": "Southbank, Australia",
+"url": "https://apply.workable.com/j/3D33D72C58",
+"posted": "2026-11-11",
+"team": "Customer Success",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Casual Robot Companion Facilitator - Peninsula Based",
+"location": "Mornington, Australia",
+"url": "https://apply.workable.com/j/3D12282B75",
+"posted": "2026-11-11",
+"team": "Customer Success",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Casual Robot Companion Facilitator - Rurally Based",
+"location": "Healesville, Australia",
+"url": "https://apply.workable.com/j/D60DED27E4",
+"posted": "2026-11-11",
+"team": "Customer Success",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Casual Robot Companion Facilitator - Rurally Based",
+"location": "Rural City of Wangaratta, Australia",
+"url": "https://apply.workable.com/j/D60DED27E4",
+"posted": "2026-11-11",
+"team": "Customer Success",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Motion Controls Robotics Engineer",
+"location": "Southbank, Australia",
+"url": "https://apply.workable.com/j/DF7AE580BF",
+"posted": "2026-11-11",
+"team": "Engineering",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Robotics Technician - Expressions of Interest",
+"location": "Southbank, Australia",
+"url": "https://apply.workable.com/j/D04C7ED963",
+"posted": "2026-11-11",
+"team": "Manufacturing",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Senior Product Manager - Technical (PMT)",
+"location": "Southbank, Australia",
+"url": "https://apply.workable.com/j/4E4570DCBF",
+"posted": "2026-11-11",
+"team": "Engineering",
+"remote": false,
+"company": "Andromeda Robotics"
 },
 {
 "title": "AI Research Engineer III",
@@ -7039,6 +8113,42 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Integrator Performance Manager APAC",
+"location": "Tokyo, Japan",
+"url": "https://apply.workable.com/j/31F3D70A7A",
+"posted": "2026-11-10",
+"team": "Integrator Success",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Engineering Manager - Warehouse Applications",
+"location": "Chennai, India",
+"url": "https://apply.workable.com/j/74CF871878",
+"posted": "2026-11-10",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Future Andromedans - General Expression of Interest",
+"location": "Southbank, Australia",
+"url": "https://apply.workable.com/j/8A12EF3570",
+"posted": "2026-11-10",
+"team": "Expression of Interest",
+"remote": false,
+"company": "Andromeda Robotics"
+},
+{
+"title": "Future Andromedans - General Expression of Interest",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/1DAC86E89D",
+"posted": "2026-11-10",
+"team": "Expression of Interest",
+"remote": false,
+"company": "Andromeda Robotics"
 },
 {
 "title": "Senior PCBA Reliability Engineer",
@@ -7283,11 +8393,31 @@
 "company": "Toyota Research Institute"
 },
 {
-"title": "Senior HR Business Partner",
-"location": "Austin, TX",
-"url": "https://boards.greenhouse.io/apptronik/jobs/6252250004?gh_jid=6252250004",
-"posted": "2026-11-08",
-"company": "Apptronik"
+"title": "Marketing Specialist APAC",
+"location": "Tokyo, Japan",
+"url": "https://apply.workable.com/j/849FE86228",
+"posted": "2026-11-09",
+"team": "Marketing & Sales",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Stage Achat - 2027",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/BFF98D9B17",
+"posted": "2026-11-09",
+"team": "",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Founder's Office, Deployment Associate",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/9EAFCC39DA",
+"posted": "2026-11-09",
+"team": "Deployment",
+"remote": false,
+"company": "Origin"
 },
 {
 "title": "Vehicle Integration Engineer",
@@ -7441,6 +8571,15 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Senior Embedded Hardware Engineer",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/A4F2F2D285",
+"posted": "2026-11-06",
+"team": "Embedded",
+"remote": false,
+"company": "Origin"
 },
 {
 "title": "Shift Coordinator, Humanoid Robot Operations (Night)",
@@ -7817,6 +8956,42 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Product Owner WIFI, RF & Embedded Systems",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/6DAEC7AD22",
+"posted": "2026-11-05",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Product Owner WIFI, RF & Embedded Systems",
+"location": "Lyon, France",
+"url": "https://apply.workable.com/j/6DAEC7AD22",
+"posted": "2026-11-05",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Senior Maintenance Technician - Warehouse Automation & Robotics",
+"location": "Henderson, United States",
+"url": "https://apply.workable.com/j/29538D5020",
+"posted": "2026-11-05",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Senior Inside Sales Manager",
+"location": "Tokyo, Japan",
+"url": "https://apply.workable.com/j/D86178CFA3",
+"posted": "2026-11-05",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "Service Manager, Robot Technicians",
 "location": "Santa Clara, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4727093006",
@@ -8026,6 +9201,24 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Acheteur IT senior (achats indirects)",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/C005979099",
+"posted": "2026-11-04",
+"team": "Supply Chain",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Software Integration Manager - Warehouse Management Systems ( WMS )",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/E2DACA4C88",
+"posted": "2026-11-04",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
+},
+{
 "title": "Senior PCBA Design Engineer",
 "location": "Sunnyvale, CA",
 "url": "https://boards.greenhouse.io/apptronik/jobs/6242377004?gh_jid=6242377004",
@@ -8192,6 +9385,33 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Customer Service Director",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/3E3EFDFC0F",
+"posted": "2026-11-03",
+"team": "Integrator Success",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "HR Operations Manager",
+"location": "Netherlands",
+"url": "https://apply.workable.com/j/0313541D4B",
+"posted": "2026-11-03",
+"team": "People",
+"remote": true,
+"company": "Exotec"
+},
+{
+"title": "Senior Network R&D Engineer",
+"location": "Wasquehal, France",
+"url": "https://apply.workable.com/j/BA62EACFF5",
+"posted": "2026-11-03",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
 },
 {
 "title": "Integration & Test - Mechanical Engineering Intern [Winter 2027]",
@@ -8652,6 +9872,15 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Lead AI Engineer",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/FDDAECC690",
+"posted": "2026-10-30",
+"team": "Computer Visions & AI",
+"remote": false,
+"company": "Origin"
+},
+{
 "title": "Shift Coordinator, Humanoid Robot Operations (Morning)",
 "location": "Santa Clara, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4724384006",
@@ -9030,6 +10259,15 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Engineering Manager - Warehouse Execution",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/E40553C9CF",
+"posted": "2026-10-29",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "Head of Marketing - Bolingbrook, IL",
 "location": "Chicago, IL || Bolingbrook, IL",
 "url": "https://job-boards.greenhouse.io/formic/jobs/4724916006",
@@ -9152,6 +10390,15 @@
 "team": "Engineering",
 "remote": true,
 "company": "Oxa"
+},
+{
+"title": "SCM Specialist",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/3483BF4785",
+"posted": "2026-10-28",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Senior Solutions Engineer",
@@ -9287,6 +10534,15 @@
 "team": "Accelerated Materials Design & Discovery",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Mechanical Project Engineer - Warehouse Hardware Integration",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/25F8FD377D",
+"posted": "2026-10-27",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
 },
 {
 "title": "NPI Buyer/Planner",
@@ -9463,6 +10719,15 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Senior Hardware DevOps Engineer (Linux & Bare Metal)",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/F94A5BD584",
+"posted": "2026-10-26",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
+},
+{
 "title": "Forward Deployed Engineer",
 "location": "Amsterdam, Netherlands",
 "url": "https://auterion.com/company/careers-open-position/8914596002?gh_jid=8914596002",
@@ -9546,6 +10811,105 @@
 "team": "Supply Chain",
 "remote": false,
 "company": "Bright Machines"
+},
+{
+"title": "Technicien.ne d'installation sur site",
+"location": "Paris, France",
+"url": "https://apply.workable.com/j/9352F8E55C",
+"posted": "2026-10-23",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Technicien.ne d'installation sur site",
+"location": "Lyon, France",
+"url": "https://apply.workable.com/j/9352F8E55C",
+"posted": "2026-10-23",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Founding AI Research Engineer - Robot Learning",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/F140311046",
+"posted": "2026-10-23",
+"team": "Computer Visions & AI",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Founding Robot Learning Research Lead",
+"location": "San Francisco, United States",
+"url": "https://apply.workable.com/j/EC46A2853B",
+"posted": "2026-10-23",
+"team": "Computer Visions & AI",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Industrial Designer",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/E8B21B37D8",
+"posted": "2026-10-23",
+"team": "Mechanical",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Lead Perception Engineer",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/299BD1EDC8",
+"posted": "2026-10-23",
+"team": "Computer Visions & AI",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Logistics & Freight Manager",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/6EC462D4CF",
+"posted": "2026-10-23",
+"team": "SCM & Manufacturing",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Product Manager",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/143609825F",
+"posted": "2026-10-23",
+"team": "Operations",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Senior Software Engineer - Linux",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/F5FB63102A",
+"posted": "2026-10-23",
+"team": "Platform",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Technical Program Manager",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/EC7F20B562",
+"posted": "2026-10-23",
+"team": "Program",
+"remote": false,
+"company": "Origin"
+},
+{
+"title": "Technical Sourcing Manager",
+"location": "Bengaluru, India",
+"url": "https://apply.workable.com/j/50BC27C803",
+"posted": "2026-10-23",
+"team": "SCM & Manufacturing",
+"remote": false,
+"company": "Origin"
 },
 {
 "title": "Manufacturing Quality Engineer BotQ",
@@ -9639,6 +11003,24 @@
 "team": "Internships - Summer 2027",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Service Account Manager",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/9D1A57E62F",
+"posted": "2026-10-22",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Senior Electronics Engineer - Robotics",
+"location": "Tokyo, Japan",
+"url": "https://apply.workable.com/j/2C27D4ED5C",
+"posted": "2026-10-22",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Staff Simulation Engineer - Core Simulation Platform",
@@ -9769,6 +11151,15 @@
 "team": "Backend System Team",
 "remote": false,
 "company": "Mujin"
+},
+{
+"title": "Integrator Success Engineer - Warehouse Automation & Robotics",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/ECBB547B7F",
+"posted": "2026-10-21",
+"team": "Integrator Success",
+"remote": false,
+"company": "Exotec"
 },
 {
 "title": "Senior Manufacturing Engineer",
@@ -10133,6 +11524,15 @@
 "company": "Robust AI"
 },
 {
+"title": "Lead Solutions Engineer",
+"location": "France",
+"url": "https://apply.workable.com/j/873B8BBE4A",
+"posted": "2026-10-16",
+"team": "Marketing & Sales",
+"remote": true,
+"company": "Exotec"
+},
+{
 "title": "Global Supply Manager - Cable Harness",
 "location": "Hybrid- Fremont, CA",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6222770004",
@@ -10321,6 +11721,15 @@
 "company": "Humanoid"
 },
 {
+"title": "Talent Acquisition Partner",
+"location": "Chennai, India",
+"url": "https://apply.workable.com/j/EB1D3475EC",
+"posted": "2026-10-15",
+"team": "Corporate",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "Embedded Software Engineering Intern [Winter 2027]",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4722086006",
@@ -10487,6 +11896,15 @@
 "company": "Bright Machines"
 },
 {
+"title": "Full Stack Robotics Software Engineer",
+"location": "Los Angeles, United States",
+"url": "https://apply.workable.com/j/3FF60B88A4",
+"posted": "2026-10-14",
+"team": "",
+"remote": false,
+"company": "Octavian Robotics"
+},
+{
 "title": "Senior/Staff Controls Engineer, Core Development",
 "location": "Mountain View, California (HQ)",
 "url": "https://nuro.ai/careersitem?gh_jid=8263629",
@@ -10634,6 +12052,15 @@
 "company": "ANYbotics"
 },
 {
+"title": "Robot Operations Technician (Hospital)",
+"location": "Clearwater, United States",
+"url": "https://apply.workable.com/j/B48125F987",
+"posted": "2026-10-13",
+"team": "",
+"remote": false,
+"company": "Rovex Technologies"
+},
+{
 "title": "Machine Shop Assistant",
 "location": "SFHQ",
 "url": "https://nimble.ai/careers?gh_jid=4449207009",
@@ -10692,6 +12119,33 @@
 "team": "Research",
 "remote": false,
 "company": "Dyna Robotics"
+},
+{
+"title": "Deployment Project Manager - Warehouse Robotics & Automation",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/4090C5973F",
+"posted": "2026-10-12",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Product Owner (Data & Knowledge Platform (Koddex))",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/9405958AD8",
+"posted": "2026-10-12",
+"team": "IT",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "System Reliability Engineer (Robotics R&D)",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/A4F78B5D7C",
+"posted": "2026-10-12",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
 },
 {
 "title": "Inventory Accounting Manager",
@@ -10864,6 +12318,51 @@
 "company": "Mujin"
 },
 {
+"title": "Stage - Hardware Robotics - 2027",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/0F2FD59603",
+"posted": "2026-10-09",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Stage Data - 2027",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/D7CB51D240",
+"posted": "2026-10-09",
+"team": "",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Stage Quality, Methods and Industrials Operations - 2027",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/85EBDA4D73",
+"posted": "2026-10-09",
+"team": "Manufacturing",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Stage Software Robotics - 2027",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/EEFB37652E",
+"posted": "2026-10-09",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Backend Software Engineer (Robotics Data)",
+"location": "Gainesville, United States",
+"url": "https://apply.workable.com/j/5C3C64AD84",
+"posted": "2026-10-09",
+"team": "",
+"remote": false,
+"company": "Rovex Technologies"
+},
+{
 "title": "Accounts Payable Specialist",
 "location": "Brazil, CDMX",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4720359006",
@@ -10984,6 +12483,42 @@
 "company": "Mujin"
 },
 {
+"title": "Business Developer Leader",
+"location": "Germany",
+"url": "https://apply.workable.com/j/A0603905B1",
+"posted": "2026-10-08",
+"team": "Marketing & Sales",
+"remote": true,
+"company": "Exotec"
+},
+{
+"title": "Business Developer Leader",
+"location": "Netherlands",
+"url": "https://apply.workable.com/j/A0603905B1",
+"posted": "2026-10-08",
+"team": "Marketing & Sales",
+"remote": true,
+"company": "Exotec"
+},
+{
+"title": "Stage Finance - 2027",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/9AEFC4365D",
+"posted": "2026-10-08",
+"team": "Finance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "IT Security & Compliance Lead",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/21E5E580E6",
+"posted": "2026-10-08",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "Field Service Engineer (Spanish speaking)",
 "location": "Texas with travel to client sites",
 "url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4999721101",
@@ -10998,6 +12533,51 @@
 "team": "General Affairs Dept.",
 "remote": false,
 "company": "Mujin"
+},
+{
+"title": "Account Manager - Warehouse Automation",
+"location": "Tokyo, Japan",
+"url": "https://apply.workable.com/j/0D5CDB123C",
+"posted": "2026-10-07",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Field Robotics Maintenance Technician",
+"location": "Seoul, South Korea",
+"url": "https://apply.workable.com/j/B40E04004A",
+"posted": "2026-10-07",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Technicien.ne de maintenance itinérant",
+"location": "Lille, France",
+"url": "https://apply.workable.com/j/09ABBFD9C0",
+"posted": "2026-10-07",
+"team": "Maintenance",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Wireless Network Engineer",
+"location": "Wasquehal, France",
+"url": "https://apply.workable.com/j/B950A6ED20",
+"posted": "2026-10-07",
+"team": "R&D",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Logistics Consultant",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/7A2502BCE8",
+"posted": "2026-10-07",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Commercial Operations Intern [Winter 2027]",
@@ -11121,6 +12701,24 @@
 "team": "Operations",
 "remote": false,
 "company": "Bedrock Robotics"
+},
+{
+"title": "Sales Executive - Business Development - Warehouse Robotics",
+"location": "Seoul, South Korea",
+"url": "https://apply.workable.com/j/F4DCF0A50E",
+"posted": "2026-10-05",
+"team": "Marketing & Sales",
+"remote": false,
+"company": "Exotec"
+},
+{
+"title": "Senior Solutions Engineer",
+"location": "Graz, Austria",
+"url": "https://apply.workable.com/j/EF6552A1DD",
+"posted": "2026-10-05",
+"team": "Marketing & Sales",
+"remote": false,
+"company": "Exotec"
 },
 {
 "title": "Fleet Maintenance & Detailing Associate - Contract",
@@ -11423,13 +13021,6 @@
 "company": "Netradyne"
 },
 {
-"title": "Senior C++ Software Engineer (Autonomy Actions Sustaining)",
-"location": "Singapore, Central, Singapore",
-"url": "https://motional.com/open-positions/?gh_jid=8007428003#/8007428003",
-"posted": "2026-09-29",
-"company": "Motional"
-},
-{
 "title": "Lead AI Infrastructure Engineer",
 "location": "Austin, Texas",
 "url": "https://job-boards.greenhouse.io/avride/jobs/4423943009",
@@ -11602,6 +13193,15 @@
 "company": "Sereact"
 },
 {
+"title": "Financial Performance Manager - APAC",
+"location": "Tokyo, Japan",
+"url": "https://apply.workable.com/j/228CD639A2",
+"posted": "2026-09-28",
+"team": "Finance",
+"remote": false,
+"company": "Exotec"
+},
+{
 "title": "Robotics Research, Humanoid Manipulation Intern (Spring 2027) | PhD",
 "location": "Boston, MA",
 "url": "https://jobs.lever.co/field-ai/40a22216-c73b-4ec1-bfc1-dc0e1938eaba",
@@ -11727,6 +13327,15 @@
 "company": "ANYbotics"
 },
 {
+"title": "Mechatronics Engineer (Lead)",
+"location": "Los Angeles, United States",
+"url": "https://apply.workable.com/j/C3BF121EEB",
+"posted": "2026-09-25",
+"team": "",
+"remote": false,
+"company": "Octavian Robotics"
+},
+{
 "title": "Staff People Technology Specialist",
 "location": "Austin, TX",
 "url": "https://boards.greenhouse.io/apptronik/jobs/6207439004?gh_jid=6207439004",
@@ -11780,6 +13389,15 @@
 "team": "Engineering",
 "remote": false,
 "company": "Sereact"
+},
+{
+"title": "Inside Sales",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/7DD6104127",
+"posted": "2026-09-24",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Field Service Technician",
@@ -12160,6 +13778,15 @@
 "company": "RobCo"
 },
 {
+"title": "Software Integration Engineer - Automation & Robotics",
+"location": "Atlanta, United States",
+"url": "https://apply.workable.com/j/1E60E9F220",
+"posted": "2026-09-17",
+"team": "Deployment",
+"remote": false,
+"company": "Exotec"
+},
+{
 "title": "Software Engineer, Service & Operations",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4713838006",
@@ -12342,6 +13969,15 @@
 "team": "Strategy & Operations",
 "remote": false,
 "company": "ANYbotics"
+},
+{
+"title": "Senior Application Support Engineer",
+"location": "Chennai, India",
+"url": "https://apply.workable.com/j/710177DA91",
+"posted": "2026-09-15",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "IT & Workplace Operations Lead - Bolingbrook",
@@ -12650,6 +14286,15 @@
 "team": "Product",
 "remote": false,
 "company": "ANYbotics"
+},
+{
+"title": "Application Support Engineer",
+"location": "Chennai, India",
+"url": "https://apply.workable.com/j/7B321E7D97",
+"posted": "2026-09-09",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Senior Systems Engineer - Chassis",
@@ -13107,6 +14752,15 @@
 "team": "Robotics System Team",
 "remote": false,
 "company": "Mujin"
+},
+{
+"title": "Accounting Manager",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/5CAD2FC7EE",
+"posted": "2026-09-01",
+"team": "Corporate",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Data Partnerships",
@@ -13838,6 +15492,15 @@
 "company": "FieldAI"
 },
 {
+"title": "Senior Frontend Engineer",
+"location": "Chennai, India",
+"url": "https://apply.workable.com/j/457595D608",
+"posted": "2026-08-19",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "State Estimation Engineer, Data Collection Systems",
 "location": "San Jose, CA",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4706280006",
@@ -14205,6 +15868,15 @@
 "company": "Sereact"
 },
 {
+"title": "Network Engineer",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/D354FD74A2",
+"posted": "2026-08-06",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "IT Operations Specialist (CDMX)",
 "location": "Mexico City",
 "url": "https://job-boards.greenhouse.io/figureai/jobs/4702863006",
@@ -14460,6 +16132,15 @@
 "company": "Gravis Robotics"
 },
 {
+"title": "Engineering Lead",
+"location": "Chennai, India",
+"url": "https://apply.workable.com/j/86FD567D49",
+"posted": "2026-07-30",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "Senior Staff Data Scientist, Robotics",
 "location": "Remote",
 "url": "https://www.agilityrobotics.com/about/job-post?gh_jid=6127729004",
@@ -14550,6 +16231,15 @@
 "company": "Boxbot"
 },
 {
+"title": "Financial Analyst",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/F89512F650",
+"posted": "2026-07-28",
+"team": "Corporate",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "GTM Engineer",
 "location": "Chicago || Bolingbrook, IL",
 "url": "https://job-boards.greenhouse.io/formic/jobs/4700352006",
@@ -14622,6 +16312,15 @@
 "team": "Hardware",
 "remote": false,
 "company": "Physical Intelligence"
+},
+{
+"title": "Robotics engineer",
+"location": "Van Nuys, United States",
+"url": "https://apply.workable.com/j/E334BA998E",
+"posted": "2026-07-24",
+"team": "",
+"remote": false,
+"company": "Sorting Robotics"
 },
 {
 "title": "Staff Technical Program Manager",
@@ -14836,6 +16535,13 @@
 "company": "Boxbot"
 },
 {
+"title": "Director of Product Management, Hardware",
+"location": "Austin, TX",
+"url": "https://boards.greenhouse.io/apptronik/jobs/6119206004?gh_jid=6119206004",
+"posted": "2026-07-17",
+"company": "Apptronik"
+},
+{
 "title": "Automation Sales Manager - Atlanta",
 "location": "Atlanta, GA",
 "url": "https://job-boards.greenhouse.io/formic/jobs/4697917006",
@@ -15023,6 +16729,15 @@
 "company": "Bright Machines"
 },
 {
+"title": "Manager - Data & Analytics",
+"location": "Chennai, India",
+"url": "https://apply.workable.com/j/2739612E14",
+"posted": "2026-07-14",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "Vehicle Electrical Integration Technician",
 "location": "Odessa, TX",
 "url": "https://job-boards.greenhouse.io/kodiak/jobs/4313137009",
@@ -15124,15 +16839,15 @@
 },
 {
 "title": "Principal Engineer, System Performance Analytics",
-"location": "Remote U.S.",
-"url": "https://motional.com/open-positions/?gh_jid=7799653003#/7799653003",
+"location": "Boston, Massachusetts, United States; Las Vegas, Nevada, United States; Pittsburgh, Pennsylvania, United States; Remote U.S.",
+"url": "https://motional.com/open-positions/?gh_jid=7799671003#/7799671003",
 "posted": "2026-07-09",
 "company": "Motional"
 },
 {
 "title": "Principal Engineer, System Performance Analytics",
-"location": "Boston, Massachusetts, United States; Las Vegas, Nevada, United States; Pittsburgh, Pennsylvania, United States; Remote U.S.",
-"url": "https://motional.com/open-positions/?gh_jid=7799671003#/7799671003",
+"location": "Remote U.S.",
+"url": "https://motional.com/open-positions/?gh_jid=7799653003#/7799653003",
 "posted": "2026-07-09",
 "company": "Motional"
 },
@@ -15197,15 +16912,6 @@
 "team": "Engineering ",
 "remote": false,
 "company": "RobCo"
-},
-{
-"title": "Internship - Reinforcement Learning for Navigation",
-"location": "Zurich, Switzerland",
-"url": "https://jobs.lever.co/anybotics/9d34ce1f-0dae-4cf3-85b0-d231dfb4851b",
-"posted": "2026-07-08",
-"team": "Advanced Technology",
-"remote": false,
-"company": "ANYbotics"
 },
 {
 "title": "Senior Mechanical Engineer",
@@ -15372,6 +17078,15 @@
 "company": "Sereact"
 },
 {
+"title": "Robotics Engineering Co-Op Internship",
+"location": "Los Angeles, United States",
+"url": "https://apply.workable.com/j/05B01A3981",
+"posted": "2026-06-26",
+"team": "",
+"remote": false,
+"company": "Sorting Robotics"
+},
+{
 "title": "Lead Vehicle Controls and Interface Engineer",
 "location": "Ann Arbor, MI - Hybrid",
 "url": "https://job-boards.greenhouse.io/maymobility/jobs/8206419002",
@@ -15420,6 +17135,13 @@
 {
 "title": "Senior Engineer",
 "location": "Boston, Massachusetts, United States; Remote U.S.",
+"url": "https://motional.com/open-positions/?gh_jid=7782198003#/7782198003",
+"posted": "2026-06-23",
+"company": "Motional"
+},
+{
+"title": "Senior Engineer",
+"location": "Boston, Massachusetts, United States; Remote U.S.",
 "url": "https://motional.com/open-positions/?gh_jid=7782262003#/7782262003",
 "posted": "2026-06-23",
 "company": "Motional"
@@ -15427,7 +17149,7 @@
 {
 "title": "Senior Engineer",
 "location": "Boston, Massachusetts, United States; Remote U.S.",
-"url": "https://motional.com/open-positions/?gh_jid=7782198003#/7782198003",
+"url": "https://motional.com/open-positions/?gh_jid=7782401003#/7782401003",
 "posted": "2026-06-23",
 "company": "Motional"
 },
@@ -15467,6 +17189,15 @@
 "team": "Solutions",
 "remote": true,
 "company": "RobCo"
+},
+{
+"title": "Talent Acquisition Partner｜人事採用担当",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/C550458F01",
+"posted": "2026-06-19",
+"team": "Corporate",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Quality Engineering Lead",
@@ -16328,6 +18059,24 @@
 "company": "Mujin"
 },
 {
+"title": "Senior Electrical Engineer - Robotics Systems & Reliability",
+"location": "Denver, United States",
+"url": "https://apply.workable.com/j/4E943116F8",
+"posted": "2026-03-16",
+"team": "Hardware",
+"remote": false,
+"company": "Prime Robotics"
+},
+{
+"title": "Senior Robotics Engineer",
+"location": "Denver, United States",
+"url": "https://apply.workable.com/j/567C42F678",
+"posted": "2026-03-16",
+"team": "Robotics",
+"remote": false,
+"company": "Prime Robotics"
+},
+{
 "title": "Physical AI Architect",
 "location": "Charlestown, MA",
 "url": "https://jobs.lever.co/picklerobot/46d7584f-6646-4f7c-9a21-3aade83ba2b1",
@@ -16442,6 +18191,15 @@
 "company": "RobCo"
 },
 {
+"title": "Principal Robotics Hardware Engineer",
+"location": "Denver, United States",
+"url": "https://apply.workable.com/j/8A6B222AE9",
+"posted": "2026-02-27",
+"team": "Robotics",
+"remote": false,
+"company": "Prime Robotics"
+},
+{
 "title": "Staff Autonomy Engineer, Perception",
 "location": "Mountain View, CA",
 "url": "https://job-boards.greenhouse.io/kodiak/jobs/4154988009",
@@ -16528,11 +18286,38 @@
 "company": "Physical Intelligence"
 },
 {
+"title": "Operation Manager",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/650D64CD6F",
+"posted": "2026-02-16",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Product Manager - ASRS (Automated Storage & Retrieval System)",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/6CE68C228E",
+"posted": "2026-02-16",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "DevOps Engineer",
 "location": "Verda Park",
 "url": "https://job-boards.eu.greenhouse.io/dexory/jobs/4782616101",
 "posted": "2026-02-13",
 "company": "Dexory"
+},
+{
+"title": "Construction Manager",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/6A42996879",
+"posted": "2026-02-13",
+"team": "",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Research Scientist: Pretraining",
@@ -16805,6 +18590,15 @@
 "company": "Ocado Group"
 },
 {
+"title": "関西エリア フィールドエンジニア",
+"location": "Osaka, Japan",
+"url": "https://apply.workable.com/j/86941312BB",
+"posted": "2026-01-09",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "Pipeline Engineer (Graphics/3D)",
 "location": "San Francisco",
 "url": "https://jobs.ashbyhq.com/worldlabs/36cfefe5-8d34-4782-866e-7f5114c637b8",
@@ -16857,6 +18651,15 @@
 "team": "Software Engineering",
 "remote": false,
 "company": "Monumental"
+},
+{
+"title": "Account Executive",
+"location": "Van Nuys, United States",
+"url": "https://apply.workable.com/j/94BDCFC0F7",
+"posted": "2025-12-19",
+"team": "",
+"remote": false,
+"company": "Sorting Robotics"
 },
 {
 "title": "Senior Cloud Software Engineer (Python & AWS) (F/M/D)",
@@ -16946,6 +18749,51 @@
 "company": "Toyota Research Institute"
 },
 {
+"title": "Robotics Software Engineer",
+"location": "Van Nuys, United States",
+"url": "https://apply.workable.com/j/896F1828F1",
+"posted": "2025-11-13",
+"team": "",
+"remote": false,
+"company": "Sorting Robotics"
+},
+{
+"title": "Business Analyst",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/225B4123B8",
+"posted": "2025-11-06",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Product Manager",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/3FD706417C",
+"posted": "2025-10-29",
+"team": "",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Project Manager",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/2C84EAB49C",
+"posted": "2025-10-29",
+"team": "",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "関東エリア フィールドエンジニア",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/B9964F098A",
+"posted": "2025-10-29",
+"team": "Engineering",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
 "title": "Electrical Design Engineer",
 "location": "Austin, Texas",
 "url": "https://job-boards.greenhouse.io/avride/jobs/4049513009",
@@ -16967,6 +18815,33 @@
 "url": "https://job-boards.greenhouse.io/avride/jobs/4035727009",
 "posted": "2025-10-20",
 "company": "Avride"
+},
+{
+"title": "Account Sales",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/3EE3968348",
+"posted": "2025-10-15",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Field Sales",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/3863DA2D2D",
+"posted": "2025-10-15",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Partner Sales",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/E33749B0A4",
+"posted": "2025-10-15",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
 },
 {
 "title": "Forward Deployed Engineer | Middle East",
@@ -17086,6 +18961,15 @@
 "company": "Physical Intelligence"
 },
 {
+"title": "Robotics Technician",
+"location": "Van Nuys, United States",
+"url": "https://apply.workable.com/j/D58668D0A2",
+"posted": "2025-07-29",
+"team": "",
+"remote": false,
+"company": "Sorting Robotics"
+},
+{
 "title": "Principal AI Research Engineer - World Models",
 "location": "NYC | SF",
 "url": "https://jobs.ashbyhq.com/ReflexRobotics/50f1ecc1-5499-4932-9e9c-567aad4cbc0d",
@@ -17104,6 +18988,15 @@
 "company": "Reflex Robotics"
 },
 {
+"title": "Sales Development Representative For Cannabis Robotics",
+"location": "Los Angeles, United States",
+"url": "https://apply.workable.com/j/706AE4559C",
+"posted": "2025-07-17",
+"team": "",
+"remote": false,
+"company": "Sorting Robotics"
+},
+{
 "title": "Engineering Technician",
 "location": "Andover, South East, United Kingdom",
 "url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4629180101&gh_jid=4629180101",
@@ -17116,6 +19009,24 @@
 "url": "https://careers.ocadogroup.com/jobs/details?gh_jid=4601470101&gh_jid=4601470101",
 "posted": "2025-06-05",
 "company": "Ocado Group"
+},
+{
+"title": "Sales Open Position",
+"location": "Koto City, Japan",
+"url": "https://apply.workable.com/j/1835A11BD7",
+"posted": "2025-05-07",
+"team": "Business",
+"remote": false,
+"company": "Rapyuta Robotics"
+},
+{
+"title": "Mechatronics Engineer (Lead)",
+"location": "Van Nuys, United States",
+"url": "https://apply.workable.com/j/506361916B",
+"posted": "2025-04-30",
+"team": "",
+"remote": false,
+"company": "Sorting Robotics"
 },
 {
 "title": "Join our Talent Pool - Cloud & Platform (F/M/D)",
@@ -17153,6 +19064,51 @@
 "team": "Automated Driving Advanced Development",
 "remote": false,
 "company": "Toyota Research Institute"
+},
+{
+"title": "Installation Technician",
+"location": "cincinnati, United States",
+"url": "https://apply.workable.com/j/0FD18F627F",
+"posted": "2025-03-11",
+"team": "",
+"remote": true,
+"company": "Sorting Robotics"
+},
+{
+"title": "Installation Technician",
+"location": "United States",
+"url": "https://apply.workable.com/j/0FD18F627F",
+"posted": "2025-03-11",
+"team": "",
+"remote": true,
+"company": "Sorting Robotics"
+},
+{
+"title": "Installation Technician",
+"location": "United States",
+"url": "https://apply.workable.com/j/0FD18F627F",
+"posted": "2025-03-11",
+"team": "",
+"remote": true,
+"company": "Sorting Robotics"
+},
+{
+"title": "Installation Technician",
+"location": "United States",
+"url": "https://apply.workable.com/j/0FD18F627F",
+"posted": "2025-03-11",
+"team": "",
+"remote": true,
+"company": "Sorting Robotics"
+},
+{
+"title": "Installation Technician",
+"location": "United States",
+"url": "https://apply.workable.com/j/0FD18F627F",
+"posted": "2025-03-11",
+"team": "",
+"remote": true,
+"company": "Sorting Robotics"
 },
 {
 "title": "Maintenance Engineer",
@@ -17307,6 +19263,42 @@
 "company": "Viam"
 },
 {
+"title": "Infrastructure Engineer",
+"location": "San Francisco, CA, United States",
+"url": "https://jobs.smartrecruiters.com/AeroVect/743999798723067",
+"posted": "2022-01-16",
+"team": "Engineering",
+"remote": true,
+"company": "AeroVect"
+},
+{
+"title": "Senior Planning Engineer (Autonomy)",
+"location": "San Francisco, CA, United States",
+"url": "https://jobs.smartrecruiters.com/AeroVect/743999789664734",
+"posted": "2021-11-27",
+"team": "Engineering",
+"remote": false,
+"company": "AeroVect"
+},
+{
+"title": "Robotics Engineer (Generalist)",
+"location": "San Francisco, CA, United States",
+"url": "https://jobs.smartrecruiters.com/AeroVect/743999779645450",
+"posted": "2021-10-15",
+"team": "Engineering",
+"remote": false,
+"company": "AeroVect"
+},
+{
+"title": "Staff Autonomy Engineer",
+"location": "San Francisco, CA, United States",
+"url": "https://jobs.smartrecruiters.com/AeroVect/743999779089120",
+"posted": "2021-10-12",
+"team": "Engineering",
+"remote": false,
+"company": "AeroVect"
+},
+{
 "title": "Maintenance Technician",
 "location": "San Francisco",
 "url": "https://jobs.lever.co/osaro/8f66deed-01d8-42c4-bf32-1ebfa4a9ab78",
@@ -17323,6 +19315,24 @@
 "team": "Robotics Hardware",
 "remote": false,
 "company": "Osaro"
+},
+{
+"title": "Vehicle Integration Engineer (Mechatronics)",
+"location": "San Francisco, CA, United States",
+"url": "https://jobs.smartrecruiters.com/AeroVect/743999757612989",
+"posted": "2021-06-25",
+"team": "Engineering",
+"remote": false,
+"company": "AeroVect"
+},
+{
+"title": "Autonomy Intern",
+"location": "San Francisco, CA, United States",
+"url": "https://jobs.smartrecruiters.com/AeroVect/743999725988642",
+"posted": "2020-12-01",
+"team": "Engineering",
+"remote": false,
+"company": "AeroVect"
 },
 {
 "title": "Backend Software Engineer",
