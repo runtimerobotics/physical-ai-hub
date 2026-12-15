@@ -26,5 +26,8 @@ jobs:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           if [ -z "$WEBHOOK" ]; then echo "DISCORD_WEBHOOK_URL is not set, skipping"; exit 0; fi
-          python3 scripts/post_discord.py HEAD~1 HEAD > payload.json
-          curl -sS --fail-with-body -H "Content-Type: application/json" --data @payload.json "$WEBHOOK"
+          python3 scripts/post_discord.py HEAD~1 HEAD > payloads.jsonl
+          while IFS= read -r message; do
+            printf '%s' "$message" | curl -sS --fail-with-body -H "Content-Type: application/json" --data @- "$WEBHOOK"
+            sleep 2
+          done < payloads.jsonl

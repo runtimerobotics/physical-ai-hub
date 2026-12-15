@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Discord message for one daily update and print it as JSON (a webhook payload).
 
-Usage: post_discord.py OLD_SHA NEW_SHA > payload.json
+Usage: post_discord.py OLD_SHA NEW_SHA > payloads.jsonl   (one webhook payload per line)
 What is new is read from the data files at both commits, not from the commit message, so the post
 lists exactly what appeared on the site. Run by .github/workflows/discord.yml after a deploy.
 """
@@ -10,7 +10,10 @@ from datetime import datetime, timedelta, timezone
 
 SITE = "https://physicalaihub.in/"
 COLOR = 0x2852C9  # the site's accent blue
-MAX_ITEMS = 5  # per section; the rest become "+N more"
+MAX_ITEMS = 4  # per section; the rest become "+N more"
+LINE_ITEMS = 6  # papers, events, companies and learn are shown on one line
+LIMIT = 1900  # Discord allows 2000 characters per message; a big day is split into more messages
+MAX_MESSAGES = 3
 
 
 def load(sha, path):
@@ -27,16 +30,7 @@ def added(old, new, path, key, name):
     return [x for x in get(load(new, path)) if name(x) not in before]
 
 
-def section(items, line):
-    lines = [line(x) for x in items[:MAX_ITEMS]]
-    if len(items) > MAX_ITEMS:
-        lines.append(f"*+{len(items) - MAX_ITEMS} more on the site*")
-    text = "\n".join(lines)
-    return text if len(text) <= 1024 else text[:1000].rsplit("\n", 1)[0] + "\n*…more on the site*"
-
-
 def payload(old, new):
-    entry = lambda e: f"• [{e['title']}]({SITE}e/{e['id']}.html)"
     timeline = added(old, new, "data/timeline.json", None, lambda e: e["id"])
     recent = (datetime.now() - timedelta(days=60)).strftime("%Y-%m-%d")
     funding = [e for e in timeline if e["category"] == "funding"]
@@ -49,40 +43,53 @@ def payload(old, new):
     events = added(old, new, "data/events.json", "events", lambda x: x["name"])
     learn = added(old, new, "data/learn.json", "items", lambda x: x["url"])
 
-    fields = []
-    def add(title, items, line, inline=False):
-        if items:
-            fields.append({"name": title, "value": section(items, line), "inline": inline})
-    add("📰  News", news, entry)
-    add("💰  Funding", funding, entry)
-    add("🏛️  History", history, entry)
-    add("🤖  New robots", robots, lambda x: f"• [{x['name']}]({x['url']}) · {x['maker']}")
-    add("🧠  New models", models, lambda x: f"• **{x['name']}** · {x['org']}")
-    add("📄  Papers", papers, lambda x: f"• [{x['title'].split(':')[0]}]({x['url']})")
-    add("🏢  Companies", companies, lambda x: f"• [{x['name']}]({x['url']}) · {x['country']}", inline=True)
-    add("📅  Events", events, lambda x: f"• [{x['name']}]({x['url']}) · {datetime.strptime(x['start'], '%Y-%m-%d'):%d %b}", inline=True)
-    add("📚  Learn", learn, lambda x: f"• [{x['title']}]({x['url']})")
-
-    counts = [(len(timeline) - len(funding), "timeline"), (len(funding), "funding"), (len(papers), "papers"),
-              (len(robots), "robots"), (len(models), "models"), (len(companies), "companies"),
-              (len(events), "events"), (len(learn), "learn")]
-    summary = "  ·  ".join(f"**{n}** {label}" for n, label in counts if n)
-    embed = {
-        "title": f"Daily update · {datetime.now():%d %B %Y}",
-        "url": SITE,
-        "description": (summary or "Rechecks and fixes only today.") + "\n​",
-        "color": COLOR,
-        "thumbnail": {"url": SITE + "assets/icon-256.png"},
-        "fields": fields[:25],
-        "footer": {"text": "Physical AI Hub · free and open · physicalaihub.in"},
-        "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    }
-    # a thin spacer field before the footer keeps the last section from touching it
-    if fields:
-        embed["fields"].append({"name": "​", "value": f"[**Open Physical AI Hub →**]({SITE})"})
-    return {"username": "Physical AI Hub", "avatar_url": SITE + "assets/icon-256.png",
-            "embeds": [embed], "allowed_mentions": {"parse": []}}
+    nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%-d %b")
+    link = lambda text, url: f"[{text}](<{url}>)"  # <...> stops Discord from adding a preview card for every link
+    page = lambda e: link(e["title"], f"{SITE}e/{e['id']}.html")
+    # (heading, items, how one item reads, as a list or on one line, tab page), in the order shown
+    sections = [
+        ("📰  News", news, page, "list", ""),
+        ("💰  Funding", funding, page, "list", "funding/"),
+        ("🤖  Robots", robots, lambda x: f"**{x['name']}**  ·  {x['maker']}", "list", "robots/"),
+        ("🧠  Models", models, lambda x: f"**{x['name']}**  ·  {x['org']}", "list", "models/"),
+        ("📄  Papers", papers, lambda x: x["title"].split(":")[0] if ":" in x["title"][:40] else x["title"][:50].rsplit(" ", 1)[0] + ("…" if len(x["title"]) > 50 else ""), "line", "papers/"),
+        ("📅  Events", events, lambda x: f"{x['name']} ({nice(x['start'])})", "line", "events/"),
+        ("🏢  Companies", companies, lambda x: x["name"], "line", "companies/"),
+        ("📚  Learn", learn, lambda x: x["title"], "line", "learn.html"),
+        ("🏛️  History", history, page, "list", ""),
+    ]
+    counts = "  ·  ".join(f"**{len(items)}** {title.split()[-1].lower()}" for title, items, *_ in sections if items)
+    head = [f"## 🦾  Physical AI Hub · Daily update",
+            f"-# {datetime.now():%A, %-d %B %Y}  ·  free and open  ·  <{SITE}>", ""]
+    head.append(counts if counts else "No new entries today, only rechecks and fixes.")
+    blocks = []
+    for title, items, line, style, tab in sections:
+        if not items:
+            continue
+        heading = f"### {title}"
+        if style == "list":
+            block = [heading] + [f"- {line(x)}" for x in items[:MAX_ITEMS]]
+            if len(items) > MAX_ITEMS:
+                block.append(f"-# +{len(items) - MAX_ITEMS} more on {link('the site', SITE + tab)}")
+        else:
+            extra = len(items) - LINE_ITEMS
+            block = [heading, "  ·  ".join(line(x) for x in items[:LINE_ITEMS])
+                     + (f"  ·  {link(f'+{extra} more', SITE + tab)}" if extra > 0 else "")]
+        blocks.append("\n".join(block))
+    # pack the sections into as few messages as fit Discord's 2000-character limit
+    messages = ["\n".join(head)]
+    for block in blocks:
+        if len(messages[-1]) + len(block) + 2 > LIMIT:
+            messages.append(block)
+        else:
+            messages[-1] += "\n\n" + block
+    messages[-1] += f"\n\n**[Open Physical AI Hub →](<{SITE}>)**"
+    base = {"username": "Physical AI Hub", "avatar_url": SITE + "assets/icon-256.png", "allowed_mentions": {"parse": []}}
+    out = [dict(base, content=m[:2000]) for m in messages[:MAX_MESSAGES]]
+    out[-1]["embeds"] = [{"color": COLOR, "url": SITE, "image": {"url": SITE + "assets/og-image.png"}}]
+    return out
 
 
 if __name__ == "__main__":
-    print(json.dumps(payload(sys.argv[1], sys.argv[2]), ensure_ascii=False))
+    for message in payload(sys.argv[1], sys.argv[2]):
+        print(json.dumps(message, ensure_ascii=False))
