@@ -488,6 +488,9 @@ td.co { white-space: nowrap; }
 /* models */
 .open-badge { margin-left: .35rem; padding: .05rem .45rem; border-radius: 999px; font-size: .7rem; font-weight: 600; color: var(--bg); background: var(--c-software, var(--accent)); }
 
+/* events */
+.event-logo { align-self: flex-start; height: 56px; max-width: 140px; object-fit: contain; margin-bottom: .7rem; padding: 4px; border-radius: 8px; background: #fff; }
+
 /* companies per country */
 .country-bars { margin-top: 1.4rem; max-width: 640px; }
 .country-bars h3 { margin: 0 0 .5rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }

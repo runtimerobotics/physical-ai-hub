@@ -15,7 +15,7 @@ An interactive history of **Physical AI**, AI that senses and acts in the physic
 - **Models**: AI models for robots (`data/models.json`): VLAs, imitation-learning policies, vision-language and reasoning models, world models, perception and navigation models, each with its paper and official code or weights; shown as a timeline by year or as a list
 - **Companies**: a directory of about 225 Physical AI companies from over 20 countries (`data/companies.json`) by area and country, with logos and links to their website, timeline entries and open roles
 - **Jobs**: open roles at about 80 Physical AI companies, read from their public Greenhouse, Ashby, Lever, Workable and SmartRecruiters job boards
-- **Events**: upcoming conferences, ROSCons, industry shows, competitions and summer schools (`data/events.json`), soonest first, with the official site for each; past events are hidden automatically
+- **Events**: upcoming conferences, ROSCons, industry shows, competitions and summer schools (`data/events.json`), soonest first, with the official site for each and its logo where there is one (`assets/events/`); past events are hidden automatically
 - **Learn**: a guided tour of the field; tutorials and courses, hands-on projects, documentation and software frameworks (`data/learn.json`), filterable by topic and level; plus the latest tutorial videos (with thumbnails) from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, read from their YouTube channel feeds into `data/tutorials.json` every 6 hours
 
 News and jobs (`data/news.json`, `data/jobs.json`) are refreshed every 6 hours by the Pages workflow, which runs `scripts/update_feeds.py` and redeploys. Add a company or feed by editing the lists at the top of that script. Timeline entries are still added by hand, because each one needs a checked source.
@@ -49,6 +49,7 @@ scripts/validate.py    # schema check (run in CI): timeline, robots, companies, 
 scripts/check_links.py # link check; prints arXiv/DOI titles for comparison
 scripts/build_pages.py # at deploy: e/<id>.html entry pages, papers/ robots/ models/ companies/ funding/ news/ jobs/ events/ tab pages, sitemap.xml, feed.xml (RSS) and data/added.json
 assets/                # favicon, social image
+assets/events/         # event logos, small copies from the organisers' sites; they remain their owners' trademarks
 assets/img/            # entry images from Wikimedia Commons (each under its own licence)
 ```
 

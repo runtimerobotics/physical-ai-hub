@@ -196,6 +196,9 @@ def validate_events(events):
             errors.append(f"event {where}: region must be one of {sorted(EVENT_REGIONS)}")
         if not str(v.get("url", "")).startswith("https://"):
             errors.append(f"event {where}: url must be https")
+        logo = v.get("logo", "https://")
+        if not logo.startswith("https://") and not (ROOT / logo).is_file():
+            errors.append(f"event {where}: logo must be https or a file in the repo")
         for k in ("start", "end", "deadline"):
             if k == "deadline" and k not in v:
                 continue
@@ -232,7 +235,7 @@ if __name__ == "__main__":
     events_path = ROOT / "data/events.json"
     if len(sys.argv) == 1 and events_path.exists():
         errs += validate_events(json.loads(events_path.read_text())["events"])
-    assert len(validate_events([{"name": "x", "type": "party", "start": "2027-05-02", "end": "2027-05-01", "url": "http://x", "deadline": "soon"}])) >= 7
+    assert len(validate_events([{"name": "x", "type": "party", "start": "2027-05-02", "end": "2027-05-01", "url": "http://x", "logo": "nope.png", "deadline": "soon"}])) >= 8
     assert len(validate_learn({"topics": {"a": "A"}, "items": [{"category": "x", "title": "t", "topic": "b", "level": "pro", "url": "http://x"}] * 2})) >= 6
     assert len(validate_papers({"topics": {"a": "A"}, "papers": [{"title": "t", "topic": "b", "year": "1", "url": "http://x"}] * 2}, set())) >= 5
     assert len(validate_models([{"name": "x", "type": "llm", "year": "2024", "paper": "http://x"}], set())) >= 4

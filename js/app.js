@@ -820,6 +820,7 @@ async function renderEvents() {
     + `Check the official site before you book.${feed.awaiting?.length ? ` Dates not announced yet: ${feed.awaiting.join(', ')}.` : ''} Last checked ${feed.checked}.`;
   $('#events-list').innerHTML = list.map((e) => `
     <li class="news-item robot">
+      ${e.logo ? `<img class="event-logo" src="${esc(e.logo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
       <p class="meta"><span>${esc(EVENT_TYPES[e.type] || e.type)}</span> · <time datetime="${esc(e.start)}">${esc(eventDates(e.start, e.end))}</time></p>
       <h3>${esc(e.name)}</h3><p class="maker">${esc(e.place)}</p>
       <p>${esc(e.summary)}</p>
