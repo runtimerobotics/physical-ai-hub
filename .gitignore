@@ -13,3 +13,7 @@ __pycache__/
 /sitemap.xml
 /feed.xml
 /data/added.json
+
+# generated at deploy by scripts/update_feeds.py; older news carries over from the live site
+/data/news-archive.json
+/data/arxiv.json

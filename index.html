@@ -43,6 +43,42 @@
 
   <section class="hero" id="hero" aria-labelledby="hero-title">
     <div class="hero-glow" aria-hidden="true"></div>
+    <svg class="hero-art" viewBox="0 0 400 380" aria-hidden="true" focusable="false">
+      <line class="ha-ground" x1="20" y1="340" x2="380" y2="340"/>
+      <!-- sense: camera on a mast, its view cone on the block -->
+      <line class="ha-frame" x1="60" y1="340" x2="60" y2="122"/>
+      <rect class="ha-cam" x="44" y="100" width="34" height="22" rx="5"/>
+      <circle class="ha-lens" cx="78" cy="111" r="5"/>
+      <polygon class="ha-cone" points="82,106 82,116 306,340 262,340"/>
+      <!-- think: a small network, fed by the camera -->
+      <path class="ha-signal" d="M70 96 C 120 30, 220 40, 278 88"/>
+      <g class="ha-net">
+        <path class="ha-edges" d="M290 70 330 58M290 70 330 84M290 70 330 110M290 100 330 58M290 100 330 84M290 100 330 110M290 100 330 136M290 130 330 110M290 130 330 136M290 130 330 84M330 58 368 84M330 84 368 84M330 84 368 114M330 110 368 84M330 110 368 114M330 136 368 114"/>
+        <circle cx="290" cy="70" r="6"/><circle cx="290" cy="100" r="6"/><circle cx="290" cy="130" r="6"/>
+        <circle cx="330" cy="58" r="6"/><circle cx="330" cy="84" r="6"/><circle cx="330" cy="110" r="6"/><circle cx="330" cy="136" r="6"/>
+        <circle cx="368" cy="84" r="6"/><circle cx="368" cy="114" r="6"/>
+      </g>
+      <!-- act: a 3-joint arm that picks up the block -->
+      <g class="ha-block"><rect x="276" y="316" width="18" height="24" rx="3"/></g>
+      <rect class="ha-base" x="150" y="320" width="60" height="20" rx="4"/>
+      <g class="ha-upper">
+        <line class="ha-link" x1="180" y1="320" x2="180" y2="210"/>
+        <g class="ha-fore">
+          <line class="ha-link" x1="180" y1="210" x2="280" y2="210"/>
+          <g class="ha-wrist">
+            <rect class="ha-hand" x="266" y="206" width="28" height="10" rx="3"/>
+            <line class="ha-finger ha-fl" x1="267" y1="214" x2="267" y2="240"/>
+            <line class="ha-finger ha-fr" x1="293" y1="214" x2="293" y2="240"/>
+            <circle class="ha-joint" cx="280" cy="210" r="6"/>
+          </g>
+          <circle class="ha-joint" cx="180" cy="210" r="8"/>
+        </g>
+        <circle class="ha-joint" cx="180" cy="320" r="9"/>
+      </g>
+      <text class="ha-label ha-l-sense" x="44" y="88">sense</text>
+      <text class="ha-label ha-l-think" x="290" y="40">think</text>
+      <text class="ha-label ha-l-act" x="150" y="366">act</text>
+    </svg>
     <p class="eyebrow">1948 → today</p>
     <h1 id="hero-title">How machines learned to <em>sense, think and act</em> in the physical world</h1>
     <p class="lede">From robot tortoises built with radio valves to humanoids run by vision-language-action models: the papers, software, robots, companies and money behind Physical AI. Every entry links to its source.</p>
@@ -115,14 +151,15 @@
       </table>
     </section>
     <section id="view-news" class="view" aria-label="News" hidden>
-      <h1 class="view-title">Latest news &amp; papers</h1>
+      <h1 class="view-title" id="news-title">Latest news</h1>
       <p class="hint" id="news-meta" role="status">Loading…</p>
-      <div class="feed-controls"><div id="news-src" class="cats" role="group" aria-label="Sources"></div>
+      <div class="feed-controls"><label>Source <select id="news-src"></select></label> <span class="news-switch"></span>
         <div class="mode-switch view-switch" role="group" aria-label="News view">
           <button type="button" data-news-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
           <button type="button" data-news-view="timeline" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 7h6M6 12h6M12 17h6"/></svg>Timeline</button>
         </div></div>
       <ul id="news-list" class="news"></ul>
+      <p class="news-nav"><button type="button" class="ghost" id="news-more" hidden>Show more</button> <span class="news-switch"></span></p>
     </section>
     <section id="view-papers" class="view" aria-label="Papers" hidden>
       <h1 class="view-title">Important research papers</h1>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Refresh data/jobs.json, data/news.json and data/tutorials.json from public job boards, news feeds
-and vendors' YouTube channel feeds.
+"""Refresh data/jobs.json, data/news.json (last 7 days), data/news-archive.json (older news), data/arxiv.json
+and data/tutorials.json from public job boards, news feeds and vendors' YouTube channel feeds.
 
 Run daily by .github/workflows/pages.yml. Standard library only. If a source fails,
 its items from the previous run are kept, so one bad source never empties the page.
@@ -10,16 +10,23 @@ import html
 import json
 import pathlib
 import re
+import os
 import sys
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "physical-ai-hub-feeds/1.0 (+https://github.com/runtimerobotics/physical-ai-hub)"}
 JOBS_PER_COMPANY = 60
-NEWS_PER_SOURCE = 20
+NEWS_PER_SOURCE = 40
+NEWS_DAYS = 7  # the News page; anything older moves to data/news-archive.json
+ARCHIVE_MAX = 3000  # shortcut: one JSON file of about 1.5 MB, split it by year if older stories must be kept
+SITE_DATA = "https://physicalaihub.in/data/"
 
 # (display name, job board system, board id). Public APIs meant for embedding job lists.
 COMPANIES = [
@@ -183,13 +190,52 @@ BOARD_URL = {
     "workable": "https://apply.workable.com/{}/",
     "smartrecruiters": "https://careers.smartrecruiters.com/{}",
 }
+# (display name, RSS or Atom feed, only_robotics). Sites that also cover other topics are filtered by ROBOTICS
+# on the headline. News only: research papers (arXiv) belong on the Papers page, not here.
 FEEDS = [
-    # The Robot Report answers the feed script with HTTP 403 since Dec 2026, so Humanoids Daily replaces it.
-    ("Humanoids Daily", "https://www.humanoidsdaily.com/feed.xml"),
-    ("IEEE Spectrum", "https://spectrum.ieee.org/feeds/topic/robotics.rss"),
-    ("TechCrunch", "https://techcrunch.com/category/robotics/feed/"),
-    ("NVIDIA Blog", "https://blogs.nvidia.com/blog/category/robotics/feed/"),
+    # The Robot Report answers the feed script with HTTP 403 since Dec 2026, and Robotics Update has no pictures, so neither is listed.
+    ("Humanoids Daily", "https://www.humanoidsdaily.com/feed.xml", False),
+    ("IEEE Spectrum", "https://spectrum.ieee.org/feeds/topic/robotics.rss", False),
+    ("TechCrunch", "https://techcrunch.com/category/robotics/feed/", False),
+    ("NVIDIA Blog", "https://blogs.nvidia.com/blog/category/robotics/feed/", False),
+    ("NVIDIA Developer", "https://developer.nvidia.com/blog/category/robotics/feed/", False),
+    ("Robohub", "https://robohub.org/feed/", False),
+    ("Humanoid Robotics Technology", "https://humanoidroboticstechnology.com/feed/", False),
+    ("Mobile Robot Guide", "https://mobilerobotguide.com/feed/", False),
+    ("Weekly Robotics", "https://www.weeklyrobotics.com/feed.xml", False),
+    ("Robotiq", "https://blog.robotiq.com/rss.xml", False),
+    ("TechXplore", "https://techxplore.com/rss-feed/robotics-news/", False),
+    ("MIT News", "https://news.mit.edu/topic/mitrobotics-rss.xml", False),
+    ("BAIR Blog", "https://bair.berkeley.edu/blog/feed.xml", True),
+    ("New Atlas", "https://newatlas.com/robotics/index.rss", False),
+    ("The Verge", "https://www.theverge.com/rss/robot/index.xml", False),
+    ("Ars Technica", "https://arstechnica.com/tag/robotics/feed/", False),
+    ("The Guardian", "https://www.theguardian.com/technology/robots/rss", False),
+    ("Gizmodo", "https://gizmodo.com/tag/robots/feed", False),
+    ("Digital Trends", "https://www.digitaltrends.com/tag/robotics/feed/", False),
+    ("GeekWire", "https://www.geekwire.com/tag/robotics/feed/", False),
+    ("Popular Science", "https://www.popsci.com/category/robots/feed/", False),
+    ("Hackaday", "https://hackaday.com/category/robots-hacks/feed/", False),
+    ("The Decoder", "https://the-decoder.com/tag/robotics/feed/", False),
+    ("TechNode", "https://technode.com/tag/robotics/feed/", False),
+    ("SiliconANGLE", "https://siliconangle.com/tag/robotics/feed/", True),
+    ("Robotics & Automation News", "https://roboticsandautomationnews.com/feed/", True),
+    ("Pandaily", "https://pandaily.com/feed/", True),
+    ("South China Morning Post", "https://www.scmp.com/rss/36/feed", True),
+    ("CnEVPost", "https://cnevpost.com/feed/", True),
+    ("Interesting Engineering", "https://interestingengineering.com/feed", True),
+    ("The AI Insider", "https://theaiinsider.tech/feed/", True),
+    ("Crunchbase News", "https://news.crunchbase.com/sections/robotics/feed/", True),
+    ("Tech.eu", "https://tech.eu/feed/", True),
+    ("Sifted", "https://sifted.eu/feed", True),
+    ("The Next Web", "https://thenextweb.com/feed", True),
+    ("Tech Startups", "https://techstartups.com/feed/", True),
+    ("Teslarati", "https://www.teslarati.com/feed/", True),
+    ("CleanTechnica", "https://cleantechnica.com/tag/robots/feed/", True),
+    ("Edge AI and Vision Alliance", "https://www.edge-ai-vision.com/feed/", True),
 ]
+ROBOTICS = re.compile(r"robot|humanoid|\bcobots?\b|physical ai|embodied|exoskeleton|quadruped|dexterous|self-driving|driverless|"
+                      r"autonomous (vehicle|driving|truck|car|mobile)|\boptimus\b|boston dynamics|unitree", re.I)
 # (display name, YouTube channel id, only_physical_ai). Channels that also post non-robotics videos
 # are filtered by PHYSICAL_AI so the Learn page shows only robotics tutorials.
 CHANNELS = [
@@ -276,26 +322,34 @@ MEDIA = "{http://search.yahoo.com/mrss/}"
 
 
 def feed_image(it):
-    """The item's own picture from media:content / media:thumbnail / an image enclosure, or ''."""
+    """The item's widest picture from media:content / media:thumbnail / an image enclosure, or ''.
+    One declared under 300 px is too small for a card, so it is skipped and the article's preview picture is used."""
+    best, best_width = "", 299
     for el in [*it.iter(MEDIA + "content"), *it.iter(MEDIA + "thumbnail"), *it.iter("enclosure")]:
         url = el.get("url") or ""
         if url.startswith("https://") and (el.tag != "enclosure" or (el.get("type") or "").startswith("image/")):
-            return url
-    return ""
+            width = int(el.get("width")) if (el.get("width") or "").isdigit() else 300
+            if width > best_width:
+                best, best_width = url, width
+    return best
 
 
 def page_image(url):
-    """The article's og:image (its social preview picture), or ''."""
-    head = get(url)[:300_000].decode("utf-8", "replace")
-    m = (re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', head)
-         or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', head))
-    img = html.unescape(m.group(1)) if m else ""
+    """The article's social preview picture (og:image, else twitter:image), or ''."""
+    head = get(url)[:600_000].decode("utf-8", "replace")
+    img = ""
+    for name in (r"og:image(?::secure_url|:url)?", r"twitter:image(?::src)?"):
+        m = (re.search(rf'<meta[^>]+(?:property|name)=["\']?{name}["\']?\s[^>]*?content=["\']([^"\']+)', head)
+             or re.search(rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']?{name}["\'\s>/]', head))
+        if m:
+            img = urllib.parse.urljoin(url, html.unescape(m.group(1)).strip())
+            break
     # some WordPress sites point og:image at their password-protected WP Engine staging host
     img = re.sub(r"^https://[^/]+\.wpenginepowered\.com/", "https://" + url.split("/")[2] + "/", img)
     return img if img.startswith("https://") else ""
 
 
-def parse_feed(source, body):
+def parse_feed(source, body, only_robotics=False):
     root = ET.fromstring(re.sub(rb"&(?!#?\w+;)", b"&amp;", body))  # some feeds leave a bare "&" in a tag (Humanoids Daily: "FM&M")
     atom = "{http://www.w3.org/2005/Atom}"
     items = []
@@ -304,10 +358,12 @@ def parse_feed(source, body):
                           date=day(it.findtext("pubDate")), summary=text(it.findtext("description")), source=source))
         if feed_image(it):
             items[-1]["thumb"] = feed_image(it)
-    for it in root.iter(atom + "entry"):  # arXiv API is Atom
-        items.append(dict(title=text(it.findtext(atom + "title"), 200), url=(it.findtext(atom + "id") or "").strip().replace("http://", "https://", 1),
-                          date=day(it.findtext(atom + "published")), summary=text(it.findtext(atom + "summary")), source=source))
-    return [i for i in items if i["title"] and i["url"].startswith("https://")][:NEWS_PER_SOURCE]
+    for it in root.iter(atom + "entry"):
+        link = next((x.get("href") or "" for x in it.iter(atom + "link") if x.get("rel", "alternate") == "alternate"), "") or it.findtext(atom + "id") or ""
+        items.append(dict(title=text(it.findtext(atom + "title"), 200), url=link.strip().replace("http://", "https://", 1),
+                          date=day(it.findtext(atom + "published") or it.findtext(atom + "updated")),
+                          summary=text(it.findtext(atom + "summary") or it.findtext(atom + "content")), source=source))
+    return [i for i in items if i["title"] and i["url"].startswith("https://") and (not only_robotics or ROBOTICS.search(i["title"]))][:NEWS_PER_SOURCE]
 
 
 def parse_videos(source, body, only_physical_ai):
@@ -328,6 +384,56 @@ def previous(path, key):
         return json.loads(path.read_text())[key]
     except (OSError, ValueError, KeyError):
         return []
+
+
+def saved_news():
+    """Every news item kept so far. In CI it comes from the live site: the deploy never commits its data, so that is the only copy.
+    Raises if the live copy cannot be read, which stops the deploy; publishing without it would erase the archive."""
+    items = []
+    for name in ("news.json", "news-archive.json"):
+        if not os.environ.get("GITHUB_ACTIONS"):
+            items += previous(ROOT / "data" / name, "items")
+            continue
+        for attempt in range(4):
+            try:
+                items += json.loads(get(f"{SITE_DATA}{name}?t={time.time():.0f}"))["items"]
+                break
+            except urllib.error.HTTPError as err:
+                if err.code == 404 and name == "news-archive.json":  # the first deploy with an archive
+                    break
+                if attempt == 3:
+                    raise
+            except (OSError, ValueError, KeyError):
+                if attempt == 3:
+                    raise
+            time.sleep(5 * (attempt + 1))
+    return [i for i in items if i["source"] != ARXIV[0]]
+
+
+def merge_news(new, saved, today):
+    """(last NEWS_DAYS days, older), newest first, one item per address and per headline. A saved picture is reused."""
+    by_url = {}
+    for i in new + saved:
+        if i.get("date"):
+            kept = by_url.setdefault(i["url"], dict(i))
+            if i.get("thumb"):
+                kept.setdefault("thumb", i["thumb"])
+    seen, items = set(), []
+    for i in sorted(by_url.values(), key=lambda i: i["date"], reverse=True):
+        key = re.sub(r"\W+", "", i["title"].lower())
+        if key not in seen:
+            seen.add(key)
+            items.append(i)
+    since = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=NEWS_DAYS - 1)).strftime("%Y-%m-%d")
+    return [i for i in items if i["date"] >= since], [i for i in items if i["date"] < since][:ARCHIVE_MAX]
+
+
+def add_thumb(item):
+    if not item.get("thumb"):
+        try:
+            item["thumb"] = page_image(item["url"])
+        except Exception:
+            item["thumb"] = ""
 
 
 def run():
@@ -352,28 +458,28 @@ def run():
     jobs.sort(key=lambda j: j["posted"], reverse=True)
     jobs_path.write_text(json.dumps({"updated": now, "companies": companies, "jobs": jobs}, ensure_ascii=False, indent=0) + "\n")
 
-    news_path = ROOT / "data/news.json"
-    old_news = previous(news_path, "items")
-    news = []
-    for source, url in FEEDS + [ARXIV]:
-        try:
-            news += parse_feed(source, get(url))
-        except Exception as err:
-            failed.append(f"{source}: {err}")
-            news += [i for i in old_news if i["source"] == source]
-    seen = set()
-    news = [i for i in sorted(news, key=lambda i: i["date"], reverse=True) if not (i["url"] in seen or seen.add(i["url"]))]
-    known = {i["url"]: i["thumb"] for i in old_news if i.get("thumb")}  # an article page is fetched until it gives a picture
-    for i in news:
-        if i.get("thumb") or i["source"] == ARXIV[0]:
-            continue
-        try:
-            thumb = known.get(i["url"]) or page_image(i["url"])
-        except Exception:
-            thumb = ""
-        if thumb:
-            i["thumb"] = thumb
-    news_path.write_text(json.dumps({"updated": now, "items": news}, ensure_ascii=False, indent=0) + "\n")
+    write = lambda name, items: (ROOT / "data" / name).write_text(json.dumps({"updated": now, "items": items}, ensure_ascii=False, indent=0) + "\n")
+    saved, news = saved_news(), []
+    with cf.ThreadPoolExecutor(8) as ex:
+        futures = {ex.submit(lambda f: parse_feed(f[0], get(f[1]), f[2]), f): f[0] for f in FEEDS}
+        for fut, source in futures.items():
+            try:
+                news += fut.result()
+            except Exception as err:  # its saved stories stay
+                failed.append(f"{source}: {err}")
+    recent, older = merge_news(news, saved, now[:10])
+    with cf.ThreadPoolExecutor(12) as ex:
+        list(ex.map(add_thumb, recent + older))
+    # every story shows a picture; one without is left out and tried again while it is still in its feed
+    no_thumb = [i for i in recent + older if not i["thumb"]]
+    recent, older = [i for i in recent if i["thumb"]], [i for i in older if i["thumb"]]
+    write("news.json", recent)
+    write("news-archive.json", older)
+
+    try:  # the Papers page lists the newest robotics papers
+        write("arxiv.json", parse_feed(ARXIV[0], get(ARXIV[1]))[:20])
+    except Exception as err:
+        failed.append(f"{ARXIV[0]}: {err}")
 
     tut_path = ROOT / "data/tutorials.json"
     old_tut = previous(tut_path, "items")
@@ -387,7 +493,8 @@ def run():
     tutorials.sort(key=lambda i: i["date"], reverse=True)
     tut_path.write_text(json.dumps({"updated": now, "items": tutorials}, ensure_ascii=False, indent=0) + "\n")
 
-    print(f"{len(jobs)} jobs from {len(companies)} companies, {len(news)} news items, {len(tutorials)} tutorials")
+    print(f"{len(jobs)} jobs from {len(companies)} companies, {len(recent)} news items, {len(older)} older, "
+          f"{len(no_thumb)} left out without a picture, {len(tutorials)} tutorials")
     for f in failed:
         print("WARN", f, file=sys.stderr)
     # fail the job only if nearly everything broke, which means the runner has no network
@@ -412,7 +519,12 @@ def self_check():
     assert len(parse_videos("V", yt, False)) == 2
     assert parse_feed("S", rss) == [{"title": "T", "url": "https://x.org/a", "date": "2026-12-11", "summary": "Hi", "source": "S"}]
     media = b'<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><item><title>T</title><link>https://x.org/b</link><media:content url="https://x.org/p.jpg"/></item></channel></rss>'
+    assert [i["title"] for i in parse_feed("S", rss.replace(b"<title>T<", b"<title>A robot hand<"), True)] == ["A robot hand"] and parse_feed("S", rss, True) == []
+    item = lambda url, date, **k: {"title": url, "url": url, "date": date, "source": "S", **k}
+    recent, older = merge_news([item("a", "2026-12-15"), item("b", "2026-12-09")], [item("a", "2026-12-15", thumb="p"), item("c", "2026-12-08")], "2026-12-15")
+    assert [i["url"] for i in recent] == ["a", "b"] and recent[0]["thumb"] == "p" and [i["url"] for i in older] == ["c"]
     assert parse_feed("S", media)[0]["thumb"] == "https://x.org/p.jpg"
+    assert "thumb" not in parse_feed("S", media.replace(b"<media:content", b'<media:content width="90"'))[0]
     global get
     real_get, fake = get, {
         "https://apply.workable.com/api/v1/widget/accounts/w": {"jobs": [{"title": "Robot  Engineer", "city": "Chennai", "country": "India",

@@ -24,8 +24,8 @@ const ERAS = [
     intro: 'Language models plan for robots, vision-language-action models drive them, and humanoid companies raise billions. "Physical AI" becomes the name of the field.' },
 ];
 const TITLE = document.title;
-// Placeholder tint for news items with no picture (arXiv has none; some sites block image lookups).
-const THUMB_TINT = { 'arXiv cs.RO': '--c-publication', 'Humanoids Daily': '--c-robot', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
+// Placeholder tint for a news picture that fails to load.
+const THUMB_TINT = { 'Humanoids Daily': '--c-robot', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
 const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,7 +73,7 @@ const fmtMoney = (f) => {
 };
 
 function defaultState() {
-  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '', order: 'new', paperOrder: 'new' };
+  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '', order: 'new', paperOrder: 'new', older: false };
 }
 
 // URL hash <-> state. Forms: #/story?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
@@ -93,6 +93,7 @@ function parseHash() {
   s.key = p.get('key') === '1';
   if (p.get('order') === 'old') s.order = 'old';
   if (p.get('sort') === 'old') s.paperOrder = 'old';
+  s.older = s.view === 'news' && p.get('page') === 'older';
   if (p.has('item')) s.item = p.get('item');
   return s;
 }
@@ -107,6 +108,7 @@ function hashFor(s) {
   if (s.key) p.set('key', '1');
   if (s.order !== d.order) p.set('order', s.order);
   if (s.view === 'papers' && s.paperOrder !== d.paperOrder) p.set('sort', s.paperOrder);
+  if (s.view === 'news' && s.older) p.set('page', 'older');
   if (s.item) p.set('item', s.item);
   const qs = p.toString();
   return `#/${s.view}${qs ? '?' + qs : ''}`;
@@ -165,6 +167,7 @@ function buildControls() {
     if (!a) return;
     ev.preventDefault();
     state.view = a.dataset.view;
+    state.older = false;
     commit({ push: true });
   });
 
@@ -531,21 +534,30 @@ const ago = (iso) => {
   return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : new Date(iso).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
 };
 const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-let newsSrc = null;
+const NEWS_PAGE = 60;
+let newsShown = NEWS_PAGE, newsPage = null, newsReady = false;
 
+// Two pages share this view: the last 7 days (#/news) and everything before that (#/news?page=older).
 async function renderNews() {
+  const older = state.older;
+  $('#news-title').textContent = older ? 'Older news' : 'Latest news';
+  const link = older ? '<a href="#/news">← Last 7 days</a>' : '<a href="#/news?page=older">Older news →</a>';
+  document.querySelectorAll('.news-switch').forEach((x) => (x.innerHTML = link));
   let feed;
-  try { feed = await loadFeed('news'); } catch (err) { $('#news-meta').textContent = `Could not load news (${err.message}).`; return; }
-  const sources = [...new Set(feed.items.map((i) => i.source))];
-  if (!newsSrc) {
-    newsSrc = new Set(sources);
-    $('#news-src').innerHTML = sources.map((s) => `<button type="button" class="chip" data-src="${esc(s)}" aria-pressed="true">${esc(s)}</button>`).join('');
-    $('#news-src').addEventListener('click', (ev) => {
-      const b = ev.target.closest('[data-src]');
-      if (!b) return;
-      newsSrc.has(b.dataset.src) ? newsSrc.delete(b.dataset.src) : newsSrc.add(b.dataset.src);
-      b.setAttribute('aria-pressed', newsSrc.has(b.dataset.src));
-      renderNews();
+  try { feed = await loadFeed(older ? 'news-archive' : 'news'); } catch (err) {
+    if (older !== state.older) return;
+    newsPage = null;
+    $('#news-list').innerHTML = ''; $('#news-more').hidden = true;
+    $('#news-meta').textContent = `Could not load news (${err.message}).`; return;
+  }
+  if (older !== state.older) return; // the reader switched page while this one loaded
+  if (!newsReady) {
+    newsReady = true;
+    $('#news-src').addEventListener('change', () => { newsShown = NEWS_PAGE; renderNews(); });
+    $('#news-more').addEventListener('click', () => {
+      const first = newsShown;
+      newsShown += NEWS_PAGE;
+      renderNews().then(() => document.querySelectorAll('#news-list .news-item h3 a')[first]?.focus({ preventScroll: true }));
     });
     document.querySelector('#view-news .view-switch').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-news-view]');
@@ -554,9 +566,21 @@ async function renderNews() {
       renderNews();
     });
   }
+  const counts = {};
+  feed.items.forEach((i) => (counts[i.source] = (counts[i.source] || 0) + 1));
+  const sources = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+  if (newsPage !== older) {
+    newsPage = older;
+    newsShown = NEWS_PAGE;
+    $('#news-src').innerHTML = '<option value="">All sources</option>' + sources.map((s) => `<option value="${esc(s)}">${esc(s)} (${counts[s]})</option>`).join('');
+  }
   const asTimeline = document.querySelector('[data-news-view="timeline"]').getAttribute('aria-pressed') === 'true';
-  const items = feed.items.filter((i) => newsSrc.has(i.source)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  $('#news-meta').textContent = `${items.length} recent stories and papers from ${sources.length} sources. Updated ${ago(feed.updated)}; refreshed automatically every 6 hours.`;
+  const src = $('#news-src').value;
+  const all = feed.items.filter((i) => !src || i.source === src); // already newest first
+  const items = older ? all.slice(0, newsShown) : all;
+  $('#news-more').hidden = items.length === all.length;
+  $('#news-meta').textContent = older ? `${all.length} stories from before the last 7 days. Showing ${items.length}.`
+    : `${all.length} robotics stories from the last 7 days, from ${src || `${sources.length} sources`}. Updated ${ago(feed.updated)}; refreshed automatically every 6 hours.`;
   const card = (i) => `
     <li class="news-item"><a class="news-thumb${i.thumb ? '' : ' news-thumb-ph'}" style="--t: var(${THUMB_TINT[i.source] || '--accent'})" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('news-thumb-ph'); this.remove()">` : ''}<span>${esc(i.source)}</span></a><p class="meta"><span>${esc(i.source)}</span>${i.date ? ` · <time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>` : ''}</p>
       <h3>${ext(i.url, esc(i.title))}</h3>${i.summary ? `<p>${esc(i.summary)}</p>` : ''}</li>`;
@@ -569,10 +593,12 @@ async function renderNews() {
   };
   const groups = new Map();
   if (asTimeline) items.forEach((i) => { const k = stop(i.date); groups.set(k, [...(groups.get(k) || []), i]); });
+  const total = {};
+  all.forEach((i) => { const k = stop(i.date); total[k] = (total[k] || 0) + 1; });
   $('#news-list').classList.toggle('models-tl', asTimeline);
   $('#news-list').innerHTML = (asTimeline
-    ? [...groups].map(([k, g]) => `<li class="tl-year"><h3 class="tl-year-label">${esc(k)} <small>${g.length} ${g.length === 1 ? 'story' : 'stories'}</small></h3><ul class="news">${g.map(card).join('')}</ul></li>`).join('')
-    : items.map(card).join('')) || '<li class="hint">No stories from the selected sources.</li>';
+    ? [...groups].map(([k, g]) => `<li class="tl-year"><h3 class="tl-year-label">${esc(k)} <small>${total[k]} ${total[k] === 1 ? 'story' : 'stories'}</small></h3><ul class="news">${g.map(card).join('')}</ul></li>`).join('')
+    : items.map(card).join('')) || '<li class="hint">No stories here yet.</li>';
 }
 
 let jobsReady = false;
@@ -792,8 +818,7 @@ async function renderPapers() {
       document.querySelectorAll('[data-papers-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
       renderPapers();
     });
-    loadFeed('news').then((news) => {  // the deploy pulls the newest arXiv cs.RO papers into news.json every 6 hours
-      const latest = news.items.filter((i) => i.source === 'arXiv cs.RO');
+    loadFeed('arxiv').then(({ items: latest }) => {  // the deploy pulls the newest arXiv cs.RO papers every 6 hours
       if (!latest.length) return;
       $('#papers-latest ul').innerHTML = latest.map((i) => `<li><span class="meta">${esc(i.date)}</span> ${ext(i.url.replace(/v\d+$/, ''), esc(i.title))}</li>`).join('');
       $('#papers-latest').hidden = false;

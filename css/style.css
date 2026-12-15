@@ -64,6 +64,51 @@ body:not([data-view="story"]) .hero { display: none; }
               radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--e-foundation) 45%, transparent), transparent 50%),
               radial-gradient(circle at 55% 20%, color-mix(in srgb, var(--e-probabilistic) 40%, transparent), transparent 45%); }
 .hero > :not(.hero-glow) { position: relative; }
+
+/* hero art: a sense → think → act loop, shown only where the right side is free */
+.hero > .hero-art { display: none; }
+@media (min-width: 1180px) {
+  .hero > .hero-art { display: block; position: absolute; top: clamp(3rem, 9vw, 7rem); right: clamp(1rem, 4vw, 3rem); width: min(31vw, 400px); height: auto; overflow: visible; }
+}
+.hero-art * { transform-box: view-box; }
+.ha-ground { stroke: var(--border-2); stroke-width: 2; }
+.ha-frame { stroke: var(--border-2); stroke-width: 4; stroke-linecap: round; }
+.ha-cam, .ha-base, .ha-hand { fill: var(--card-2); stroke: var(--border-2); stroke-width: 2; }
+.ha-lens { fill: var(--e-foundations); }
+.ha-cone { fill: var(--e-foundations); opacity: 0; animation: ha-sense 10s infinite; }
+.ha-signal { fill: none; stroke: var(--e-probabilistic); stroke-width: 2; stroke-dasharray: 4 7; opacity: 0; animation: ha-signal 10s infinite; }
+.ha-edges { fill: none; stroke: var(--e-probabilistic); stroke-width: 1.5; opacity: .25; animation: ha-think-edges 10s infinite; }
+.ha-net circle { fill: var(--e-probabilistic); opacity: .35; animation: ha-think 10s infinite; }
+.ha-net circle:nth-of-type(3n+2) { animation-delay: .15s; }
+.ha-net circle:nth-of-type(3n) { animation-delay: .3s; }
+.ha-link { stroke: var(--e-deep); stroke-width: 12; stroke-linecap: round; }
+.ha-joint { fill: var(--bg); stroke: var(--e-deep); stroke-width: 3; }
+.ha-finger { stroke: var(--e-deep); stroke-width: 5; stroke-linecap: round; }
+.ha-block rect { fill: color-mix(in srgb, var(--e-foundation) 35%, transparent); stroke: var(--e-foundation); stroke-width: 2; }
+.ha-label { font: 600 15px var(--display); letter-spacing: .04em; fill: var(--muted); }
+.ha-l-sense { animation: ha-l-sense 10s infinite; }
+.ha-l-think { animation: ha-l-think 10s infinite; }
+.ha-l-act { animation: ha-l-act 10s infinite; }
+/* joint angles solve the arm so the gripper meets the block at (285,300) and lifts it 30 units */
+.ha-upper { transform-origin: 180px 320px; animation: ha-upper 10s ease-in-out infinite; }
+.ha-fore { transform-origin: 180px 210px; animation: ha-fore 10s ease-in-out infinite; }
+.ha-wrist { transform-origin: 280px 210px; animation: ha-wrist 10s ease-in-out infinite; }
+.ha-fl { animation: ha-fl 10s infinite; }
+.ha-fr { animation: ha-fr 10s infinite; }
+.ha-block { animation: ha-block 10s ease-in-out infinite; }
+@keyframes ha-sense { 0%, 4% { opacity: 0; } 10%, 26% { opacity: .22; } 32%, 100% { opacity: 0; } }
+@keyframes ha-signal { 0%, 18% { opacity: 0; stroke-dashoffset: 0; } 22% { opacity: .9; } 34% { opacity: .9; stroke-dashoffset: -66; } 38%, 100% { opacity: 0; stroke-dashoffset: -66; } }
+@keyframes ha-think { 0%, 27% { opacity: .35; } 31% { opacity: 1; } 35% { opacity: .5; } 39% { opacity: 1; } 46%, 100% { opacity: .35; } }
+@keyframes ha-think-edges { 0%, 27% { opacity: .25; } 33%, 40% { opacity: .75; } 46%, 100% { opacity: .25; } }
+@keyframes ha-l-sense { 0%, 4% { fill: var(--muted); } 10%, 26% { fill: var(--e-foundations); } 32%, 100% { fill: var(--muted); } }
+@keyframes ha-l-think { 0%, 27% { fill: var(--muted); } 31%, 42% { fill: var(--e-probabilistic); } 46%, 100% { fill: var(--muted); } }
+@keyframes ha-l-act { 0%, 46% { fill: var(--muted); } 52%, 90% { fill: var(--e-deep); } 96%, 100% { fill: var(--muted); } }
+@keyframes ha-upper { 0%, 45% { transform: rotate(-10deg); } 58%, 64% { transform: rotate(24.3deg); } 74%, 80% { transform: rotate(12.1deg); } 88%, 91% { transform: rotate(24.3deg); } 100% { transform: rotate(-10deg); } }
+@keyframes ha-fore { 0%, 45% { transform: rotate(10deg); } 58%, 64% { transform: rotate(29deg); } 74%, 80% { transform: rotate(23deg); } 88%, 91% { transform: rotate(29deg); } 100% { transform: rotate(10deg); } }
+@keyframes ha-wrist { 0%, 45% { transform: rotate(0deg); } 58%, 64% { transform: rotate(-53.3deg); } 74%, 80% { transform: rotate(-35.1deg); } 88%, 91% { transform: rotate(-53.3deg); } 100% { transform: rotate(0deg); } }
+@keyframes ha-fl { 0%, 60% { transform: none; } 63%, 88% { transform: translateX(4px); } 90%, 100% { transform: none; } }
+@keyframes ha-fr { 0%, 60% { transform: none; } 63%, 88% { transform: translateX(-4px); } 90%, 100% { transform: none; } }
+@keyframes ha-block { 0%, 64% { transform: none; } 74%, 80% { transform: translateY(-30px); } 88%, 100% { transform: none; } }
 .eyebrow { font-family: var(--display); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; color: var(--muted); margin: 0 0 1.2rem; }
 .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.3rem, 6.2vw, 5rem); line-height: 1.02; letter-spacing: -.035em; margin: 0; max-width: 15ch; }
 .hero h1 em { font-style: normal; background: linear-gradient(95deg, var(--e-foundations), var(--e-behaviour) 30%, var(--e-probabilistic) 55%, var(--e-deep) 75%, var(--e-foundation));
@@ -304,7 +349,9 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .feed-controls .cats { flex-wrap: wrap; }
 .feed-controls label { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; color: var(--muted); }
 .feed-controls select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); }
-#news-src { --cat: var(--accent); }
+.news-switch a { display: inline-block; padding: .45rem .9rem; border: 1px solid var(--border-2); border-radius: 8px; color: var(--fg); font-size: .9rem; text-decoration: none; }
+.news-switch a:hover { border-color: var(--fg); }
+.news-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; margin: 2rem 0 0; }
 .news { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
 .news-item { padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
 .news-item .meta { margin: 0; font-size: .78rem; color: var(--muted); }

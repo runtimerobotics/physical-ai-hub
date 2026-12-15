@@ -238,8 +238,8 @@ def tab_pages(data):
 
     n = load("news.json")
     news = sorted(n["items"], key=lambda x: x.get("date") or "", reverse=True)
-    pages.append((*tab_page("news", "Latest Physical AI and robotics news and papers · Physical AI Hub", "Latest news & papers",
-        f"{len(news)} recent robotics and Physical AI stories and arXiv papers from {', '.join(sorted({x['source'] for x in news}))}, refreshed every 6 hours.",
+    pages.append((*tab_page("news", "Latest Physical AI and robotics news · Physical AI Hub", "Latest news",
+        f"{len(news)} robotics and Physical AI stories from the last 7 days, gathered from {len({x['source'] for x in news})} robotics and technology sites and refreshed every 6 hours.",
         [(d, [item(ext(x["url"], esc(x["title"])), esc(x["source"]), x.get("summary", "")) for x in rows])
          for d, rows in groups(news, lambda x: x.get("date") or "Undated")],
         [x["title"] for x in news]), n["updated"][:10]))

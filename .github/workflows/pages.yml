@@ -47,7 +47,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Refresh news and jobs (keeps the committed copy for any source that fails)
-        timeout-minutes: 5
+        timeout-minutes: 10
         run: python3 scripts/update_feeds.py
       - name: Build entry pages, sitemap and RSS feed
         run: python3 scripts/build_pages.py
