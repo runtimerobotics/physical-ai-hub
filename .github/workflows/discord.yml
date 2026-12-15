@@ -1,12 +1,13 @@
 name: Post daily update to Discord
 
-# After a "Daily update" commit on main has been deployed, post a short summary to the community
-# Discord with a picture collage, built by scripts/post_discord.py. The webhook URL is the repository secret DISCORD_WEBHOOK_URL; without it this does nothing.
+# After a "Daily update" commit on main has been deployed, post every new item to the community
+# Discord with a picture of the day, built by scripts/post_discord.py. The webhook URL is the repository secret DISCORD_WEBHOOK_URL; without it this does nothing.
 on:
   workflow_run:
     workflows: ["Validate and deploy to GitHub Pages"]
     types: [completed]
     branches: [main]
+  workflow_dispatch: # "Run workflow" button: post the latest daily update again, to test the webhook
 
 permissions:
   contents: read
@@ -14,17 +15,18 @@ permissions:
 jobs:
   post:
     # push only: the 6-hourly scheduled redeploys of the same commit must not post again
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && startsWith(github.event.workflow_run.head_commit.message, 'Daily update')
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && startsWith(github.event.workflow_run.head_commit.message, 'Daily update'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-          fetch-depth: 2
+          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
+          fetch-depth: 0
       - name: Post summary
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           if [ -z "$DISCORD_WEBHOOK_URL" ]; then echo "DISCORD_WEBHOOK_URL is not set, skipping"; exit 0; fi
           pip install --quiet pillow
-          python3 scripts/post_discord.py HEAD~1 HEAD --post
+          update=$(git log -1 --grep='^Daily update' --format=%H)
+          python3 scripts/post_discord.py "$update~1" "$update" --post

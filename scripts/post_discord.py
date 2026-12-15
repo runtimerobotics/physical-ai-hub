@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post one daily update to Discord: the text messages plus a collage of the day's pictures.
+"""Post one daily update to Discord: a picture of the day, then every new item by section.
 
 Usage: post_discord.py OLD_SHA NEW_SHA [--post]   (without --post: print the messages, save update.png)
 What is new is read from the data files at both commits, not from the commit message, so the post
@@ -10,12 +10,10 @@ from datetime import datetime, timedelta, timezone
 
 SITE = "https://physicalaihub.in/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+REPORT = "https://github.com/runtimerobotics/physical-ai-hub/issues/new?template=correction.yml"
 USER_AGENT = "physical-ai-hub-review/1.0"
 COLOR = 0x2852C9  # the site's accent blue
-MAX_ITEMS = 4  # per section; the rest become "+N more"
-LINE_ITEMS = 6  # papers, events, companies and learn are shown on one line
 LIMIT = 1900  # Discord allows 2000 characters per message; a big day is split into more messages
-MAX_MESSAGES = 3
 
 
 def load(sha, path):
@@ -32,66 +30,76 @@ def added(old, new, path, key, name):
     return [x for x in get(load(new, path)) if name(x) not in before]
 
 
-def payload(old, new):
+def hiring(old, new):
+    """Companies whose job board was added to COMPANIES in scripts/update_feeds.py."""
+    def boards(sha):
+        src = subprocess.run(["git", "show", f"{sha}:scripts/update_feeds.py"], capture_output=True, text=True).stdout
+        return re.findall(r'^\s*\("([^"]+)", "(?:greenhouse|ashby|lever|workable|smartrecruiters)"', src, re.M)
+    before = set(boards(old))
+    return [{"name": n} for n in boards(new) if n not in before] if before else []
+
+
+def dates(e):
+    a, b = (datetime.strptime(e[k], "%Y-%m-%d") for k in ("start", "end"))
+    if a == b:
+        return f"{a:%-d %b %Y}"
+    return f"{a:%-d}–{b:%-d %b %Y}" if (a.year, a.month) == (b.year, b.month) else f"{a:%-d %b} – {b:%-d %b %Y}"
+
+
+def sections(old, new):
+    """[(heading, (singular, plural), items, how one item reads, "list" or "line")] with at least one item."""
     timeline = added(old, new, "data/timeline.json", None, lambda e: e["id"])
     recent = (datetime.now() - timedelta(days=60)).strftime("%Y-%m-%d")
-    funding = [e for e in timeline if e["category"] == "funding"]
-    news = [e for e in timeline if e["category"] != "funding" and e["date"] >= recent]
-    history = [e for e in timeline if e["category"] != "funding" and e["date"] < recent]
-    robots = added(old, new, "data/robots.json", "robots", lambda x: x["name"])
-    models = added(old, new, "data/models.json", "models", lambda x: x["name"])
-    papers = added(old, new, "data/papers.json", "papers", lambda x: x["url"])
-    companies = added(old, new, "data/companies.json", "companies", lambda x: x["name"])
-    events = added(old, new, "data/events.json", "events", lambda x: x["name"])
-    learn = added(old, new, "data/learn.json", "items", lambda x: x["url"])
-
-    nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%-d %b")
-    link = lambda text, url: f"[{text}](<{url}>)"  # <...> stops Discord from adding a preview card for every link
+    news = [e for e in timeline if e["category"] != "funding"]
+    link = lambda text, url: f"[{re.sub(r'([][*_`~|])', r'\\\1', text)}](<{url}>)"  # <...> stops a preview card for every link
     page = lambda e: link(e["title"], f"{SITE}e/{e['id']}.html")
-    # (heading, items, how one item reads, as a list or on one line, tab page), in the order shown
-    sections = [
-        ("📰  News", news, page, "list", ""),
-        ("💰  Funding", funding, page, "list", "funding/"),
-        ("🤖  Robots", robots, lambda x: f"**{x['name']}**  ·  {x['maker']}", "list", "robots/"),
-        ("🧠  Models", models, lambda x: f"**{x['name']}**  ·  {x['org']}", "list", "models/"),
-        ("📄  Papers", papers, lambda x: x["title"].split(":")[0] if ":" in x["title"][:40] else x["title"][:50].rsplit(" ", 1)[0] + ("…" if len(x["title"]) > 50 else ""), "line", "papers/"),
-        ("📅  Events", events, lambda x: f"{x['name']} ({nice(x['start'])})", "line", "events/"),
-        ("🏢  Companies", companies, lambda x: x["name"], "line", "companies/"),
-        ("📚  Learn", learn, lambda x: x["title"], "line", "learn.html"),
-        ("🏛️  History", history, page, "list", ""),
+    named = lambda key: lambda x: link(x[key], x["url"])
+    every = [
+        ("News", ("news story", "news stories"), [e for e in news if e["date"] >= recent], page, "list"),
+        ("Funding and deals", ("deal", "deals"), [e for e in timeline if e["category"] == "funding"], page, "list"),
+        ("Robots", ("robot", "robots"), added(old, new, "data/robots.json", "robots", lambda x: x["name"]),
+         lambda x: f"{link(x['name'], x['url'])} by {x['maker']}" + (f", {x['price'].replace('<', 'under ')}" if x.get("price") else ""), "list"),
+        ("AI models", ("AI model", "AI models"), added(old, new, "data/models.json", "models", lambda x: x["name"]),
+         lambda x: f"{link(x['name'], x.get('paper') or x.get('code') or SITE + 'models/')} by {x['org']}", "list"),
+        ("Papers", ("paper", "papers"), added(old, new, "data/papers.json", "papers", lambda x: x["url"]),
+         lambda x: f"{link(x['title'], x['url'])} ({x['year']})", "list"),
+        ("Events", ("event", "events"), added(old, new, "data/events.json", "events", lambda x: x["name"]),
+         lambda x: f"{link(x['name'], x['url'])}, {dates(x)}, {x['place']}", "list"),
+        ("Learn", ("learning resource", "learning resources"), added(old, new, "data/learn.json", "items", lambda x: x["url"]), named("title"), "list"),
+        ("Companies", ("company", "companies"), added(old, new, "data/companies.json", "companies", lambda x: x["name"]), named("name"), "line"),
+        ("Now hiring", ("company hiring", "companies hiring"), hiring(old, new), lambda x: link(x["name"], SITE + "#/jobs"), "line"),
+        ("From the history books", ("milestone", "milestones"), [e for e in news if e["date"] < recent], page, "list"),
     ]
-    counts = "  ·  ".join(f"**{len(items)}** {title.split()[-1].lower()}" for title, items, *_ in sections if items)
-    head = [f"## 🦾  Physical AI Hub · Daily update",
-            f"-# {datetime.now():%A, %-d %B %Y}  ·  free and open  ·  <{SITE}>", ""]
-    head.append(counts if counts else "No new entries today, only rechecks and fixes.")
-    blocks = []
-    for title, items, line, style, tab in sections:
-        if not items:
-            continue
-        heading = f"### {title}"
-        if style == "list":
-            block = [heading] + [f"- {line(x)}" for x in items[:MAX_ITEMS]]
-            if len(items) > MAX_ITEMS:
-                block.append(f"-# +{len(items) - MAX_ITEMS} more on {link('the site', SITE + tab)}")
-        else:
-            extra = len(items) - LINE_ITEMS
-            block = [heading, "  ·  ".join(line(x) for x in items[:LINE_ITEMS])
-                     + (f"  ·  {link(f'+{extra} more', SITE + tab)}" if extra > 0 else "")]
-        blocks.append("\n".join(block))
-    # pack the sections into as few messages as fit Discord's 2000-character limit
-    messages = ["\n".join(head)]
-    for block in blocks:
-        if len(messages[-1]) + len(block) + 2 > LIMIT:
-            messages.append(block)
-        else:
-            messages[-1] += "\n\n" + block
-    messages[-1] += f"\n\n**[Open Physical AI Hub →](<{SITE}>)**"
+    return [x for x in every if x[2]]
+
+
+def count(n, words):
+    return f"{n} {words[n != 1]}"
+
+
+def payload(found):
+    """Messages to send: the first carries the title, the counts and the picture, the rest list every new item."""
+    texts = [f"## Daily update · {datetime.now():%-d %B %Y}\nNew on Physical AI Hub today: "
+             + ", ".join(count(len(items), words) for _, words, items, *_ in found) + "."]
+    body = ""
+    for title, _, items, line, style in found:
+        rows = [f"- {line(x)}" for x in items] if style == "list" else [line(x) + ("," if i < len(items) else "") for i, x in enumerate(items, 1)]
+        sep = "\n" if style == "list" else " "
+        for i, row in enumerate(rows):
+            piece = (f"\n### {title}\n" if i == 0 else sep) + row
+            # keep a heading together with its first items: start a new message when little room is left
+            if body and len(body) + len(piece) > LIMIT - (300 if i == 0 else 0):
+                texts.append(body.strip())
+                body = f"### {title}{' (continued)' if i else ''}\n{row}"
+            else:
+                body += piece
+    footer = f"\n\n-# Explore everything at [physicalaihub.in](<{SITE}>)  ·  Spotted a mistake? [Tell us](<{REPORT}>)"
+    if len(body) + len(footer) > 2000:
+        texts.append(body.strip())
+        body = ""
+    texts.append((body + footer).strip())
     base = {"username": "Physical AI Hub", "avatar_url": SITE + "assets/icon-256.png", "allowed_mentions": {"parse": []}}
-    out = [dict(base, content=m[:2000]) for m in messages[:MAX_MESSAGES]]
-    # (caption, picture, "photo" fills its tile, "logo" sits centred on white)
-    tiles = ([(x["name"], x.get("image"), "photo") for x in robots] + [(x["name"], x.get("logo"), "logo") for x in events]
-             + [(x["name"], x.get("logo"), "logo") for x in companies])
-    return out, [t for t in tiles if t[1]]
+    return [dict(base, content=t) for t in texts]
 
 
 def fetch_image(src):
@@ -107,64 +115,106 @@ def fetch_image(src):
         img.load()
         return img.convert("RGBA")
     except Exception as e:  # a missing picture only drops its tile
-        print("collage: skipped", src, e, file=sys.stderr)
+        print("picture: skipped", src, e, file=sys.stderr)
         return None
 
 
 def font(size, bold=False):
     from PIL import ImageFont
-    for path in (f"/usr/share/fonts/truetype/dejavu/DejaVuSans{'-Bold' if bold else ''}.ttf",
-                 f"/usr/share/fonts/truetype/liberation/LiberationSans-{'Bold' if bold else 'Regular'}.ttf"):
+    for path in (f"/usr/share/fonts/truetype/liberation/LiberationSans-{'Bold' if bold else 'Regular'}.ttf",
+                 f"/usr/share/fonts/truetype/dejavu/DejaVuSans{'-Bold' if bold else ''}.ttf"):
         if pathlib.Path(path).exists():
             return ImageFont.truetype(path, size)
     return ImageFont.load_default(size)
 
 
-def collage(tiles, date):
-    """PNG bytes: the day's robot photos and logos as captioned white tiles on the site's dark
-    background, under a title bar. None when fewer than two pictures could be read."""
+def wrap(d, text, f, width, lines):
+    """`text` broken into at most `lines` lines of `width` pixels, ending in … when it does not fit."""
+    out = [""]
+    for word in text.split():
+        trial = f"{out[-1]} {word}".strip()
+        if out[-1] and d.textlength(trial, font=f) > width:
+            out.append(word)
+        else:
+            out[-1] = trial
+    if len(out) > lines:
+        out = out[:lines]
+        out[-1] += "…"
+    for i, row in enumerate(out):
+        while d.textlength(row, font=f) > width and len(row) > 2:
+            row = row.rstrip("…")[:-1].rstrip() + "…"
+        out[i] = row
+    return out
+
+
+def picture(found):
+    """PNG bytes of the day's thumbnail: title, date and counts on the left; on the right up to six robot
+    photos (event and company logos when there are few), or the day's headlines when nothing has a picture."""
     from PIL import Image, ImageDraw
-    pics = [(name, img, kind) for name, img, kind in ((n, fetch_image(src), k) for n, src, k in tiles[:12])
-            if img is not None and min(img.size) >= 48][:8]
-    if len(pics) < 2:
-        return None
-    W, H, top, pad, gap = 1200, 675, 104, 36, 20
-    bg, ink, muted, accent = (22, 24, 29), (232, 234, 239), (150, 156, 168), (143, 180, 255)
+    items = {title: rows for title, _, rows, *_ in found}
+    pics = []
+    for names, kind, most in ((["Robots"], "photo", 6), (["Events", "Companies"], "logo", 4)):
+        for x in [x for n in names for x in items.get(n, [])]:
+            src = x.get("image") or x.get("logo")
+            if src and len(pics) < most and (img := fetch_image(src)) and min(img.size) >= 48:
+                pics.append((x["name"], img, kind))
+    W, H, pad, gap, side = 1200, 675, 48, 20, 330
+    bg, ink, muted, accent, line = (11, 13, 18), (240, 242, 246), (160, 167, 180), (143, 180, 255), (38, 43, 54)
     canvas = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(canvas)
-    d.text((pad, 30), "Physical AI Hub", font=font(40, True), fill=ink)
-    x = pad + d.textlength("Physical AI Hub", font=font(40, True)) + 18
-    d.text((x, 40), f"Daily update  ·  {date}", font=font(28), fill=accent)
-    d.text((W - pad, 44), "physicalaihub.in", font=font(22), fill=muted, anchor="ra")
-    cols = min(4, len(pics)) if len(pics) != 5 else 3
-    rows = (len(pics) + cols - 1) // cols
-    caption = 32
-    tw = (W - 2 * pad - (cols - 1) * gap) // cols
-    th = (H - top - pad - (rows - 1) * gap) // rows
-    for i, (name, img, kind) in enumerate(pics):
-        r, c = divmod(i, cols)
-        in_row = min(cols, len(pics) - r * cols)  # centre a short last row
-        x0 = pad + c * (tw + gap) + (cols - in_row) * (tw + gap) // 2
-        y0 = top + r * (th + gap)
-        box = (tw, th - caption)
-        tile = Image.new("RGBA", box, (255, 255, 255, 255))
-        if kind == "photo":  # fill the tile, cropping the edges evenly
-            scale = max(box[0] / img.width, box[1] / img.height)
-            img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
-            left, upper = (img.width - box[0]) // 2, (img.height - box[1]) // 2
-            img = img.crop((left, upper, left + box[0], upper + box[1]))
-            tile.alpha_composite(img)
-        else:  # whole logo, at most 70 % of the tile's width and 55 % of its height
-            scale = min(box[0] * 0.7 / img.width, box[1] * 0.55 / img.height)
+    mark = fetch_image("assets/icon-256.png")
+    if mark:
+        mark = mark.resize((44, 44), Image.LANCZOS)
+        canvas.paste(mark, (pad, pad), mark)
+    d.text((pad + 58, pad + 22), "Physical AI Hub", font=font(27, True), fill=ink, anchor="lm")
+    d.text((pad, 128), "Daily update", font=font(48, True), fill=ink)
+    d.text((pad, 188), f"{datetime.now():%-d %B %Y}", font=font(25), fill=accent)
+    step = min(38, 350 // len(found))
+    for i, (_, words, rows, *_) in enumerate(found):
+        y = 254 + i * step
+        d.text((pad + 34, y), str(len(rows)), font=font(25, True), fill=ink, anchor="ra")
+        d.text((pad + 48, y + 2), words[len(rows) != 1], font=font(22), fill=muted)
+    d.text((pad, H - pad), "physicalaihub.in", font=font(21, True), fill=accent, anchor="ls")
+    x0, right = pad + side + 24, W - pad
+    d.line((x0 - 22, pad, x0 - 22, H - pad), fill=line, width=2)
+    x0 += 12
+    if not pics:
+        heads = [(title, x.get("title") or x["name"]) for title, _, rows, *_ in found for x in rows][:5]
+        y = pad + 6
+        for title, head in heads:
+            lines = wrap(d, head, font(27, True), right - x0 - 24, 2)
+            d.rounded_rectangle((x0, y, x0 + 5, y + 26 + 35 * len(lines)), radius=2, fill=accent)
+            d.text((x0 + 24, y - 2), title, font=font(19), fill=accent)
+            for k, row in enumerate(lines):
+                d.text((x0 + 24, y + 24 + k * 35), row, font=font(27, True), fill=ink)
+            y += 118
+    else:
+        cols = 1 if len(pics) == 1 else 2 if len(pics) <= 4 else 3
+        rows = (len(pics) + cols - 1) // cols
+        caption = 34
+        th = (H - 2 * pad - (rows - 1) * gap) // rows
+        for i, (name, img, kind) in enumerate(pics):
+            r, c = divmod(i, cols)
+            in_row = min(cols, len(pics) - r * cols)  # a short last row is stretched to the full width
+            tw = (right - x0 - (in_row - 1) * gap) // in_row
+            x, y, box = x0 + c * (tw + gap), pad + r * (th + gap), (tw, th - caption)
+            tile = Image.new("RGBA", box, (255, 255, 255, 255))
+            # a photo on a plain background is shown whole, its margins blended in; any other photo fills the tile
+            corners = [img.getpixel(p) for p in ((2, 2), (img.width - 3, 2), (2, img.height - 3), (img.width - 3, img.height - 3))]
+            plain = all(max(abs(a - b) for a, b in zip(corners[0], q)) < 14 for q in corners)
+            fill, fit = max(box[0] / img.width, box[1] / img.height), min(box[0] / img.width, box[1] / img.height)
+            scale = min(fit * 0.6, 3) if kind == "logo" else fit if plain else fill
             img = img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))), Image.LANCZOS)
-            tile.alpha_composite(img, ((box[0] - img.width) // 2, (box[1] - img.height) // 2))
-        mask = Image.new("L", box, 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, box[0] - 1, box[1] - 1), radius=14, fill=255)
-        canvas.paste(tile.convert("RGB"), (x0, y0), mask)
-        label, f = re.sub(r"\s+20\d\d$", "", name), font(17, True)  # the year is in the title bar
-        while d.textlength(label, font=f) > tw and len(label) > 4:
-            label = label[:-2].rstrip() + "…"
-        d.text((x0 + tw // 2, y0 + th - caption + 8), label, font=f, fill=ink, anchor="ma")
+            if kind == "photo" and plain and corners[0][3] == 255:
+                tile.paste(corners[0], (0, 0, *box))
+            layer = Image.new("RGBA", box, (0, 0, 0, 0))
+            layer.paste(img, ((box[0] - img.width) // 2, (box[1] - img.height) // 2))
+            tile.alpha_composite(layer)
+            mask = Image.new("L", box, 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, box[0] - 1, box[1] - 1), radius=14, fill=255)
+            canvas.paste(tile.convert("RGB"), (x, y), mask)
+            f = font(19, True)
+            d.text((x + 2, y + th - 5), wrap(d, name, f, tw - 4, 1)[0], font=f, fill=ink, anchor="ls")
     out = io.BytesIO()
     canvas.save(out, "PNG", optimize=True)
     return out.getvalue()
@@ -189,16 +239,16 @@ def send(webhook, message, png=None):
 if __name__ == "__main__":
     # post_discord.py OLD NEW            print the messages and save update.png to look at
     # post_discord.py OLD NEW --post     send them to the webhook in $DISCORD_WEBHOOK_URL
-    messages, tiles = payload(sys.argv[1], sys.argv[2])
-    png = collage(tiles, datetime.now().strftime("%-d %B %Y"))
-    if not png:  # too few pictures today: show the site banner instead
-        messages[-1]["embeds"] = [{"color": COLOR, "url": SITE, "image": {"url": SITE + "assets/og-image.png"}}]
+    found = sections(sys.argv[1], sys.argv[2])
+    if not found:
+        print("nothing new on the site, so nothing to post")
+        sys.exit(0)
+    messages, png = payload(found), picture(found)
     if "--post" in sys.argv:
         for i, message in enumerate(messages):
-            send(os.environ["DISCORD_WEBHOOK_URL"], message, png if i == len(messages) - 1 else None)
+            send(os.environ["DISCORD_WEBHOOK_URL"], message, None if i else png)
             time.sleep(2)
     else:
         for message in messages:
             print(json.dumps(message, ensure_ascii=False))
-        if png:
-            pathlib.Path("update.png").write_bytes(png)
+        pathlib.Path("update.png").write_bytes(png)
