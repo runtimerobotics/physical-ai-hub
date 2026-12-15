@@ -89,6 +89,8 @@ COMPANIES = [
     ("Ouster", "ashby", "ouster"),
     ("Tutor Intelligence", "ashby", "tutor-intelligence"),
     ("Built Robotics", "ashby", "built-robotics"),
+    ("Matic", "ashby", "maticrobots"),
+    ("Glacier", "ashby", "glacier"),
     ("FieldAI", "lever", "field-ai"),
     ("Dexterity", "lever", "dexterity"),
     ("Pickle Robot", "lever", "picklerobot"),

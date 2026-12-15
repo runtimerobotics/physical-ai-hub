@@ -219,6 +219,26 @@
       "image": "https://i2rt.com/cdn/shop/files/st0_768396f1-edfb-4839-96c1-f7b5dffa214a.png?v=1788854436&width=1200"
     },
     {
+      "name": "reBot Arm B601",
+      "maker": "Seeed Studio",
+      "type": "arm",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "LeRobot",
+        "ROS 2",
+        "MoveIt 2",
+        "Isaac Sim"
+      ],
+      "summary": "Open-source 6-DoF arm with gripper, built with Damiao (DM) or RobStride (RS) motors and supported in LeRobot. The assembled RS kit lists at $1,799 (2.5 kg rated payload, 754 mm reach); the leader arm for teleoperation and the power supply are sold separately.",
+      "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/lerobot/b601dm_zeroposition.jpg",
+      "timeline": null
+    },
+    {
       "name": "Trossen AI kits (ALOHA)",
       "maker": "Trossen Robotics",
       "type": "bimanual",
