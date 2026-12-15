@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -1222,6 +1222,51 @@
       "url": "https://github.com/carla-simulator/carla",
       "topic": "simulation",
       "summary": "Open-source simulator for autonomous driving research."
+    },
+    {
+      "category": "project",
+      "title": "Visual SLAM with a RealSense camera and Isaac ROS",
+      "by": "NVIDIA",
+      "url": "https://nvidia-isaac-ros.github.io/concepts/visual_slam/cuvslam/tutorial_realsense.html",
+      "topic": "navigation",
+      "summary": "Step-by-step tutorial that runs NVIDIA's GPU-accelerated cuVSLAM on a RealSense camera with its built-in IMU in ROS 2 and checks the resulting odometry and map; cameras without an IMU can use stereo-only tracking.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Hand-held LiDAR mapping and localization with MOLA-LIO",
+      "by": "MOLA",
+      "url": "https://docs.mola-slam.org/latest/tutorial-ouster-lio.html",
+      "topic": "navigation",
+      "summary": "Hands-on tutorial with a companion video that builds a 3D map live from a hand-held or robot-mounted LiDAR with an internal IMU, such as an Ouster or Livox, cleans up the saved map and then reuses it in localization-only mode.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "GLIM",
+      "by": "Kenji Koide (AIST)",
+      "url": "https://koide3.github.io/glim/",
+      "topic": "navigation",
+      "summary": "GPU-accelerated 3D mapping framework that optimises multi-scan registration on a factor graph. It works with spinning, solid-state and Livox LiDARs as well as RGB-D cameras, and includes tools for merging mapping sessions and removing objects by hand.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "KISS-ICP",
+      "by": "University of Bonn (PRBonn)",
+      "url": "https://github.com/PRBonn/kiss-icp",
+      "topic": "navigation",
+      "summary": "LiDAR odometry pipeline built on point-to-point ICP that works on most sensors without parameter tuning; install it with pip or build it as a ROS 2 package.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "RTAB-Map",
+      "by": "IntRoLab",
+      "url": "https://introlab.github.io/rtabmap/",
+      "topic": "navigation",
+      "summary": "Graph-based RGB-D, stereo and LiDAR SLAM library with appearance-based loop closure and memory management for long-term, large-scale mapping, packaged for current ROS 2 distributions.",
+      "added": "2026-12"
     }
   ]
 }
