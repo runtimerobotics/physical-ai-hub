@@ -348,7 +348,7 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .feed-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.2rem; }
 .feed-controls .cats { flex-wrap: wrap; }
 .feed-controls label { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; color: var(--muted); }
-.feed-controls select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); }
+.feed-controls select, .tut-filter select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); }
 .news-switch a { display: inline-block; padding: .45rem .9rem; border: 1px solid var(--border-2); border-radius: 8px; color: var(--fg); font-size: .9rem; text-decoration: none; }
 .news-switch a:hover { border-color: var(--fg); }
 .news-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; margin: 2rem 0 0; }
@@ -387,7 +387,7 @@ body[data-view="robots"] .toolbar, body[data-view="companies"] .toolbar, body[da
 .tutorials a { display: flex; flex-direction: column; gap: .35rem; text-decoration: none; color: var(--fg); }
 .tutorials img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--card); }
 .tutorials a:hover .tut-title, .tutorials a:focus-visible .tut-title { text-decoration: underline; }
-.tut-title { font-size: .92rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tut-title { font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.3; color: var(--fg); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tut-meta { font-size: .8rem; color: var(--muted); }
 
 /* robot photos and company icons */
@@ -429,7 +429,7 @@ td.co { white-space: nowrap; }
 .topic { margin: 0 0 1.6rem; padding: clamp(1.1rem, 3vw, 1.8rem); border-radius: 18px; background: var(--bg-2); border: 1px solid var(--border); scroll-margin-top: 5rem; }
 .topic-head { display: flex; gap: .9rem; align-items: center; margin-bottom: 1rem; }
 .topic-head > div { flex: 1; }
-.topic-head h2 { font-family: var(--display); letter-spacing: -.02em; margin: .1rem 0 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.topic h2 { font-family: var(--display); letter-spacing: -.02em; margin: .1rem 0 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
 .topic p { line-height: 1.65; max-width: 72ch; }
 .done-btn { font: inherit; font-size: .84rem; font-weight: 600; padding: .45rem .85rem; border-radius: 999px; cursor: pointer; background: transparent; color: var(--fg); border: 1px solid var(--border-2); white-space: nowrap; }
 .done-btn:hover { border-color: var(--c-robot); }
@@ -450,7 +450,6 @@ td.co { white-space: nowrap; }
 .quiz summary::marker { color: var(--t); }
 .quiz p { margin: 0; padding: 0 1rem .9rem; color: var(--muted); }
 .tutorials-sec { --t: var(--accent); }
-.tutorials-sec h2 { font-family: var(--display); margin-top: 0; }
 @media (max-width: 560px) { .topic-head { flex-wrap: wrap; } .done-btn { width: 100%; } }
 
 
