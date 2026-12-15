@@ -2,7 +2,7 @@
 """Build the files search engines and feed readers need, from data/timeline.json:
 
   e/<id>.html      one static page per entry (the app itself lives behind #/ links, which Google mostly ignores)
-  <tab>/index.html one static page per tab (papers/, robots/, models/, companies/, funding/, news/, jobs/) listing every item
+  <tab>/index.html one static page per tab (papers/, robots/, models/, companies/, funding/, news/, jobs/, events/) listing every item
   sitemap.xml      every page of the site
   feed.xml         RSS feed of the most recently added entries
   data/added.json  {id: date the entry was first committed}, for the "New on the hub" strip
@@ -24,8 +24,8 @@ SITE = "https://physicalaihub.in/"
 REPO = "https://github.com/runtimerobotics/physical-ai-hub"
 FEED_SIZE = 30
 TABS = [("story", "Timeline", ""), ("news", "News", "news/"), ("funding", "Funding", "funding/"), ("papers", "Papers", "papers/"),
-        ("robots", "Robots", "robots/"), ("models", "Models", "models/"), ("companies", "Companies", "companies/"), ("jobs", "Jobs", "jobs/")]
-# Same names as SEGMENTS, ROBOT_TYPES and MODEL_TYPES in js/app.js
+        ("robots", "Robots", "robots/"), ("models", "Models", "models/"), ("companies", "Companies", "companies/"), ("jobs", "Jobs", "jobs/"), ("events", "Events", "events/")]
+# Same names as SEGMENTS, ROBOT_TYPES, MODEL_TYPES and EVENT_TYPES in js/app.js
 SEGMENTS = {"humanoids": "Humanoids & general-purpose robots", "foundation": "Robot AI & foundation models", "autonomy": "Autonomous vehicles",
             "warehouse": "Warehouse & logistics", "industrial": "Industrial & construction automation", "arms": "Robot arms & cobots",
             "legged": "Legged & mobile robots", "drones": "Drones", "medical": "Medical & surgical", "field": "Agriculture",
@@ -34,6 +34,7 @@ ROBOT_TYPES = {"arm": "Arm", "bimanual": "Two-arm setup", "mobile-manipulator": 
                "quadruped": "Quadruped", "humanoid": "Humanoid", "desktop": "Desktop robot"}
 MODEL_TYPES = {"vla": "Vision-language-action (VLA)", "policy": "Imitation-learning policy", "vlm": "Vision-language & reasoning",
                "world-model": "World model", "perception": "Perception & 3D vision", "navigation": "Navigation"}
+EVENT_TYPES = {"conference": "Research conference", "ros": "ROS community", "industry": "Industry show", "competition": "Competition", "school": "Summer school"}
 CATS = {"publication": "Paper", "software": "Software", "robot": "Robot", "company": "Company", "funding": "Funding", "event": "Event"}
 esc = html.escape
 
@@ -250,6 +251,15 @@ def tab_pages(data):
         f"{len(j['jobs'])} open jobs at {len(hiring)} robotics and Physical AI companies, refreshed every 6 hours. Each company links to its own job board.",
         [("Companies hiring", [item(ext(x["board"], esc(x["name"])), f'{x.get("open", 0)} open roles') for x in hiring])],
         [x["name"] for x in hiring]), j["updated"][:10]))
+
+    v = load("events.json")
+    day = lambda d: when({"date": d, "date_precision": "day"})
+    events = sorted((x for x in v["events"] if x["end"] >= datetime.now(timezone.utc).date().isoformat()), key=lambda x: x["start"])
+    pages.append((*tab_page("events", "Robotics and Physical AI conferences and events · Physical AI Hub", "Robotics and Physical AI events",
+        f"{len(events)} upcoming robotics conferences, ROSCons, industry shows, competitions and summer schools, soonest first, each with its dates, place and official site.",
+        [(y, [item(ext(x["url"], esc(x["name"])), f'{esc(EVENT_TYPES.get(x["type"], x["type"]))} · {day(x["start"])} to {day(x["end"])} · {esc(x["place"])}', x["summary"])
+              for x in rows]) for y, rows in groups(events, lambda x: x["start"][:4])],
+        [x["name"] for x in events]), v["checked"]))
     return pages
 
 

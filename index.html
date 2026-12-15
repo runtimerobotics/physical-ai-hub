@@ -36,6 +36,7 @@
       <a href="#/models" data-view="models">Models</a>
       <a href="#/companies" data-view="companies">Companies</a>
       <a href="#/jobs" data-view="jobs">Jobs</a>
+      <a href="#/events" data-view="events">Events</a>
       <a href="learn.html">Learn</a>
       <a href="about.html">About</a>
     </nav>
@@ -245,6 +246,15 @@
         <thead><tr><th scope="col">Role</th><th scope="col">Company</th><th scope="col">Location</th><th scope="col">Posted</th></tr></thead>
         <tbody id="jobs-body"></tbody>
       </table>
+    </section>
+    <section id="view-events" class="view" aria-label="Events" hidden>
+      <h1 class="view-title">Robotics and Physical AI events</h1>
+      <p class="hint" id="events-meta" role="status">Loading…</p>
+      <div class="feed-controls">
+        <label>Kind <select id="events-type"><option value="">All kinds</option></select></label>
+        <label>Region <select id="events-region"><option value="">Anywhere</option></select></label>
+      </div>
+      <ul id="events-list" class="news"></ul>
     </section>
   </main>
 

@@ -54,7 +54,7 @@ jobs:
       - name: Version the CSS and JS links so browsers never mix a new page with an old cached file
         run: sed -i -E "s#(css/style\.css|js/app\.js)\"#\1?v=${GITHUB_SHA::8}\"#g" *.html e/*.html */index.html
       - name: Copy only the site's own files, so notes and scripts are not published
-        run: mkdir _site && cp -r *.html feed.xml sitemap.xml robots.txt LICENSE assets css data e js papers robots models companies funding news jobs _site/
+        run: mkdir _site && cp -r *.html feed.xml sitemap.xml robots.txt LICENSE assets css data e js papers robots models companies funding news jobs events _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

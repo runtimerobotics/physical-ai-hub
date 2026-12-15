@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate data/timeline.json. Exit 1 on any error."""
 import json, re, sys, pathlib
+from datetime import datetime
 
 CATS = {"publication", "software", "robot", "company", "funding", "event"}
 PREC = {"year": r"\d{4}", "month": r"\d{4}-\d{2}", "day": r"\d{4}-\d{2}-\d{2}"}
@@ -174,6 +175,41 @@ def validate_learn(data):
     return errors
 
 
+EVENT_TYPES = {"conference", "ros", "industry", "competition", "school"}
+EVENT_REGIONS = {"india", "asia", "europe", "north-america"}
+
+
+def validate_events(events):
+    """data/events.json: the Events tab."""
+    errors, seen = [], set()
+    for v in events:
+        where = v.get("name", "?")
+        for k in ("name", "place", "summary"):
+            if not v.get(k):
+                errors.append(f"event {where}: missing {k}")
+        if where in seen:
+            errors.append(f"event {where}: duplicate")
+        seen.add(where)
+        if v.get("type") not in EVENT_TYPES:
+            errors.append(f"event {where}: type must be one of {sorted(EVENT_TYPES)}")
+        if v.get("region") not in EVENT_REGIONS:
+            errors.append(f"event {where}: region must be one of {sorted(EVENT_REGIONS)}")
+        if not str(v.get("url", "")).startswith("https://"):
+            errors.append(f"event {where}: url must be https")
+        for k in ("start", "end", "deadline"):
+            if k == "deadline" and k not in v:
+                continue
+            try:
+                datetime.strptime(str(v.get(k)), "%Y-%m-%d")
+            except ValueError:
+                errors.append(f"event {where}: {k} must be YYYY-MM-DD")
+        if str(v.get("end")) < str(v.get("start")):
+            errors.append(f"event {where}: ends before it starts")
+        if bool(v.get("deadline")) != bool(v.get("deadline_for")):
+            errors.append(f"event {where}: deadline and deadline_for go together")
+    return errors
+
+
 if __name__ == "__main__":
     path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent.parent / "data/timeline.json")
     items = json.loads(path.read_text())
@@ -193,6 +229,10 @@ if __name__ == "__main__":
     learn_path = ROOT / "data/learn.json"
     if len(sys.argv) == 1 and learn_path.exists():
         errs += validate_learn(json.loads(learn_path.read_text()))
+    events_path = ROOT / "data/events.json"
+    if len(sys.argv) == 1 and events_path.exists():
+        errs += validate_events(json.loads(events_path.read_text())["events"])
+    assert len(validate_events([{"name": "x", "type": "party", "start": "2027-05-02", "end": "2027-05-01", "url": "http://x", "deadline": "soon"}])) >= 7
     assert len(validate_learn({"topics": {"a": "A"}, "items": [{"category": "x", "title": "t", "topic": "b", "level": "pro", "url": "http://x"}] * 2})) >= 6
     assert len(validate_papers({"topics": {"a": "A"}, "papers": [{"title": "t", "topic": "b", "year": "1", "url": "http://x"}] * 2}, set())) >= 5
     assert len(validate_models([{"name": "x", "type": "llm", "year": "2024", "paper": "http://x"}], set())) >= 4

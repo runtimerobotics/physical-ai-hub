@@ -26,7 +26,7 @@ const ERAS = [
 const TITLE = document.title;
 // Placeholder tint for a news picture that fails to load.
 const THUMB_TINT = { 'Humanoids Daily': '--c-robot', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
-const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models'];
+const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models', 'events'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -274,6 +274,7 @@ function render() {
   if (state.view === 'robots') renderRobots();
   if (state.view === 'companies') renderCompanies();
   if (state.view === 'models') renderModels();
+  if (state.view === 'events') renderEvents();
   if (state.view === 'papers') renderPapers();
   renderDetail();
 }
@@ -794,6 +795,37 @@ async function renderModels() {
   $('#models-list').innerHTML = (asTimeline
     ? years.map((y) => `<li class="tl-year"><h3 class="tl-year-label">${y}</h3><ul class="news models">${list.filter((m) => m.year === y).map(card).join('')}</ul></li>`).join('')
     : list.map(card).join('')) || '<li class="hint">No models match.</li>';
+}
+
+const EVENT_TYPES = { conference: 'Research conference', ros: 'ROS community', industry: 'Industry show', competition: 'Competition', school: 'Summer school' };
+const EVENT_REGIONS = { india: 'India', asia: 'Rest of Asia', europe: 'Europe', 'north-america': 'North America' };
+const eventDates = (start, end) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  .formatRange(new Date(`${start}T00:00`), new Date(`${end}T00:00`));
+let eventsReady = false;
+async function renderEvents() {
+  let feed;
+  try { feed = await loadFeed('events'); } catch (err) { $('#events-meta').textContent = `Could not load events (${err.message}).`; return; }
+  if (!eventsReady) {
+    eventsReady = true;
+    for (const [id, names] of [['#events-type', EVENT_TYPES], ['#events-region', EVENT_REGIONS]]) {
+      $(id).insertAdjacentHTML('beforeend', Object.entries(names).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join(''));
+      $(id).addEventListener('input', renderEvents);
+    }
+  }
+  const today = new Date().toLocaleDateString('en-CA');  // YYYY-MM-DD in the visitor's time zone
+  const upcoming = feed.events.filter((e) => e.end >= today).sort((a, b) => a.start.localeCompare(b.start));
+  const type = $('#events-type').value, region = $('#events-region').value;
+  const list = upcoming.filter((e) => (!type || e.type === type) && (!region || e.region === region));
+  $('#events-meta').textContent = `${upcoming.length} upcoming conferences, ROS meetings, industry shows, competitions and summer schools, soonest first. `
+    + `Check the official site before you book.${feed.awaiting?.length ? ` Dates not announced yet: ${feed.awaiting.join(', ')}.` : ''} Last checked ${feed.checked}.`;
+  $('#events-list').innerHTML = list.map((e) => `
+    <li class="news-item robot">
+      <p class="meta"><span>${esc(EVENT_TYPES[e.type] || e.type)}</span> · <time datetime="${esc(e.start)}">${esc(eventDates(e.start, e.end))}</time></p>
+      <h3>${esc(e.name)}</h3><p class="maker">${esc(e.place)}</p>
+      <p>${esc(e.summary)}</p>
+      ${e.deadline >= today ? `<p><strong>${esc(e.deadline_for)} by ${esc(eventDates(e.deadline, e.deadline))}</strong></p>` : ''}
+      <p class="robot-actions">${ext(e.url, 'Official site ↗')} ${report('Event', e.name)}</p>
+    </li>`).join('') || '<li class="hint">No upcoming events match.</li>';
 }
 
 let papersReady = false;
