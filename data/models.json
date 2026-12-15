@@ -2,6 +2,56 @@
   "checked": "2026-12-15",
   "models": [
     {
+      "name": "Kairos 3.2",
+      "org": "ACE Robotics",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Open world-action model that pairs a vision-language model with video and action generators, pretrained on about 200K hours of first-person video; weights are Apache-2.0.",
+      "paper": "https://arxiv.org/abs/2612.00978",
+      "code": "https://github.com/kairos-agi/kairos32",
+      "timeline": null
+    },
+    {
+      "name": "Praxis-1",
+      "org": "Runway",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Video-action model on a 27B mixture-of-experts video backbone that predicts a short video clip and the matching robot actions together, with checkpoints for DROID, YAM and SO-101 arms.",
+      "paper": "https://arxiv.org/abs/2612.04352",
+      "code": "https://github.com/runwayml/praxis-1-oss",
+      "timeline": null
+    },
+    {
+      "name": "AIRoA-0",
+      "org": "AI Robot Association (AIRoA)",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Two-arm VLA built on π0.5 and trained only on handheld-gripper demonstrations, with no robot data.",
+      "paper": "https://arxiv.org/abs/2611.03815",
+      "code": "https://github.com/airoa-org/AIRoA-0",
+      "timeline": null
+    },
+    {
+      "name": "RLDX-1",
+      "org": "RLWRLD",
+      "type": "vla",
+      "year": 2026,
+      "summary": "VLA for dexterous hands that adds memory and touch and torque sensing to a Qwen3-VL backbone; version 1.1 code (Apache-2.0) and checkpoints (non-commercial licence) came out in November 2026.",
+      "paper": "https://arxiv.org/abs/2605.03269",
+      "code": "https://github.com/RLWRLD/RLDX-1",
+      "timeline": null
+    },
+    {
+      "name": "VGGT",
+      "org": "Meta AI, University of Oxford",
+      "type": "perception",
+      "year": 2025,
+      "summary": "Feed-forward transformer that predicts camera poses, depth and point maps from one or many images in a single pass.",
+      "paper": "https://arxiv.org/abs/2503.11651",
+      "code": "https://github.com/facebookresearch/vggt",
+      "timeline": null
+    },
+    {
       "name": "Alpamayo 2 Edge for Robotics",
       "org": "NVIDIA",
       "type": "navigation",
@@ -125,7 +175,7 @@
       "org": "Xiaomi",
       "type": "vla",
       "year": 2026,
-      "summary": "4.7B open VLA built for real-time execution, with strong LIBERO and CALVIN results.",
+      "summary": "4.7B open VLA built for real-time execution, with strong LIBERO and CALVIN results; succeeded by Xiaomi-Robotics-1 (open code and weights, August 2026).",
       "paper": "https://arxiv.org/abs/2602.12684",
       "code": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-0",
       "timeline": null
@@ -304,7 +354,8 @@
       "year": 2025,
       "summary": "Careful study of multitask diffusion policies pre-trained on large robot data.",
       "paper": "https://arxiv.org/abs/2507.05331",
-      "timeline": null
+      "timeline": null,
+      "code": null
     },
     {
       "name": "OpenVLA-OFT",
@@ -361,7 +412,7 @@
       "org": "Figure AI",
       "type": "vla",
       "year": 2025,
-      "summary": "Figure's VLA that controls the whole upper body of its humanoid with a fast and a slow system.",
+      "summary": "Figure's VLA that controls the whole upper body of its humanoid with a fast and a slow system; followed by Helix 02 (January 2026, full-body control) and Helix 2.5 (September 2026).",
       "paper": "https://www.figure.ai/news/helix",
       "code": null,
       "timeline": "helix-2025"
@@ -391,7 +442,7 @@
       "org": "AgiBot",
       "type": "vla",
       "year": 2025,
-      "summary": "Generalist policy trained on the large AgiBot World real-robot dataset.",
+      "summary": "Generalist policy trained on the large AgiBot World real-robot dataset; weights open since September 2025, followed by GO-2 (April 2026) and a GO-3 preview (October 2026).",
       "paper": "https://arxiv.org/abs/2503.06669",
       "code": "https://github.com/OpenDriveLab/AgiBot-World",
       "timeline": null

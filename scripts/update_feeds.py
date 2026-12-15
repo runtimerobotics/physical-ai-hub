@@ -119,10 +119,20 @@ COMPANIES = [
     ("Rovex Technologies", "workable", "rovex-technologies-corporation"),
     ("Intuitive Surgical", "smartrecruiters", "Intuitive"),
     ("AeroVect", "smartrecruiters", "AeroVect"),
+    ("Skild AI", "greenhouse", "skildai-careers"),
+    ("Rhoda AI", "ashby", "rhoda-ai"),
+    ("Sunday Robotics", "ashby", "sunday"),
+    ("ISEE", "lever", "isee"),
+    ("RoboForce", "greenhouse", "roboforce"),
+    ("Brain Corp", "greenhouse", "braincorporation"),
+    ("Mendaera", "greenhouse", "mendaerainc"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
 LOGOS = {
+    "Skild AI": "https://www.skild.ai/favicon.ico?favicon.31q1c8icfy2ph.ico",
+    "Rhoda AI": "https://www.rhoda.ai/assets/images/logo/favicon.svg",
+    "Sunday Robotics": "https://www.sunday.ai/apple-touch-icon.png",
     "Figure AI": "https://www.figure.ai/favicon.png",
     "Agility Robotics": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/699377afd9048d7c92197d1b_Favicon-1.png",
     "Apptronik": "https://cdn.prod.website-files.com/6a0dd86942776facbc2f6ba4/6a0dd86942776facbc2f6e8f_apptronik-webclip.png",
@@ -230,7 +240,7 @@ FEEDS = [
     ("Crunchbase News", "https://news.crunchbase.com/sections/robotics/feed/", True),
     ("Tech.eu", "https://tech.eu/feed/", True),
     ("Sifted", "https://sifted.eu/feed", True),
-    ("The Next Web", "https://thenextweb.com/feed", True),
+    ("TechRadar", "https://www.techradar.com/feeds/tag/robots", True),  # replaces The Next Web, whose 10-item feed rarely has a robotics story
     ("Tech Startups", "https://techstartups.com/feed/", True),
     ("Teslarati", "https://www.teslarati.com/feed/", True),
     ("CleanTechnica", "https://cleantechnica.com/tag/robots/feed/", True),

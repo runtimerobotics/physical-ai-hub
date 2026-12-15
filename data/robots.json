@@ -70,7 +70,7 @@
       "summary": "Small open-source desktop robot with an expressive head, camera and microphones, for building and sharing AI behaviours.",
       "url": "https://pollen-robotics.com/reachy-mini/",
       "timeline": null,
-      "image": "https://pollen-robotics.com/assets/og/og-reachy-mini.jpg"
+      "image": "https://pollen-robotics.com/assets/reachy-mini-hero-level-up-poster.webp"
     },
     {
       "name": "Microduck",
@@ -104,7 +104,7 @@
         "Python"
       ],
       "summary": "Compact 6-DoF desktop arm for teaching robot programming and vision-based pick and place.",
-      "url": "https://www.elephantrobotics.com/en/",
+      "url": "https://www.elephantrobotics.com/en/mycobot-280-pi-2023-en/",
       "timeline": null,
       "image": "https://static.elephantrobotics.com/wp-content/uploads/2026/09/280myCobot%E8%BD%BB%E9%87%8F%E5%8D%8F%E4%BD%9C%E6%9C%BA%E6%A2%B0%E8%87%82.png"
     },
@@ -213,7 +213,7 @@
         "ABC",
         "π0"
       ],
-      "summary": "6-DoF arm (2 kg payload, 750 mm reach) widely used in bimanual teleoperation stations to collect data for robot foundation models, from Physical Intelligence to NVIDIA's DreamZero.",
+      "summary": "6-DoF arm with a 2 kg payload, widely used in two-arm teleoperation stations to collect robot-learning data; NVIDIA's DreamZero research adapted to it with about 30 minutes of play data.",
       "url": "https://i2rt.com/products/yam-6-dof-arm",
       "timeline": null,
       "image": "https://i2rt.com/cdn/shop/files/st0_768396f1-edfb-4839-96c1-f7b5dffa214a.png?v=1788854436&width=1200"
@@ -237,6 +237,61 @@
       "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html",
       "image": "https://files.seeedstudio.com/wiki/robotics/projects/lerobot/b601dm_zeroposition.jpg",
       "timeline": null
+    },
+    {
+      "name": "ROBOTIS OMX",
+      "maker": "ROBOTIS",
+      "type": "arm",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "LeRobot",
+        "ROS 2",
+        "MoveIt 2",
+        "Gazebo"
+      ],
+      "summary": "Entry-level leader-follower arm set on factory-calibrated Dynamixel servos: a 5-DoF follower with gripper and a matching leader for teleoperation. Supported natively in LeRobot; ROBOTIS's US store lists the set at $343.85.",
+      "url": "https://ai.robotis.com/omx/introduction_omx.html",
+      "timeline": null,
+      "image": "https://ai.robotis.com/quick_start_guide/omx/main_image.webp"
+    },
+    {
+      "name": "SO-ARM 102",
+      "maker": "Robonine",
+      "type": "arm",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "LeRobot"
+      ],
+      "summary": "Robonine's open-source redesign of the SO-101: a 5-DoF leader-follower kit with a stiffer frame, 300 g rated payload and 483 mm reach. The unassembled kit with a USB camera costs $389, and a LeRobot plugin drives it.",
+      "url": "https://robonine.com/shop/so-arm102-robotic-arm-kit/",
+      "timeline": null,
+      "image": "https://robonine.com/wp-content/uploads/2026/12/so-arm102-hero-desktop.webp"
+    },
+    {
+      "name": "Waveshare RoArm-M3",
+      "maker": "Waveshare",
+      "type": "arm",
+      "use": [
+        "education"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "LeRobot",
+        "ROS 2",
+        "Python"
+      ],
+      "summary": "Low-cost 5+1-DoF desktop arm run by an onboard ESP32 and controlled with JSON commands over Wi-Fi, serial or USB; two arms can work as leader and follower, and a LeRobot plugin is available. Listed at $239.99 to $339.99.",
+      "url": "https://www.waveshare.com/product/robotics/robot-arm-control/robot-arm/roarm-m3.htm",
+      "timeline": null,
+      "image": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/r/o/roarm-m3-s-1.jpg"
     },
     {
       "name": "Trossen AI kits (ALOHA)",
@@ -285,7 +340,7 @@
         "ACT",
         "ROS"
       ],
-      "summary": "Commercial version of the Mobile ALOHA hardware: two arms on a wheeled base with teleoperation leader arms.",
+      "summary": "Commercial version of the Mobile ALOHA hardware: four PiPER arms (two leaders, two followers) on a TRACER wheeled base for two-arm teleoperation and data collection.",
       "url": "https://global.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
       "timeline": "mobile-aloha-2024",
       "image": "https://global.agilex.ai/cdn/shop/files/CobotMagic-_45.jpg?v=1792651084&width=1200"
@@ -357,7 +412,7 @@
         "MoveIt 2",
         "Isaac Sim"
       ],
-      "summary": "The best-selling collaborative arms (UR3e, UR5e and larger), used for industrial pilots and research such as UMI.",
+      "summary": "Collaborative arms with over 100,000 sold (e-Series, UR Series and the newer g-Series), used for industrial pilots and research such as UMI.",
       "url": "https://www.universal-robots.com/products/",
       "timeline": "universal-robots-ur5-2008",
       "image": "https://a.storyblok.com/f/169662/1000x750/7b48822bc6/g-series-cobot-family-1-universal-robots.png/m/735x413"
@@ -394,7 +449,7 @@
         "MuJoCo",
         "ROS 2"
       ],
-      "summary": "Low-cost quadruped with lidar. The EDU version opens low-level control for training locomotion policies with RL.",
+      "summary": "Low-cost quadruped with lidar. The EDU version allows full secondary development, and Unitree's SDK and RL code support training locomotion policies.",
       "url": "https://www.unitree.com/go2",
       "timeline": "unitree-founded-2016",
       "image": "https://www.unitree.com/images/11d0a76afbb74e8fb7f692652b4c33e0_800x800.png"
@@ -569,6 +624,40 @@
       "url": "https://openarm.dev/",
       "timeline": null,
       "image": "https://openarm.dev/images/ogp.webp"
+    },
+    {
+      "name": "Galaxea R1 Lite",
+      "maker": "Galaxea Dynamics",
+      "type": "mobile-manipulator",
+      "use": [
+        "research"
+      ],
+      "price": "$10k–50k",
+      "stack": [
+        "ROS 2",
+        "LeRobot"
+      ],
+      "summary": "Wheeled two-arm robot for collecting manipulation data: two 6-DoF arms on a 3-DoF torso and an omnidirectional base, with wrist depth cameras, lidar and VR or leader-arm teleoperation. Galaxea's open G0.5 model has an R1 Lite checkpoint in LeRobot. The R1 series starts at $39,999, sold by quote.",
+      "url": "https://galaxea-dynamics.com/products/galaxea-r1-series-pioneering-wheeled-dual-arm-robotics",
+      "timeline": null,
+      "image": "https://galaxea-dynamics.com/cdn/shop/files/R1Lite-Main_fd735698-e18c-4572-8b28-21f547641774.jpg?v=1792660433&width=1200"
+    },
+    {
+      "name": "DEEP Robotics Lite3",
+      "maker": "DEEP Robotics",
+      "type": "quadruped",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "Isaac Lab",
+        "MuJoCo"
+      ],
+      "summary": "Compact quadruped of about 12 to 13.5 kg in four editions; Pro and Laser add an NVIDIA Xavier NX, a depth camera and (Laser) lidar. DEEP Robotics publishes open Isaac Lab training tasks and a sim-to-real deployment repo. Priced on request.",
+      "url": "https://www.deeprobotics.cn/en/products/detail/7.html",
+      "timeline": null,
+      "image": "https://www.deeprobotics.cn/en/bocupload/2026/10/14/17919578128575ix9mo.webp"
     }
   ]
 }

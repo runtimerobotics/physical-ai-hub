@@ -353,7 +353,7 @@
       "by": "ETH Zurich RSL",
       "url": "https://github.com/leggedrobotics/rsl_rl",
       "topic": "learning",
-      "summary": "Fast, simple PPO and learning algorithms used by Isaac Lab and most locomotion work.",
+      "summary": "Fast, simple PPO, SAC and student-teacher distillation, the RL library behind Isaac Lab, mjlab, MuJoCo Playground and Legged Gym.",
       "added": "2026-12"
     },
     {
@@ -371,7 +371,7 @@
       "by": "Unitree Robotics",
       "url": "https://github.com/unitreerobotics/unitree_rl_lab",
       "topic": "locomotion",
-      "summary": "Official RL tasks for Unitree G1, H1 and Go2 on Isaac Lab, replacing unitree_rl_gym.",
+      "summary": "Official RL tasks for Unitree Go2, H1 and G1 on Isaac Lab, with MuJoCo sim-to-sim checks and real-robot deployment.",
       "added": "2026-12"
     },
     {
@@ -380,7 +380,7 @@
       "by": "Unitree Robotics",
       "url": "https://github.com/unitreerobotics/unitree_rl_mjlab",
       "topic": "locomotion",
-      "summary": "Unitree's RL tasks on mjlab and MuJoCo Warp.",
+      "summary": "Unitree's RL tasks on mjlab and MuJoCo Warp for Go2, A2, G1, R1, H2 and more: velocity tracking, motion imitation and sim-to-real.",
       "added": "2026-12"
     },
     {
@@ -782,14 +782,15 @@
     },
     {
       "category": "project",
-      "title": "Locomotion and manipulation in MuJoCo Playground",
+      "title": "Sim-to-real with MuJoCo Playground",
       "by": "Google DeepMind",
       "url": "https://github.com/google-deepmind/mujoco_playground",
-      "topic": "locomotion",
-      "summary": "GPU-accelerated MuJoCo environments with Colab notebooks: train a humanoid, quadruped or hand policy in minutes.",
+      "topic": "manipulation",
+      "summary": "Train a policy for an SO-101 pick task in MuJoCo or MuJoCo Warp, then teleoperate and deploy it on a real SO-101; a YAM arm can also be driven in sim or real through the agentic tabletop task. The original JAX locomotion environments remain in the rss2025 folder.",
       "level": "intermediate",
-      "robot": "Simulation",
-      "cost": "Free (Colab)"
+      "robot": "SO-101 arm (simulation also works)",
+      "cost": "Free, GPU optional",
+      "added": "2026-12"
     },
     {
       "category": "project",
@@ -1266,6 +1267,55 @@
       "url": "https://introlab.github.io/rtabmap/",
       "topic": "navigation",
       "summary": "Graph-based RGB-D, stereo and LiDAR SLAM library with appearance-based loop closure and memory management for long-term, large-scale mapping, packaged for current ROS 2 distributions.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Train a real robot arm with RL in a few hours (HIL-SERL)",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/hilserl",
+      "topic": "learning",
+      "summary": "LeRobot's guide to human-in-the-loop reinforcement learning: record a few demos, train a reward classifier, then run the SAC actor-learner loop on a real arm while correcting it with a gamepad or leader arm.",
+      "level": "advanced",
+      "robot": "SO-100/SO-101 arm (or another robot with a URDF)",
+      "cost": "Free, needs an NVIDIA GPU and a robot arm",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Isaac Lab-Arena",
+      "by": "NVIDIA",
+      "url": "https://github.com/isaac-sim/IsaacLab-Arena",
+      "topic": "foundation",
+      "summary": "Open-source framework on Isaac Lab for building simulated benchmarks and evaluating robot policies such as GR00T or π0.5 across many parallel environments.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "RoboTwin 2.0",
+      "by": "RoboTwin team",
+      "url": "https://github.com/RoboTwin-Platform/RoboTwin",
+      "topic": "manipulation",
+      "summary": "Simulated data generator and benchmark for two-armed manipulation with 50 tasks, strong domain randomisation and a leaderboard.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Cyclo Intelligence",
+      "by": "ROBOTIS",
+      "url": "https://github.com/ROBOTIS-GIT/cyclo_intelligence",
+      "topic": "learning",
+      "summary": "ROBOTIS's open-source platform for its AI Worker robot: record teleoperation data, convert datasets, train ACT, π or GR00T policies and run them on the robot, with Docker images and a web interface.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Principles of Robot Autonomy",
+      "by": "Stanford (Gammelli et al.)",
+      "url": "https://porabook.com/",
+      "topic": "navigation",
+      "summary": "Free online textbook from Stanford's autonomy courses covering modelling, control, motion planning, state estimation, learned perception and reinforcement learning, with Colab exercises.",
+      "level": "intermediate",
       "added": "2026-12"
     }
   ]

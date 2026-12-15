@@ -554,7 +554,7 @@
       "name": "TIER IV",
       "segment": "autonomy",
       "country": "Japan",
-      "url": "https://tier4.jp/en/",
+      "url": "https://tier4.co.jp/en/",
       "summary": "Leads development of Autoware, open-source software for self-driving vehicles.",
       "logo": "https://tier4.co.jp/hubfs/favicon-1.ico",
       "timeline_org": null
@@ -2105,6 +2105,69 @@
       "url": "https://enactic.ai/",
       "summary": "Tokyo startup behind the open-source OpenArm research arm, now developing Ena, a humanoid for care facilities.",
       "logo": "https://enactic.ai/apple-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Sunday Robotics",
+      "segment": "home",
+      "country": "USA",
+      "url": "https://www.sunday.ai/",
+      "summary": "Makes Memo, a home robot for household chores.",
+      "logo": "https://www.sunday.ai/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Rhoda AI",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://www.rhoda.ai/",
+      "summary": "Trains robot foundation models on internet video and builds its own robots for factory and logistics work.",
+      "logo": "https://www.rhoda.ai/assets/images/logo/favicon.svg",
+      "timeline_org": null
+    },
+    {
+      "name": "MagicLab",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.magiclabglobal.com/",
+      "summary": "Suzhou maker of MagicBot humanoids and MagicDog quadrupeds, with its own dexterous hands and joint modules.",
+      "logo": "https://www.magiclabglobal.com/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Holiday Robotics",
+      "segment": "humanoids",
+      "country": "South Korea",
+      "url": "https://holiday-robotics.com/",
+      "summary": "Seoul startup building FRIDAY, a wheeled humanoid with dexterous hands for repetitive factory work.",
+      "logo": "https://holiday-robotics.com/logos/logo-open.svg",
+      "timeline_org": null
+    },
+    {
+      "name": "ugo",
+      "segment": "industrial",
+      "country": "Japan",
+      "url": "https://ugo.plus/",
+      "summary": "Tokyo company making robots that patrol and inspect facilities, guard buildings and guide visitors, run remotely or on their own.",
+      "logo": "https://ugo.plus/wp-content/themes/ugo%20Products/assets/img/cropped-ugo_corp_logo-192x192-1.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Monumental",
+      "segment": "industrial",
+      "country": "Netherlands",
+      "url": "https://www.monumental.co/",
+      "summary": "Runs fleets of autonomous bricklaying robots on construction sites.",
+      "logo": "https://www.monumental.co/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Unbox Robotics",
+      "segment": "warehouse",
+      "country": "India",
+      "url": "https://unboxrobotics.com/",
+      "summary": "Pune company making swarm-robot parcel sorting systems that fit small warehouse floors.",
+      "logo": "https://unboxrobotics.com/apple-touch-icon.png",
       "timeline_org": null
     }
   ]

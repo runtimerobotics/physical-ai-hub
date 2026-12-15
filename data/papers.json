@@ -926,7 +926,7 @@
    "topic": "rl",
    "summary": "GPT-4 writes and iterates on reward code for RL, which teaches a simulated hand to spin a pen.",
    "url": "https://arxiv.org/abs/2310.12931",
-   "code": null,
+   "code": "https://github.com/eureka-research/Eureka",
    "timeline": "eureka-2023"
   },
   {
@@ -1003,7 +1003,7 @@
    "topic": "simulation",
    "summary": "A set of 130 simulated manipulation tasks for testing how well robot policies learn and transfer knowledge. It became one of the main benchmarks for VLA models.",
    "url": "https://arxiv.org/abs/2306.03310",
-   "code": null,
+   "code": "https://github.com/Lifelong-Robot-Learning/LIBERO",
    "timeline": "libero-2023"
   },
   {
@@ -2665,6 +2665,116 @@
    "summary": "Splits lidar SLAM into a fast, coarse odometry thread and a slower, precise mapping thread that both match edge and planar features, giving real-time, low-drift mapping from a moving lidar.",
    "url": "https://doi.org/10.15607/RSS.2014.X.007",
    "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Praxis-1: From Video Pretraining to Robot Control",
+   "authors": "A. Gupta, A. Germanidis, et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "Builds a robot policy on a large mixture-of-experts video model: a small action expert reads the video backbone and both predict the next chunk of video and actions together. The authors find most remaining errors come from predicting the future rather than from turning predictions into actions.",
+   "url": "https://arxiv.org/abs/2612.04352",
+   "code": "https://github.com/runwayml/praxis-1-oss",
+   "timeline": null
+  },
+  {
+   "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
+   "authors": "S. You, F. Wang, et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "Open world-action model pretrained on about 200K hours of first-person video labelled with layered instructions, so one model can follow anything from single commands to long tasks on arms, hands and humanoids.",
+   "url": "https://arxiv.org/abs/2612.00978",
+   "code": "https://github.com/kairos-agi/kairos32",
+   "timeline": null
+  },
+  {
+   "title": "AIRoA-0: Long-Horizon, Precise, Cross-Embodiment Manipulation from Handheld Data",
+   "authors": "Y.-H. Wu, K. Ota, et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "Two-arm policy built on π0.5 and trained only on about 16,000 hours of demonstrations recorded with an open handheld gripper, with no robot data, yet it handles long, precise tasks using wrist cameras.",
+   "url": "https://arxiv.org/abs/2611.03815",
+   "code": "https://github.com/airoa-org/AIRoA-0",
+   "timeline": null
+  },
+  {
+   "title": "World SLAM Model: Joint World Modeling for SLAM and Navigation",
+   "authors": "M. Qin, Y. Yuan, et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "slam-nav",
+   "summary": "Adds SLAM ideas such as incremental state updates, lasting memory and back-end error correction to a navigation world model that predicts future views along with camera motion and dense geometry.",
+   "url": "https://arxiv.org/abs/2609.32626",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Improved Techniques for Grid Mapping With Rao-Blackwellized Particle Filters",
+   "authors": "G. Grisetti, C. Stachniss, W. Burgard",
+   "year": 2007,
+   "venue": "IEEE T-RO",
+   "topic": "slam-nav",
+   "summary": "Particle-filter SLAM for 2D grid maps that uses scan matching for better proposals and resamples only when needed; released as GMapping, it became the standard ROS laser mapper.",
+   "url": "https://doi.org/10.1109/TRO.2006.889486",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MonoSLAM: Real-Time Single Camera SLAM",
+   "authors": "A. J. Davison, I. D. Reid, N. D. Molton, O. Stasse",
+   "year": 2007,
+   "venue": "IEEE TPAMI",
+   "topic": "slam-nav",
+   "summary": "First real-time SLAM with a single moving camera, tracking a sparse map of visual landmarks with an extended Kalman filter and a motion model.",
+   "url": "https://doi.org/10.1109/TPAMI.2007.1049",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Parallel Tracking and Mapping for Small AR Workspaces",
+   "authors": "G. Klein, D. Murray",
+   "year": 2007,
+   "venue": "ISMAR",
+   "topic": "slam-nav",
+   "summary": "Runs camera tracking and map building in separate threads, so keyframe bundle adjustment can run alongside frame-rate tracking; the design shaped later keyframe SLAM such as ORB-SLAM.",
+   "url": "https://doi.org/10.1109/ISMAR.2007.4538852",
+   "code": null,
+   "timeline": "ptam-2007"
+  },
+  {
+   "title": "iSAM2: Incremental smoothing and mapping using the Bayes tree",
+   "authors": "M. Kaess, H. Johannsson, R. Roberts, et al.",
+   "year": 2012,
+   "venue": "IJRR",
+   "topic": "slam-nav",
+   "summary": "Updates a factor-graph SLAM solution incrementally with a Bayes tree, re-solving only the variables a new measurement touches; it is the incremental solver in GTSAM.",
+   "url": "https://doi.org/10.1177/0278364911430419",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "LIO-SAM: Tightly-coupled Lidar Inertial Odometry via Smoothing and Mapping",
+   "authors": "T. Shan, B. Englot, D. Meyers, et al.",
+   "year": 2020,
+   "venue": "IROS",
+   "topic": "slam-nav",
+   "summary": "Combines lidar odometry, IMU preintegration, GPS and loop closures as factors in one graph optimised in real time, a widely used open lidar-inertial SLAM baseline.",
+   "url": "https://arxiv.org/abs/2007.00258",
+   "code": "https://github.com/TixiaoShan/LIO-SAM",
+   "timeline": null
+  },
+  {
+   "title": "Vision-and-Language Navigation: Interpreting visually-grounded navigation instructions in real environments",
+   "authors": "P. Anderson, Q. Wu, D. Teney, et al.",
+   "year": 2018,
+   "venue": "CVPR",
+   "topic": "slam-nav",
+   "summary": "Defines the vision-and-language navigation task and releases the Matterport3D Simulator and the Room-to-Room benchmark, where an agent follows natural-language directions through scanned real buildings.",
+   "url": "https://arxiv.org/abs/1711.07280",
+   "code": "https://github.com/peteanderson80/Matterport3DSimulator",
    "timeline": null
   }
  ]
