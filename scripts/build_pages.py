@@ -4,7 +4,7 @@
   e/<id>.html      one static page per entry (the app itself lives behind #/ links, which Google mostly ignores)
   <tab>/index.html one static page per tab (papers/, robots/, models/, companies/, funding/, news/, jobs/, events/) listing every item
   sitemap.xml      every page of the site
-  feed.xml         RSS feed of the most recently added entries
+  feed.xml         RSS feed of the newest items in every tab except News and Jobs
   data/added.json  {id: date the entry was first committed}, for the "New on the hub" strip
 
 Run at deploy by .github/workflows/pages.yml (needs the full git history for the added dates).
@@ -22,7 +22,7 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://physicalaihub.in/"
 REPO = "https://github.com/runtimerobotics/physical-ai-hub"
-FEED_SIZE = 30
+FEED_SIZE = 100  # about two days of big updates
 TABS = [("story", "Timeline", ""), ("news", "News", "news/"), ("funding", "Funding", "funding/"), ("papers", "Papers", "papers/"),
         ("robots", "Robots", "robots/"), ("models", "Models", "models/"), ("companies", "Companies", "companies/"), ("jobs", "Jobs", "jobs/"), ("events", "Events", "events/")]
 # Same names as SEGMENTS, ROBOT_TYPES, MODEL_TYPES and EVENT_TYPES in js/app.js
@@ -53,6 +53,32 @@ def added_dates():
         elif line.startswith('+{"id": "'):
             seen.setdefault(line[9:line.index('"', 9)], day)
     return seen
+
+
+def tab_items():
+    """Feed rows for items added to the tabs that have their own data file, dated from git history."""
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    name = lambda x: x.get("title") or x["name"]
+    rows = []
+    for tab, key, category in [("papers", "papers", "Paper"), ("robots", "robots", "Robot"), ("models", "models", "AI model"),
+                               ("companies", "companies", "Company"), ("events", "events", "Event"), ("learn", "items", "Learn")]:
+        path, added = f"data/{tab}.json", {}
+        try:
+            # shortcut: reads only the last 60 versions of each file, raise it if the feed must reach further back
+            for line in reversed(git("log", "-60", "--format=%H %cI", "--", path).splitlines()):
+                sha, day = line.split()
+                # the oldest version read is the starting point, so its items are not new
+                day = datetime.fromisoformat(day).astimezone(timezone.utc).isoformat() if added else None
+                for x in json.loads(git("show", f"{sha}:{path}"))[key]:
+                    added.setdefault(name(x), day)
+        except (OSError, subprocess.CalledProcessError):
+            continue
+        page = f"{SITE}learn.html" if tab == "learn" else f"{SITE}{tab}/"
+        for x in json.loads((ROOT / path).read_text())[key]:
+            if added.get(name(x)):
+                rows.append({"added": added[name(x)], "date": "", "title": name(x), "category": category, "text": x["summary"],
+                             "link": x.get("url") or x.get("paper") or x.get("code") or page, "guid": f"{page}#{quote(name(x))}"})
+    return rows
 
 
 def when(e):
@@ -267,7 +293,6 @@ def main():
     data = json.loads((ROOT / "data/timeline.json").read_text())
     added = added_dates()
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    today = now[:10]
     for e in data:
         e["_added"] = added.get(e["id"], now)  # uncommitted entries count as added today
 
@@ -292,30 +317,32 @@ def main():
                                       + "".join(f"  <url><loc>{esc(u)}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
                                       + "</urlset>\n")
 
-    newest = sorted(data, key=lambda e: (e["_added"], e["date"]), reverse=True)[:FEED_SIZE]
+    rows = [{"added": e["_added"], "date": e["date"], "title": f"{e['title']} ({when(e)})", "category": CATS.get(e["category"], ""),
+             "text": e["summary"], "link": f"{SITE}e/{e['id']}.html", "guid": f"{SITE}e/{e['id']}.html"} for e in data]
+    newest = sorted(rows + tab_items(), key=lambda r: (r["added"], r["date"]), reverse=True)[:FEED_SIZE]
     rfc = lambda d: format_datetime(datetime.fromisoformat(d) if "T" in d else datetime.fromisoformat(d).replace(tzinfo=timezone.utc))
     items = "".join(f"""  <item>
-    <title>{esc(e['title'])} ({esc(when(e))})</title>
-    <link>{SITE}e/{e['id']}.html</link>
-    <guid isPermaLink="true">{SITE}e/{e['id']}.html</guid>
-    <pubDate>{rfc(e['_added'])}</pubDate>
-    <category>{esc(CATS.get(e['category'], ''))}</category>
-    <description>{esc(e['summary'])}</description>
+    <title>{esc(r['title'])}</title>
+    <link>{esc(r['link'])}</link>
+    <guid isPermaLink="{'true' if r['link'] == r['guid'] else 'false'}">{esc(r['guid'])}</guid>
+    <pubDate>{rfc(r['added'])}</pubDate>
+    <category>{esc(r['category'])}</category>
+    <description>{esc(r['text'])}</description>
   </item>
-""" for e in newest)
+""" for r in newest)
     (ROOT / "feed.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>Physical AI Hub: new entries</title>
   <link>{SITE}</link>
   <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>
-  <description>New papers, robots, software, companies and deals added to the Physical AI Hub timeline.</description>
+  <description>New milestones, deals, papers, robots, AI models, companies, events and learning resources on Physical AI Hub.</description>
   <language>en</language>
-  <lastBuildDate>{rfc(today)}</lastBuildDate>
+  <lastBuildDate>{rfc(now)}</lastBuildDate>
 {items}</channel>
 </rss>
 """)
-    (ROOT / "data/added.json").write_text(json.dumps({e["id"]: e["_added"][:10] for e in newest}, indent=0) + "\n")
+    (ROOT / "data/added.json").write_text(json.dumps({e["id"]: e["_added"][:10] for e in sorted(data, key=lambda e: (e["_added"], e["date"]), reverse=True)[:30]}, indent=0) + "\n")
     print(f"built {len(data)} entry pages, {len(tabs)} tab pages, sitemap with {len(urls)} urls, feed with {len(newest)} items")
 
 
