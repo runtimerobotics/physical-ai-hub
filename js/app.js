@@ -26,7 +26,7 @@ const ERAS = [
 const TITLE = document.title;
 // Placeholder tint for a news picture that fails to load.
 const THUMB_TINT = { 'Humanoids Daily': '--c-robot', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
-const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models', 'events'];
+const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models', 'events', 'community'];
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

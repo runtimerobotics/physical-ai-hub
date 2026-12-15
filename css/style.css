@@ -359,6 +359,7 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .news-item h3 { font-family: var(--display); font-size: 1.05rem; line-height: 1.3; margin: .4rem 0; }
 .news-item h3 a { color: var(--fg); text-decoration: none; }
 .news-item h3 a:hover { text-decoration: underline; }
+.news-item p a { color: var(--accent); }
 .news-item p:last-child { margin: 0; font-size: .88rem; color: var(--muted); }
 .muted { color: var(--muted); }
 
@@ -371,7 +372,7 @@ body[data-view="news"] .toolbar, body[data-view="jobs"] .toolbar { display: none
 .prose a.cta { color: var(--bg); }
 
 /* robots */
-body[data-view="robots"] .toolbar, body[data-view="companies"] .toolbar, body[data-view="models"] .toolbar, body[data-view="papers"] .toolbar, body[data-view="events"] .toolbar { display: none; }
+body[data-view="robots"] .toolbar, body[data-view="companies"] .toolbar, body[data-view="models"] .toolbar, body[data-view="papers"] .toolbar, body[data-view="events"] .toolbar, body[data-view="community"] .toolbar { display: none; }
 .robot { display: flex; flex-direction: column; }
 .robot .price { float: right; color: var(--fg); font-weight: 600; }
 .robot .maker { margin: -.2rem 0 .5rem; font-size: .85rem; color: var(--muted); }

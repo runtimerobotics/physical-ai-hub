@@ -75,7 +75,7 @@ def money(f):
 def nav(current=""):
     """Top menu for the static pages, which all sit one folder down (e/, papers/, ...)."""
     links = [f'<a href="../{path}"{' aria-current="page"' if key == current else ""}>{name}</a>' for key, name, path in TABS]
-    links += ['<a href="../learn.html">Learn</a>', '<a href="../about.html">About</a>']
+    links += ['<a href="../#/community">Community</a>', '<a href="../learn.html">Learn</a>', '<a href="../about.html">About</a>']
     return f'<nav class="views" aria-label="Views">{"".join(links)}</nav>'
 
 
