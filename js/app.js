@@ -820,7 +820,11 @@ async function renderPapers() {
     });
     loadFeed('arxiv').then(({ items: latest }) => {  // the deploy pulls the newest arXiv cs.RO papers every 6 hours
       if (!latest.length) return;
-      $('#papers-latest ul').innerHTML = latest.map((i) => `<li><span class="meta">${esc(i.date)}</span> ${ext(i.url.replace(/v\d+$/, ''), esc(i.title))}</li>`).join('');
+      $('#papers-latest ul').innerHTML = latest.map((i) => {
+        const url = i.url.replace(/v\d+$/, '');
+        return `<li><h3>${ext(url, esc(i.title))}</h3><p>${esc(i.summary)}</p><p class="lp-links"><time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>${ext(url.replace('/abs/', '/pdf/'), `PDF<span class="visually-hidden"> of ${esc(i.title)}</span> ↗`)}</p></li>`;
+      }).join('');
+      $('#papers-latest-meta').textContent = `${latest.length} new robotics papers, refreshed every 6 hours`;
       $('#papers-latest').hidden = false;
     }).catch(() => {});
   }

@@ -276,6 +276,7 @@ def day(value):
 def text(s, limit=240):
     """Strip tags and entities and shorten: we keep only a short excerpt and link to the original."""
     s = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
+    s = re.sub(r"\\(?:text\w+|emph)\{([^}]*)\}", r"\1", s)  # LaTeX in arXiv abstracts: \textbf{X}
     s = re.sub(r"\s*The post .* appeared first on .*$", "", s)  # WordPress feed footer
     return s if len(s) <= limit else s[:limit].rsplit(" ", 1)[0] + "…"
 
@@ -507,6 +508,7 @@ def self_check():
     assert day(1767225600000) == "2026-01-01"
     assert day("garbage") == ""
     assert text("<p>A &amp; B</p>") == "A & B"
+    assert text(r"We add \textbf{RUA} and \emph{more}") == "We add RUA and more"
     assert text("Body. The post X appeared first on The Robot Report .") == "Body."
     assert parse_feed("T", b"<rss><channel><item><title>A&B &amp; C</title><link>https://x.y/1</link></item></channel></rss>")[0]["title"] == "A&B & C"
     assert text("word " * 100, 20).endswith("…")
