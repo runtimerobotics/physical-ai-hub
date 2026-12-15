@@ -1,7 +1,7 @@
 name: Post daily update to Discord
 
 # After a "Daily update" commit on main has been deployed, post a short summary to the community
-# Discord as an embed built by scripts/post_discord.py. The webhook URL is the repository secret DISCORD_WEBHOOK_URL; without it this does nothing.
+# Discord with a picture collage, built by scripts/post_discord.py. The webhook URL is the repository secret DISCORD_WEBHOOK_URL; without it this does nothing.
 on:
   workflow_run:
     workflows: ["Validate and deploy to GitHub Pages"]
@@ -23,11 +23,8 @@ jobs:
           fetch-depth: 2
       - name: Post summary
         env:
-          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
-          if [ -z "$WEBHOOK" ]; then echo "DISCORD_WEBHOOK_URL is not set, skipping"; exit 0; fi
-          python3 scripts/post_discord.py HEAD~1 HEAD > payloads.jsonl
-          while IFS= read -r message; do
-            printf '%s' "$message" | curl -sS --fail-with-body -H "Content-Type: application/json" --data @- "$WEBHOOK"
-            sleep 2
-          done < payloads.jsonl
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then echo "DISCORD_WEBHOOK_URL is not set, skipping"; exit 0; fi
+          pip install --quiet pillow
+          python3 scripts/post_discord.py HEAD~1 HEAD --post
