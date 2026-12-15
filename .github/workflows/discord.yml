@@ -1,7 +1,7 @@
 name: Post daily update to Discord
 
 # After a "Daily update" commit on main has been deployed, post a short summary to the community
-# Discord. The webhook URL is the repository secret DISCORD_WEBHOOK_URL; without it this does nothing.
+# Discord as an embed built by scripts/post_discord.py. The webhook URL is the repository secret DISCORD_WEBHOOK_URL; without it this does nothing.
 on:
   workflow_run:
     workflows: ["Validate and deploy to GitHub Pages"]
@@ -20,41 +20,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
       - name: Post summary
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          MESSAGE: ${{ github.event.workflow_run.head_commit.message }}
         run: |
           if [ -z "$WEBHOOK" ]; then echo "DISCORD_WEBHOOK_URL is not set, skipping"; exit 0; fi
-          python3 - <<'EOF' > payload.json
-          import json, os, re
-          titles = {e["id"]: e["title"] for e in json.load(open("data/timeline.json"))}
-          lines = os.environ["MESSAGE"].splitlines()
-          title = lines[0]
-          m = re.match(r"Daily update (\d{4}-\d{2}-\d{2}): (.*)", title)
-          date, counts = (m.group(1), m.group(2)) if m else ("", title)
-          # keep only non-zero counts: "3 timeline, 0 funding" -> "3 timeline"
-          counts = " · ".join(c.strip() for c in counts.split(",") if not c.strip().startswith("0 "))
-          out = [f"**Physical AI Hub: daily update {date}**", counts or "Rechecks and fixes only"]
-          # bullets under the news and funding headings, without the source lists in brackets
-          section = None
-          for line in lines[1:]:
-              if not line.startswith((" ", "-")):
-                  section = line.split(":")[0].strip().lower()
-                  continue
-              if section in ("timeline (news)", "funding") and line.startswith("- "):
-                  item = line[2:].strip()
-                  ident = re.match(r"[a-z0-9]+(?:-[a-z0-9]+)*", item)
-                  if ident and ident.group(0) in titles:
-                      item = titles[ident.group(0)]
-                  else:
-                      item = re.sub(r"\s*\([^)]*\).*$", "", item).strip()
-                  if item:
-                      out.append(f"• {item}")
-          out.append("<https://physicalaihub.in>")
-          text = "\n".join(out)
-          if len(text) > 1900:
-              text = text[:1850].rsplit("\n", 1)[0] + "\n…\n<https://physicalaihub.in>"
-          print(json.dumps({"username": "Physical AI Hub", "content": text, "allowed_mentions": {"parse": []}}))
-          EOF
+          python3 scripts/post_discord.py HEAD~1 HEAD > payload.json
           curl -sS --fail-with-body -H "Content-Type: application/json" --data @payload.json "$WEBHOOK"
