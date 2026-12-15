@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "robots": [
     {
       "name": "SO-101",
@@ -127,7 +127,7 @@
       "image": "https://raw.githubusercontent.com/turtlebot/turtlebot4-user-manual/gh-pages/media/TurtleBot4.jpg"
     },
     {
-      "name": "WidowX 250",
+      "name": "WidowX AI",
       "maker": "Trossen Robotics",
       "type": "arm",
       "use": [
@@ -135,15 +135,15 @@
       ],
       "price": "$1k–10k",
       "stack": [
+        "LeRobot",
         "ROS 2",
-        "BridgeData",
-        "Octo",
-        "OpenVLA"
+        "MuJoCo",
+        "π0 (openpi)"
       ],
-      "summary": "6-DoF research arm used to collect BridgeData V2, so many open VLA models can be tested on it directly.",
-      "url": "https://www.trossenrobotics.com/widowx-250",
-      "timeline": "bridgedata-v2-2023",
-      "image": "https://static.wixstatic.com/media/d3716d_92240307898643d6bda98199fef615b6~mv2.png/v1/fill/w_800,h_800,al_c,q_85/WidowX%20250%20Square%201000x1000.png"
+      "summary": "6-DoF arm with 1.5 kg payload and 700 mm reach, sold in leader and follower versions with LeRobot and openpi support. Trossen has discontinued the WidowX 250 used to collect BridgeData and now sells this arm for robot learning.",
+      "url": "https://www.trossenrobotics.com/widowx-ai",
+      "timeline": null,
+      "image": null
     },
     {
       "name": "i2RT YAM",
@@ -445,6 +445,40 @@
       "url": "https://pollen-robotics.com/reachy-2/",
       "timeline": null,
       "image": "https://pollen-robotics.com/assets/og/og-reachy-2.jpg"
+    },
+    {
+      "name": "LimX Oli",
+      "maker": "LimX Dynamics",
+      "type": "humanoid",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "Isaac Sim",
+        "MuJoCo",
+        "Gazebo"
+      ],
+      "summary": "Full-size 165 cm humanoid with up to 31 degrees of freedom, sold with a modular Python SDK, high- and low-level APIs and a complete URDF for sim-to-real work in Isaac Sim, MuJoCo or Gazebo.",
+      "url": "https://www.limxdynamics.com/en/products/oli",
+      "timeline": null,
+      "image": null
+    },
+    {
+      "name": "OpenArm",
+      "maker": "Enactic (open source)",
+      "type": "bimanual",
+      "use": [
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "LeRobot"
+      ],
+      "summary": "Open-source, human-scale 7-DoF arm with backdrivable motors, sold as a two-arm leader-follower system by certified makers (about $6,500 for a complete bimanual OpenArm 2) and supported in LeRobot for teleoperation and data recording.",
+      "url": "https://openarm.dev/",
+      "timeline": null,
+      "image": null
     }
   ]
 }

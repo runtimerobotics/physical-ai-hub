@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "companies": [
     {
       "name": "Figure AI",
@@ -150,7 +150,7 @@
       "segment": "humanoids",
       "country": "Israel",
       "url": "https://www.menteebot.com/",
-      "summary": "Develops the MenteeBot humanoid with sim-to-real learning.",
+      "summary": "Develops the MenteeBot humanoid with sim-to-real learning; Mobileye agreed to buy it in January 2026 and it now operates as Mentee by Mobileye.",
       "logo": "https://www.menteebot.com/favicon.ico",
       "timeline_org": null
     },
@@ -816,7 +816,7 @@
       "segment": "warehouse",
       "country": "Germany",
       "url": "https://www.magazino.eu/",
-      "summary": "Makes autonomous mobile robots that pick items in warehouses.",
+      "summary": "Part of Jungheinrich; makes the TORU picking robot and the SOTO autonomous route train for warehouses.",
       "logo": "https://www.magazino.eu/wp-content/themes/magazinoeu/favicon.ico",
       "timeline_org": null
     },
@@ -1535,7 +1535,7 @@
       "name": "Matternet",
       "segment": "drones",
       "country": "USA",
-      "url": "https://mttr.net/",
+      "url": "https://www.matternet.com/",
       "summary": "Makes drones and software for medical and package delivery.",
       "logo": "https://images.squarespace-cdn.com/content/v1/6695c6f810dd274bb43320fb/1721091905201-M7568MIOVEDDN7XGCRQI/favicon.ico",
       "timeline_org": null
@@ -1940,7 +1940,7 @@
       "name": "Formant",
       "segment": "software",
       "country": "USA",
-      "url": "https://formant.io/",
+      "url": "https://www.formant.ai/",
       "summary": "Offers cloud software to monitor and operate robot fleets.",
       "logo": "https://framerusercontent.com/images/05gugPxZhbSbZ0OVyeIJFsanhU.png",
       "timeline_org": null
@@ -2060,6 +2060,51 @@
       "url": "https://tutorintelligence.com/",
       "summary": "Rents out remotely supervised robot workers for packing and palletizing, paid by the hour, and uses that work to train its models.",
       "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Robot Era",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.robotera.com/en/",
+      "summary": "Tsinghua-backed Beijing startup that develops both the hardware and software of full-size humanoids such as the 171 cm L7.",
+      "logo": "https://www.robotera.com/icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Spirit AI",
+      "segment": "foundation",
+      "country": "China",
+      "url": "https://www.spirit-ai.com/",
+      "summary": "Builds the Spirit foundation model as a general-purpose robot brain, together with its Moz force-controlled humanoids.",
+      "logo": "https://www.spirit-ai.com/-/icon.png?icon.2nbarlfw_kqyy.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Flexion",
+      "segment": "foundation",
+      "country": "Switzerland",
+      "url": "https://flexion.ai/",
+      "summary": "Zurich startup building one simulation-trained AI model for reasoning, motion and control that runs on humanoids, wheeled robots and arms.",
+      "logo": "https://framerusercontent.com/images/YoPkmaS6Pxjs4kfOa6ehz70MQII.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Sharpa",
+      "segment": "humanoids",
+      "country": "China / Singapore",
+      "url": "https://www.sharpa.com/",
+      "summary": "Makes Wave dexterous robot hands, the D01 humanoid with full-body touch sensing and the CraftNet vision-touch-language-action model.",
+      "logo": "https://www.sharpa.com/cdn/shop/files/favicon.jpg?crop=center&height=32&v=1765525772&width=32",
+      "timeline_org": null
+    },
+    {
+      "name": "Enactic",
+      "segment": "arms",
+      "country": "Japan",
+      "url": "https://enactic.ai/",
+      "summary": "Tokyo startup behind the open-source OpenArm research arm, now developing Ena, a humanoid for care facilities.",
+      "logo": "https://enactic.ai/apple-icon.png",
       "timeline_org": null
     }
   ]
