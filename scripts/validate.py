@@ -65,8 +65,8 @@ def validate_robots(robots, ids):
             errors.append(f"robot {where}: use must list education and/or research")
         if r.get("price") not in PRICES:
             errors.append(f"robot {where}: price must be null or one of the bands")
-        if r.get("image") and not (r["image"].startswith("https://") or r["image"].startswith("assets/img/")):
-            errors.append(f"robot {where}: image must be https or assets/img/")
+        if not str(r.get("image") or "").startswith(("https://", "assets/img/")):
+            errors.append(f"robot {where}: needs an image (https or assets/img/), shown as its thumbnail")
         if r.get("timeline") and r["timeline"] not in ids:
             errors.append(f"robot {where}: timeline id {r['timeline']} not found")
     return errors

@@ -391,7 +391,7 @@ body[data-view="robots"] .toolbar, body[data-view="companies"] .toolbar, body[da
 .tut-meta { font-size: .8rem; color: var(--muted); }
 
 /* robot photos and company icons */
-.robot-img { display: block; margin: -.25rem -.25rem .5rem; border-radius: 10px; overflow: hidden; background: #fff; }
+.robot-img { display: block; position: relative; margin: -.25rem -.25rem .5rem; border-radius: 10px; overflow: hidden; background: #fff; }
 .robot-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 td.co { white-space: nowrap; }
 .co-logo { width: 20px; height: 20px; object-fit: contain; vertical-align: -5px; margin-right: .45rem; border-radius: 5px; background: #fff; padding: 2px; }
@@ -559,7 +559,8 @@ body:not([data-view="story"]):not([data-view="list"]) .mode-switch:not(.view-swi
 .latest-videos h3 { font-family: var(--display); margin: 1rem 0 .2rem; }
 #res-level-wrap[hidden] { display: none; }
 .lvl-new { color: var(--accent); border-color: var(--accent); }
-.news-thumb > span { display: none; }
+.news-thumb > span, .robot-img > span { display: none; }
+.robot-img.news-thumb-ph > img { position: absolute; opacity: 0; }  /* the name tile shows until the photo loads */
 .news-thumb-ph { aspect-ratio: 16 / 9; display: grid; place-items: center; background: radial-gradient(120% 90% at 15% 10%, color-mix(in srgb, var(--t) 45%, transparent), transparent 60%), linear-gradient(135deg, var(--card-2), color-mix(in srgb, var(--t) 18%, var(--card))); }
 .news-thumb-ph > span { display: block; font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--fg); opacity: .85; padding: 0 1rem; text-align: center; }
 .news-thumb-ph { text-decoration: none; }

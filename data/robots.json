@@ -143,7 +143,7 @@
       "summary": "6-DoF arm with 1.5 kg payload and 700 mm reach, sold in leader and follower versions with LeRobot and openpi support. Trossen has discontinued the WidowX 250 used to collect BridgeData and now sells this arm for robot learning.",
       "url": "https://www.trossenrobotics.com/widowx-ai",
       "timeline": null,
-      "image": null
+      "image": "https://static.wixstatic.com/media/d3716d_2bf47ffc496b46fe957743a3267f89c9f000.jpg/v1/fill/w_1200,h_675,al_c,q_85/d3716d_2bf47ffc496b46fe957743a3267f89c9f000.jpg"
     },
     {
       "name": "i2RT YAM",
@@ -410,7 +410,7 @@
       "summary": "Unitree's newer full-size humanoid with 31 degrees of freedom; the base model is listed at $29,900, while the H2 EDU research version adds extra compute and is priced on request. Supported in Unitree's unitree_rl_mjlab training code.",
       "url": "https://www.unitree.com/H2/",
       "timeline": null,
-      "image": null
+      "image": "https://www.unitree.com/images/6164ed6861cc443a9c598a875b1372f5_3840x2160.jpg?x-oss-process=image/resize,w_1200/format,webp"
     },
     {
       "name": "Unitree H1",
@@ -462,7 +462,7 @@
       "summary": "Full-size 165 cm humanoid with up to 31 degrees of freedom, sold with a modular Python SDK, high- and low-level APIs and a complete URDF for sim-to-real work in Isaac Sim, MuJoCo or Gazebo.",
       "url": "https://www.limxdynamics.com/en/products/oli",
       "timeline": null,
-      "image": null
+      "image": "https://limx-video-oss.limxdynamics.com/limx-website/products/oli/oli-bg.webp"
     },
     {
       "name": "OpenArm",
@@ -478,7 +478,7 @@
       "summary": "Open-source, human-scale 7-DoF arm with backdrivable motors, sold as a two-arm leader-follower system by certified makers (about $6,500 for a complete bimanual OpenArm 2) and supported in LeRobot for teleoperation and data recording.",
       "url": "https://openarm.dev/",
       "timeline": null,
-      "image": null
+      "image": "https://openarm.dev/images/ogp.webp"
     }
   ]
 }

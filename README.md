@@ -11,7 +11,7 @@ An interactive history of **Physical AI**, AI that senses and acts in the physic
 - **Funding**: disclosed deal totals per year, plus the deals as a timeline by year (following the Newest / Oldest first order) or a table
 - **News**: robotics stories of the last 7 days from about 40 sites (`FEEDS` in `scripts/update_feeds.py`), each with a picture, as a newest-first timeline by day or a list. Earlier stories move to the Older news page (`data/news-archive.json`, which each deploy carries over from the live site)
 - **Papers**: about 230 important research papers (`data/papers.json`) by topic, with titles, authors and years from arXiv and Crossref, code links, and a live list of the newest arXiv cs.RO papers; shown as a scrolling timeline by era (or a list), newest or oldest first
-- **Robots**: robots you can buy to learn and train Physical AI models (`data/robots.json`), with type, price band, supported frameworks and the maker's official page
+- **Robots**: robots you can buy to learn and train Physical AI models (`data/robots.json`), with type, price band, supported frameworks, a photo (required) and the maker's official page
 - **Models**: AI models for robots (`data/models.json`): VLAs, imitation-learning policies, vision-language and reasoning models, world models, perception and navigation models, each with its paper and official code or weights; shown as a timeline by year or as a list
 - **Companies**: a directory of about 225 Physical AI companies from over 20 countries (`data/companies.json`) by area and country, with logos and links to their website, timeline entries and open roles
 - **Jobs**: open roles at about 80 Physical AI companies, read from their public Greenhouse, Ashby, Lever, Workable and SmartRecruiters job boards
