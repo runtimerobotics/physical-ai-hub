@@ -39,6 +39,23 @@
       "image": "assets/img/lekiwi.webp"
     },
     {
+      "name": "XLeRobot",
+      "maker": "XLeRobot (open source)",
+      "type": "mobile-manipulator",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "LeRobot"
+      ],
+      "summary": "Open-source home robot with two SO-101 arms on a wheeled IKEA cart. The project puts a basic build at about $660 in parts and links to a kit.",
+      "url": "https://xlerobot.readthedocs.io/en/latest/",
+      "image": "assets/img/xlerobot.webp",
+      "timeline": null
+    },
+    {
       "name": "Reachy Mini",
       "maker": "Pollen Robotics / Hugging Face",
       "type": "desktop",
@@ -54,6 +71,25 @@
       "url": "https://pollen-robotics.com/reachy-mini/",
       "timeline": null,
       "image": "https://pollen-robotics.com/assets/og/og-reachy-mini.jpg"
+    },
+    {
+      "name": "Microduck",
+      "maker": "Pollen Robotics / Hugging Face",
+      "type": "desktop",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "MuJoCo",
+        "mjlab",
+        "Hugging Face"
+      ],
+      "summary": "Open-source two-legged robot duck, 25 cm tall with 15 motors, that you train with reinforcement learning in simulation and then run on the real robot. Costs $399 before taxes and shipping; the store says new pre-orders ship after April 2027.",
+      "url": "https://pollen-robotics.com/microduck",
+      "image": "https://pollen-robotics.com/assets/og/og-microduck-squad-v2.jpg",
+      "timeline": null
     },
     {
       "name": "myCobot 280",
@@ -144,6 +180,24 @@
       "url": "https://www.trossenrobotics.com/widowx-ai",
       "timeline": null,
       "image": "https://static.wixstatic.com/media/d3716d_2bf47ffc496b46fe957743a3267f89c9f000.jpg/v1/fill/w_1200,h_675,al_c,q_85/d3716d_2bf47ffc496b46fe957743a3267f89c9f000.jpg"
+    },
+    {
+      "name": "PAROL6",
+      "maker": "Source Robotics",
+      "type": "arm",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "Python",
+        "MuJoCo"
+      ],
+      "summary": "Open-source, 3D-printed 6-axis desktop arm. Sold assembled for €3,570 or as a partial kit, or build it from the free plans.",
+      "url": "https://source-robotics.com/products/parol6-robotic-arm",
+      "image": "https://source-robotics.com/cdn/shop/files/PAROL6presentationimage1_94688460-a6de-476e-a4da-52f40da489f3.png?v=1758704990&width=1200",
+      "timeline": null
     },
     {
       "name": "i2RT YAM",
@@ -378,6 +432,22 @@
       "url": "https://www.unitree.com/g1",
       "timeline": "unitree-g1-2024",
       "image": "assets/img/unitree-g1-2024.webp"
+    },
+    {
+      "name": "Asimov 1",
+      "maker": "Menlo Research",
+      "type": "humanoid",
+      "use": [
+        "research"
+      ],
+      "price": "$10k–50k",
+      "stack": [
+        "MuJoCo"
+      ],
+      "summary": "Open-source humanoid you assemble yourself, 1.2 m tall and 35 kg with 25 powered joints. The kit costs $20,000; the parts list and CAD files are free.",
+      "url": "https://asimov.inc/asimov-1",
+      "image": "https://asimov.inc/images/asimov/asimov-orange-portrait-front.webp",
+      "timeline": null
     },
     {
       "name": "Booster T2 and K1",
