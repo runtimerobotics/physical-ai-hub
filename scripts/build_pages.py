@@ -3,6 +3,7 @@
 
   e/<id>.html      one static page per entry (the app itself lives behind #/ links, which Google mostly ignores)
   <tab>/index.html one static page per tab (papers/, robots/, models/, companies/, funding/, news/, jobs/, events/) listing every item
+  new/index.html   "What's new": the items of the RSS feed as a normal page, grouped by the day they were added
   sitemap.xml      every page of the site
   feed.xml         RSS feed of the newest items in every tab except News and Jobs
   data/added.json  {id: date the entry was first committed}, for the "New on the hub" strip
@@ -289,6 +290,23 @@ def tab_pages(data):
     return pages
 
 
+def new_page(rows):
+    """The RSS feed as a page people can read: one section per day, sorted by kind within the day."""
+    title, intro = "What's new", f"The {len(rows)} newest additions to Physical AI Hub: milestones, deals, papers, robots, AI models, companies, events and learning resources."
+    link = lambda r: (f'<a href="{esc(r["link"].replace(SITE, "../"))}">{esc(r["title"])}</a>' if r["link"].startswith(SITE) else ext(r["link"], esc(r["title"])))
+    body = "".join(f'<section><h2>{when({"date": day, "date_precision": "day"})} <small>· {len(items)}</small></h2><ul class="tab-list">'
+                   + "".join(item(link(r), esc(r["category"]), r["text"]) for r in sorted(items, key=lambda r: r["category"])) + "</ul></section>"
+                   for day, items in groups(rows, lambda r: r["added"][:10]))
+    return head(f"{title} · Physical AI Hub", intro, SITE + "new/") + f"""  <main class="prose tab-page" id="main">
+    <h1>{title}</h1>
+    <p class="hint">{intro} Also on <a href="../#/community">Discord</a> and as an <a href="../feed.xml">RSS feed</a> for reader apps.</p>
+    {body}
+  </main>
+</body>
+</html>
+"""
+
+
 def main():
     data = json.loads((ROOT / "data/timeline.json").read_text())
     added = added_dates()
@@ -308,18 +326,22 @@ def main():
         (ROOT / path).mkdir(exist_ok=True)
         (ROOT / path / "index.html").write_text(text)
 
+    rows = [{"added": e["_added"], "date": e["date"], "title": f"{e['title']} ({when(e)})", "category": CATS.get(e["category"], ""),
+             "text": e["summary"], "link": f"{SITE}e/{e['id']}.html", "guid": f"{SITE}e/{e['id']}.html"} for e in data]
+    newest = sorted(rows + tab_items(), key=lambda r: (r["added"], r["date"]), reverse=True)[:FEED_SIZE]
+    (ROOT / "new").mkdir(exist_ok=True)
+    (ROOT / "new" / "index.html").write_text(new_page(newest))
+
     # lastmod must be true, or Google ignores it: home changes when an entry is added, learn when learn.json is re-checked
     learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
-    urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None)]
+    urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None),
+            (SITE + "new/", newest[0]["added"][:10])]
     urls += [(SITE + path, d) for path, _, d in tabs]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{esc(u)}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
                                       + "</urlset>\n")
 
-    rows = [{"added": e["_added"], "date": e["date"], "title": f"{e['title']} ({when(e)})", "category": CATS.get(e["category"], ""),
-             "text": e["summary"], "link": f"{SITE}e/{e['id']}.html", "guid": f"{SITE}e/{e['id']}.html"} for e in data]
-    newest = sorted(rows + tab_items(), key=lambda r: (r["added"], r["date"]), reverse=True)[:FEED_SIZE]
     rfc = lambda d: format_datetime(datetime.fromisoformat(d) if "T" in d else datetime.fromisoformat(d).replace(tzinfo=timezone.utc))
     items = "".join(f"""  <item>
     <title>{esc(r['title'])}</title>

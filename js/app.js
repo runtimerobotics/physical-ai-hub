@@ -305,7 +305,7 @@ async function renderWhatsNew() {
   try { added = await fetch('data/added.json').then((r) => (r.ok ? r.json() : {})); } catch { return; }
   const items = Object.keys(added).map((id) => BY_ID.get(id)).filter(Boolean).slice(0, 6);
   if (!items.length) return;
-  $('#whats-new').innerHTML = `<p class="wn-head">New on the hub <a href="feed.xml" title="RSS feed of new entries">RSS</a></p><ul>${items.map((e) =>
+  $('#whats-new').innerHTML = `<p class="wn-head">New on the hub <a href="new/" title="Everything new, by day">See all</a> <a href="feed.xml" title="RSS feed of new entries">RSS</a></p><ul>${items.map((e) =>
     `<li><a href="#/item/${esc(e.id)}" class="cat-${e.category}">${icon(e.category)}<span>${esc(e.title)}</span><small>${esc(fmtDate(e))}</small></a></li>`).join('')}</ul>`;
   $('#whats-new').hidden = false;
 }
