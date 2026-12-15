@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "models": [
     {
       "name": "Alpamayo 2 Edge for Robotics",
@@ -158,6 +158,26 @@
       "summary": "Zero-shot instruction following with unified autoregressive reasoning, successor to InternVLA-A1.",
       "paper": "https://arxiv.org/abs/2612.06090",
       "code": "https://github.com/Sage-PhysicalAI/SageVLA-A-series",
+      "timeline": null
+    },
+    {
+      "name": "Ψ0",
+      "org": "USC Physical Superintelligence Lab",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Open humanoid loco-manipulation foundation model: a VLM backbone pretrained on egocentric human video plus a flow-based action expert post-trained on about 30 hours of humanoid robot data.",
+      "paper": "https://arxiv.org/abs/2603.12263",
+      "code": "https://github.com/physical-superintelligence-lab/Psi0",
+      "timeline": null
+    },
+    {
+      "name": "ABot-N0",
+      "org": "AMAP CV Lab (Alibaba)",
+      "type": "navigation",
+      "year": 2026,
+      "summary": "Navigation VLA that pairs an LLM reasoning 'brain' with a flow-matching trajectory expert to handle point-goal, object-goal, instruction-following, POI-goal and person-following tasks in one model.",
+      "paper": "https://arxiv.org/abs/2602.11598",
+      "code": null,
       "timeline": null
     },
     {
@@ -427,6 +447,26 @@
       "timeline": "v-jepa-2-2025"
     },
     {
+      "name": "OmniVLA",
+      "org": "UC Berkeley",
+      "type": "navigation",
+      "year": 2025,
+      "summary": "Navigation VLA trained so that goals can be 2D poses, goal images, language instructions or any mix of them, generalising to unseen environments.",
+      "paper": "https://arxiv.org/abs/2509.19480",
+      "code": "https://github.com/NHirose/OmniVLA",
+      "timeline": null
+    },
+    {
+      "name": "NavFoM",
+      "org": "Peking University",
+      "type": "navigation",
+      "year": 2025,
+      "summary": "Cross-embodiment navigation foundation model trained on 8M samples from quadrupeds, drones, wheeled robots and cars, covering language navigation, object search, tracking and driving.",
+      "paper": "https://arxiv.org/abs/2509.12129",
+      "code": null,
+      "timeline": null
+    },
+    {
       "name": "Octo",
       "org": "UC Berkeley, Stanford, CMU",
       "type": "vla",
@@ -584,6 +624,16 @@
       "summary": "Monocular depth estimation model trained on large unlabelled image sets.",
       "paper": "https://arxiv.org/abs/2401.10891",
       "code": "https://github.com/LiheYoung/Depth-Anything",
+      "timeline": null
+    },
+    {
+      "name": "NaVILA",
+      "org": "UC San Diego, NVIDIA",
+      "type": "navigation",
+      "year": 2024,
+      "summary": "Two-level system for legged robots: a VLA turns language instructions into mid-level moves written as text, such as 'move forward 75cm', and an RL locomotion policy carries them out.",
+      "paper": "https://arxiv.org/abs/2412.04453",
+      "code": "https://github.com/AnjieCheng/NaVILA",
       "timeline": null
     },
     {

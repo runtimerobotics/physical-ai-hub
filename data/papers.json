@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -2611,6 +2611,61 @@
    "url": "https://doi.org/10.1093/mind/LIX.236.433",
    "code": null,
    "timeline": "turing-1950"
+  },
+  {
+   "title": "Ψ0.1: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation",
+   "authors": "H. Jing, J. Wang, S. Wei, D. Huang, Y. Wang et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "A humanoid foundation model in which an image world model predicts a future goal frame and a VLA conditioned on that frame drives a whole-body controller, sustaining up to five minutes of autonomous loco-manipulation.",
+   "url": "https://arxiv.org/abs/2612.06431",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement",
+   "authors": "M. Korniak, M. Bagatella, R. Römer, A. Krause, A. Wagenmaker et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "rl",
+   "summary": "Shows that pretrained generalist robot policies can be improved online across many tasks at once with value-based RL, and that the gains carry over to tasks never practised during fine-tuning.",
+   "url": "https://arxiv.org/abs/2611.06905",
+   "code": "https://github.com/lasgroup/generalist-improvement",
+   "timeline": null
+  },
+  {
+   "title": "KISS-ICP: In Defense of Point-to-Point ICP -- Simple, Accurate, and Robust Registration If Done the Right Way",
+   "authors": "I. Vizzo, T. Guadagnino, B. Mersch, C. Stachniss et al.",
+   "year": 2023,
+   "venue": "IEEE RA-L",
+   "topic": "slam-nav",
+   "summary": "A minimal LiDAR odometry pipeline built on plain point-to-point ICP with adaptive thresholds and motion compensation, which works across sensors and platforms with almost no parameter tuning.",
+   "url": "https://arxiv.org/abs/2209.15397",
+   "code": "https://github.com/PRBonn/kiss-icp",
+   "timeline": null
+  },
+  {
+   "title": "LSD-SLAM: Large-Scale Direct Monocular SLAM",
+   "authors": "J. Engel, T. Schöps, D. Cremers",
+   "year": 2014,
+   "venue": "ECCV",
+   "topic": "slam-nav",
+   "summary": "A monocular SLAM system that tracks directly on image intensities instead of keypoints and builds large-scale, semi-dense maps optimised as a pose graph.",
+   "url": "https://doi.org/10.1007/978-3-319-10605-2_54",
+   "code": "https://github.com/tum-vision/lsd_slam",
+   "timeline": null
+  },
+  {
+   "title": "LOAM: Lidar Odometry and Mapping in Real-time",
+   "authors": "J. Zhang, S. Singh",
+   "year": 2014,
+   "venue": "RSS",
+   "topic": "slam-nav",
+   "summary": "Splits lidar SLAM into a fast, coarse odometry thread and a slower, precise mapping thread that both match edge and planar features, giving real-time, low-drift mapping from a moving lidar.",
+   "url": "https://doi.org/10.15607/RSS.2014.X.007",
+   "code": null,
+   "timeline": null
   }
  ]
 }
