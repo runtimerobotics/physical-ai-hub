@@ -16,21 +16,21 @@ import json
 import pathlib
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://physicalaihub.in/"
 REPO = "https://github.com/runtimerobotics/physical-ai-hub"
-FEED_SIZE = 100  # about two days of big updates
+NEW_DAYS, FEED_SIZE = 7, 100  # What's new and the RSS feed go back this many days, and hold at least this many items
 TABS = [("story", "Timeline", ""), ("news", "News", "news/"), ("funding", "Funding", "funding/"), ("papers", "Papers", "papers/"),
         ("robots", "Robots", "robots/"), ("models", "Models", "models/"), ("companies", "Companies", "companies/"), ("jobs", "Jobs", "jobs/"), ("events", "Events", "events/")]
 # Same names as SEGMENTS, ROBOT_TYPES, MODEL_TYPES and EVENT_TYPES in js/app.js
 SEGMENTS = {"humanoids": "Humanoids & general-purpose robots", "foundation": "Robot AI & foundation models", "autonomy": "Autonomous vehicles",
             "warehouse": "Warehouse & logistics", "industrial": "Industrial & construction automation", "arms": "Robot arms & cobots",
             "legged": "Legged & mobile robots", "drones": "Drones", "medical": "Medical & surgical", "field": "Agriculture",
-            "home": "Home robots", "software": "Sensors, simulation & software"}
+            "home": "Home, service & delivery", "software": "Sensors, simulation & software"}
 ROBOT_TYPES = {"arm": "Arm", "bimanual": "Two-arm setup", "mobile-manipulator": "Mobile manipulator", "mobile": "Mobile robot",
                "quadruped": "Quadruped", "humanoid": "Humanoid", "desktop": "Desktop robot"}
 MODEL_TYPES = {"vla": "Vision-language-action (VLA)", "policy": "Imitation-learning policy", "vlm": "Vision-language & reasoning",
@@ -60,25 +60,30 @@ def tab_items():
     """Feed rows for items added to the tabs that have their own data file, dated from git history."""
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     name = lambda x: x.get("title") or x["name"]
+    link = lambda x: x.get("url") or x.get("paper") or x.get("code")
     rows = []
     for tab, key, category in [("papers", "papers", "Paper"), ("robots", "robots", "Robot"), ("models", "models", "AI model"),
                                ("companies", "companies", "Company"), ("events", "events", "Event"), ("learn", "items", "Learn")]:
-        path, added = f"data/{tab}.json", {}
+        path, added, last = f"data/{tab}.json", {}, []
         try:
             # shortcut: reads only the last 60 versions of each file, raise it if the feed must reach further back
             for line in reversed(git("log", "-60", "--format=%H %cI", "--", path).splitlines()):
                 sha, day = line.split()
                 # the oldest version read is the starting point, so its items are not new
                 day = datetime.fromisoformat(day).astimezone(timezone.utc).isoformat() if added else None
-                for x in json.loads(git("show", f"{sha}:{path}"))[key]:
-                    added.setdefault(name(x), day)
+                items = json.loads(git("show", f"{sha}:{path}"))[key]
+                names = {name(x) for x in items}
+                renamed = {link(x): name(x) for x in last if name(x) not in names}  # gone by name: a new name on the same link is a rename
+                for x in items:
+                    added.setdefault(name(x), added[renamed[link(x)]] if link(x) in renamed else day)
+                last = items
         except (OSError, subprocess.CalledProcessError):
             continue
         page = f"{SITE}learn.html" if tab == "learn" else f"{SITE}{tab}/"
         for x in json.loads((ROOT / path).read_text())[key]:
             if added.get(name(x)):
                 rows.append({"added": added[name(x)], "date": "", "title": name(x), "category": category, "text": x["summary"],
-                             "link": x.get("url") or x.get("paper") or x.get("code") or page, "guid": f"{page}#{quote(name(x))}"})
+                             "link": link(x) or page, "guid": f"{page}#{quote(name(x))}"})
     return rows
 
 
@@ -161,7 +166,7 @@ def page(e):
     figure = (f'<figure class="detail-img"><img src="../{esc(img["src"])}" alt="{esc(img["alt"])}">'
               f'<figcaption>{esc(img["alt"])}. Image: <a href="{esc(img["source"])}">{esc(img["credit"])}</a>, {esc(img["license"])}</figcaption></figure>') if img else ""
     ld = {k: v for k, v in ld.items() if v}
-    return head(title, e["summary"], url, og_type="article", img=og_img, ld=ld) + f"""  <main class="prose entry-page" id="main">
+    return head(title, e["summary"], url, og_type="article", img=og_img, ld=ld) + f"""  <main class="prose entry-page" id="main" tabindex="-1">
     <p class="meta">{esc(CATS.get(e['category'], ''))} · {esc(when(e))}{' · ★ Key milestone' if e['significance'] == 3 else ''}</p>
     <h1>{esc(e['title'])}</h1>
     {figure}
@@ -207,7 +212,7 @@ def tab_page(key, title, h1, intro, sections, names):
                          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n} for i, n in enumerate(names[:100])]}}
     body = "".join(f'<section><h2>{esc(h)} <small>· {len(rows)}</small></h2><ul class="tab-list">{"".join(rows)}</ul></section>'
                    for h, rows in sections)
-    return path, head(title, intro, url, key, ld=ld) + f"""  <main class="prose tab-page" id="main">
+    return path, head(title, intro, url, key, ld=ld) + f"""  <main class="prose tab-page" id="main" tabindex="-1">
     <h1>{esc(h1)}</h1>
     <p class="hint">{esc(intro)}</p>
     <p><a class="cta" href="../#/{key}">Open the interactive view, with filters and search →</a></p>
@@ -227,7 +232,7 @@ def tab_pages(data):
     papers = sorted(p["papers"], key=lambda x: -x["year"])
     pages.append((*tab_page("papers", "Important research papers in robotics and Physical AI · Physical AI Hub", "Important research papers",
         f"{len(papers)} papers that shaped robotics and Physical AI, from cybernetics to vision-language-action models, newest first, each with a link to read it and, where released, its code.",
-        [(y, [item(ext(x["url"], esc(x["title"])), f'{esc(p["topics"].get(x["topic"], x["topic"]))} · {esc(x["authors"])} · {esc(x["venue"])} {x["year"]}',
+        [(y, [item(ext(x["url"], esc(x["title"])), f'{esc(p["topics"].get(x["topic"], x["topic"]))} · {esc(x["authors"])} · {esc(x["venue"])}{"" if str(x["year"]) in x["venue"] else f" {x["year"]}"}',
                    x.get("summary", ""), [ext(x["code"], "Code") if x.get("code") else "", f'<a href="../e/{esc(x["timeline"])}.html">On the timeline</a>' if x.get("timeline") else ""])
               for x in rows]) for y, rows in groups(papers, lambda x: x["year"])],
         [x["title"] for x in papers]), p["checked"]))
@@ -267,7 +272,7 @@ def tab_pages(data):
     n = load("news.json")
     news = sorted(n["items"], key=lambda x: x.get("date") or "", reverse=True)
     pages.append((*tab_page("news", "Latest Physical AI and robotics news · Physical AI Hub", "Latest news",
-        f"{len(news)} robotics and Physical AI stories from the last 7 days, gathered from {len({x['source'] for x in news})} robotics and technology sites and refreshed every 6 hours.",
+        f"{len(news)} robotics and Physical AI stories from the last 7 days, gathered from {len({x['source'] for x in news})} robotics and technology sites and refreshed several times a day.",
         [(d, [item(ext(x["url"], esc(x["title"])), esc(x["source"]), x.get("summary", "")) for x in rows])
          for d, rows in groups(news, lambda x: x.get("date") or "Undated")],
         [x["title"] for x in news]), n["updated"][:10]))
@@ -275,7 +280,7 @@ def tab_pages(data):
     j = load("jobs.json")
     hiring = sorted(j["companies"], key=lambda x: -x.get("open", 0))
     pages.append((*tab_page("jobs", "Jobs in Physical AI and robotics · Physical AI Hub", "Jobs in Physical AI",
-        f"{len(j['jobs'])} open jobs at {len(hiring)} robotics and Physical AI companies, refreshed every 6 hours. Each company links to its own job board.",
+        f"{len(j['jobs'])} open jobs at {len(hiring)} robotics and Physical AI companies, refreshed several times a day. Each company links to its own job board.",
         [("Companies hiring", [item(ext(x["board"], esc(x["name"])), f'{x.get("open", 0)} open roles') for x in hiring])],
         [x["name"] for x in hiring]), j["updated"][:10]))
 
@@ -297,7 +302,7 @@ def new_page(rows):
     body = "".join(f'<section><h2>{when({"date": day, "date_precision": "day"})} <small>· {len(items)}</small></h2><ul class="tab-list">'
                    + "".join(item(link(r), esc(r["category"]), r["text"]) for r in sorted(items, key=lambda r: r["category"])) + "</ul></section>"
                    for day, items in groups(rows, lambda r: r["added"][:10]))
-    return head(f"{title} · Physical AI Hub", intro, SITE + "new/") + f"""  <main class="prose tab-page" id="main">
+    return head(f"{title} · Physical AI Hub", intro, SITE + "new/") + f"""  <main class="prose tab-page" id="main" tabindex="-1">
     <h1>{title}</h1>
     <p class="hint">{intro} Also on <a href="../#/community">Discord</a> and as an <a href="../feed.xml">RSS feed</a> for reader apps.</p>
     {body}
@@ -328,7 +333,16 @@ def main():
 
     rows = [{"added": e["_added"], "date": e["date"], "title": f"{e['title']} ({when(e)})", "category": CATS.get(e["category"], ""),
              "text": e["summary"], "link": f"{SITE}e/{e['id']}.html", "guid": f"{SITE}e/{e['id']}.html"} for e in data]
-    newest = sorted(rows + tab_items(), key=lambda r: (r["added"], r["date"]), reverse=True)[:FEED_SIZE]
+    since = (datetime.now(timezone.utc) - timedelta(days=NEW_DAYS)).isoformat()
+    newest, arxiv = [], set()
+    for row in sorted(rows + tab_items(), key=lambda r: (r["added"], r["date"]), reverse=True):
+        if row["link"] in arxiv:  # the same paper listed under both Papers and Models
+            continue
+        if len(newest) >= FEED_SIZE and row["added"] < since:
+            break
+        if "arxiv.org/" in row["link"]:
+            arxiv.add(row["link"])
+        newest.append(row)
     (ROOT / "new").mkdir(exist_ok=True)
     (ROOT / "new" / "index.html").write_text(new_page(newest))
 

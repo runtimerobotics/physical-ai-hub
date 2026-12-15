@@ -1,12 +1,29 @@
 #!/usr/bin/env python3
-"""Validate data/timeline.json. Exit 1 on any error."""
+"""Validate the data files. Exit 1 on any error."""
 import json, re, sys, pathlib
 from datetime import datetime
 
 CATS = {"publication", "software", "robot", "company", "funding", "event"}
 PREC = {"year": r"\d{4}", "month": r"\d{4}-\d{2}", "day": r"\d{4}-\d{2}-\d{2}"}
 ROOT = pathlib.Path(__file__).parent.parent
-REQUIRED = ["id", "date", "date_precision", "title", "category", "summary", "links", "significance"]
+REQUIRED = ["id", "date", "date_precision", "title", "category", "summary", "links", "significance", "organizations", "people", "tags"]
+
+
+def real_date(value):
+    """True for YYYY, YYYY-MM or YYYY-MM-DD that exists in the calendar."""
+    try:
+        datetime.strptime(value, {4: "%Y", 7: "%Y-%m", 10: "%Y-%m-%d"}[len(value)])
+        return True
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def validate_file(name, data, key):
+    """Parts every tab file needs: the date it was last checked, and no two items with the same name."""
+    errors = [] if real_date(data.get("checked")) and len(data["checked"]) == 10 else [f"{name}: checked must be YYYY-MM-DD"]
+    names = [str(x.get("title") or x.get("name")) for x in data[key]]
+    return errors + [f"{name}: duplicate {n}" for n in sorted({n for n in names if names.count(n) > 1})]
+
 
 def validate(items):
     errors, seen = [], set()
@@ -24,6 +41,14 @@ def validate(items):
         seen.add(e["id"])
         if e["date_precision"] not in PREC or not re.fullmatch(PREC[e["date_precision"]], e["date"]):
             errors.append(f"{where}: date '{e['date']}' does not match precision '{e['date_precision']}'")
+        elif not real_date(e["date"]):
+            errors.append(f"{where}: date '{e['date']}' does not exist")
+        for k in ("title", "summary"):
+            if not str(e[k]).strip():
+                errors.append(f"{where}: empty {k}")
+        for k in ("organizations", "people", "tags"):
+            if not isinstance(e[k], list) or not all(isinstance(x, str) and x for x in e[k]):
+                errors.append(f"{where}: {k} must be a list of names")
         if e["category"] not in CATS:
             errors.append(f"{where}: unknown category '{e['category']}'")
         if not isinstance(e.get("details", ""), str):
@@ -68,6 +93,10 @@ def validate_robots(robots, ids):
             errors.append(f"robot {where}: price must be null or one of the bands")
         if not str(r.get("image") or "").startswith(("https://", "assets/img/")):
             errors.append(f"robot {where}: needs an image (https or assets/img/), shown as its thumbnail")
+        elif r["image"].startswith("assets/") and not (ROOT / r["image"]).is_file():
+            errors.append(f"robot {where}: image file {r['image']} not found")
+        if not isinstance(r.get("stack"), list):
+            errors.append(f"robot {where}: stack must be a list")
         if r.get("timeline") and r["timeline"] not in ids:
             errors.append(f"robot {where}: timeline id {r['timeline']} not found")
     return errors
@@ -131,7 +160,7 @@ def validate_papers(data, ids):
     topics = data.get("topics") or {}
     for p in data.get("papers", []):
         where = p.get("title", "?")[:60]
-        for k in ("title", "summary", "url"):
+        for k in ("title", "authors", "venue", "summary", "url"):
             if not p.get(k):
                 errors.append(f"paper {where}: missing {k}")
         if p.get("url") in seen:
@@ -217,24 +246,13 @@ if __name__ == "__main__":
     path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent.parent / "data/timeline.json")
     items = json.loads(path.read_text())
     errs = validate(items)
-    robots_path = ROOT / "data/robots.json"
-    if len(sys.argv) == 1 and robots_path.exists():
-        errs += validate_robots(json.loads(robots_path.read_text())["robots"], {e["id"] for e in items})
-    companies_path = ROOT / "data/companies.json"
-    if len(sys.argv) == 1 and companies_path.exists():
-        errs += validate_companies(json.loads(companies_path.read_text())["companies"], {o for e in items for o in e.get("organizations", [])})
-    models_path = ROOT / "data/models.json"
-    if len(sys.argv) == 1 and models_path.exists():
-        errs += validate_models(json.loads(models_path.read_text())["models"], {e["id"] for e in items})
-    papers_path = ROOT / "data/papers.json"
-    if len(sys.argv) == 1 and papers_path.exists():
-        errs += validate_papers(json.loads(papers_path.read_text()), {e["id"] for e in items})
-    learn_path = ROOT / "data/learn.json"
-    if len(sys.argv) == 1 and learn_path.exists():
-        errs += validate_learn(json.loads(learn_path.read_text()))
-    events_path = ROOT / "data/events.json"
-    if len(sys.argv) == 1 and events_path.exists():
-        errs += validate_events(json.loads(events_path.read_text())["events"])
+    if len(sys.argv) == 1:
+        ids, orgs = {e["id"] for e in items}, {o for e in items for o in e.get("organizations", [])}
+        for name, key, check in [("robots", "robots", lambda d: validate_robots(d["robots"], ids)), ("companies", "companies", lambda d: validate_companies(d["companies"], orgs)),
+                                 ("models", "models", lambda d: validate_models(d["models"], ids)), ("papers", "papers", lambda d: validate_papers(d, ids)),
+                                 ("learn", "items", validate_learn), ("events", "events", lambda d: validate_events(d["events"]))]:
+            data = json.loads((ROOT / f"data/{name}.json").read_text())
+            errs += check(data) + (validate_file(name, data, key) if name != "learn" else [])  # Learn lists some titles under two categories
     assert len(validate_events([{"name": "x", "type": "party", "start": "2027-05-02", "end": "2027-05-01", "url": "http://x", "logo": "nope.png", "deadline": "soon"}])) >= 8
     assert len(validate_learn({"topics": {"a": "A"}, "items": [{"category": "x", "title": "t", "topic": "b", "level": "pro", "url": "http://x"}] * 2})) >= 6
     assert len(validate_papers({"topics": {"a": "A"}, "papers": [{"title": "t", "topic": "b", "year": "1", "url": "http://x"}] * 2}, set())) >= 5
@@ -243,6 +261,12 @@ if __name__ == "__main__":
     assert validate_robots([{"name": "x", "type": "car", "use": [], "price": "cheap", "url": "http://x"}], set())
     # self-check: the validator must catch an obviously broken entry
     assert validate([{"id": "Bad Id", "date": "20", "date_precision": "day", "title": "", "category": "x", "summary": "", "links": [], "significance": 9}])
+    good = {"id": "a", "date": "2026-02-28", "date_precision": "day", "title": "t", "category": "robot", "summary": "s", "links": [{"label": "l", "url": "https://x"}],
+            "significance": 1, "organizations": [], "people": [], "tags": []}
+    assert not validate([good])
+    for change in ({"date": "2026-02-31"}, {"date": "2026-13", "date_precision": "month"}, {"title": " "}, {"tags": None}):
+        assert validate([{**good, **change}]), change
+    assert len(validate_file("x", {"k": [{"name": "a"}, {"name": "a"}]}, "k")) == 2
     for e in errs:
         print("ERROR:", e)
     print(f"{len(items)} entries, {len(errs)} errors")

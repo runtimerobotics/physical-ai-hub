@@ -24,10 +24,20 @@ def load(sha, path):
 
 
 def added(old, new, path, key, name):
-    """Items in data file `path` (list under `key`, or the file itself) whose `name` is new."""
+    """Items in data file `path` (list under `key`, or the file itself) whose `name` is new. An item that only changed
+    its name is not: its link belongs to an item whose old name is gone."""
     get = lambda d: (d if key is None else (d or {}).get(key)) or []
-    before = {name(x) for x in get(load(old, path))}
-    return [x for x in get(load(new, path)) if name(x) not in before]
+    link = lambda x: x.get("url") or x.get("paper") or x.get("code")
+    was, now = get(load(old, path)), get(load(new, path))
+    before, names = {name(x) for x in was}, {name(x) for x in now}
+    renamed = {link(x) for x in was if name(x) not in names} - {None}
+    return [x for x in now if name(x) not in before and link(x) not in renamed]
+
+
+def made(sha):
+    """When the update was committed: a late or repeated post still carries the update's own date."""
+    out = subprocess.run(["git", "show", "-s", "--format=%cI", sha], capture_output=True, text=True, check=True).stdout
+    return datetime.fromisoformat(out.strip()).astimezone(timezone.utc)
 
 
 def hiring(old, new):
@@ -77,9 +87,9 @@ def count(n, words):
     return f"{n} {words[n != 1]}"
 
 
-def payload(found):
+def payload(found, date):
     """Messages to send: the first carries the title, the counts and the picture, the rest list every new item."""
-    texts = [f"## Daily update · {datetime.now():%-d %B %Y}\nNew on Physical AI Hub today: "
+    texts = [f"## Daily update · {date:%-d %B %Y}\nNew on Physical AI Hub: "
              + ", ".join(count(len(items), words) for _, words, items, *_ in found) + "."]
     body = ""
     for title, _, items, line, style in found:
@@ -147,7 +157,7 @@ def wrap(d, text, f, width, lines):
     return out
 
 
-def picture(found):
+def picture(found, date):
     """PNG bytes of the day's thumbnail: title, date and counts on the left; on the right up to six robot
     photos (event and company logos when there are few), or the day's headlines when nothing has a picture."""
     from PIL import Image, ImageDraw
@@ -168,7 +178,7 @@ def picture(found):
         canvas.paste(mark, (pad, pad), mark)
     d.text((pad + 58, pad + 22), "Physical AI Hub", font=font(27, True), fill=ink, anchor="lm")
     d.text((pad, 128), "Daily update", font=font(48, True), fill=ink)
-    d.text((pad, 188), f"{datetime.now():%-d %B %Y}", font=font(25), fill=accent)
+    d.text((pad, 188), f"{date:%-d %B %Y}", font=font(25), fill=accent)
     step = min(38, 350 // len(found))
     for i, (_, words, rows, *_) in enumerate(found):
         y = 254 + i * step
@@ -243,7 +253,8 @@ if __name__ == "__main__":
     if not found:
         print("nothing new on the site, so nothing to post")
         sys.exit(0)
-    messages, png = payload(found), picture(found)
+    date = made(sys.argv[2])
+    messages, png = payload(found, date), picture(found, date)
     if "--post" in sys.argv:
         for i, message in enumerate(messages):
             send(os.environ["DISCORD_WEBHOOK_URL"], message, None if i else png)

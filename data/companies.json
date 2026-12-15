@@ -123,7 +123,7 @@
       "segment": "humanoids",
       "country": "China",
       "url": "https://www.booster.tech/",
-      "summary": "Makes compact humanoids (T1, K1) for research, education and robot football.",
+      "summary": "Makes compact humanoids (T2, K1) for research, education and robot football.",
       "logo": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.28/favicon.svg",
       "timeline_org": null
     },
@@ -249,9 +249,9 @@
       "segment": "humanoids",
       "country": "France",
       "url": "https://enchanted.tools/",
-      "summary": "Builds the Mirokaï wheeled robots for hospitals and service work.",
+      "summary": "Built the Mirokaï wheeled robots for hospitals and service work. In court-supervised liquidation since December 2026, seeking a buyer.",
       "logo": "https://enchanted.tools/_nuxt/icons/icon_512x512.9caff1.png",
-      "timeline_org": null
+      "timeline_org": "Enchanted Tools"
     },
     {
       "name": "PAL Robotics",
@@ -521,7 +521,7 @@
       "url": "https://kodiak.ai/",
       "summary": "Builds self-driving trucks, including driverless trucks in industrial sites.",
       "logo": "https://kodiak.ai/apple-icon.png?apple-icon.3inl_-lrr-mzm.png",
-      "timeline_org": null
+      "timeline_org": "Kodiak AI"
     },
     {
       "name": "Waabi",
@@ -539,7 +539,7 @@
       "url": "https://motional.com/",
       "summary": "Develops driverless robotaxis.",
       "logo": "https://motional.com/themes/custom/motional/favicon.ico",
-      "timeline_org": null
+      "timeline_org": "Motional"
     },
     {
       "name": "May Mobility",
@@ -681,7 +681,7 @@
       "segment": "autonomy",
       "country": "Germany",
       "url": "https://www.fernride.com/",
-      "summary": "Makes autonomous and remote-operated terminal tractors for logistics hubs.",
+      "summary": "Makes autonomous and remote-operated terminal tractors for logistics hubs. Owned by drone maker Quantum Systems since December 2025.",
       "logo": "https://cdn.prod.website-files.com/5fa51840490fb91334d17311/6281fc2b7980b64d5699c0f1_webclip.jpg",
       "timeline_org": null
     },
@@ -971,7 +971,7 @@
       "url": "https://www.path-robotics.com/",
       "summary": "Builds AI welding robots that learn and adapt to parts.",
       "logo": "https://www.path-robotics.com/icon.png",
-      "timeline_org": null
+      "timeline_org": "Path Robotics"
     },
     {
       "name": "Machina Labs",
@@ -1016,7 +1016,7 @@
       "url": "https://bedrockrobotics.com/",
       "summary": "Retrofits construction machines such as excavators with autonomy.",
       "logo": "https://bedrockrobotics.com/favicon.png",
-      "timeline_org": null
+      "timeline_org": "Bedrock Robotics"
     },
     {
       "name": "Gecko Robotics",
@@ -1046,11 +1046,11 @@
       "timeline_org": null
     },
     {
-      "name": "Ati Motors",
+      "name": "Ati Robotics",
       "segment": "industrial",
       "country": "India",
-      "url": "https://atimotors.com/",
-      "summary": "Makes autonomous electric tuggers for factories.",
+      "url": "https://www.atirobotics.ai/",
+      "summary": "Makes autonomous electric tuggers for factories. Called Ati Motors until April 2026.",
       "logo": "https://www.atirobotics.ai/assets/favicon/apple-touch-icon.png",
       "timeline_org": null
     },
@@ -1392,7 +1392,7 @@
       "segment": "legged",
       "country": "Switzerland",
       "url": "https://www.rivr.ai/",
-      "summary": "Builds wheeled-legged robots for last-mile delivery.",
+      "summary": "Builds wheeled-legged robots for last-mile delivery. Owned by Amazon since March 2026.",
       "logo": "https://www.rivr.ai/images/webclip.png",
       "timeline_org": null
     },
@@ -1421,7 +1421,7 @@
       "url": "https://www.skydio.com/",
       "summary": "Makes autonomous drones that navigate with onboard vision.",
       "logo": "https://www.skydio.com/assets/apple-touch-icon.png",
-      "timeline_org": null
+      "timeline_org": "Skydio"
     },
     {
       "name": "DJI",
@@ -1439,7 +1439,7 @@
       "url": "https://www.flyzipline.com/",
       "summary": "Delivers medical supplies and packages by autonomous drone.",
       "logo": "https://www.zipline.com/apple-touch-icon.png",
-      "timeline_org": null
+      "timeline_org": "Zipline"
     },
     {
       "name": "Shield AI",
@@ -1448,7 +1448,7 @@
       "url": "https://shield.ai/",
       "summary": "Builds Hivemind autonomy software for aircraft and drones.",
       "logo": "https://shield.ai/wp-content/uploads/2025/03/favicon.png",
-      "timeline_org": null
+      "timeline_org": "Shield AI"
     },
     {
       "name": "EHang",
@@ -1599,7 +1599,7 @@
       "segment": "medical",
       "country": "USA",
       "url": "https://www.diligentrobots.com/",
-      "summary": "Makes Moxi, a hospital robot that fetches and delivers supplies.",
+      "summary": "Makes Moxi, a hospital robot that fetches and delivers supplies. Owned by Serve Robotics.",
       "logo": "https://images.squarespace-cdn.com/content/v1/606f1bb0f7e05e3329035ff8/a4e4d3b6-4adb-494d-97d2-6473c97e2114/favicon.ico?format=100w",
       "timeline_org": null
     },
@@ -1694,11 +1694,11 @@
       "timeline_org": null
     },
     {
-      "name": "Naïo Technologies",
+      "name": "Naïo",
       "segment": "field",
       "country": "France",
       "url": "https://www.naio-technologies.com/",
-      "summary": "Makes autonomous weeding robots for farms and vineyards.",
+      "summary": "Makes autonomous weeding robots for farms and vineyards. A new company that took over Naïo Technologies in 2025, after its receivership.",
       "logo": "https://www.naio-technologies.com/wp-content/themes/naiotech/favicons/apple-touch-icon.png",
       "timeline_org": null
     },
@@ -2042,7 +2042,7 @@
       "url": "https://www.genesis.ai/",
       "summary": "Trains a physical-AI model on simulation and on data from sensor gloves worn by people at work, and is building its own wheeled robot, Eno; it also leads the open-source Genesis simulator.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "Genesis AI"
     },
     {
       "name": "X Square Robot",

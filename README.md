@@ -19,7 +19,7 @@ An interactive history of **Physical AI**, AI that senses and acts in the physic
 - **Community**: the invite to the Physical AI Hub Discord server, and how to suggest or correct entries (static text in `index.html`)
 - **Learn**: a guided tour of the field; tutorials and courses, hands-on projects, documentation and software frameworks (`data/learn.json`), filterable by topic and level; plus the latest tutorial videos (with thumbnails) from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, read from their YouTube channel feeds into `data/tutorials.json` every 6 hours
 
-News and jobs (`data/news.json`, `data/jobs.json`) are refreshed every 6 hours by the Pages workflow, which runs `scripts/update_feeds.py` and redeploys. Add a company or feed by editing the lists at the top of that script. Timeline entries are still added by hand, because each one needs a checked source.
+News and jobs (`data/news.json`, `data/jobs.json`) are refreshed several times a day by the Pages workflow, which runs `scripts/update_feeds.py` and redeploys. Add a company or feed by editing the lists at the top of that script. Timeline entries are still added by hand, because each one needs a checked source.
 - Search, category, tag and year filters, and a "key milestones only" toggle. The filter state is kept in the URL so views can be shared, and each entry has its own link (`#/item/<id>`)
 
 It is a static site: plain HTML, CSS and JS with no build step and no JavaScript libraries. Fonts (Inter, Space Grotesk) load from Google Fonts.
@@ -60,4 +60,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). To add a milestone, edit `data/timeline.
 
 ## License
 
-The code is under the MIT license ([LICENSE](LICENSE)). The data is under CC BY 4.0 ([data/LICENSE](data/LICENSE)). Images in `assets/img/` come from Wikimedia Commons and keep their own licences. Each entry's `image` field records the author, licence and source.
+The code is under the MIT license ([LICENSE](LICENSE)). The timeline data (`data/timeline.json`) is under CC BY 4.0 ([data/LICENSE](data/LICENSE)). Images in `assets/img/` come from Wikimedia Commons and keep their own licences. Each entry's `image` field records the author, licence and source.

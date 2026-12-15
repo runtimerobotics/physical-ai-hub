@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"  # every 6 hours: refresh news and jobs, then redeploy
+    - cron: "17 */3 * * *"  # refresh news and jobs, then redeploy; GitHub skips many scheduled runs, so ask more often than needed
 
 permissions:
   contents: read
@@ -14,7 +14,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # a pull request only cancels older runs of itself, never a deploy of the site
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -22,14 +23,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Validate data
         run: python3 scripts/validate.py
+      - name: Build the pages, so data that breaks the build fails here and not after a merge
+        run: python3 scripts/build_pages.py
+
+  links:  # its own job, so the few minutes it takes do not hold up the deploy
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - name: Check links (warnings only; some sites block bots)
-        continue-on-error: true
-        timeout-minutes: 10
         run: python3 scripts/check_links.py --warn-only
 
   deploy:
@@ -46,9 +60,20 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Refresh news and jobs (keeps the committed copy for any source that fails)
-        timeout-minutes: 10
+      # the news archive lives only on the live site and in this cache, so the site can be rebuilt while it is down
+      - uses: actions/cache/restore@v4
+        with:
+          path: .feed-cache
+          key: feeds-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: feeds-
+      - name: Refresh news and jobs (keeps the last run's copy for any source that fails)
+        timeout-minutes: 15
         run: python3 scripts/update_feeds.py
+      - uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .feed-cache
+          key: feeds-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Build entry pages, sitemap and RSS feed
         run: python3 scripts/build_pages.py
       - name: Version the CSS and JS links so browsers never mix a new page with an old cached file

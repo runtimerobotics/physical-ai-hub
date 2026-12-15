@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check every link in data/timeline.json.
+"""Check every link in the timeline, papers, models, robots, companies, events and Learn data files.
 
 - arXiv links: fetch the paper title from the arXiv API and print it next to the entry title.
 - DOI links: fetch the title from Crossref.
@@ -7,7 +7,7 @@
 - Everything else: HTTP GET, expect a 2xx/3xx status.
 Prints a report. Exit 1 if any link is broken, unless --warn-only.
 """
-import json, re, sys, time, pathlib, urllib.request, urllib.parse, urllib.error
+import json, os, re, sys, time, pathlib, urllib.request, urllib.parse, urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
@@ -23,6 +23,10 @@ def get(url, timeout=25, tries=4):
             if e.code != 429 or n == tries - 1:
                 raise
             time.sleep(5 * (n + 1))  # rate limited: back off and retry
+        except (urllib.error.URLError, TimeoutError):  # a brief network failure: one more try
+            if n:
+                raise
+            time.sleep(3)
 
 def arxiv_titles(ids):
     out = {}
@@ -75,9 +79,11 @@ def _check(url):
 
 def main():
     warn_only = "--warn-only" in sys.argv
-    items = json.loads((pathlib.Path(__file__).parent.parent / "data/timeline.json").read_text())
-    links = [(e["id"], e["title"], l["url"]) for e in items for l in e["links"]]
-    arxiv = {u: re.search(r"arxiv\.org/abs/([\d.]+)", u).group(1) for _, _, u in links if "arxiv.org/abs/" in u}
+    data = lambda name: json.loads((pathlib.Path(__file__).parent.parent / "data" / name).read_text())
+    links = [(e["id"], e["title"], l["url"]) for e in data("timeline.json") for l in e["links"]]
+    for tab, key in (("papers", "papers"), ("models", "models"), ("robots", "robots"), ("companies", "companies"), ("events", "events"), ("learn", "items")):
+        links += [(tab, x.get("title") or x["name"], x[k]) for x in data(f"{tab}.json")[key] for k in ("url", "paper", "code") if x.get(k)]
+    arxiv = {u: re.search(r"arxiv\.org/abs/([\w./-]+?)(?:v\d+)?$", u).group(1) for _, _, u in links if "arxiv.org/abs/" in u}
     try:
         titles = arxiv_titles(sorted(set(arxiv.values())))
     except Exception as e:  # arXiv API down or slow: report it, don't crash
@@ -85,18 +91,23 @@ def main():
         titles = None
     wiki = wiki_titles({u for _, _, u in links if "en.wikipedia.org/wiki/" in u})
     others = sorted({u for _, _, u in links if u not in arxiv and u not in wiki})
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(8) as pool:
         results = dict(zip(others, pool.map(check, others)))
     for u, t in wiki.items():
         results[u] = (t is not None, "wikipedia: " + (t or "MISSING"))
     for u, aid in arxiv.items():
         results[u] = (True, "arxiv: not checked") if titles is None else (aid in titles, "arxiv: " + titles.get(aid, "NOT FOUND"))
-    bad = 0
+    bad = []
     for eid, title, url in links:
         ok, info = results[url]
-        bad += not ok
+        if not ok:
+            bad.append(f"{eid}: {title}: {url} ({info})")
         print(f"{'OK  ' if ok else 'FAIL'} {eid:45} {url}\n      entry: {title}\n      found: {info}")
-    print(f"\n{len(links)} links, {bad} broken")
+    print(f"\n{len(links)} links, {len(bad)} broken")
+    if bad and os.environ.get("GITHUB_STEP_SUMMARY"):  # show them on the run's own page
+        print(f"::warning title={len(bad)} broken links::" + "; ".join(bad)[:900])
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+            out.write("### Broken links\n" + "".join(f"- {b}\n" for b in bad))
     sys.exit(1 if bad and not warn_only else 0)
 
 if __name__ == "__main__":

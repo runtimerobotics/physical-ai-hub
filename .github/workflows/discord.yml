@@ -1,7 +1,9 @@
 name: Post daily update to Discord
 
-# After a "Daily update" commit on main has been deployed, post every new item to the community
-# Discord with a picture of the day, built by scripts/post_discord.py. The webhook URL is the repository secret DISCORD_WEBHOOK_URL; without it this does nothing.
+# After any successful deploy of main, post every item added since the last post to the community Discord, up to the
+# newest "Daily update" commit, with a picture of the day built by scripts/post_discord.py. The last posted commit is
+# kept in the Actions cache, so a failed, cancelled or bundled deploy is caught up by the next one and nothing is posted
+# twice. The webhook URL is the repository secret DISCORD_WEBHOOK_URL; without it this does nothing.
 on:
   workflow_run:
     workflows: ["Validate and deploy to GitHub Pages"]
@@ -12,21 +14,43 @@ on:
 permissions:
   contents: read
 
+concurrency: discord # one at a time, so two deploys cannot post the same update
+
 jobs:
   post:
-    # push only: the 6-hourly scheduled redeploys of the same commit must not post again
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && startsWith(github.event.workflow_run.head_commit.message, 'Daily update'))
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.ref }}
           fetch-depth: 0
+      - uses: actions/cache/restore@v4
+        with:
+          path: .discord-posted
+          key: discord-posted-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: discord-posted-
+      - name: Find what has not been posted yet
+        id: range
+        env:
+          HEAD_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}
+        run: bash scripts/discord_range.sh >> "$GITHUB_OUTPUT"
       - name: Post summary
+        if: steps.range.outputs.old
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          OLD: ${{ steps.range.outputs.old }}
+          NEW: ${{ steps.range.outputs.new }}
         run: |
           if [ -z "$DISCORD_WEBHOOK_URL" ]; then echo "DISCORD_WEBHOOK_URL is not set, skipping"; exit 0; fi
           pip install --quiet pillow
-          update=$(git log -1 --grep='^Daily update' --format=%H)
-          python3 scripts/post_discord.py "$update~1" "$update" --post
+          python3 scripts/post_discord.py "$OLD" "$NEW" --post
+      - name: Remember the posted commit
+        env:
+          NEW: ${{ steps.range.outputs.new }}
+        # kept as it was when nothing was posted, so re-running an old deploy cannot move it back
+        run: if [ -n "$NEW" ] || [ ! -f .discord-posted ]; then git log -1 --grep='^Daily update' --format=%H > .discord-posted; fi
+      - uses: actions/cache/save@v4
+        with:
+          path: .discord-posted
+          key: discord-posted-${{ github.run_id }}-${{ github.run_attempt }}

@@ -49,7 +49,7 @@
       "summary": "Feed-forward transformer that predicts camera poses, depth and point maps from one or many images in a single pass.",
       "paper": "https://arxiv.org/abs/2503.11651",
       "code": "https://github.com/facebookresearch/vggt",
-      "timeline": null
+      "timeline": "vggt-2025"
     },
     {
       "name": "Alpamayo 2 Edge for Robotics",
@@ -257,7 +257,7 @@
       "year": 2025,
       "summary": "π0.6 improved with RL from its own experience and corrections (the Recap method).",
       "paper": "https://arxiv.org/abs/2511.14759",
-      "timeline": null
+      "timeline": "pi-star-06-2025"
     },
     {
       "name": "X-VLA",
@@ -276,7 +276,7 @@
       "year": 2025,
       "summary": "Thinks before acting and transfers motions across robots; paired with the Gemini Robotics-ER 1.5 reasoning model.",
       "paper": "https://arxiv.org/abs/2510.03342",
-      "timeline": null
+      "timeline": "gemini-robotics-1-5-2025"
     },
     {
       "name": "GigaBrain-0",
@@ -314,7 +314,7 @@
       "type": "vla",
       "year": 2025,
       "summary": "Open embodied foundation model with chain-of-thought and action output.",
-      "paper": "https://arxiv.org/abs/2605.30877",
+      "paper": "https://arxiv.org/abs/2509.11766",
       "code": "https://github.com/X-Square-Robot/wall-x",
       "timeline": null
     },

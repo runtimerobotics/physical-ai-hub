@@ -6,11 +6,13 @@ Run daily by .github/workflows/pages.yml. Standard library only. If a source fai
 its items from the previous run are kept, so one bad source never empties the page.
 """
 import concurrent.futures as cf
+import functools
 import html
 import json
 import pathlib
 import re
 import os
+import shutil
 import sys
 import time
 import urllib.error
@@ -27,6 +29,7 @@ NEWS_PER_SOURCE = 40
 NEWS_DAYS = 7  # the News page; anything older moves to data/news-archive.json
 ARCHIVE_MAX = 3000  # shortcut: one JSON file of about 1.5 MB, split it by year if older stories must be kept
 SITE_DATA = "https://physicalaihub.in/data/"
+KEPT = ROOT / ".feed-cache"  # copies of the last run's files; pages.yml keeps this folder between runs
 
 # (display name, job board system, board id). Public APIs meant for embedding job lists.
 COMPANIES = [
@@ -212,7 +215,6 @@ FEEDS = [
     ("NVIDIA Developer", "https://developer.nvidia.com/blog/category/robotics/feed/", False),
     ("Robohub", "https://robohub.org/feed/", False),
     ("Humanoid Robotics Technology", "https://humanoidroboticstechnology.com/feed/", False),
-    ("Mobile Robot Guide", "https://mobilerobotguide.com/feed/", False),
     ("Weekly Robotics", "https://www.weeklyrobotics.com/feed.xml", False),
     ("Robotiq", "https://blog.robotiq.com/rss.xml", False),
     ("TechXplore", "https://techxplore.com/rss-feed/robotics-news/", False),
@@ -268,6 +270,16 @@ ARXIV = ("arXiv cs.RO", "https://export.arxiv.org/api/query?search_query=cat:cs.
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
         return r.read()
+
+
+def retry(f, *args):
+    """f(*args), tried three times: most failures are a busy or briefly unreachable server."""
+    for attempt in (1, 2):
+        try:
+            return f(*args)
+        except Exception:
+            time.sleep(5 * attempt)
+    return f(*args)
 
 
 def day(value):
@@ -326,6 +338,7 @@ def jobs_for(name, kind, board):
     for j in jobs:
         j["title"] = " ".join(j["title"].split())
         j["company"] = name
+    jobs = [j for j in jobs if j["url"].startswith("https://")]  # the address becomes a link on the site
     jobs.sort(key=lambda j: j["posted"], reverse=True)
     return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs), "logo": LOGOS.get(name)}, jobs[:JOBS_PER_COMPANY]
 
@@ -339,6 +352,11 @@ def feed_image(it):
     best, best_width = "", 299
     for el in [*it.iter(MEDIA + "content"), *it.iter(MEDIA + "thumbnail"), *it.iter("enclosure")]:
         url = el.get("url") or ""
+        video = re.match(r"https://www\.youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)([\w-]{11})", url)
+        if video:  # a video player, not a picture: use the video's own preview picture
+            url = f"https://i.ytimg.com/vi/{video[1]}/hqdefault.jpg"
+        elif (el.get("medium") or "image") != "image" or not (el.get("type") or "image/").startswith("image/"):
+            continue
         if url.startswith("https://") and (el.tag != "enclosure" or (el.get("type") or "").startswith("image/")):
             width = int(el.get("width")) if (el.get("width") or "").isdigit() else 300
             if width > best_width:
@@ -391,34 +409,47 @@ def parse_videos(source, body, only_physical_ai):
     return items[:VIDEOS_PER_CHANNEL]
 
 
-def previous(path, key):
+@functools.cache
+def last_run(name):
+    """The parsed copies of a data file kept from earlier runs, newest first; [] if there are none.
+    In CI these are the live site's file and the one in KEPT, so the site can be rebuilt while it is down. Elsewhere, the local file."""
+    copies = []
+    if os.environ.get("GITHUB_ACTIONS"):
+        try:
+            copies.append(retry(lambda: json.loads(get(f"{SITE_DATA}{name}?t={time.time():.0f}"))))
+        except (OSError, ValueError) as err:
+            print(f"WARN live {name}: {err}", file=sys.stderr)
+        paths = [KEPT / name]
+    else:
+        paths = [ROOT / "data" / name]
+    for path in paths:
+        try:
+            copies.append(json.loads(path.read_text()))
+        except (OSError, ValueError):
+            pass
+    return copies
+
+
+def previous(name, key):
+    """What the last run had in this file, else the copy committed to the repository, else []."""
+    for copy in last_run(name):
+        if copy.get(key):
+            return copy[key]
     try:
-        return json.loads(path.read_text())[key]
+        return json.loads((ROOT / "data" / name).read_text())[key]
     except (OSError, ValueError, KeyError):
         return []
 
 
 def saved_news():
-    """Every news item kept so far. In CI it comes from the live site: the deploy never commits its data, so that is the only copy.
-    Raises if the live copy cannot be read, which stops the deploy; publishing without it would erase the archive."""
+    """Every news item kept so far. It is never committed, so the copies from earlier runs are the only ones.
+    Raises in CI if a file has no copy at all, which stops the deploy; publishing without it would erase the archive."""
     items = []
     for name in ("news.json", "news-archive.json"):
-        if not os.environ.get("GITHUB_ACTIONS"):
-            items += previous(ROOT / "data" / name, "items")
-            continue
-        for attempt in range(4):
-            try:
-                items += json.loads(get(f"{SITE_DATA}{name}?t={time.time():.0f}"))["items"]
-                break
-            except urllib.error.HTTPError as err:
-                if err.code == 404 and name == "news-archive.json":  # the first deploy with an archive
-                    break
-                if attempt == 3:
-                    raise
-            except (OSError, ValueError, KeyError):
-                if attempt == 3:
-                    raise
-            time.sleep(5 * (attempt + 1))
+        copies = last_run(name)
+        if not copies and os.environ.get("GITHUB_ACTIONS"):
+            raise RuntimeError(f"no copy of {name} from an earlier run")
+        items += [i for copy in copies for i in copy["items"]]
     return [i for i in items if i["source"] != ARXIV[0]]
 
 
@@ -427,7 +458,7 @@ def merge_news(new, saved, today):
     by_url = {}
     for i in new + saved:
         if i.get("date"):
-            kept = by_url.setdefault(i["url"], dict(i))
+            kept = by_url.setdefault(i["url"], dict(i, date=min(i["date"], today)))  # a date in the future would pin a story to the top
             if i.get("thumb"):
                 kept.setdefault("thumb", i["thumb"])
     seen, items = set(), []
@@ -453,10 +484,10 @@ def run():
     failed = []
 
     jobs_path = ROOT / "data/jobs.json"
-    old_jobs, old_cos = previous(jobs_path, "jobs"), {c["name"]: c for c in previous(jobs_path, "companies")}
+    old_jobs, old_cos = previous("jobs.json", "jobs"), {c["name"]: c for c in previous("jobs.json", "companies")}
     companies, jobs = [], []
     with cf.ThreadPoolExecutor(6) as ex:
-        futures = {ex.submit(jobs_for, *c): c[0] for c in COMPANIES}
+        futures = {ex.submit(retry, jobs_for, *c): c[0] for c in COMPANIES}
         for fut, name in futures.items():
             try:
                 co, js = fut.result()
@@ -473,7 +504,7 @@ def run():
     write = lambda name, items: (ROOT / "data" / name).write_text(json.dumps({"updated": now, "items": items}, ensure_ascii=False, indent=0) + "\n")
     saved, news = saved_news(), []
     with cf.ThreadPoolExecutor(8) as ex:
-        futures = {ex.submit(lambda f: parse_feed(f[0], get(f[1]), f[2]), f): f[0] for f in FEEDS}
+        futures = {ex.submit(retry, lambda f: parse_feed(f[0], get(f[1]), f[2]), f): f[0] for f in FEEDS}
         for fut, source in futures.items():
             try:
                 news += fut.result()
@@ -488,17 +519,20 @@ def run():
     write("news.json", recent)
     write("news-archive.json", older)
 
-    try:  # the Papers page lists the newest robotics papers
-        write("arxiv.json", parse_feed(ARXIV[0], get(ARXIV[1]))[:20])
-    except Exception as err:
+    # the Papers page lists the newest robotics papers
+    try:
+        papers = retry(lambda: parse_feed(ARXIV[0], get(ARXIV[1]))[:20])
+    except Exception as err:  # keep the last run's list
         failed.append(f"{ARXIV[0]}: {err}")
+        papers = previous("arxiv.json", "items")
+    write("arxiv.json", papers)
 
     tut_path = ROOT / "data/tutorials.json"
-    old_tut = previous(tut_path, "items")
+    old_tut = previous("tutorials.json", "items")
     tutorials = []
     for source, cid, only in CHANNELS:
         try:
-            tutorials += parse_videos(source, get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"), only)
+            tutorials += parse_videos(source, retry(get, f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"), only)
         except Exception as err:
             failed.append(f"{source}: {err}")
             tutorials += [i for i in old_tut if i["source"] == source]
@@ -509,6 +543,15 @@ def run():
           f"{len(no_thumb)} left out without a picture, {len(tutorials)} tutorials")
     for f in failed:
         print("WARN", f, file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS"):
+        KEPT.mkdir(exist_ok=True)
+        for name in ("news.json", "news-archive.json", "arxiv.json", "jobs.json", "tutorials.json"):
+            shutil.copy(ROOT / "data" / name, KEPT / name)
+        if failed:  # shown on the run's own page, where the log lines above are easy to miss
+            lines = [" ".join(f.split()) for f in failed]
+            print(f"::warning title={len(failed)} sources failed, their last copy was kept::" + "; ".join(lines)[:900])
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+                out.write("### Sources that failed\n" + "".join(f"- {line}\n" for line in lines))
     # fail the job only if nearly everything broke, which means the runner has no network
     return 1 if len(failed) > (len(COMPANIES) + len(FEEDS) + len(CHANNELS)) // 2 else 0
 
@@ -537,6 +580,9 @@ def self_check():
     recent, older = merge_news([item("a", "2026-12-15"), item("b", "2026-12-09")], [item("a", "2026-12-15", thumb="p"), item("c", "2026-12-08")], "2026-12-15")
     assert [i["url"] for i in recent] == ["a", "b"] and recent[0]["thumb"] == "p" and [i["url"] for i in older] == ["c"]
     assert parse_feed("S", media)[0]["thumb"] == "https://x.org/p.jpg"
+    assert parse_feed("S", media.replace(b"https://x.org/p.jpg", b"https://www.youtube.com/embed/abcdefghijk?x=1"))[0]["thumb"] == "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg"
+    assert "thumb" not in parse_feed("S", media.replace(b"<media:content", b'<media:content type="video/mp4"'))[0]
+    assert merge_news([item("f", "2027-11-01")], [], "2026-12-15")[0][0]["date"] == "2026-12-15"
     assert "thumb" not in parse_feed("S", media.replace(b"<media:content", b'<media:content width="90"'))[0]
     global get
     real_get, fake = get, {

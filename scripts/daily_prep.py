@@ -7,14 +7,16 @@
    check for duplicates without reading the full data files.
 2. Tests every robot image, company website, job board and news feed, and checks events for past
    dates and passed deadlines. Prints only the problems.
-3. Picks today's recheck set: 5 entries each from robots, models, companies, papers and learn, rotating
-   by date so every entry comes round again.
+3. Picks today's recheck set: about 5 entries each from robots, models, companies, papers and learn,
+   rotating by date so every entry comes round again.
 """
-import json, pathlib, sys, time, urllib.request
+import json, pathlib, sys, time, urllib.error, urllib.request, zlib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+if any(a.startswith("-") for a in sys.argv[1:]) or len(sys.argv) > 2:
+    sys.exit(__doc__)  # no options: --help must not become a folder name
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/pah-prep")
 UA = "physical-ai-hub-review/1.0"
 TODAY = date.today()
@@ -104,18 +106,24 @@ def problems(robots, companies, events):
         print("  " + line)
 
 
+def due(name, day, size):
+    """Whether an entry is due today. Its turn comes from its own name, so adding entries moves nobody else's turn;
+    the cycle doubles as the list grows, which keeps it to about RECHECK entries a day."""
+    cycle = 1
+    while cycle * RECHECK < size:
+        cycle *= 2
+    return zlib.crc32(name.encode()) % cycle == day % cycle
+
+
 def rechecks(**files):
-    print(f"\nRecheck today ({RECHECK} per file, rotating by date):")
-    day = TODAY.toordinal()
+    print("\nRecheck today (rotating by date):")
     for name, (items, label) in files.items():
-        if not items:
-            continue
-        start = (day * RECHECK) % len(items)
-        pick = [items[(start + k) % len(items)] for k in range(min(RECHECK, len(items)))]
-        print(f"  {name}: " + "; ".join(label(x) for x in pick))
+        pick = [label(x) for x in items if due(label(x), TODAY.toordinal(), len(items))]
+        print(f"  {name}: " + ("; ".join(pick) or "none today"))
 
 
 if __name__ == "__main__":
+    assert all(sum(due(str(n), d, 100) for d in range(32)) == 1 for n in range(100))  # everyone gets one turn per cycle
     t = data("timeline.json")
     robots, models = data("robots.json")["robots"], data("models.json")["models"]
     papers, companies = data("papers.json")["papers"], data("companies.json")["companies"]

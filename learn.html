@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"></span>Physical AI <span>Hub</span></a>
     <nav class="views" aria-label="Views">
@@ -38,7 +39,7 @@
       <a href="about.html">About</a>
     </nav>
   </header>
-  <main class="learn" id="main">
+  <main class="learn" id="main" tabindex="-1">
     <header class="learn-hero">
       <p class="eyebrow">A free learning path</p>
       <h1>Learn <span class="grad">Physical AI</span></h1>
@@ -102,11 +103,11 @@
           <label>Topic <select id="res-topic"><option value="">All topics</option></select></label>
           <label id="res-level-wrap">Level <select id="res-level"><option value="">Any level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
         </div>
-        <p class="hint" id="res-meta"></p>
+        <p class="hint" id="res-meta" role="status"></p>
         <ul class="res-list" id="res-list"><li class="learn-links">Loading…</li></ul>
         <div id="tutorials" class="latest-videos">
           <h3>Latest tutorial videos</h3>
-          <p class="learn-links">New videos from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, refreshed every 6 hours. Videos open on YouTube.</p>
+          <p class="learn-links">New videos from NVIDIA, Google DeepMind, MATLAB, The Construct, Articulated Robotics and Robocademy, refreshed several times a day. Videos open on YouTube.</p>
           <label class="tut-filter">Channel <select id="tut-src"><option value="">All channels</option></select></label>
           <ul class="tutorials" id="tut-list"><li class="learn-links">Loading tutorials…</li></ul>
         </div>

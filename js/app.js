@@ -27,6 +27,7 @@ const TITLE = document.title;
 // Placeholder tint for a news picture that fails to load.
 const THUMB_TINT = { 'Humanoids Daily': '--c-robot', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
 const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models', 'events', 'community'];
+const TIMELINE_VIEWS = ['story', 'list', 'funding']; // drawn from data/timeline.json and share the toolbar
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -52,6 +53,7 @@ let state;
 let filtered = [];
 let listSort = { key: 'date', dir: -1 };
 let observers = [];
+let loadError = ''; // set when data/timeline.json cannot be read; the other tabs still work
 
 const toDate = (e) => {
   const [y, m = 1, d = 1] = e.date.split('-').map(Number);
@@ -79,17 +81,21 @@ function defaultState() {
 // URL hash <-> state. Forms: #/story?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
 function parseHash() {
   const s = defaultState();
-  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-  if (h.startsWith('item/')) { s.item = h.slice(5); return s; }
+  const h = location.hash.replace(/^#\/?/, '');
+  if (h.startsWith('item/')) {
+    s.item = h.slice(5);
+    try { s.item = decodeURIComponent(s.item); } catch { /* a stray % stays as typed */ }
+    return s;
+  }
   let [view, query = ''] = h.split('?');
   if (view === 'timeline') view = 'story'; // links from the first version of the site
   if (VIEWS.includes(view)) s.view = view;
   const p = new URLSearchParams(query);
   if (p.has('q')) s.q = p.get('q');
-  if (p.has('cats')) s.cats = new Set(p.get('cats').split(',').filter((c) => c in CATS));
-  if (p.has('tag')) s.tag = p.get('tag');
-  if (p.has('from')) s.from = +p.get('from') || s.from;
-  if (p.has('to')) s.to = +p.get('to') || s.to;
+  const cats = (p.get('cats') || '').split(',').filter((c) => c in CATS);
+  if (cats.length || p.get('cats') === '') s.cats = new Set(cats); // cats= means every category is switched off
+  if (DATA.some((e) => e.tags.includes(p.get('tag')))) s.tag = p.get('tag');
+  setYears(s, clampYear(p.get('from'), s.from), clampYear(p.get('to'), s.to));
   s.key = p.get('key') === '1';
   if (p.get('order') === 'old') s.order = 'old';
   if (p.get('sort') === 'old') s.paperOrder = 'old';
@@ -100,13 +106,15 @@ function parseHash() {
 function hashFor(s) {
   const d = defaultState();
   const p = new URLSearchParams();
-  if (s.q) p.set('q', s.q);
-  if (s.cats.size !== d.cats.size) p.set('cats', [...s.cats].join(','));
-  if (s.tag) p.set('tag', s.tag);
-  if (s.from !== d.from) p.set('from', s.from);
-  if (s.to !== d.to) p.set('to', s.to);
-  if (s.key) p.set('key', '1');
-  if (s.order !== d.order) p.set('order', s.order);
+  if (TIMELINE_VIEWS.includes(s.view)) { // the other tabs have their own filters
+    if (s.q) p.set('q', s.q);
+    if (s.cats.size !== d.cats.size) p.set('cats', [...s.cats].join(','));
+    if (s.tag) p.set('tag', s.tag);
+    if (s.from !== d.from) p.set('from', s.from);
+    if (s.to !== d.to) p.set('to', s.to);
+    if (s.key) p.set('key', '1');
+    if (s.order !== d.order) p.set('order', s.order);
+  }
   if (s.view === 'papers' && s.paperOrder !== d.paperOrder) p.set('sort', s.paperOrder);
   if (s.view === 'news' && s.older) p.set('page', 'older');
   if (s.item) p.set('item', s.item);
@@ -116,7 +124,8 @@ function hashFor(s) {
 // detailOnly: only the open entry changed, so keep the rendered story (and its scroll position) as it is
 function commit({ push = false, detailOnly = false } = {}) {
   const h = hashFor(state);
-  if (h !== location.hash) history[push ? 'pushState' : 'replaceState'](null, '', h);
+  // "back" remembers the page an entry was opened from, so closing the entry can step back to it
+  if (h !== location.hash) push ? history.pushState({ back: location.hash }, '', h) : history.replaceState(history.state, '', h);
   detailOnly ? renderDetail() : render();
 }
 
@@ -150,34 +159,48 @@ function buildControls() {
   for (const id of ['from', 'to']) { $('#' + id).min = YEARS[0]; $('#' + id).max = YEARS[1]; }
   $('#q').addEventListener('input', (ev) => { state.q = ev.target.value.trim(); commit(); });
   $('#tag').addEventListener('change', (ev) => { state.tag = ev.target.value; commit(); });
-  $('#from').addEventListener('change', (ev) => { state.from = clampYear(ev.target.value, YEARS[0]); commit(); });
-  $('#to').addEventListener('change', (ev) => { state.to = clampYear(ev.target.value, YEARS[1]); commit(); });
+  $('#from').addEventListener('change', (ev) => { setYears(state, clampYear(ev.target.value, YEARS[0]), state.to); commit(); });
+  $('#to').addEventListener('change', (ev) => { setYears(state, state.from, clampYear(ev.target.value, YEARS[1])); commit(); });
   $('#key').addEventListener('change', (ev) => { state.key = ev.target.checked; commit(); });
   $('#reset').addEventListener('click', () => { state = { ...defaultState(), view: state.view }; commit(); });
 
   document.querySelector('.mode-switch').addEventListener('click', (ev) => {
     const a = ev.target.closest('a[data-mode]');
-    if (!a) return;
+    if (!a || newTab(ev)) return;
     ev.preventDefault();
     state.view = a.dataset.mode;
     commit({ push: true });
   });
   document.querySelector('.views').addEventListener('click', (ev) => {
     const a = ev.target.closest('a[data-view]'); // body also carries data-view, so match only the nav links
-    if (!a) return;
+    if (!a || newTab(ev)) return;
     ev.preventDefault();
     state.view = a.dataset.view;
     state.older = false;
+    state.item = '';
     commit({ push: true });
+    focusHeading();
   });
 
   $('#era-jump').insertAdjacentHTML('beforeend', ERAS.map((er) => `<option value="${Math.max(er.from, FIRST_YEAR)}">${er.n} ${esc(er.name)} (${er.label})</option>`).join(''));
-  $('#order').addEventListener('change', (ev) => { state.order = ev.target.value; listSort.key = 'date'; commit(); });
+  $('#order').addEventListener('change', (ev) => {
+    const v = ev.target.value;
+    if (v === 'new' || v === 'old') { state.order = v; listSort.key = 'date'; } else listSort = { key: v, dir: 1 };
+    commit();
+  });
   $('#era-jump').addEventListener('change', (ev) => { if (ev.target.value) jumpToYear(+ev.target.value); ev.target.value = ''; });
 
   $('#ov-bars').addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-year]');
     if (b) jumpToYear(+b.dataset.year);
+  });
+
+  // "New on the hub" opens the entry over the page, so closing it returns to the same link
+  $('#whats-new').addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href^="#/item/"]');
+    if (!a || newTab(ev)) return;
+    ev.preventDefault();
+    openItem(a.getAttribute('href').slice(7));
   });
 
   // a click anywhere on a card opens it, except on its source links
@@ -211,20 +234,36 @@ function buildControls() {
     const bar = ev.target.closest('[data-year]');
     if (!bar || (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ')) return;
     ev.preventDefault();
-    state.from = state.to = +bar.dataset.year; state.view = 'list'; state.cats = new Set(['funding']); commit({ push: true });
+    jumpToYear(+bar.dataset.year);
   };
   $('#funding-chart').addEventListener('click', openYear);
   $('#funding-chart').addEventListener('keydown', openYear);
 
   $('#detail-close').addEventListener('click', closeDetail);
-  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && state.item) closeDetail(); });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    const more = $('.more');
+    if (more.open) { more.open = false; more.querySelector('summary').focus(); } else if (state.item) closeDetail();
+  });
+  PHONE.addEventListener('change', holdPage);
   $('#detail').addEventListener('click', (ev) => {
     const t = ev.target.closest('[data-tag]');
-    if (t) { state.tag = t.dataset.tag; state.item = ''; commit(); }
+    if (t) { state.tag = t.dataset.tag; state.item = ''; commit(); $('#main').focus(); }
     const c = ev.target.closest('[data-copy]');
-    if (c) navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = 'Link copied'; });
+    if (!c) return;
+    const note = $('#copy-note');
+    (navigator.clipboard?.writeText(c.dataset.copy) ?? Promise.reject()).then(() => { note.textContent = 'Link copied'; },
+      () => { note.innerHTML = `Could not copy. The link is <a href="${esc(c.dataset.copy)}">${esc(c.dataset.copy)}</a>`; });
   });
 }
+const newTab = (ev) => ev.ctrlKey || ev.metaKey || ev.shiftKey;
+// after a tab change the keyboard and screen readers continue from the new tab's heading
+function focusHeading() {
+  const h = state.view === 'story' ? $('#hero-title') : $(`#view-${state.view} h1`);
+  h.tabIndex = -1;
+  h.focus({ preventScroll: true });
+}
+function setYears(s, from, to) { s.from = Math.min(from, to); s.to = Math.max(from, to); }
 function clampYear(v, fallback) {
   const n = parseInt(v, 10);
   return Number.isFinite(n) ? Math.min(YEARS[1], Math.max(YEARS[0], n)) : fallback;
@@ -237,13 +276,27 @@ let lastFocus = null;
 function openItem(id) {
   if (!BY_ID.has(id)) return;
   lastFocus = document.activeElement;
+  const push = !state.item; // a second entry replaces the first, so one Back always closes the panel
   state.item = id;
-  commit({ push: true, detailOnly: true });
+  commit({ push, detailOnly: true });
 }
 function closeDetail() {
+  const id = state.item;
   state.item = '';
-  commit({ detailOnly: true });
-  lastFocus?.focus?.({ preventScroll: true });
+  renderDetail();
+  const from = lastFocus?.isConnected && lastFocus.getClientRects().length ? lastFocus : document.querySelector(`#story [data-open="${CSS.escape(id)}"]`);
+  (from || $('#main')).focus({ preventScroll: true });
+  if (history.state?.back !== hashFor(state)) { commit({ detailOnly: true }); return; }
+  const y = scrollY; // stepping back would also restore the scroll position from when the entry was opened
+  window.addEventListener('popstate', () => requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' })), { once: true });
+  history.back();
+}
+const PHONE = window.matchMedia('(max-width: 760px)');
+// on a phone the open entry covers the page, so nothing behind it can be reached or scrolled
+function holdPage() {
+  const hold = PHONE.matches && !$('#detail').hidden;
+  for (const el of document.body.children) if (el.id !== 'detail') el.inert = hold;
+  document.documentElement.classList.toggle('held', hold);
 }
 
 function syncControls() {
@@ -252,7 +305,9 @@ function syncControls() {
   $('#from').value = state.from;
   $('#to').value = state.to;
   $('#key').checked = state.key;
-  $('#order').value = state.order;
+  const list = state.view === 'list';
+  document.querySelectorAll('#order [data-list]').forEach((o) => { o.hidden = o.disabled = !list; });
+  $('#order').value = list && listSort.key !== 'date' ? listSort.key : state.order;
   document.querySelectorAll('#cats [data-cat]').forEach((b) => b.setAttribute('aria-pressed', state.cats.has(b.dataset.cat)));
   const tab = state.view === 'list' ? 'story' : state.view; // Story and List are two modes of the Timeline tab
   document.querySelectorAll('.views [data-view]').forEach((a) => a.dataset.view === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -264,12 +319,15 @@ function syncControls() {
 // ---------- render ----------
 function render() {
   syncControls();
-  filtered = DATA.filter((e) => matches(e));
-  $('#stats').textContent = `${filtered.length} of ${DATA.length} entries`;
+  const deals = state.view === 'funding', all = deals ? DATA.filter((e) => e.category === 'funding') : DATA;
+  filtered = all.filter((e) => matches(e, deals));
+  $('#stats').textContent = `${filtered.length} of ${all.length} ${deals ? 'deals' : 'entries'}`;
   document.body.dataset.view = state.view;
   const tabName = { story: 'Timeline', list: 'Timeline' }[state.view] || document.querySelector(`.views [data-view="${state.view}"]`)?.textContent;
   document.title = state.view === 'story' ? TITLE : `${tabName} · Physical AI Hub`;
-  for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view;
+  const failed = loadError && TIMELINE_VIEWS.includes(state.view);
+  for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view || Boolean(failed);
+  $('#load-error').textContent = failed ? loadError : '';
   renderOverview();
   if (state.view === 'story') renderStory();
   if (state.view === 'list') renderList();
@@ -336,6 +394,12 @@ function renderOverview() {
 }
 
 function jumpToYear(y) {
+  if (state.view === 'funding') { // stay with the deals
+    const el = [...document.querySelectorAll(`#view-funding .tl-year[data-year="${y}"], #funding-body [data-year="${y}"]`)].find((x) => x.getClientRects().length);
+    el?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    el?.querySelector('[data-open]').focus({ preventScroll: true });
+    return;
+  }
   if (state.view !== 'story') { state.view = 'story'; commit({ push: true }); }
   const marks = [...document.querySelectorAll('#story .year-mark')];
   const ge = marks.filter((m) => +m.dataset.year >= y);  // the earliest year on or after y, whichever way the story runs
@@ -421,7 +485,7 @@ function observeStory() {
   const track = new IntersectionObserver((list) => {
     const vis = list.filter((it) => it.isIntersecting).map((it) => +it.target.dataset.year);
     if (vis.length) setCurrentYear(state.order === 'new' ? Math.max(...vis) : Math.min(...vis));
-  }, { rootMargin: '-180px 0px -55% 0px' });
+  }, { rootMargin: `-${$('#toolbar').offsetHeight}px 0px -55% 0px` });
   document.querySelectorAll('#story .year-mark').forEach((el) => track.observe(el));
   observers.push(track);
   setCurrentYear(null);
@@ -455,7 +519,7 @@ function renderList() {
 }
 
 function renderFunding() {
-  const deals = DATA.filter((e) => e.category === 'funding' && matches(e, true));
+  const deals = filtered;
   const byYear = new Map();
   deals.forEach((e) => {
     if (e.funding?.amount == null || e.funding.completed === false) return; // deals that are pending or never closed don't count
@@ -473,19 +537,20 @@ function renderFunding() {
     const step = [0.25, 0.5, 1, 2, 5, 10].map((s) => s * 1e9).find((s) => max / s <= 5) || 1e10;
     const ticks = [];
     for (let v = 0; v <= max; v += step) ticks.push(v);
-    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Bar chart of disclosed funding per year. Choose a bar to list that year's deals.">
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Bar chart of disclosed funding per year. Choose a bar to go to that year's deals.">
       <defs><linearGradient id="barg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--c-funding)"/><stop offset="1" stop-color="var(--c-company)"/></linearGradient></defs>
       ${ticks.map((v) => { const y = H - pad.b - (v / max) * (H - pad.b - pad.t); return `<line class="grid" x1="${pad.l}" x2="${W}" y1="${y}" y2="${y}"/><text class="tick" x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${fmtMoney({ amount: v, currency: 'USD' })}</text>`; }).join('')}
       ${years.map((y, i) => {
         const v = byYear.get(y) || 0, h = (v / max) * (H - pad.b - pad.t), x = pad.l + i * bw;
         const label = years.length > 16 && i % 2 ? '' : `<text class="tick" x="${x + bw / 2}" y="${H - 10}" text-anchor="middle">${y}</text>`;
         const val = v ? `<text class="val" x="${x + bw / 2}" y="${H - pad.b - h - 6}" text-anchor="middle">${fmtMoney({ amount: v, currency: 'USD' })}</text>` : '';
-        return (v ? `<rect class="bar" data-year="${y}" tabindex="0" role="button" aria-label="${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. List these deals." rx="4" x="${x + bw * 0.18}" y="${H - pad.b - h}" width="${bw * 0.64}" height="${h}"><title>${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. Click to list these deals.</title></rect>` : '') + val + label;
+        return (v ? `<rect class="bar" data-year="${y}" tabindex="0" role="button" aria-label="${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. Go to these deals." rx="4" x="${x + bw * 0.18}" y="${H - pad.b - h}" width="${bw * 0.64}" height="${h}"><title>${y}: ${fmtMoney({ amount: v, currency: 'USD' })}. Click to go to these deals.</title></rect>` : '') + val + label;
       }).join('')}
     </svg>`;
+    chart.scrollLeft = chart.scrollWidth; // on a phone the chart scrolls sideways: start at the newest years
   }
   $('#funding-body').innerHTML = deals.length ? deals.map((e) => `
-    <tr><td class="date">${esc(fmtDate(e))}</td>
+    <tr data-year="${yr(e)}"><td class="date">${esc(fmtDate(e))}</td>
       <td><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button></td>
       <td>${esc(e.funding?.round || '')}${e.funding?.completed === false ? ' · not in totals' : ''}</td><td class="num">${esc(fmtMoney(e.funding))}</td></tr>`).join('')
     : '<tr><td colspan="4">No deals match these filters.</td></tr>';
@@ -496,7 +561,7 @@ function renderFunding() {
   const newest = [...deals].sort((a, b) => (state.order === 'old' ? a._date - b._date : b._date - a._date));
   $('#funding-tl').innerHTML = [...new Set(newest.map(yr))].map((y) => {
     const g = newest.filter((e) => yr(e) === y), total = byYear.get(y);
-    return `<li class="tl-year"><h3 class="tl-year-label">${y} <small>${g.length} ${g.length === 1 ? 'deal' : 'deals'}${total ? ` · ${esc(fmtMoney({ amount: total, currency: 'USD' }))} disclosed` : ''}</small></h3>
+    return `<li class="tl-year" data-year="${y}"><h3 class="tl-year-label">${y} <small>${g.length} ${g.length === 1 ? 'deal' : 'deals'}${total ? ` · ${esc(fmtMoney({ amount: total, currency: 'USD' }))} disclosed` : ''}</small></h3>
       <ul class="news">${g.map((e) => `<li class="news-item"><p class="meta"><span>${esc(fmtDate(e))}</span>${e.funding?.round ? ` · ${esc(e.funding.round)}` : ''}${e.funding?.amount != null ? ` · <b>${esc(fmtMoney(e.funding))}</b>` : ''}${e.funding?.completed === false ? ' · not in totals' : ''}</p>
         <h3><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button></h3><p>${esc(e.summary)}</p></li>`).join('')}</ul></li>`;
   }).join('') || '<li class="hint">No deals match these filters.</li>';
@@ -506,9 +571,21 @@ function renderDetail() {
   const panel = $('#detail');
   const e = BY_ID.get(state.item);
   document.querySelectorAll('#story .entry.active').forEach((el) => el.classList.remove('active'));
-  if (!e) { panel.hidden = true; return; }
-  document.querySelector(`#story [data-id="${e.id}"]`)?.classList.add('active');
   const wasHidden = panel.hidden;
+  const show = () => {
+    panel.hidden = false;
+    panel.scrollTop = 0;
+    holdPage();
+    if (wasHidden) $('#detail-close').focus({ preventScroll: true });
+  };
+  if (!e && state.item && DATA.length) {
+    $('#detail-body').innerHTML = `<h2 id="detail-title">We could not find that entry</h2>
+      <p>The link may be mistyped, or the entry may have been renamed or removed. Close this panel and search the timeline for it.</p>`;
+    show();
+    return;
+  }
+  if (!e) { panel.hidden = true; holdPage(); return; }
+  document.querySelector(`#story [data-id="${e.id}"]`)?.classList.add('active');
   const share = entryPage(e.id);
   const f = e.funding;
   $('#detail-body').innerHTML = `
@@ -516,7 +593,7 @@ function renderDetail() {
       <span class="detail-icon">${icon(e.category)}</span>
       <p class="meta"><span>${CATS[e.category]}</span> · <time datetime="${e.date}">${esc(fmtDate(e))}</time>${e.significance === 3 ? ' · <span class="key">★ Key milestone</span>' : ''}</p>
     </div>
-    ${e.image ? `<figure class="detail-img"><img src="${esc(e.image.src)}" alt="${esc(e.image.alt)}"><figcaption>${esc(e.image.alt)}. ${credit(e.image)}</figcaption></figure>` : ''}
+    ${e.image ? `<figure class="detail-img"><img src="${esc(e.image.src)}" alt=""><figcaption>${esc(e.image.alt)}. ${credit(e.image)}</figcaption></figure>` : ''}
     <h2 id="detail-title">${esc(e.title)}</h2>
     ${f ? `<p class="amount big">${esc(fmtMoney(f))}<small>${esc(f.round || '')}</small></p>` : ''}
     <p class="detail-summary">${esc(e.summary)}</p>
@@ -527,16 +604,19 @@ function renderDetail() {
     <h3>Sources</h3>
     <ul class="links">${e.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a></li>`).join('')}</ul>
     ${e.tags.length ? `<h3>Tags</h3><p class="tags">${e.tags.map((t) => `<button type="button" class="tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}</p>` : ''}
-    <p class="detail-actions"><button type="button" class="ghost" data-copy="${esc(share)}">Copy link to this entry</button>${report('Timeline entry', `${e.title} (${e.id})`)}</p>`;
-  panel.hidden = false;
-  if (wasHidden) $('#detail-close').focus({ preventScroll: true });
+    <p class="detail-actions"><button type="button" class="ghost" data-copy="${esc(share)}">Copy link to this entry</button><span id="copy-note" role="status"></span>${report('Timeline entry', `${e.title} (${e.id})`)}</p>`;
+  show();
 }
 
 // ---------- news & jobs (loaded on first visit to the view) ----------
 const FEEDS = {};
-const loadFeed = (name) => (FEEDS[name] ??= fetch(`data/${name}.json`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }));
+const loadFeed = (name) => (FEEDS[name] ??= fetch(`data/${name}.json`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .catch((err) => { delete FEEDS[name]; throw err; })); // a failed load is tried again when the tab is reopened
+const showCount = (tab, n, total, what) => { $(`#${tab}-count`).textContent = `Showing ${n.toLocaleString('en')} of ${total.toLocaleString('en')} ${what}`; };
+// whole days between today and a date, by the reader's calendar; a date without a time is already a calendar day
+const daysAgo = (iso) => Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso.length === 10 ? `${iso}T00:00` : iso).setHours(0, 0, 0, 0)) / 864e5);
 const ago = (iso) => {
-  const d = Math.round((Date.now() - new Date(iso)) / 864e5);
+  const d = daysAgo(iso);
   return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : new Date(iso).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
 };
 const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
@@ -586,14 +666,14 @@ async function renderNews() {
   const items = older ? all.slice(0, newsShown) : all;
   $('#news-more').hidden = items.length === all.length;
   $('#news-meta').textContent = older ? `${all.length} stories from before the last 7 days. Showing ${items.length}.`
-    : `${all.length} robotics stories from the last 7 days, from ${src || `${sources.length} sources`}. Updated ${ago(feed.updated)}; refreshed automatically every 6 hours.`;
+    : `${all.length} robotics stories from the last 7 days, from ${src || `${sources.length} sources`}. Updated ${ago(feed.updated)}; refreshed automatically several times a day.`;
   const card = (i) => `
     <li class="news-item"><a class="news-thumb${i.thumb ? '' : ' news-thumb-ph'}" style="--t: var(${THUMB_TINT[i.source] || '--accent'})" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('news-thumb-ph'); this.remove()">` : ''}<span>${esc(i.source)}</span></a><p class="meta"><span>${esc(i.source)}</span>${i.date ? ` · <time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>` : ''}</p>
       <h3>${ext(i.url, esc(i.title))}</h3>${i.summary ? `<p>${esc(i.summary)}</p>` : ''}</li>`;
   // Timeline: one stop per day for the last week, then one per month, so old stories don't make a long run of single-day stops.
   const stop = (iso) => {
     if (!iso) return 'Undated';
-    const d = new Date(`${iso.slice(0, 10)}T12:00`), days = Math.round((Date.now() - d) / 864e5);
+    const d = new Date(`${iso.slice(0, 10)}T12:00`), days = daysAgo(iso);
     return days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : days < 7 ? d.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'short' })
       : d.toLocaleDateString('en', { month: 'long', year: 'numeric' });
   };
@@ -607,7 +687,8 @@ async function renderNews() {
     : items.map(card).join('')) || '<li class="hint">No stories here yet.</li>';
 }
 
-let jobsReady = false;
+const JOBS_PAGE = 100;
+let jobsReady = false, jobsShown = JOBS_PAGE;
 // Boards often give only the city ("Bengaluru", "Munich"), so match main tech hubs too. Whole words only,
 // and no city names shared with the US (Cambridge), so "UK" never matches "Milwaukee".
 const REGIONS = {
@@ -638,7 +719,12 @@ async function renderJobs() {
     $('#jobs-co').insertAdjacentHTML('beforeend', feed.companies.slice().sort((a, b) => a.name.localeCompare(b.name))
       .map((c) => `<option>${esc(c.name)}</option>`).join(''));
     $('#jobs-type').insertAdjacentHTML('beforeend', JOB_TYPES.map(([k, label]) => `<option value="${k}">${label}</option>`).join('') + '<option value="other">Other</option>');
-    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote', '#jobs-region', '#jobs-type', '#jobs-age']) $(id).addEventListener('input', renderJobs);
+    for (const id of ['#jobs-q', '#jobs-co', '#jobs-remote', '#jobs-region', '#jobs-type', '#jobs-age']) $(id).addEventListener('input', () => { jobsShown = JOBS_PAGE; renderJobs(); });
+    $('#jobs-more').addEventListener('click', () => {
+      const first = jobsShown;
+      jobsShown += JOBS_PAGE;
+      renderJobs().then(() => document.querySelectorAll('#jobs-body tr')[first]?.querySelector('a').focus({ preventScroll: true }));
+    });
   }
   const q = $('#jobs-q').value.trim().toLowerCase(), co = $('#jobs-co').value, remote = $('#jobs-remote').checked, region = REGIONS[$('#jobs-region').value];
   const type = $('#jobs-type').value, days = +$('#jobs-age').value;
@@ -653,8 +739,10 @@ async function renderJobs() {
   const board = feed.companies.find((c) => c.name === co);
   const logo = Object.fromEntries(feed.companies.filter((c) => c.logo).map((c) => [c.name, c.logo]));
   $('#jobs-meta').innerHTML = `${total.toLocaleString('en')} open roles at ${feed.companies.length} Physical AI companies. This list keeps the newest 60 per company. `
-    + `Updated ${esc(ago(feed.updated))}; refreshed automatically every 6 hours. Showing ${jobs.length.toLocaleString('en')} roles.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
-  $('#jobs-body').innerHTML = jobs.map((j) => `
+    + `Updated ${esc(ago(feed.updated))}; refreshed automatically several times a day.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
+  showCount('jobs', Math.min(jobsShown, jobs.length), jobs.length, jobs.length === feed.jobs.length ? 'roles' : 'matching roles');
+  $('#jobs-more').hidden = jobsShown >= jobs.length;
+  $('#jobs-body').innerHTML = jobs.slice(0, jobsShown).map((j) => `
     <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
       <td class="co">${logo[j.company] ? `<img class="co-logo" src="${esc(logo[j.company])}" alt="" loading="lazy" width="20" height="20" onerror="this.remove()">` : ''}${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
     || '<tr><td colspan="4">No roles match.</td></tr>';
@@ -681,8 +769,9 @@ async function renderRobots() {
     });
     $('#robots-compare').addEventListener('click', (ev) => {
       if (!ev.target.closest('[data-clear]')) return;
+      const first = [...compare][0];
       compare.clear();
-      renderRobots();
+      renderRobots().then(() => (document.querySelector(`[data-compare="${CSS.escape(first)}"]`) || $('#robots-q')).focus({ preventScroll: true }));
     });
   }
   const q = $('#robots-q').value.trim().toLowerCase(), type = $('#robots-type').value, use = $('#robots-use').value, price = $('#robots-price').value;
@@ -690,9 +779,10 @@ async function renderRobots() {
     && (!q || `${r.name} ${r.maker} ${r.summary} ${r.stack.join(' ')}`.toLowerCase().includes(q)));
   $('#robots-meta').textContent = `${feed.robots.length} robots you can buy and use to learn, collect data and train Physical AI models, from sub-$1,000 kits to research humanoids. `
     + `Prices are rough bands from public list prices, last checked ${feed.checked}; check the maker's site for current prices and availability. Listing is not an endorsement.`;
+  showCount('robots', list.length, feed.robots.length, 'robots');
   $('#robots-list').innerHTML = list.map((r) => `
     <li class="news-item robot">
-      <a class="robot-img news-thumb-ph" style="--t: var(--c-robot)" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1">${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer" onload="this.parentNode.classList.remove('news-thumb-ph'); if (this.naturalWidth < this.naturalHeight * 1.4) this.classList.add('fit')" onerror="this.remove()">` : ''}<span aria-hidden="true">${esc(r.name)}</span></a>
+      <a class="robot-img news-thumb-ph" style="--t: var(--c-robot)" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.parentNode.classList.remove('news-thumb-ph'); if (this.naturalWidth < this.naturalHeight * 1.4) this.classList.add('fit')" onerror="this.remove()">` : ''}<span>${esc(r.name)}</span></a>
       <p class="meta"><span>${esc(ROBOT_TYPES[r.type] || r.type)}</span> · ${esc(r.use.map((u) => u[0].toUpperCase() + u.slice(1)).join(' & '))}<b class="price">${esc(r.price || 'Price on request')}</b></p>
       <h3>${esc(r.name)}</h3><p class="maker">${esc(r.maker)}</p>
       <p>${esc(r.summary)}</p>
@@ -720,7 +810,7 @@ function renderCompare(feed) {
 
 const SEGMENTS = { humanoids: 'Humanoids & general-purpose robots', foundation: 'Robot AI & foundation models', autonomy: 'Autonomous vehicles',
   warehouse: 'Warehouse & logistics', industrial: 'Industrial & construction automation', arms: 'Robot arms & cobots', legged: 'Legged & mobile robots',
-  drones: 'Drones', medical: 'Medical & surgical', field: 'Agriculture', home: 'Home robots', software: 'Sensors, simulation & software' };
+  drones: 'Drones', medical: 'Medical & surgical', field: 'Agriculture', home: 'Home, service & delivery', software: 'Sensors, simulation & software' };
 let companiesReady = false;
 async function renderCompanies() {
   let feed, jobs = { companies: [] };
@@ -752,6 +842,7 @@ async function renderCompanies() {
     && (!q || `${c.name} ${c.summary} ${c.country}`.toLowerCase().includes(q)));
   $('#companies-meta').textContent = `${feed.companies.length} companies building Physical AI: robots, robot AI, self-driving, drones, sensors and software. `
     + `Each links to its official website. Last checked ${feed.checked}; listing is not an endorsement.`;
+  showCount('companies', list.length, feed.companies.length, 'companies');
   $('#companies-list').innerHTML = list.map((c) => {
     const board = boards[c.name];
     return `
@@ -795,6 +886,7 @@ async function renderModels() {
       <p>${esc(m.summary)}</p>
       <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, m.code.includes('huggingface.co') ? 'Weights on Hugging Face ↗' : 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}${report('Model', m.name)}</p>
     </li>`;
+  showCount('models', list.length, feed.models.length, 'models');
   const years = [...new Set(list.map((m) => m.year))].sort((a, b) => b - a);
   $('#models-list').classList.toggle('models-tl', asTimeline);
   $('#models-list').innerHTML = (asTimeline
@@ -823,6 +915,7 @@ async function renderEvents() {
   const list = upcoming.filter((e) => (!type || e.type === type) && (!region || e.region === region));
   $('#events-meta').textContent = `${upcoming.length} upcoming conferences, ROS meetings, industry shows, competitions and summer schools, soonest first. `
     + `Check the official site before you book.${feed.awaiting?.length ? ` Dates not announced yet: ${feed.awaiting.join(', ')}.` : ''} Last checked ${feed.checked}.`;
+  showCount('events', list.length, upcoming.length, 'events');
   $('#events-list').innerHTML = list.map((e) => `
     <li class="news-item robot">
       ${e.logo ? `<img class="event-logo" src="${esc(e.logo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
@@ -856,13 +949,13 @@ async function renderPapers() {
       document.querySelectorAll('[data-papers-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
       renderPapers();
     });
-    loadFeed('arxiv').then(({ items: latest }) => {  // the deploy pulls the newest arXiv cs.RO papers every 6 hours
+    loadFeed('arxiv').then(({ items: latest }) => {  // the deploy pulls the newest arXiv cs.RO papers several times a day
       if (!latest.length) return;
       $('#papers-latest ul').innerHTML = latest.map((i) => {
         const url = i.url.replace(/v\d+$/, '');
         return `<li><h3>${ext(url, esc(i.title))}</h3><p>${esc(i.summary)}</p><p class="lp-links"><time datetime="${esc(i.date)}">${esc(ago(i.date))}</time>${ext(url.replace('/abs/', '/pdf/'), `PDF<span class="visually-hidden"> of ${esc(i.title)}</span> ↗`)}</p></li>`;
       }).join('');
-      $('#papers-latest-meta').textContent = `${latest.length} new robotics papers, refreshed every 6 hours`;
+      $('#papers-latest-meta').textContent = `${latest.length} new robotics papers, refreshed several times a day`;
       $('#papers-latest').hidden = false;
     }).catch(() => {});
   }
@@ -874,7 +967,8 @@ async function renderPapers() {
     .sort((a, b) => (b.year - a.year) * dir);
   $('#papers-meta').textContent = `${feed.papers.length} important research papers in Physical AI, from Turing (1950) to today's vision-language-action models: `
     + `foundations, perception, SLAM, control, manipulation, locomotion, learning, simulation, datasets and self-driving. `
-    + `Titles, authors and years come from arXiv and Crossref; last checked ${feed.checked}. Showing ${list.length}.`;
+    + `Titles, authors and years come from arXiv and Crossref; last checked ${feed.checked}.`;
+  showCount('papers', list.length, feed.papers.length, 'papers');
   const card = (p) => `
     <li class="news-item paper">
       <p class="meta"><span>${esc(feed.topics[p.topic] || p.topic)}</span> · ${p.year}${p.code ? ' <b class="open-badge">Code</b>' : ''}</p>
@@ -959,8 +1053,7 @@ async function main() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     DATA = await res.json();
   } catch (err) {
-    $('#main').innerHTML = `<p class="hint">Could not load data/timeline.json (${esc(err.message)}). If you opened the file directly, serve the folder with <code>python3 -m http.server</code>.</p>`;
-    return;
+    loadError = `Could not load the timeline (${err.message}). Please reload the page to try again. The other tabs still work.`;
   }
   DATA.forEach((e) => {
     e._date = toDate(e);
@@ -968,26 +1061,35 @@ async function main() {
   });
   DATA.sort((a, b) => a._date - b._date);
   BY_ID = new Map(DATA.map((e) => [e.id, e]));
-  YEARS = [Math.min(1940, yr(DATA[0])), new Date().getFullYear()];
+  YEARS = [Math.min(1940, ...DATA.slice(0, 1).map(yr)), new Date().getFullYear()];
   buildControls();
-  renderHeroStats();
+  if (DATA.length) renderHeroStats();
   renderWhatsNew();
+  // the sticky toolbar wraps to more rows on a phone; jumps stop just below its real height
+  if ('ResizeObserver' in window) new ResizeObserver(() => document.documentElement.style.setProperty('--toolbar-h', `${$('#toolbar').offsetHeight}px`)).observe($('#toolbar'));
   const route = () => {
     if (state && location.hash && !location.hash.startsWith('#/')) return; // in-page anchors are not views, but the first load must still draw
     const prev = state;
     state = parseHash();
+    const fresh = history.state === null; // a link was followed; Back and Forward find the mark left here
+    if (fresh) history.replaceState({}, '');
     // back/forward that only opens or closes an entry should not rebuild the story
     if (prev && hashFor({ ...prev, item: '' }) === hashFor({ ...state, item: '' })) renderDetail();
-    else render();
+    else {
+      lastFocus = null;
+      render();
+      if (state.item) { // an entry's own address: bring its card into view
+        const el = document.querySelector(`#story [data-id="${CSS.escape(state.item)}"]`);
+        el?.classList.add('in');
+        el?.scrollIntoView({ block: 'center' });
+      } else if (prev) {
+        if (fresh) scrollTo(0, 0);
+        if (fresh || prev.view !== state.view) focusHeading();
+      }
+    }
   };
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
   route();
-  // deep link to one entry: scroll its card into view
-  if (state.item && state.view === 'story') {
-    const el = document.querySelector(`#story [data-id="${state.item}"]`);
-    el?.classList.add('in');
-    el?.scrollIntoView({ block: 'center' });
-  }
 }
 main();
