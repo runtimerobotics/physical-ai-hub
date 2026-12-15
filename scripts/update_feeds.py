@@ -122,7 +122,6 @@ COMPANIES = [
     ("Skild AI", "greenhouse", "skildai-careers"),
     ("Rhoda AI", "ashby", "rhoda-ai"),
     ("Sunday Robotics", "ashby", "sunday"),
-    ("ISEE", "lever", "isee"),
     ("RoboForce", "greenhouse", "roboforce"),
     ("Brain Corp", "greenhouse", "braincorporation"),
     ("Mendaera", "greenhouse", "mendaerainc"),

@@ -172,7 +172,7 @@ function buildControls() {
   });
 
   $('#era-jump').insertAdjacentHTML('beforeend', ERAS.map((er) => `<option value="${Math.max(er.from, FIRST_YEAR)}">${er.n} ${esc(er.name)} (${er.label})</option>`).join(''));
-  $('#order').addEventListener('change', (ev) => { state.order = ev.target.value; commit(); });
+  $('#order').addEventListener('change', (ev) => { state.order = ev.target.value; listSort.key = 'date'; commit(); });
   $('#era-jump').addEventListener('change', (ev) => { if (ev.target.value) jumpToYear(+ev.target.value); ev.target.value = ''; });
 
   $('#ov-bars').addEventListener('click', (ev) => {
@@ -189,7 +189,12 @@ function buildControls() {
 
   document.querySelectorAll('#view-list th[data-sort] button').forEach((b) => b.addEventListener('click', () => {
     const key = b.parentElement.dataset.sort;
-    if (key === 'date') { state.order = state.order === 'new' ? 'old' : 'new'; commit(); return; }  // date order is shared with the story
+    if (key === 'date') {  // date order is shared with the story
+      if (listSort.key === 'date') state.order = state.order === 'new' ? 'old' : 'new';
+      listSort.key = 'date';
+      commit();
+      return;
+    }
     listSort = { key, dir: listSort.key === key ? -listSort.dir : 1 };
     render();
   }));
@@ -453,7 +458,7 @@ function renderFunding() {
   const deals = DATA.filter((e) => e.category === 'funding' && matches(e, true));
   const byYear = new Map();
   deals.forEach((e) => {
-    if (e.funding?.amount == null || e.funding.completed === false) return; // deals that never closed don't count
+    if (e.funding?.amount == null || e.funding.completed === false) return; // deals that are pending or never closed don't count
     byYear.set(yr(e), (byYear.get(yr(e)) || 0) + e.funding.amount);
   });
   const ys = [...byYear.keys()].sort((a, b) => a - b);
@@ -942,6 +947,12 @@ function renderPaperStory(list, topics) {
 }
 
 // ---------- boot ----------
+// "Skip to content" and "Start the story" move to the content without putting #main in the address, which is kept for the view
+document.querySelectorAll('a[href="#main"]').forEach((a) => a.addEventListener('click', (ev) => {
+  ev.preventDefault();
+  $('#main').scrollIntoView();
+  $('#main').focus({ preventScroll: true });
+}));
 async function main() {
   try {
     const res = await fetch('data/timeline.json');
@@ -962,7 +973,7 @@ async function main() {
   renderHeroStats();
   renderWhatsNew();
   const route = () => {
-    if (location.hash && !location.hash.startsWith('#/')) return; // in-page anchors like the #main skip link are not views
+    if (state && location.hash && !location.hash.startsWith('#/')) return; // in-page anchors are not views, but the first load must still draw
     const prev = state;
     state = parseHash();
     // back/forward that only opens or closes an entry should not rebuild the story

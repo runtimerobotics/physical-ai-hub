@@ -306,7 +306,9 @@ table.list { width: 100%; border-collapse: collapse; font-size: .93rem; margin-t
   .search { max-width: none; flex-basis: 100%; }
   .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1 1 0; min-width: 0; }
   .chip { white-space: nowrap; }
-  .more-panel { right: 0; }
+  .toolbar-row { position: relative; }
+  .more { position: static; } /* the button moves between left and right, so the panel follows the toolbar instead */
+  .more-panel { left: 0; right: 0; }
   .ov-axis b + * { display: none; }
   .now .stats { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still read out as a live region */
   .era-head { grid-template-columns: 1fr; }
