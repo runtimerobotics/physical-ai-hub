@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -45,7 +45,7 @@
       "by": "Meta",
       "url": "https://github.com/facebookresearch/sam3",
       "topic": "perception",
-      "summary": "Model with public weights that detects, segments and tracks every instance of an object in images and video from a short text phrase or an example.",
+      "summary": "Model with public weights that detects, segments and tracks every instance of an object in images and video from a short text phrase or an example. Weights are gated on Hugging Face; SAM 3.1 adds faster multi-object tracking.",
       "added": "2026-12"
     },
     {
@@ -1316,6 +1316,84 @@
       "topic": "navigation",
       "summary": "Free online textbook from Stanford's autonomy courses covering modelling, control, motion planning, state estimation, learned perception and reinforcement learning, with Colab exercises.",
       "level": "intermediate",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Teleoperate and record with the HopeJR hand and arm",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/hope_jr",
+      "topic": "manipulation",
+      "summary": "LeRobot's guide to the open-source HopeJR humanoid hand and arm: calibrate the hand, glove, arm and exoskeleton, teleoperate with a glove, then record, replay and train an ACT policy. Recording and training are marked experimental.",
+      "level": "advanced",
+      "robot": "HopeJR hand and arm with Homunculus glove and exoskeleton",
+      "cost": "Free software, needs the HopeJR hardware",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Train a dexterous Kuka-Allegro hand to lift objects in Isaac Lab Arena",
+      "by": "NVIDIA",
+      "url": "https://isaac-sim.github.io/IsaacLab-Arena/release/0.3.1/pages/example_workflows/dexsuite_lift/index.html",
+      "topic": "manipulation",
+      "summary": "Three-step workflow: set up the Arena Docker container, train an RSL-RL PPO policy in Isaac Lab for a 7-joint arm with a 16-joint Allegro hand lifting a generated cuboid, then evaluate it in Arena. Newton physics is the default and still experimental.",
+      "level": "advanced",
+      "cost": "Free, needs an NVIDIA GPU",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "dex-retargeting",
+      "by": "dexsuite (AnyTeleop authors)",
+      "url": "https://github.com/dexsuite/dex-retargeting",
+      "topic": "manipulation",
+      "summary": "MIT-licensed optimizers that map human hand motion onto robot hands for teleoperation or for turning hand-object datasets into robot demonstrations; installs with pip.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "ORCA Hand software stack",
+      "by": "ORCA Hand project",
+      "url": "https://github.com/orcahand/orca_core",
+      "topic": "manipulation",
+      "summary": "MIT-licensed core control package (calibration, tensioning, joint-space control) for the tendon-driven ORCA hand; the wider ORCA stack adds simulation, teleoperation, retargeting and LeRobot support.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "AgiBot World and GO-1",
+      "by": "AgiBot / OpenDriveLab",
+      "url": "https://github.com/OpenDriveLab/AgiBot-World",
+      "topic": "foundation",
+      "summary": "Large bimanual manipulation dataset plus the open GO-1 and GO-1 Air vision-language-action models with fine-tuning instructions; non-commercial licence.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "ROBOTIS physical_ai_tools",
+      "by": "ROBOTIS (Korea)",
+      "url": "https://github.com/ROBOTIS-GIT/physical_ai_tools",
+      "topic": "learning",
+      "summary": "Apache-2.0 ROS 2 and LeRobot interface for collecting data and running policies on ROBOTIS robots such as the AI Worker, with Docker support and tutorial videos.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Mechanics and Control of Robotic Manipulators (NPTEL)",
+      "by": "Prof. Santhakumar Mohan, IIT Palakkad",
+      "url": "https://nptel.ac.in/courses/112106304",
+      "topic": "manipulation",
+      "summary": "Free 8-week video course on manipulator kinematics, Jacobians and singularities, dynamics, trajectory generation and joint- and task-space control; a certificate needs a paid proctored exam.",
+      "level": "intermediate",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "ManiSkill documentation",
+      "by": "Hillbot / UC San Diego",
+      "url": "https://maniskill.readthedocs.io/en/latest/",
+      "topic": "simulation",
+      "summary": "User guide, tasks, robots and API for the GPU-parallel manipulation framework built on SAPIEN, with a free Colab quickstart.",
       "added": "2026-12"
     }
   ]

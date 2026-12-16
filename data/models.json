@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "models": [
     {
       "name": "Kairos 3.2",
@@ -1056,6 +1056,86 @@
       "paper": "https://arxiv.org/abs/1803.10122",
       "code": "https://worldmodels.github.io/",
       "timeline": "world-models-2018"
+    },
+    {
+      "name": "Gemini Robotics 2.5",
+      "org": "Google DeepMind",
+      "type": "vla",
+      "year": 2026,
+      "summary": "DeepMind's newer robot action model, rolled out to robotics partners with support for Apptronik Apollo 2; DeepMind reports a 96% success rate sorting and packing car parts in a Mercedes-Benz proof of concept. No weights or public API.",
+      "paper": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+      "code": null,
+      "timeline": "gemini-robotics-2-5-2026"
+    },
+    {
+      "name": "Xiaomi-Robotics-1",
+      "org": "Xiaomi",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Open VLA pretrained on over 100,000 hours of real-world UMI trajectories; Apache-2.0 code, a 5B base checkpoint and benchmark fine-tuned checkpoints released.",
+      "paper": "https://arxiv.org/abs/2607.15330",
+      "code": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-1",
+      "timeline": null
+    },
+    {
+      "name": "LingBot-VLA 2.0",
+      "org": "Robbyant",
+      "type": "vla",
+      "year": 2026,
+      "summary": "6B open VLA report on moving from large-scale pretraining to dependable real-robot use; Apache-2.0 code with a 6B base checkpoint and a RoboTwin post-trained variant.",
+      "paper": "https://arxiv.org/abs/2607.06403",
+      "code": "https://github.com/robbyant/lingbot-vla-v2",
+      "timeline": null
+    },
+    {
+      "name": "Wall-OSS-0.5",
+      "org": "X Square Robot",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Open 4B VLA built on a 3B vision-language backbone and aimed at real deployment; follows WALL-OSS, with Apache-2.0 code.",
+      "paper": "https://arxiv.org/abs/2605.30877",
+      "code": "https://github.com/X-Square-Robot/wall-x",
+      "timeline": null
+    },
+    {
+      "name": "Dexora",
+      "org": "Dexora authors",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Open VLA for a 36-DoF dual-arm, dual-hand system using a 400M diffusion transformer policy; training, inference, data-processing and teleoperation code plus a real-world dataset are released.",
+      "paper": "https://arxiv.org/abs/2605.18722",
+      "code": "https://github.com/dexoravla/Dexora",
+      "timeline": null
+    },
+    {
+      "name": "Cosmos 3",
+      "org": "NVIDIA",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Open omnimodal world model for Physical AI, covering reasoning and generation across text, image, video, sound and action.",
+      "paper": "https://arxiv.org/abs/2606.02800",
+      "code": "https://github.com/nvidia/cosmos",
+      "timeline": null
+    },
+    {
+      "name": "SAM 3",
+      "org": "Meta",
+      "type": "perception",
+      "year": 2025,
+      "summary": "Detects, segments and tracks objects in images and video from short text phrases or image examples; weights are gated on Hugging Face under the SAM License.",
+      "paper": "https://arxiv.org/abs/2511.16719",
+      "code": "https://github.com/facebookresearch/sam3",
+      "timeline": null
+    },
+    {
+      "name": "Depth Anything 3",
+      "org": "ByteDance Seed",
+      "type": "perception",
+      "year": 2025,
+      "summary": "Predicts spatially consistent depth and camera geometry from any number of views with a plain transformer; some models are Apache-2.0, larger ones non-commercial.",
+      "paper": "https://arxiv.org/abs/2511.10647",
+      "code": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "timeline": null
     }
   ]
 }

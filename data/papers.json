@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -2775,6 +2775,116 @@
    "summary": "Defines the vision-and-language navigation task and releases the Matterport3D Simulator and the Room-to-Room benchmark, where an agent follows natural-language directions through scanned real buildings.",
    "url": "https://arxiv.org/abs/1711.07280",
    "code": "https://github.com/peteanderson80/Matterport3DSimulator",
+   "timeline": null
+  },
+  {
+   "title": "Dexterous Robotic Hands in the Foundation-Model Era: A Full-Stack Survey of Hardware, Data, Cross-Embodiment Transfer, Learning, and Evaluation",
+   "authors": "Ji Pei",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "manipulation",
+   "summary": "Survey of dexterous hand research from January 2024 to November 2026, covering hardware, data, cross-embodiment transfer, learning and evaluation, with a list of open problems.",
+   "url": "https://arxiv.org/abs/2611.06724",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Finetuning VLAs for Dexterous Manipulation: The Right Checkpoint Is All You Need",
+   "authors": "Kuramshin, Cloutier, Przystupa, Ellis, Akhter, Berseth",
+   "year": 2026,
+   "venue": "CoRL 2026 Workshop on Dexterous Manipulation",
+   "topic": "vla",
+   "summary": "Studies how to adapt the pi0.5 VLA to a multi-fingered LEAP hand with fine-tuning plus reinforcement learning; finds that freezing the vision-language model and training only the action expert gives the most steerable policy.",
+   "url": "https://arxiv.org/abs/2611.23676",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "TactileLab: Sim-to-Real Dexterous Robot Manipulation with Efficient Shear-Sensitive Tactile Simulation",
+   "authors": "Lin, He, Jack, Yang, Li, Lepora",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Tactile simulator in Isaac Lab that estimates shear with rigid-body physics, plus a real-to-sim translation so policies trained in simulation transfer across tactile sensors.",
+   "url": "https://arxiv.org/abs/2611.07881",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DexUnison: A Benchmark and Automated Data Engine for Dexterous Manipulation",
+   "authors": "Luo, Sun, Fang, Wu, Fang, Li, Huang, Liu, Li",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Simulation benchmark of 100 tabletop dexterous-hand tasks with an automated data engine that generates scenes, demonstrations and evaluators.",
+   "url": "https://arxiv.org/abs/2612.03165",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DexHOI: A Dataset of High-Speed Hand-Object Interactions for Understanding and Learning Dexterous Manipulation",
+   "authors": "Cui, Liang, Ruan, Zhao",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "datasets",
+   "summary": "Multi-camera high-speed recordings of hands manipulating objects, such as pen spinning, with 272 sequences over 17 tasks and three benchmarks.",
+   "url": "https://arxiv.org/abs/2611.39826",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DexGraspNet: A Large-Scale Robotic Dexterous Grasp Dataset for General Objects Based on Simulation",
+   "authors": "Wang, Zhang, Chen, Xu, Li, Liu, Wang",
+   "year": 2022,
+   "venue": "arXiv",
+   "topic": "manipulation",
+   "summary": "Simulation dataset of about 1.32 million ShadowHand grasps on 5,355 objects, each validated in Isaac Gym.",
+   "url": "https://arxiv.org/abs/2210.02697",
+   "code": "https://github.com/PKU-EPIC/DexGraspNet",
+   "timeline": null
+  },
+  {
+   "title": "GraspNet: A Large-Scale Clustered and Densely Annotated Dataset for Object Grasping",
+   "authors": "Fang, Wang, Gou, Lu",
+   "year": 2019,
+   "venue": "arXiv",
+   "topic": "manipulation",
+   "summary": "Large RGB-D grasping dataset with densely annotated 6-DoF grasp poses; the CVPR 2020 version is titled GraspNet-1Billion.",
+   "url": "https://arxiv.org/abs/1912.13470",
+   "code": "https://github.com/graspnet/graspnet-baseline",
+   "timeline": null
+  },
+  {
+   "title": "UniDexGrasp: Universal Robotic Dexterous Grasping via Learning Diverse Proposal Generation and Goal-Conditioned Policy",
+   "authors": "Xu, Wan, Zhang, Liu, Shan, Shen, Wang, Geng, Weng, Chen, Liu, Yi, Wang",
+   "year": 2023,
+   "venue": "CVPR",
+   "topic": "manipulation",
+   "summary": "Two-stage dexterous grasping: a generator proposes diverse grasps and a goal-conditioned policy executes them, tested on a large multi-object benchmark.",
+   "url": "https://arxiv.org/abs/2303.00938",
+   "code": "https://github.com/PKU-EPIC/UniDexGrasp",
+   "timeline": null
+  },
+  {
+   "title": "DexMV: Imitation Learning for Dexterous Manipulation from Human Videos",
+   "authors": "Qin, Wu, Liu, Jiang, Yang, Fu, Wang",
+   "year": 2021,
+   "venue": "arXiv",
+   "topic": "imitation",
+   "summary": "Learns dexterous manipulation from human hand videos by retargeting hand motion to a robot hand in simulation and imitating it.",
+   "url": "https://arxiv.org/abs/2108.05877",
+   "code": "https://github.com/yzqin/dexmv-sim",
+   "timeline": null
+  },
+  {
+   "title": "DexPilot: Vision Based Teleoperation of Dexterous Robotic Hand-Arm System",
+   "authors": "Handa, Van Wyk, Yang, Liang, Chao, Wan, Birchfield, Ratliff, Fox",
+   "year": 2019,
+   "venue": "arXiv",
+   "topic": "manipulation",
+   "summary": "Camera-only teleoperation of a hand-arm system that maps a human hand to a multi-finger robot hand to collect demonstrations.",
+   "url": "https://arxiv.org/abs/1910.03135",
+   "code": null,
    "timeline": null
   }
  ]

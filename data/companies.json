@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "companies": [
     {
       "name": "Figure AI",
@@ -105,7 +105,7 @@
       "segment": "humanoids",
       "country": "Canada",
       "url": "https://www.sanctuary.ai/",
-      "summary": "Works on general-purpose humanoids with dexterous hydraulic hands.",
+      "summary": "Builds hardware-agnostic physical-AI software for existing robots, alongside its own dexterous hydraulic hands, which its site marks as in development.",
       "logo": "https://sanctuary.ai/wp-content/uploads/2026/03/cropped-sanctuary-emblem-favicon-dark-180x180.png",
       "timeline_org": null
     },
@@ -239,8 +239,8 @@
       "name": "Maxtronics (formerly Aldebaran)",
       "segment": "humanoids",
       "country": "France",
-      "url": "https://aldebaran.com/en/",
-      "summary": "Continues the NAO and Pepper humanoid robots first made by Aldebaran.",
+      "url": "https://maxtronics.com/en/",
+      "summary": "Continues the NAO humanoid after Maxvision bought Aldebaran's core assets in 2025, with a focus on education and healthcare.",
       "logo": "https://maxtronics.com/wp-content/uploads/maxtronics_fav_icon.png",
       "timeline_org": "Aldebaran"
     },
@@ -2168,6 +2168,78 @@
       "url": "https://unboxrobotics.com/",
       "summary": "Pune company making swarm-robot parcel sorting systems that fit small warehouse floors.",
       "logo": "https://unboxrobotics.com/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "ROBOTIS",
+      "segment": "arms",
+      "country": "South Korea",
+      "url": "https://www.robotis.com/",
+      "summary": "Makes DYNAMIXEL smart actuators and the OpenMANIPULATOR arms, and sells the AI Worker semi-humanoid built on ROS 2 and LeRobot.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Gravis Robotics",
+      "segment": "industrial",
+      "country": "Switzerland",
+      "url": "https://www.gravisrobotics.com/",
+      "summary": "Zurich company that retrofits existing excavators and other construction machines with a control kit for autonomous earthmoving.",
+      "logo": "https://cdn.prod.website-files.com/69016a2658231cb1d2ca58c5/691a473a977f3793e042e069_webclip.png",
+      "timeline_org": null
+    },
+    {
+      "name": "ISEE",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://www.isee.ai/",
+      "summary": "Cambridge, Massachusetts, MIT spin-out that builds autonomy for yard trucks used in distribution centers and terminals.",
+      "logo": "https://www.isee.ai/dist/static/apple-touch-icon.png",
+      "timeline_org": null
+    },
+    {
+      "name": "RoboForce",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.roboforce.ai/",
+      "summary": "Milpitas, California company building physical-AI mobile manipulators for outdoor industrial work such as solar farms and mining.",
+      "logo": "https://cdn.prod.website-files.com/68242280f6fbc0d64e77075c/68242280f6fbc0d64e77078f_favicon%40256.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Mendaera",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.mendaera.com/",
+      "summary": "Makes Focalist, a handheld robotic system that clips onto an ultrasound probe to guide needle placement; FDA 510(k) cleared in July 2025.",
+      "logo": "https://cdn.prod.website-files.com/682e3019357b268eba902b84/6865915843541fae402c4fe2_webclip.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Linkerbot",
+      "segment": "arms",
+      "country": "China",
+      "url": "https://www.linkerbot.cn/",
+      "summary": "Beijing maker of the Linker Hand dexterous-hand series, with teleoperation gloves, a 7-DOF arm and a dual-arm humanoid platform.",
+      "logo": "https://www.linkerbot.cn/favicon.ico",
+      "timeline_org": null
+    },
+    {
+      "name": "Inspire Robots",
+      "segment": "arms",
+      "country": "China",
+      "url": "https://en.inspire-robots.com/",
+      "summary": "Makes the RH56 family of dexterous hands and micro linear servo actuators.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "PaXini",
+      "segment": "arms",
+      "country": "China",
+      "url": "https://www.paxini.com/",
+      "summary": "Shenzhen company making tactile sensors, the DexH13 touch-sensing hand and TORA humanoids, plus an embodied-AI data platform.",
+      "logo": null,
       "timeline_org": null
     }
   ]

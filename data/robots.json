@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "robots": [
     {
       "name": "SO-101",
@@ -138,10 +138,10 @@
         "ROS",
         "Duckietown curriculum"
       ],
-      "summary": "Small camera-driven car with a full university course on autonomy, used in hundreds of classrooms.",
-      "url": "https://duckietown.com/",
+      "summary": "Small camera-driven car with a full university course on autonomy, used in hundreds of classrooms. The maker's store lists DIY kits from $429 and an assembled version at $1,099.",
+      "url": "https://get.duckietown.com/products/duckiebot-db21",
       "timeline": null,
-      "image": "https://duckietown.com/wp-content/uploads/2023/05/duckietown-mooc-thumbnail.jpeg"
+      "image": "https://get.duckietown.com/cdn/shop/products/Duckiebot_DB21-J.jpg?v=1742903313"
     },
     {
       "name": "TurtleBot 4",
@@ -394,7 +394,7 @@
         "ROS 2",
         "MoveIt 2"
       ],
-      "summary": "Lightweight 7-DoF research arm with built-in vision and torque sensing, also used on mobile manipulators.",
+      "summary": "Lightweight research arm with integrated torque sensing and an optional vision module, sold in 6-DoF and 7-DoF versions and also used on mobile manipulators.",
       "url": "https://www.kinovarobotics.com/product/gen3-robots",
       "timeline": null,
       "image": "https://www.kinovarobotics.com/uploads/_1000xAUTO_crop_center-center_none/419439/Kinova_Gen3.webp"
@@ -484,10 +484,10 @@
       "stack": [
         "Unitree SDK"
       ],
-      "summary": "Small, low-cost humanoid aimed at developers and education.",
+      "summary": "Small, low-cost humanoid from Unitree; the maker lists the R1 Air at $4,900, the R1 at $5,900 and the R1 EDU at $10,500, and the secondary-development SDK is offered with the EDU version.",
       "url": "https://www.unitree.com/R1",
       "timeline": null,
-      "image": "https://www.unitree.com/images/0cb8f3b624f4427b935ab4a3d1a63ab3.PNG?x-oss-process=image/resize,w_1200/format,webp"
+      "image": "https://shop.unitree.com/cdn/shop/files/5_eb271a12-e794-439d-ade5-d60ec009e81a_1200x1200.jpg?v=1773039138"
     },
     {
       "name": "Unitree G1",
@@ -536,7 +536,7 @@
       "stack": [
         "ROS 2"
       ],
-      "summary": "Developer humanoids from China, the full-size T2 and the smaller K1, used in RoboCup and robot-learning research.",
+      "summary": "Developer humanoids from China, the full-size T2 and the smaller K1, used in RoboCup and robot-learning research. Sold by purchase inquiry, with no public price.",
       "url": "https://www.booster.tech/",
       "timeline": null,
       "image": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.28/og/booster-robotics.webp"
@@ -658,6 +658,103 @@
       "url": "https://www.deeprobotics.cn/en/products/detail/7.html",
       "timeline": null,
       "image": "https://www.deeprobotics.cn/en/bocupload/2026/10/14/17919578128575ix9mo.webp"
+    },
+    {
+      "name": "Galaxea A1Z",
+      "maker": "Galaxea Dynamics",
+      "type": "arm",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "Python SDK",
+        "Teleoperation",
+        "VLA"
+      ],
+      "summary": "Lightweight 6-DoF arm with 3 kg rated (5 kg peak) payload and a matching leader arm (A1Z-T) for teleoperation. Sold on the maker's store from $2,999; the leader arm ($1,499) and gripper ($499) are separate.",
+      "url": "https://galaxea-dynamics.com/products/galaxea-a1z-lightweight-force-controlled-6-dof-robot-arm",
+      "timeline": null,
+      "image": "https://galaxea-dynamics.com/cdn/shop/files/A1Z-Main-New.jpg?width=1200"
+    },
+    {
+      "name": "AgileX LIMO Pro",
+      "maker": "AgileX Robotics",
+      "type": "mobile",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "ROS 1",
+        "ROS 2",
+        "Jetson Orin Nano",
+        "Nav2"
+      ],
+      "summary": "Small ROS 1/2 wheeled robot that switches between Ackermann, differential, Mecanum and tracked drive, with a Jetson Orin Nano, 2D lidar and depth camera. AgileX's own store lists it at $3,400.",
+      "url": "https://global.agilex.ai/products/limo-pro",
+      "timeline": null,
+      "image": "https://global.agilex.ai/cdn/shop/files/LIMOPRO__45.jpg?v=1792649784&width=1200"
+    },
+    {
+      "name": "Unitree Z1",
+      "maker": "Unitree Robotics",
+      "type": "arm",
+      "use": [
+        "research"
+      ],
+      "price": "$10k–50k",
+      "stack": [
+        "Unitree SDK"
+      ],
+      "summary": "6-axis lightweight arm with 740 mm reach and force control, in Air and Pro versions, often mounted on Unitree legged robots. Unitree's shop lists the Z1 Pro at $15,999.",
+      "url": "https://www.unitree.com/z1",
+      "timeline": null,
+      "image": "https://shop.unitree.com/cdn/shop/files/3_e795751c-68d0-4c55-ace1-6aeeb565a06d_1200x1200.jpg?v=1718274550"
+    },
+    {
+      "name": "LimX TRON 2",
+      "maker": "LimX Dynamics",
+      "type": "mobile-manipulator",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "Python",
+        "ROS",
+        "Isaac Sim",
+        "MuJoCo",
+        "ACT",
+        "Pi0.5"
+      ],
+      "summary": "Modular embodied-AI platform that can be set up as a dual-arm unit, a wheeled-leg base or a biped, with an open SDK, simulator support and tutorials covering ACT and Pi0.5. Priced on request.",
+      "url": "https://www.limxdynamics.com/en/products/tron2",
+      "timeline": null,
+      "image": "https://limx-video-oss.limxdynamics.com/limx-website/products/tron2/arm-ball-catch.png"
+    },
+    {
+      "name": "PAL Robotics TIAGo Pro",
+      "maker": "PAL Robotics",
+      "type": "mobile-manipulator",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "ROS 2",
+        "MoveIt 2",
+        "Nav2",
+        "MuJoCo",
+        "Gazebo"
+      ],
+      "summary": "Spanish-built mobile manipulator with two 7-DoF arms, a lifting torso, an omnidirectional base and an RGB-D head, running open ROS 2 software. Sold by quote only.",
+      "url": "https://pal-robotics.com/robot/tiago-pro",
+      "timeline": null,
+      "image": "https://pal-robotics.com/wp-content/uploads/2025/01/TIAGoPro_Sided1_Mobile-Manipulator_PAL-Robotics-921x1024.webp"
     }
   ]
 }

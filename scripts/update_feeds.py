@@ -128,6 +128,10 @@ COMPANIES = [
     ("RoboForce", "greenhouse", "roboforce"),
     ("Brain Corp", "greenhouse", "braincorporation"),
     ("Mendaera", "greenhouse", "mendaerainc"),
+    ("RAI Institute", "lever", "rai"),
+    ("Vay", "greenhouse", "vay"),
+    ("Aeva", "lever", "aeva"),
+    ("Wing", "greenhouse", "wing"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
@@ -219,7 +223,6 @@ FEEDS = [
     ("Robotiq", "https://blog.robotiq.com/rss.xml", False),
     ("TechXplore", "https://techxplore.com/rss-feed/robotics-news/", False),
     ("MIT News", "https://news.mit.edu/topic/mitrobotics-rss.xml", False),
-    ("BAIR Blog", "https://bair.berkeley.edu/blog/feed.xml", True),
     ("New Atlas", "https://newatlas.com/robotics/index.rss", False),
     ("The Verge", "https://www.theverge.com/rss/robot/index.xml", False),
     ("Ars Technica", "https://arstechnica.com/tag/robotics/feed/", False),
@@ -236,13 +239,12 @@ FEEDS = [
     ("Pandaily", "https://pandaily.com/feed/", True),
     ("South China Morning Post", "https://www.scmp.com/rss/36/feed", True),
     ("CnEVPost", "https://cnevpost.com/feed/", True),
-    ("Interesting Engineering", "https://interestingengineering.com/feed", True),
+    ("Electrek", "https://electrek.co/guides/robots/feed/", False),
     ("The AI Insider", "https://theaiinsider.tech/feed/", True),
     ("Crunchbase News", "https://news.crunchbase.com/sections/robotics/feed/", True),
     ("Tech.eu", "https://tech.eu/feed/", True),
     ("Sifted", "https://sifted.eu/feed", True),
     ("TechRadar", "https://www.techradar.com/feeds/tag/robots", True),  # replaces The Next Web, whose 10-item feed rarely has a robotics story
-    ("Tech Startups", "https://techstartups.com/feed/", True),
     ("Teslarati", "https://www.teslarati.com/feed/", True),
     ("CleanTechnica", "https://cleantechnica.com/tag/robots/feed/", True),
     ("Edge AI and Vision Alliance", "https://www.edge-ai-vision.com/feed/", True),
