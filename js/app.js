@@ -325,6 +325,7 @@ function render() {
   document.body.dataset.view = state.view;
   const tabName = { story: 'Timeline', list: 'Timeline' }[state.view] || document.querySelector(`.views [data-view="${state.view}"]`)?.textContent;
   document.title = state.view === 'story' ? TITLE : `${tabName} · Physical AI Hub`;
+  window.pageView?.();
   const failed = loadError && TIMELINE_VIEWS.includes(state.view);
   for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view || Boolean(failed);
   $('#load-error').textContent = failed ? loadError : '';

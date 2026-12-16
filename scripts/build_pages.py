@@ -136,6 +136,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   {ld}
+  <script defer src="../js/analytics.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -387,7 +388,7 @@ def self_check():
          "organizations": [], "people": [], "tags": [], "links": [{"label": "L", "url": "https://a.b/?x=1&y=2"}], "funding": None,
          "image": None, "significance": 3}
     p = page(e)
-    assert "5 Mar 2020" in p and "&lt;b&gt;" in p and "x=1&amp;y=2" in p and "<b>" not in p.split("</script>")[1], p
+    assert "5 Mar 2020" in p and "&lt;b&gt;" in p and "x=1&amp;y=2" in p and "<b>" not in p.split("</script>")[-1], p
     assert money({"amount": 2e9, "currency": "USD"}) == "$2B" and money({"amount": 6.75e8, "currency": "USD"}) == "$675M"
     assert re.search(r"<script type=\"application/ld\+json\">\{", p)
     path, t = tab_page("robots", "T", "H", "I", [("Arm", [item(ext("https://a.b/?x=1&y=2", "N"), "m", "s")])], ["N"])

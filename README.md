@@ -45,6 +45,7 @@ Then open http://localhost:8000. Opening `index.html` directly from disk won't w
 index.html, about.html, 404.html
 css/style.css
 js/app.js              # data loading, filters, routing, story/list/funding views
+js/analytics.js        # Google Analytics, only after the visitor accepts
 data/timeline.json     # all content (CC BY 4.0)
 scripts/validate.py    # schema check (run in CI): timeline, robots, companies, models, papers, learn, events
 scripts/check_links.py # link check; prints arXiv/DOI titles for comparison
