@@ -17,6 +17,28 @@
  },
  "papers": [
   {
+   "title": "UniDex: A Robot Foundation Suite for Universal Dexterous Hand Control from Egocentric Human Videos",
+   "authors": "Zhang, Xu, Zhang, Ma, He, Bao, Ping, Yuan, et al.",
+   "year": 2026,
+   "venue": "CVPR 2026",
+   "topic": "manipulation",
+   "summary": "Turns egocentric human videos into a 50K-trajectory dataset for eight robot hands, then trains a 3D VLA on a shared, function-grouped action space so one policy transfers across hands.",
+   "url": "https://arxiv.org/abs/2603.22264",
+   "code": "https://github.com/unidex-ai/UniDex",
+   "timeline": null
+  },
+  {
+   "title": "GR-Dexter Technical Report",
+   "authors": "Wen, Chen, Cui, Du, Gou, Han, Huang, Lei, et al.",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "ByteDance Seed's VLA for a 56-DoF bimanual robot with ByteDexter V2 hands, trained on vision-language, cross-embodiment, human-trajectory and teleoperation data.",
+   "url": "https://arxiv.org/abs/2512.24210",
+   "code": null,
+   "timeline": null
+  },
+  {
    "title": "Cosmos 3: Omnimodal World Models for Physical AI",
    "authors": "NVIDIA et al.",
    "year": 2026,
@@ -2885,6 +2907,50 @@
    "summary": "Camera-only teleoperation of a hand-arm system that maps a human hand to a multi-finger robot hand to collect demonstrations.",
    "url": "https://arxiv.org/abs/1910.03135",
    "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning Ambidextrous Robot Grasping Policies",
+   "authors": "Mahler, Matl, Satish, Danielczuk, DeRose, McKinley, Goldberg",
+   "year": 2019,
+   "venue": "Science Robotics",
+   "topic": "manipulation",
+   "summary": "Dex-Net 4.0 trains grasp-quality networks on synthetic data for both a suction cup and a parallel-jaw gripper, and picks whichever gripper is predicted to work best when clearing bins.",
+   "url": "https://doi.org/10.1126/scirobotics.aau4984",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Visual Dexterity: In-Hand Reorientation of Novel and Complex Object Shapes",
+   "authors": "Chen, Tippur, Wu, Kumar, Adelson, Agrawal",
+   "year": 2023,
+   "venue": "Science Robotics",
+   "topic": "manipulation",
+   "summary": "A policy trained in simulation reorients new, complex objects in a real hand in real time using a single depth camera.",
+   "url": "https://arxiv.org/abs/2211.11744",
+   "code": "https://github.com/Improbable-AI/dexenv",
+   "timeline": null
+  },
+  {
+   "title": "In-Hand Object Rotation via Rapid Motor Adaptation",
+   "authors": "Qi, Kumar, Calandra, Ma, Malik",
+   "year": 2022,
+   "venue": "CoRL 2022",
+   "topic": "rl",
+   "summary": "A fingertip rotation controller trained only in simulation adapts online to object properties and transfers zero-shot to a real hand, rotating many different objects.",
+   "url": "https://arxiv.org/abs/2210.04887",
+   "code": "https://github.com/HaozhiQi/hora",
+   "timeline": null
+  },
+  {
+   "title": "Learning Complex Dexterous Manipulation with Deep Reinforcement Learning and Demonstrations",
+   "authors": "Rajeswaran, Kumar, Gupta, Vezzani, Schulman, Todorov, Levine",
+   "year": 2018,
+   "venue": "RSS 2018",
+   "topic": "rl",
+   "summary": "DAPG adds a small set of human demonstrations to policy-gradient RL so a 24-DoF simulated hand learns tool use, door opening and in-hand tasks far more efficiently.",
+   "url": "https://arxiv.org/abs/1709.10087",
+   "code": "https://github.com/aravindr93/hand_dapg",
    "timeline": null
   }
  ]

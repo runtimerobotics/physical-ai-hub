@@ -951,7 +951,7 @@
       "segment": "warehouse",
       "country": "Netherlands",
       "url": "https://www.smart-robotics.io/",
-      "summary": "Makes AI pick-and-place robots for warehouses.",
+      "summary": "Makes AI-driven palletizing and robotic picking systems for warehouses.",
       "logo": "https://smart-robotics.io/wp-content/uploads/2022/12/cropped-favicon-SR-180x180.jpg",
       "timeline_org": null
     },
@@ -1050,7 +1050,7 @@
       "segment": "industrial",
       "country": "India",
       "url": "https://www.atirobotics.ai/",
-      "summary": "Makes autonomous electric tuggers for factories. Called Ati Motors until April 2026.",
+      "summary": "Makes autonomous mobile robots and software that move materials around factories. Called Ati Motors until April 2026.",
       "logo": "https://www.atirobotics.ai/assets/favicon/apple-touch-icon.png",
       "timeline_org": null
     },
@@ -2239,6 +2239,60 @@
       "country": "China",
       "url": "https://www.paxini.com/",
       "summary": "Shenzhen company making tactile sensors, the DexH13 touch-sensing hand and TORA humanoids, plus an embodied-AI data platform.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Sunrise Robotics",
+      "segment": "industrial",
+      "country": "Slovenia",
+      "url": "https://sunriserobotics.co/",
+      "summary": "Builds autonomous two-armed robot cells that slot into existing factory lines to take over manual production steps.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "THEKER",
+      "segment": "industrial",
+      "country": "Spain",
+      "url": "https://www.theker.ai/",
+      "summary": "Barcelona startup building AI industrial robots meant to adapt to changing factory tasks without manual reprogramming.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Noetix Robotics",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.noetixrobotics.com/en",
+      "summary": "Beijing humanoid maker behind the low-cost Bumi humanoid and the N2 and E1 bipedal robots.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "WIRobotics",
+      "segment": "humanoids",
+      "country": "South Korea",
+      "url": "https://www.wirobotics.com/",
+      "summary": "Korean maker of the WIM wearable walking-assist robot that is now building the ALLEX humanoid.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Noetra",
+      "segment": "foundation",
+      "country": "Japan",
+      "url": "https://www.noetra.co.jp/",
+      "summary": "Tokyo company founded in 2026, with Sony, SoftBank, NEC and Honda among its core members and investors, developing a Japanese multimodal foundation model for robots and physical AI.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "General Autonomy",
+      "segment": "humanoids",
+      "country": "India",
+      "url": "https://ga.tech/",
+      "summary": "Bengaluru startup building the Taara humanoid and the Param quadruped for factories, inspection and defence.",
       "logo": null,
       "timeline_org": null
     }

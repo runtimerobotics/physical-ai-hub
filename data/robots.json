@@ -755,6 +755,79 @@
       "url": "https://pal-robotics.com/robot/tiago-pro",
       "timeline": null,
       "image": "https://pal-robotics.com/wp-content/uploads/2025/01/TIAGoPro_Sided1_Mobile-Manipulator_PAL-Robotics-921x1024.webp"
+    },
+    {
+      "name": "Galaxea LEMO",
+      "maker": "Galaxea Dynamics",
+      "type": "bimanual",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "Python SDK",
+        "LEMO Studio"
+      ],
+      "summary": "Desktop two-arm platform made from a pair of A1Z arms on an adjustable base with a camera mast, with an open SDK, URDF files and LEMO Studio tools for data collection, training and deployment. From $7,699 on the maker's store, or $10,699 with A1Z-T leader arms for teleoperation.",
+      "url": "https://galaxea-dynamics.com/products/galaxea-lemo-dual-arm-desktop-operation-platform",
+      "timeline": null,
+      "image": "https://galaxea-dynamics.com/cdn/shop/files/LEMO-Main-New.jpg?width=1200"
+    },
+    {
+      "name": "Rainbow Robotics RB-Y1",
+      "maker": "Rainbow Robotics",
+      "type": "mobile-manipulator",
+      "use": [
+        "research"
+      ],
+      "price": "$50k+",
+      "stack": [
+        "ROS 2",
+        "Python SDK",
+        "MuJoCo"
+      ],
+      "summary": "Korean wheeled robot with a humanoid-style upper body, two 7-DoF arms on a movable torso, for teleoperation, imitation learning and whole-body control research. Pre-orders opened at $80,000 in 2024; the maker now sells by inquiry.",
+      "url": "https://rainbow-robotics.com/en/products/rb-y1/",
+      "timeline": null,
+      "image": "https://rainbow-robotics.com/wp-content/uploads/2026/03/RB-Y1-main.png"
+    },
+    {
+      "name": "ROBOTIS AI Worker",
+      "maker": "ROBOTIS",
+      "type": "mobile-manipulator",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "ROS 2",
+        "LeRobot",
+        "Isaac Sim",
+        "MuJoCo",
+        "Gazebo"
+      ],
+      "summary": "Two-armed robot built on Dynamixel actuators, with a lifting torso and an optional swerve-drive base, trained from leader-arm or VR demonstrations through documented LeRobot workflows. Made to order in Korea; price by quote.",
+      "url": "https://ai.robotis.com/ai_worker/introduction_ai_worker.html",
+      "timeline": null,
+      "image": "https://ai.robotis.com/aiworker_front.png"
+    },
+    {
+      "name": "Clearpath Jackal",
+      "maker": "Clearpath Robotics",
+      "type": "mobile",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "ROS 2",
+        "Gazebo"
+      ],
+      "summary": "Small, fast four-wheel rover for field robotics research, with an onboard PC, GPS, IMU and ROS 2 Jazzy drivers; lidar, cameras or a Kinova arm can be added. Price by quote.",
+      "url": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
+      "timeline": null,
+      "image": "https://clearpathrobotics.com/wp-content/uploads/2024/02/Jackal-Manipulation.74-800x824.png"
     }
   ]
 }

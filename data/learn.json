@@ -12,6 +12,54 @@
   },
   "items": [
     {
+      "category": "tutorial",
+      "title": "Robot Learning: From Fundamentals to Foundation Models (ETH Zurich)",
+      "by": "ETH Zurich",
+      "url": "https://cvg.ethz.ch/lectures/Robot-Learning/",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Spring 2026 course from robot control and MDPs through imitation and reinforcement learning to world models and generalist robot policies, with public lecture recordings, slides and PyTorch homework.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Every-Embodied: Zero to Hero in Embodied AI",
+      "by": "Datawhale",
+      "url": "https://github.com/datawhalechina/every-embodied",
+      "topic": "learning",
+      "level": "beginner",
+      "summary": "Free community curriculum in Chinese with a full English translation, going from robot basics and a MuJoCo grasping demo to LeRobot SO-101, VLA policies, navigation and world models.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Isaac Lab visuo-tactile sensor",
+      "by": "NVIDIA",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/visuo_tactile_sensor.html",
+      "topic": "simulation",
+      "summary": "Experimental Isaac Lab feature that simulates GelSight-style tactile sensors with TacSL, giving tactile images and normal and shear force fields as observations for learning. OVPhysX backend only, not Newton.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Sparsh",
+      "by": "Meta FAIR",
+      "url": "https://github.com/facebookresearch/sparsh",
+      "topic": "perception",
+      "summary": "Self-supervised touch encoders for DIGIT and GelSight sensors, with pretrained weights, datasets and the TacBench force, slip and pose tasks. Non-commercial licence.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "AnySkin",
+      "by": "NYU / Carnegie Mellon University",
+      "url": "https://any-skin.github.io/",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Replaceable magnetic tactile skin for robot fingertips, with an open fabrication guide, CAD molds and a pip-installable Python library with a live visualiser.",
+      "added": "2026-12"
+    },
+    {
       "category": "docs",
       "title": "Isaac ROS documentation",
       "by": "NVIDIA",
@@ -36,7 +84,7 @@
       "by": "NVIDIA",
       "url": "https://github.com/nvidia-isaac/foundation-pose-inference-library",
       "topic": "perception",
-      "summary": "Open-source GPU runtime for FoundationPose that estimates and tracks the 6-DoF pose of objects in RGB-D video, from Python, C++ or ROS.",
+      "summary": "Open-source GPU runtime for FoundationPose that estimates and tracks the 6-DoF pose of objects in RGB-D video, from Python, or from C++ and ROS through its C API.",
       "added": "2026-12"
     },
     {
@@ -254,7 +302,7 @@
       "by": "Google DeepMind",
       "url": "https://aistudio.google.com/docs/robotics-overview",
       "topic": "foundation",
-      "summary": "Use Gemini's embodied-reasoning model for pointing, detection and task planning on robots.",
+      "summary": "Use Gemini Robotics-ER 2, Google's embodied-reasoning model, for pointing, detection, trajectories and task planning on robots; a free tier is available.",
       "added": "2026-12"
     },
     {
@@ -458,7 +506,7 @@
     {
       "category": "framework",
       "title": "DreamZero",
-      "by": "DreamZero team",
+      "by": "NVIDIA GEAR Lab",
       "url": "https://github.com/dreamzero0/dreamzero",
       "topic": "foundation",
       "summary": "World-action model: pretrain, fine-tune and evaluate on simulated and real robots.",

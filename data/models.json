@@ -2,6 +2,46 @@
   "checked": "2026-12-16",
   "models": [
     {
+      "name": "HWM-0",
+      "org": "Horizon Robotics",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Unified world model that combines embodied understanding, future-video prediction and action generation, trained on over 100,000 hours of mostly egocentric human video plus robot and simulation data; benchmark checkpoints are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2612.24933",
+      "code": "https://huggingface.co/collections/HorizonRobotics/hwm-6abd232fac57efd5e0b9b348",
+      "timeline": null
+    },
+    {
+      "name": "UniDex-VLA",
+      "org": "Shanghai Qi Zhi Institute / Tsinghua University",
+      "type": "vla",
+      "year": 2026,
+      "summary": "3D point-cloud VLA for multi-finger hands, pretrained on trajectories derived from human video for eight hands in a shared, function-aligned action space.",
+      "paper": "https://arxiv.org/abs/2603.22264",
+      "code": "https://github.com/unidex-ai/UniDex",
+      "timeline": null
+    },
+    {
+      "name": "Qwen3-VL",
+      "org": "Alibaba",
+      "type": "vlm",
+      "year": 2025,
+      "summary": "Open vision-language family (dense 2B to 32B and MoE 30B and 235B) with 256K interleaved context, used as the backbone of robot models such as Cosmos-Reason2.",
+      "paper": "https://arxiv.org/abs/2511.21631",
+      "code": "https://github.com/QwenLM/Qwen3-VL",
+      "timeline": null
+    },
+    {
+      "name": "SPEAR-1",
+      "org": "INSAIT",
+      "type": "vla",
+      "year": 2025,
+      "summary": "Open-weight robot foundation model from Bulgaria that adds 3D understanding to a VLM using non-robot images with 3D annotations before training on robot demonstrations.",
+      "paper": "https://arxiv.org/abs/2511.17411",
+      "code": "https://huggingface.co/INSAIT-Institute/spear1-franka",
+      "timeline": null
+    },
+    {
       "name": "Kairos 3.2",
       "org": "ACE Robotics",
       "type": "world-model",
@@ -69,7 +109,7 @@
       "summary": "World action model that denoises future video and robot actions together, pretrained on about 400,000 hours of egocentric human video, UMI gripper demonstrations and 23,500 hours of teleoperation; code was announced for December.",
       "paper": "https://research.nvidia.com/labs/gear/gr00t-2/",
       "code": null,
-      "timeline": null
+      "timeline": "gr00t-2-2026"
     },
     {
       "name": "Meituan-Robotics-0",
@@ -462,7 +502,7 @@
       "org": "NVIDIA",
       "type": "vlm",
       "year": 2025,
-      "summary": "Vision-language model trained for physical common sense and embodied reasoning.",
+      "summary": "Vision-language model trained for physical common sense and embodied reasoning. Its successor Cosmos-Reason2 (2B, 8B and 32B, built on Qwen3-VL) is at github.com/nvidia-cosmos/cosmos-reason2.",
       "paper": "https://arxiv.org/abs/2503.15558",
       "code": "https://github.com/nvidia-cosmos/cosmos-reason1",
       "timeline": null
@@ -492,7 +532,7 @@
       "org": "Meta",
       "type": "world-model",
       "year": 2025,
-      "summary": "Self-supervised video world model used for zero-shot robot planning.",
+      "summary": "Self-supervised video world model used for zero-shot robot planning; V-JEPA 2.1 checkpoints followed in March 2026.",
       "paper": "https://arxiv.org/abs/2506.09985",
       "code": "https://github.com/facebookresearch/vjepa2",
       "timeline": "v-jepa-2-2025"

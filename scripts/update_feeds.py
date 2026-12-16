@@ -132,6 +132,11 @@ COMPANIES = [
     ("Vay", "greenhouse", "vay"),
     ("Aeva", "lever", "aeva"),
     ("Wing", "greenhouse", "wing"),
+    ("Persona AI", "ashby", "persona.ai"),
+    ("Mecka", "ashby", "mecka.ai"),
+    ("PlusAI", "lever", "plus-2"),
+    ("Matternet", "workable", "matternet"),
+    ("Sunrise Robotics", "ashby", "sunrise"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
