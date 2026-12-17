@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "robots": [
     {
       "name": "SO-101",
@@ -121,7 +121,7 @@
         "Arduino",
         "Python"
       ],
-      "summary": "Palm-sized robot dog kit for learning legged robots, coding and sensors in the classroom.",
+      "summary": "Palm-sized robot dog kit for learning legged robots, coding and sensors in the classroom; the current model is the ESP32-based Bittle X V2, with an optional arm.",
       "url": "https://www.petoi.com/",
       "timeline": null,
       "image": "https://www.petoi.com/cdn/shop/files/petoi.com_social_sharing_image.jpg?v=1796086099"
@@ -452,7 +452,7 @@
       "summary": "Low-cost quadruped with lidar. The EDU version allows full secondary development, and Unitree's SDK and RL code support training locomotion policies.",
       "url": "https://www.unitree.com/go2",
       "timeline": "unitree-founded-2016",
-      "image": "https://www.unitree.com/images/11d0a76afbb74e8fb7f692652b4c33e0_800x800.png"
+      "image": "https://shop.unitree.com/cdn/shop/files/df9f333424ff6cc6164ce421b019fb94_a6f832b0-479e-4294-ac75-6516208b91f4.png?v=1718274082&width=800"
     },
     {
       "name": "Boston Dynamics Spot",
@@ -564,7 +564,7 @@
       "use": [
         "research"
       ],
-      "price": "$50k+",
+      "price": null,
       "stack": [
         "Isaac Lab",
         "ROS 2"
@@ -828,6 +828,91 @@
       "url": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
       "timeline": null,
       "image": "https://clearpathrobotics.com/wp-content/uploads/2024/02/Jackal-Manipulation.74-800x824.png"
+    },
+    {
+      "name": "AgiBot X2 EDU",
+      "maker": "AgiBot",
+      "type": "humanoid",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "AimDK",
+        "ROS 2",
+        "MuJoCo"
+      ],
+      "summary": "AgiBot's 1.3 m, 29-degree-of-freedom humanoid for teaching, competitions and research, with low-level motion control open for development through the ROS 2-based AimDK (Python and C++). Price on request from the maker; an external computer is needed for development.",
+      "url": "https://store.agibot.com/products/x2-edu",
+      "timeline": null,
+      "image": "https://store.agibot.com/cdn/shop/files/ag-v62-ag-home-x2-edu.webp?v=1794281137&width=800"
+    },
+    {
+      "name": "AgiBot D1 Edu",
+      "maker": "AgiBot",
+      "type": "quadruped",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "Isaac Sim",
+        "MuJoCo"
+      ],
+      "summary": "Compact 15.5 kg quadruped with 12 joints and a learned gait; the Edu version opens the SDK and ships URDF models for Isaac Sim and MuJoCo. $6,080 on the maker's store, plus shipping.",
+      "url": "https://store.agibot.com/products/d1-edu",
+      "timeline": null,
+      "image": "https://store.agibot.com/cdn/shop/files/AgiBotD1Edu.png?v=1764049158&width=800"
+    },
+    {
+      "name": "Unitree A2",
+      "maker": "Unitree Robotics",
+      "type": "quadruped",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [],
+      "summary": "Unitree's 42 kg industrial quadruped with lidar, dual batteries and a separate Intel Core i7 computer for user development; both the A2 and A2-PRO support secondary development. Sold through Unitree sales.",
+      "url": "https://www.unitree.com/A2",
+      "timeline": null,
+      "image": "https://shop.unitree.com/cdn/shop/files/304a80c2dd46b6ca7151240db18bcc75_7b114335-176d-4abd-80b1-ffce2614cbd0.jpg?v=1769774094&width=800"
+    },
+    {
+      "name": "Unitree R1-A (dual-arm)",
+      "maker": "Unitree Robotics",
+      "type": "bimanual",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [],
+      "summary": "Humanoid upper body with two 5- or 7-DoF arms, a waist and a head with a stereo depth camera, on a fixed base or a mobile base with lidar. Unitree lists it from $4,290, and all versions support secondary development.",
+      "url": "https://www.unitree.com/R1-D/",
+      "timeline": null,
+      "image": "https://shop.unitree.com/cdn/shop/files/df9f333424ff6cc6164ce421b019fb94_2697d9c4-e6d5-4945-bdb8-3667e8c4d7ed.png?v=1778585329&width=800"
+    },
+    {
+      "name": "AgileX NERO",
+      "maker": "AgileX Robotics",
+      "type": "arm",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "ROS 2",
+        "Isaac Sim",
+        "Isaac Lab",
+        "Python SDK"
+      ],
+      "summary": "AgileX's 7-DoF arm (4.8 kg, 3 kg payload, 580 mm reach) with leader-follower teleoperation for collecting robot-learning data, ROS 1 and 2 support and Isaac Sim and Isaac Lab models. Price by inquiry.",
+      "url": "https://global.agilex.ai/products/nero-7-dof-humanoid-robot-arm",
+      "timeline": null,
+      "image": "https://global.agilex.ai/cdn/shop/files/7_-_45_3.png?v=1765176593&width=800"
     }
   ]
 }

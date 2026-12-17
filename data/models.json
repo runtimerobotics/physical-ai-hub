@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "models": [
     {
       "name": "HWM-0",
@@ -363,7 +363,7 @@
       "org": "Allen Institute for AI",
       "type": "vla",
       "year": 2025,
-      "summary": "Action reasoning model that plans in space (depth and trajectory) before acting.",
+      "summary": "Action reasoning model that plans in space (depth and trajectory) before acting; succeeded in May 2026 by MolmoAct2, with open weights, data and the OpenFAST tokenizer.",
       "paper": "https://arxiv.org/abs/2508.07917",
       "code": "https://github.com/allenai/molmoact",
       "timeline": null
@@ -634,7 +634,7 @@
       "year": 2024,
       "summary": "Compact VLA designed for fast inference and data-efficient training.",
       "paper": "https://arxiv.org/abs/2409.12514",
-      "code": null,
+      "code": "https://github.com/liyaxuanliyaxuan/TinyVLA",
       "timeline": null
     },
     {
@@ -1175,6 +1175,66 @@
       "summary": "Predicts spatially consistent depth and camera geometry from any number of views with a plain transformer; some models are Apache-2.0, larger ones non-commercial.",
       "paper": "https://arxiv.org/abs/2511.10647",
       "code": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "timeline": null
+    },
+    {
+      "name": "SenseNova-RoboRSI-27B",
+      "org": "SenseTime",
+      "type": "vlm",
+      "year": 2026,
+      "summary": "27B embodied-reasoning model that decides whether to call a VLA policy, check a proposed trajectory or write code to compute a grasp, then adjusts from execution feedback. Apache-2.0 weights; a 9B version followed in December.",
+      "paper": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B",
+      "code": "https://github.com/OpenSenseNova/SenseNova-RoboRSI",
+      "timeline": null
+    },
+    {
+      "name": "Innata-0",
+      "org": "BAAI",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Embodied system pairing a world-action model (a three-tower mixture of transformers for understanding, video prediction and action) with an agent layer for memory, checking and recovery on long tasks. Apache-2.0 checkpoints on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2611.30254",
+      "code": "https://github.com/baai-eai/innata-framework-inference",
+      "timeline": null
+    },
+    {
+      "name": "HumanWAM",
+      "org": "Peking University (DAGroup)",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "World-action models from the Open-HumanWAM recipe, pretrained on 50,000 hours of egocentric human video, with a goal-image version that adds robot data; about 92.7% on RoboTwin 2.0 (Clean2Clean) after post-training. Base and RoboTwin checkpoints on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2611.06817",
+      "code": "https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM",
+      "timeline": null
+    },
+    {
+      "name": "GreenWAM",
+      "org": "Sber Robotics Center",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Robotics world foundation model that serves as both world model and policy, with a shared joint-space action format for 20 robot families, adapted to a real humanoid. Benchmark checkpoints under the OpenMDW-1.1 licence.",
+      "paper": "https://arxiv.org/abs/2610.18774",
+      "code": "https://github.com/greenvla/GreenWAM",
+      "timeline": null
+    },
+    {
+      "name": "RoboJEPA",
+      "org": "Meta FAIR, Mila",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Action-conditioned latent world models from 22M to 8B parameters on a frozen V-JEPA 2.1 encoder, trained across 12 embodiments, with predictable compute scaling and zero-shot goal-image planning. Non-commercial (CC BY-NC-SA 4.0) checkpoints.",
+      "paper": "https://arxiv.org/abs/2610.10515",
+      "code": "https://github.com/facebookresearch/robo_jepa",
+      "timeline": null
+    },
+    {
+      "name": "UnifoLM-WLA-1.0",
+      "org": "Unitree Robotics",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Unitree's 6B humanoid foundation model, trained on about 2,500 hours of real-robot data across 64 tabletop and whole-body manipulation tasks, for grippers and dexterous hands. Apache-2.0 base weights and fine-tuning code.",
+      "paper": "https://unigen-x.github.io/unifolm-wla.github.io/",
+      "code": "https://github.com/unitreerobotics/unifolm-wla",
       "timeline": null
     }
   ]

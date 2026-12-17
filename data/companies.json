@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "companies": [
     {
       "name": "Figure AI",
@@ -177,7 +177,7 @@
       "segment": "humanoids",
       "country": "USA",
       "url": "https://hello-robot.com/",
-      "summary": "Makes the Stretch mobile manipulator for homes, assistive care and research.",
+      "summary": "Makes the Stretch 4 mobile manipulator for homes, assistive care, research and enterprise.",
       "logo": "https://hello-robot.com/wp-content/uploads/2026/04/hello-robot-favicon.webp",
       "timeline_org": null
     },
@@ -1842,7 +1842,7 @@
       "segment": "software",
       "country": "USA",
       "url": "https://foxglove.dev/",
-      "summary": "Makes data visualisation and debugging tools for robotics.",
+      "summary": "Makes a data platform for robotics and physical AI that ingests, searches, visualises and curates robot sensor recordings.",
       "logo": "https://foxglove.dev/apple-touch-icon.png",
       "timeline_org": null
     },
@@ -2295,6 +2295,78 @@
       "summary": "Bengaluru startup building the Taara humanoid and the Param quadruped for factories, inspection and defence.",
       "logo": null,
       "timeline_org": null
+    },
+    {
+      "name": "Robros",
+      "segment": "humanoids",
+      "country": "South Korea",
+      "url": "https://www.robros.co.kr/en",
+      "summary": "Seoul company building IGRIS-C, a bipedal humanoid it is trialling at semiconductor, car-making and food-logistics sites, plus physical-AI software.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Lumos Robotics",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.lumosbot.tech/",
+      "summary": "Founded in 2024, it builds the LUS full-size bipedal humanoid, the NIX mini humanoid, wheeled dual-arm industrial robots and FastUMI data-collection kits.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "UniX AI",
+      "segment": "humanoids",
+      "country": "China",
+      "url": "https://www.unix-group.ai/",
+      "summary": "Suzhou company making wheeled dual-arm humanoids such as Wanda 2.0 and Panther for service and household work, plus a bipedal humanoid.",
+      "logo": null,
+      "timeline_org": "UniX AI"
+    },
+    {
+      "name": "Walden Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.waldenrobotics.com/",
+      "summary": "Toyota Research Institute spinout led by Russ Tedrake that builds general-purpose robots driven by large behavior models for factory tasks such as machine tending, kitting and assembly.",
+      "logo": null,
+      "timeline_org": "Walden Robotics"
+    },
+    {
+      "name": "Eka Robotics",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://ekarobotics.com/",
+      "summary": "Builds a vision-force-action model and force-sensitive robot hardware for fast, dexterous picking.",
+      "logo": null,
+      "timeline_org": "Eka Robotics"
+    },
+    {
+      "name": "Embo",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://embo.com/",
+      "summary": "Start-up from the researchers behind Dreamer and VideoGPT, building a frontier AI model to serve as the brain for humanoid and other robots.",
+      "logo": null,
+      "timeline_org": "Embo"
+    },
+    {
+      "name": "Overland AI",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://www.overland.ai/",
+      "summary": "Seattle company building autonomous off-road ground vehicles (ULTRA, IBEX) and an autonomy kit that converts existing military vehicles.",
+      "logo": null,
+      "timeline_org": "Overland AI"
+    },
+    {
+      "name": "Auterion",
+      "segment": "drones",
+      "country": "USA / Germany",
+      "url": "https://auterion.com/",
+      "summary": "Makes the AuterionOS software and Skynode autopilot hardware that let drones and other robots operate autonomously and in swarms, mainly for defence.",
+      "logo": null,
+      "timeline_org": "Auterion"
     }
   ]
 }

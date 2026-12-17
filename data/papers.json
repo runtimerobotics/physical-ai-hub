@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -647,11 +647,11 @@
    "title": "Expressive Whole-Body Control for Humanoid Robots",
    "authors": "Xuxin Cheng et al.",
    "year": 2024,
-   "venue": "arXiv",
+   "venue": "RSS 2024",
    "topic": "locomotion",
    "summary": "Expressive whole-body control lets a humanoid copy upper-body human motion while its legs keep it balanced.",
    "url": "https://arxiv.org/abs/2402.16796",
-   "code": null,
+   "code": "https://github.com/chengxuxin/expressive-humanoid",
    "timeline": null
   },
   {
@@ -680,18 +680,18 @@
    "title": "HumanPlus: Humanoid Shadowing and Imitation from Humans",
    "authors": "Zipeng Fu et al.",
    "year": 2024,
-   "venue": "arXiv",
+   "venue": "CoRL 2024",
    "topic": "locomotion",
    "summary": "A humanoid copies human motion in real time from one RGB camera, then learns autonomous skills from those demonstrations.",
    "url": "https://arxiv.org/abs/2406.10454",
-   "code": null,
+   "code": "https://github.com/MarkFzp/humanplus",
    "timeline": "humanplus-2024"
   },
   {
    "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
    "authors": "Tairan He et al.",
    "year": 2024,
-   "venue": "arXiv",
+   "venue": "IROS 2024",
    "topic": "locomotion",
    "summary": "H2O: real-time whole-body teleoperation of a humanoid from an RGB camera, trained with RL on retargeted human motion.",
    "url": "https://arxiv.org/abs/2403.04436",
@@ -1109,7 +1109,7 @@
    "title": "Real-World Humanoid Locomotion with Reinforcement Learning",
    "authors": "Ilija Radosavovic et al.",
    "year": 2023,
-   "venue": "arXiv",
+   "venue": "Science Robotics 2024",
    "topic": "locomotion",
    "summary": "A transformer policy trained in simulation walks a full-size humanoid outdoors with zero-shot sim-to-real transfer.",
    "url": "https://arxiv.org/abs/2303.03381",
@@ -1219,7 +1219,7 @@
    "title": "Vision-Language Foundation Models as Effective Robot Imitators",
    "authors": "Xinghang Li et al.",
    "year": 2023,
-   "venue": "arXiv",
+   "venue": "ICLR 2024",
    "topic": "vla",
    "summary": "Adapts the OpenFlamingo vision-language model into a robot policy.",
    "url": "https://arxiv.org/abs/2311.01378",
@@ -1494,11 +1494,11 @@
    "title": "AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control",
    "authors": "Xue Bin Peng et al.",
    "year": 2021,
-   "venue": "arXiv",
+   "venue": "ACM Transactions on Graphics (SIGGRAPH 2021)",
    "topic": "locomotion",
    "summary": "Adversarial motion priors learn natural-looking movement styles from motion data without hand-made tracking rewards.",
    "url": "https://arxiv.org/abs/2104.02180",
-   "code": null,
+   "code": "https://github.com/xbpeng/DeepMimic",
    "timeline": null
   },
   {
@@ -1608,7 +1608,7 @@
    "topic": "locomotion",
    "summary": "Rudin et al. train ANYmal locomotion in about 20 minutes on one GPU with Isaac Gym, and release legged_gym.",
    "url": "https://arxiv.org/abs/2109.11978",
-   "code": null,
+   "code": "https://github.com/leggedrobotics/legged_gym",
    "timeline": "legged-gym-2021"
   },
   {
@@ -1901,11 +1901,11 @@
    "title": "Dense Object Nets: Learning Dense Visual Object Descriptors By and For Robotic Manipulation",
    "authors": "Peter R. Florence, Lucas Manuelli and Russ Tedrake",
    "year": 2018,
-   "venue": "arXiv",
+   "venue": "CoRL 2018",
    "topic": "manipulation",
    "summary": "Dense Object Nets learn per-pixel visual descriptors by self-supervision, so a robot can find the same point on new instances of an object.",
    "url": "https://arxiv.org/abs/1806.08756",
-   "code": null,
+   "code": "https://github.com/RobotLocomotion/pytorch-dense-correspondence",
    "timeline": null
   },
   {
@@ -2951,6 +2951,116 @@
    "summary": "DAPG adds a small set of human demonstrations to policy-gradient RL so a 24-DoF simulated hand learns tool use, door opening and in-hand tasks far more efficiently.",
    "url": "https://arxiv.org/abs/1709.10087",
    "code": "https://github.com/aravindr93/hand_dapg",
+   "timeline": null
+  },
+  {
+   "title": "RoboJEPA: Scaling Robotic Latent World Models",
+   "authors": "Zholus, Beltran-Velez, Yuan, Chandar, Nagarajan, Severo, et al.",
+   "year": 2026,
+   "venue": "arXiv 2026",
+   "topic": "world-models",
+   "summary": "Trains JEPA latent world models from 22M to 8B parameters on real data from 12 robot embodiments, showing that prediction error and planning success improve predictably with compute; the models plan zero-shot toward goal images on real robots.",
+   "url": "https://arxiv.org/abs/2610.10515",
+   "code": "https://github.com/facebookresearch/robo_jepa",
+   "timeline": null
+  },
+  {
+   "title": "Open-HumanWAM: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models",
+   "authors": "Ma, Li, Tu, Liang, Lv, Deng, et al.",
+   "year": 2026,
+   "venue": "arXiv 2026",
+   "topic": "world-models",
+   "summary": "An open recipe for pretraining world-action models on 50,000 hours of curated egocentric human video, reporting a log-linear link between hours of human data and robot success, plus joint human-robot pretraining that sets new RoboTwin 2.0 results.",
+   "url": "https://arxiv.org/abs/2611.06817",
+   "code": "https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM",
+   "timeline": null
+  },
+  {
+   "title": "Long-WAM: Scaling the Context of World-Action Models",
+   "authors": "Huang, Zhang, Liu, Liu, Yang, Mao, et al.",
+   "year": 2026,
+   "venue": "arXiv 2026",
+   "topic": "world-models",
+   "summary": "Finds that longer visual history helps world-action models mainly when the video backbone was pretrained autoregressively; up to 19.2 s of context raises RoboCasa GR-1 success from 63.3% to 78.7%, running in real time on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2610.10528",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning from Fleet Experience: Collective Experience Learning Across 96 Robots",
+   "authors": "Yu, Yu, Lin, Zang, Yan, Jiang, et al.",
+   "year": 2026,
+   "venue": "arXiv 2026",
+   "topic": "imitation",
+   "summary": "Deployed robots pool their own successful and failed runs to update one shared policy without new expert demonstrations; with 96 robots, success on multi-stage phone packaging rose from 79.2% to 98.3%.",
+   "url": "https://arxiv.org/abs/2610.25736",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+   "authors": "He, Gao, Xiao, Zhang, Wang, Wang, et al.",
+   "year": 2025,
+   "venue": "RSS 2025",
+   "topic": "locomotion",
+   "summary": "Pretrains humanoid motion-tracking policies in simulation, then learns a delta-action model from real-robot data that corrects the simulator, enabling agile whole-body skills on a real humanoid.",
+   "url": "https://arxiv.org/abs/2502.01143",
+   "code": "https://github.com/LeCAR-Lab/ASAP",
+   "timeline": null
+  },
+  {
+   "title": "Learning Agile Soccer Skills for a Bipedal Robot with Deep Reinforcement Learning",
+   "authors": "Haarnoja, Moran, Lever, Huang, Tirumala, Humplik, et al.",
+   "year": 2023,
+   "venue": "Science Robotics 2024",
+   "topic": "locomotion",
+   "summary": "Google DeepMind trains small humanoid robots with deep RL in simulation to play one-versus-one soccer; the policies transfer zero-shot to real robots that walk, turn, kick and get up quickly.",
+   "url": "https://arxiv.org/abs/2304.13653",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning Agile Robotic Locomotion Skills by Imitating Animals",
+   "authors": "Peng, Coumans, Zhang, Lee, Tan, Levine",
+   "year": 2020,
+   "venue": "RSS 2020",
+   "topic": "locomotion",
+   "summary": "A legged robot learns agile gaits by imitating reference motion clips of animals, with domain adaptation to carry the simulated policies over to a real quadruped.",
+   "url": "https://arxiv.org/abs/2004.00784",
+   "code": "https://github.com/erwincoumans/motion_imitation",
+   "timeline": null
+  },
+  {
+   "title": "Sim-to-Real: Learning Agile Locomotion For Quadruped Robots",
+   "authors": "Tan, Zhang, Coumans, Iscen, Bai, Hafner, et al.",
+   "year": 2018,
+   "venue": "RSS 2018",
+   "topic": "locomotion",
+   "summary": "Trains quadruped gaits with deep RL in a physics simulator and narrows the reality gap with system identification, an actuator model, simulated latency and randomised dynamics.",
+   "url": "https://arxiv.org/abs/1804.10332",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Legged Locomotion in Challenging Terrains using Egocentric Vision",
+   "authors": "Agarwal, Kumar, Malik, Pathak",
+   "year": 2022,
+   "venue": "CoRL 2022",
+   "topic": "locomotion",
+   "summary": "End-to-end policy that lets a medium-sized quadruped climb stairs and curbs and cross stepping stones and gaps using one front depth camera, trained in simulation with a memory of terrain that is already under its hind legs.",
+   "url": "https://arxiv.org/abs/2211.07638",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Humanoid Locomotion as Next Token Prediction",
+   "authors": "Radosavovic, Zhang, Shi, Rajasegaran, Kamat, Darrell, et al.",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "topic": "locomotion",
+   "summary": "Treats humanoid control as next-token prediction with a causal transformer trained on simulated rollouts, motion capture and human videos, letting a full-size humanoid walk in San Francisco zero-shot.",
+   "url": "https://arxiv.org/abs/2402.19469",
+   "code": null,
    "timeline": null
   }
  ]

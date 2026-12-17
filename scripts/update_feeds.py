@@ -128,7 +128,6 @@ COMPANIES = [
     ("RoboForce", "greenhouse", "roboforce"),
     ("Brain Corp", "greenhouse", "braincorporation"),
     ("Mendaera", "greenhouse", "mendaerainc"),
-    ("RAI Institute", "lever", "rai"),
     ("Vay", "greenhouse", "vay"),
     ("Aeva", "lever", "aeva"),
     ("Wing", "greenhouse", "wing"),
@@ -137,6 +136,12 @@ COMPANIES = [
     ("PlusAI", "lever", "plus-2"),
     ("Matternet", "workable", "matternet"),
     ("Sunrise Robotics", "ashby", "sunrise"),
+    ("Eka Robotics", "ashby", "ekarobotics"),
+    ("Embo", "ashby", "embo"),
+    ("Flyability", "workable", "flyability"),
+    ("Contoro", "ashby", "contoro"),
+    ("XDOF", "ashby", "xdof"),
+    ("General Robotics", "ashby", "generalrobotics"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
@@ -247,12 +252,13 @@ FEEDS = [
     ("Electrek", "https://electrek.co/guides/robots/feed/", False),
     ("The AI Insider", "https://theaiinsider.tech/feed/", True),
     ("Crunchbase News", "https://news.crunchbase.com/sections/robotics/feed/", True),
-    ("Tech.eu", "https://tech.eu/feed/", True),
+    ("Tech.eu", "https://tech.eu/category/robotics/feed/", True),
     ("Sifted", "https://sifted.eu/feed", True),
     ("TechRadar", "https://www.techradar.com/feeds/tag/robots", True),  # replaces The Next Web, whose 10-item feed rarely has a robotics story
     ("Teslarati", "https://www.teslarati.com/feed/", True),
     ("CleanTechnica", "https://cleantechnica.com/tag/robots/feed/", True),
     ("Edge AI and Vision Alliance", "https://www.edge-ai-vision.com/feed/", True),
+    ("Live Science", "https://www.livescience.com/feeds/tag/robots", True),
 ]
 ROBOTICS = re.compile(r"robot|humanoid|\bcobots?\b|physical ai|embodied|exoskeleton|quadruped|dexterous|self-driving|driverless|"
                       r"autonomous (vehicle|driving|truck|car|mobile)|\boptimus\b|boston dynamics|unitree", re.I)
