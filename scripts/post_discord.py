@@ -2,8 +2,8 @@
 """Post one daily update to Discord: a picture of the day, then every new item by section.
 
 Usage: post_discord.py OLD_SHA NEW_SHA [--post]   (without --post: print the messages, save update.png)
-What is new is read from the data files at both commits, not from the commit message, so the post
-lists exactly what appeared on the site. Run by .github/workflows/discord.yml after a deploy.
+Compare the committed directories at both revisions. News is generated at deployment, so use the live
+feed for completed publication days between the two daily updates. Run by .github/workflows/discord.yml after a deploy.
 """
 import io, json, os, pathlib, re, subprocess, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -12,6 +12,7 @@ SITE = "https://physicalaihub.in/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPORT = "https://github.com/runtimerobotics/physical-ai-hub/issues/new?template=correction.yml"
 USER_AGENT = "physical-ai-hub-review/1.0"
+IST = timezone(timedelta(hours=5, minutes=30))
 COLOR = 0x2852C9  # the site's accent blue
 LIMIT = 1900  # Discord allows 2000 characters per message; a big day is split into more messages
 
@@ -37,7 +38,7 @@ def added(old, new, path, key, name):
 def made(sha):
     """When the update was committed: a late or repeated post still carries the update's own date."""
     out = subprocess.run(["git", "show", "-s", "--format=%cI", sha], capture_output=True, text=True, check=True).stdout
-    return datetime.fromisoformat(out.strip()).astimezone(timezone.utc)
+    return datetime.fromisoformat(out.strip()).astimezone(IST)
 
 
 def hiring(old, new):
@@ -56,17 +57,53 @@ def dates(e):
     return f"{a:%-d}–{b:%-d %b %Y}" if (a.year, a.month) == (b.year, b.month) else f"{a:%-d %b} – {b:%-d %b %Y}"
 
 
+# Keep the individual categories for counts and image selection.
+GROUPS = [
+    ("📅 Timeline", ("Timeline",)),
+    ("📰 News", ("News",)),
+    ("🔬 Research", ("Papers", "AI models")),
+    ("🤖 Technology", ("Robots", "Simulation", "Software frameworks")),
+    ("🏢 Industry", ("Companies", "Funding", "Job boards")),
+    ("📚 Learn & Blogs", ("Blogs", "Tutorials & courses", "Projects", "Documentation", "Learn")),
+    ("🌐 Community & Events", ("Events",)),
+]
+
+
+def news_items(old, new):
+    """Use non-overlapping publication dates. Same-day updates cannot repeat the previous day's feed."""
+    start, stop = made(old).date().isoformat(), made(new).date().isoformat()
+    if start >= stop:
+        return []
+    try:
+        req = urllib.request.Request(SITE + "data/news.json", headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=12) as response:
+            items = json.load(response)["items"]
+        return [x for x in items if start <= x["date"] < stop and isinstance(x.get("title"), str) and x["title"]
+                and re.fullmatch(r"https://[^\s<>]+", x.get("url", ""))]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        print(f"News feed unavailable ({type(exc).__name__}), continuing with committed additions", file=sys.stderr)
+        return []
+
+
 def sections(old, new):
     """[(heading, (singular, plural), items, how one item reads, "list" or "line")] with at least one item."""
     timeline = added(old, new, "data/timeline.json", None, lambda e: e["id"])
-    recent = (datetime.now() - timedelta(days=60)).strftime("%Y-%m-%d")
-    news = [e for e in timeline if e["category"] != "funding"]
+    resources = added(old, new, "data/learn.json", "items", lambda x: x["url"])
+
+    def resource_kind(x):
+        if x["category"] == "framework":
+            return "Software frameworks"
+        if x.get("topic") == "simulation":
+            return "Simulation"
+        return {"tutorial": "Tutorials & courses", "docs": "Documentation", "project": "Projects"}.get(x["category"], "Learn")
+
     link = lambda text, url: f"[{re.sub(r'([][*_`~|])', r'\\\1', text)}](<{url}>)"  # <...> stops a preview card for every link
     page = lambda e: link(e["title"], f"{SITE}e/{e['id']}.html")
     named = lambda key: lambda x: link(x[key], x["url"])
     every = [
-        ("News", ("news story", "news stories"), [e for e in news if e["date"] >= recent], page, "list"),
-        ("Funding and deals", ("deal", "deals"), [e for e in timeline if e["category"] == "funding"], page, "list"),
+        ("Timeline", ("milestone", "milestones"), [e for e in timeline if e["category"] != "funding"], page, "list"),
+        ("News", ("news story", "news stories"), news_items(old, new), named("title"), "list"),
+        ("Funding", ("deal", "deals"), [e for e in timeline if e["category"] == "funding"], page, "list"),
         ("Robots", ("robot", "robots"), added(old, new, "data/robots.json", "robots", lambda x: x["name"]),
          lambda x: f"{link(x['name'], x['url'])} by {x['maker']}" + (f", {x['price'].replace('<', 'under ')}" if x.get("price") else ""), "list"),
         ("AI models", ("AI model", "AI models"), added(old, new, "data/models.json", "models", lambda x: x["name"]),
@@ -75,36 +112,56 @@ def sections(old, new):
          lambda x: f"{link(x['title'], x['url'])} ({x['year']})", "list"),
         ("Events", ("event", "events"), added(old, new, "data/events.json", "events", lambda x: x["name"]),
          lambda x: f"{link(x['name'], x['url'])}, {dates(x)}, {x['place']}", "list"),
-        ("Learn", ("learning resource", "learning resources"), added(old, new, "data/learn.json", "items", lambda x: x["url"]), named("title"), "list"),
+        ("Blogs", ("blog post", "blog posts"), added(old, new, "data/blogs.json", None, lambda x: x["slug"]),
+         lambda x: link(x["title"], f"{SITE}blog-{x['slug']}.html"), "list"),
+        *((kind, ("resource", "resources"), [x for x in resources if resource_kind(x) == kind], named("title"), "list")
+          for kind in ("Tutorials & courses", "Projects", "Documentation", "Software frameworks", "Simulation", "Learn")),
         ("Companies", ("company", "companies"), added(old, new, "data/companies.json", "companies", lambda x: x["name"]), named("name"), "line"),
-        ("Now hiring", ("company hiring", "companies hiring"), hiring(old, new), lambda x: link(x["name"], SITE + "#/jobs"), "line"),
-        ("From the history books", ("milestone", "milestones"), [e for e in news if e["date"] < recent], page, "list"),
+        ("Job boards", ("job board", "job boards"), hiring(old, new), lambda x: link(x["name"], SITE + "#/jobs"), "line"),
     ]
-    return [x for x in every if x[2]]
+    by_name = {section[0]: section for section in every if section[2]}
+    return [by_name[key] for _, keys in GROUPS for key in keys if key in by_name]
 
 
 def count(n, words):
     return f"{n} {words[n != 1]}"
 
 
+def grouped(found):
+    by_name = {section[0]: section for section in found}
+    for heading, keys in GROUPS:
+        parts = [by_name[key] for key in keys if key in by_name]
+        if parts:
+            yield heading, parts
+
+
 def payload(found, date):
-    """Messages to send: the first carries the title, the counts and the picture, the rest list every new item."""
-    texts = [f"## Daily update · {date:%-d %B %Y}\nNew on Physical AI Hub: "
-             + ", ".join(count(len(items), words) for _, words, items, *_ in found) + "."]
+    """Only nonempty groups, with clickable titles and intact links across message splits."""
+    def size(text):
+        return len(text.encode("utf-16-le")) // 2
+
+    totals = {}
+    for _, words, items, *_ in found:
+        totals[words] = totals.get(words, 0) + len(items)
+    texts = [f"## Daily update · {date:%-d %B %Y}\n" + ", ".join(count(n, words) for words, n in totals.items()) + "."]
     body = ""
-    for title, _, items, line, style in found:
-        rows = [f"- {line(x)}" for x in items] if style == "list" else [line(x) + ("," if i < len(items) else "") for i, x in enumerate(items, 1)]
-        sep = "\n" if style == "list" else " "
-        for i, row in enumerate(rows):
-            piece = (f"\n### {title}\n" if i == 0 else sep) + row
-            # keep a heading together with its first items: start a new message when little room is left
-            if body and len(body) + len(piece) > LIMIT - (300 if i == 0 else 0):
-                texts.append(body.strip())
-                body = f"### {title}{' (continued)' if i else ''}\n{row}"
-            else:
-                body += piece
+    for heading, parts in grouped(found):
+        first = True
+        for title, _, items, line, _ in parts:
+            for item in items:
+                prefix = "" if title in ("Timeline", "News", "Events") else f"**{title}** · "
+                row = f"- {prefix}{line(item)}"
+                if size(row) > LIMIT - 100:
+                    row = f"- {prefix}[{(item.get('title') or item.get('name') or title)[:120]}…](<{SITE}new/>)"
+                piece = (f"\n### {heading}\n" if first else "\n") + row
+                if body and size(body + piece) > LIMIT:
+                    texts.append(body.strip())
+                    body = f"### {heading}{'' if first else ' (continued)'}\n{row}"
+                else:
+                    body += piece
+                first = False
     footer = f"\n\n-# Explore everything at [physicalaihub.in](<{SITE}>)  ·  Spotted a mistake? [Tell us](<{REPORT}>)"
-    if len(body) + len(footer) > 2000:
+    if size(body + footer) > LIMIT:
         texts.append(body.strip())
         body = ""
     texts.append((body + footer).strip())
@@ -179,11 +236,11 @@ def picture(found, date):
     d.text((pad + 58, pad + 22), "Physical AI Hub", font=font(27, True), fill=ink, anchor="lm")
     d.text((pad, 128), "Daily update", font=font(48, True), fill=ink)
     d.text((pad, 188), f"{date:%-d %B %Y}", font=font(25), fill=accent)
-    step = min(38, 350 // len(found))
-    for i, (_, words, rows, *_) in enumerate(found):
-        y = 254 + i * step
-        d.text((pad + 34, y), str(len(rows)), font=font(25, True), fill=ink, anchor="ra")
-        d.text((pad + 48, y + 2), words[len(rows) != 1], font=font(22), fill=muted)
+    for i, (group, parts) in enumerate(grouped(found)):
+        y = 254 + i * 43
+        total = sum(len(part[2]) for part in parts)
+        d.text((pad + 40, y), str(total), font=font(24, True), fill=ink, anchor="ra")
+        d.text((pad + 54, y + 2), group.split(" ", 1)[1], font=font(21), fill=muted)
     d.text((pad, H - pad), "physicalaihub.in", font=font(21, True), fill=accent, anchor="ls")
     x0, right = pad + side + 24, W - pad
     d.line((x0 - 22, pad, x0 - 22, H - pad), fill=line, width=2)
