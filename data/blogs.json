@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "ros2-wrist-camera-timing",
+    "date": "2026-12-20",
+    "category": "Robot manipulation",
+    "title": "Why a robot can miss a stationary part by 24 mm",
+    "summary": "A wrist camera sees the right part. The gripper still misses. Use a ROS 2 replay to check whether the camera pose and the image came from the same instant.",
+    "sections": [
+      {
+        "heading": "A miss that changes direction",
+        "paragraphs": [
+          "Imagine a robot picking a washer from a fixture. Pause the wrist before taking a picture and the grasp works. Sweep the wrist to the right and the gripper aims too far right. Sweep left and it misses to the left. Before collecting more training data, try to explain that change of direction.",
+          "A detector can locate the washer correctly in the image while the robot assigns it the wrong position on the table. To turn a 3D point in camera coordinates into a point in the robot base frame, the system needs the camera pose at the instant the image was captured."
+        ]
+      },
+      {
+        "heading": "Where the 24 mm comes from",
+        "paragraphs": [
+          "Consider a simple example with no rotation. At exposure, the camera is at x = 400 mm in the base frame. The washer is 50 mm farther along the same axis, so its position is 450 mm.",
+          "Suppose the camera travels at 300 mm/s for 80 ms between exposure and the pose used by the grasp planner. It moves 300 × 0.080 = 24 mm. The newer camera position is 424 mm. Add the original 50 mm offset and the planner gets 474 mm. The washer is still at 450 mm.",
+          "This is an illustrative calculation. The relevant delay is the difference between the two timestamps. A slow detector can still produce an accurate position for a fixed part if the system preserves the image time."
+        ]
+      },
+      {
+        "heading": "Replay one detection two ways",
+        "paragraphs": [
+          "Record the image, the detection’s 3D point in the camera optical frame, and the ROS 2 /tf and /tf_static topics. Keep the original image header with each detection. Check that the driver stamps images at acquisition and that the camera and robot use a common clock.",
+          "In an offline replay, use tf2 to look up the transform from the camera optical frame to the robot base at the image timestamp. Apply it to the recorded point. For comparison, transform the very same point using the latest pose available when the detection was processed. In tf2, requesting time zero selects the latest available transform.",
+          "Plot both estimates of the washer’s base-frame x position against time. If the first trace stays near 450 mm while the second shifts with wrist velocity, the timing mismatch explains the direction of the miss. If the required transform is unavailable, flag that sample and inspect the transform history. Silently using the latest pose would hide the issue."
+        ]
+      },
+      {
+        "heading": "What if both traces drift?",
+        "paragraphs": [
+          "Check the camera-to-wrist calibration and the depth estimate next. Repeat the replay with the wrist stationary at several orientations. A persistent error while stationary deserves a separate investigation. For a moving part, estimating its position at exposure is only the first step. You also need to account for its motion before contact."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "ROS 2 Jazzy · Image message and acquisition timestamp",
+        "url": "https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Image.msg"
+      },
+      {
+        "label": "ROS 2 Jazzy · tf2 transform lookup and time semantics",
+        "url": "https://github.com/ros2/geometry2/blob/jazzy/tf2_ros/include/tf2_ros/buffer_interface.hpp"
+      }
+    ]
+  }
+]

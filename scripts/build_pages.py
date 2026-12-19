@@ -107,7 +107,9 @@ def money(f):
 def nav(current=""):
     """Top menu for the static pages, which all sit one folder down (e/, papers/, ...)."""
     links = [f'<a href="../{path}"{' aria-current="page"' if key == current else ""}>{name}</a>' for key, name, path in TABS]
-    links += ['<a href="../#/community">Community</a>', '<a href="../learn.html">Learn</a>', '<a href="../about.html">About</a>']
+    links += ['<a href="../#/community">Community</a>', '<a href="../blogs.html">Blogs</a>', '<a href="../learn.html">Learn</a>', '<a href="../about.html">About</a>']
+    if current == "blogs":
+        links = [link.replace('">Blogs', '" aria-current="page">Blogs') for link in links]
     return f'<nav class="views" aria-label="Views">{"".join(links)}</nav>'
 
 
@@ -298,7 +300,7 @@ def tab_pages(data):
 
 def new_page(rows):
     """The RSS feed as a page people can read: one section per day, sorted by kind within the day."""
-    title, intro = "What's new", f"The {len(rows)} newest additions to Physical AI Hub: milestones, deals, papers, robots, AI models, companies, events and learning resources."
+    title, intro = "What's new", f"The {len(rows)} newest additions to Physical AI Hub: milestones, deals, papers, robots, AI models, companies, events, blogs and learning resources."
     link = lambda r: (f'<a href="{esc(r["link"].replace(SITE, "../"))}">{esc(r["title"])}</a>' if r["link"].startswith(SITE) else ext(r["link"], esc(r["title"])))
     body = "".join(f'<section><h2>{when({"date": day, "date_precision": "day"})} <small>· {len(items)}</small></h2><ul class="tab-list">'
                    + "".join(item(link(r), esc(r["category"]), r["text"]) for r in sorted(items, key=lambda r: r["category"])) + "</ul></section>"
@@ -311,6 +313,43 @@ def new_page(rows):
 </body>
 </html>
 """
+
+
+def blog_pages():
+    """Build root HTML files included by the Pages workflow's *.html glob."""
+    posts = json.loads((ROOT / "data/blogs.json").read_text())
+    rows, cards, urls, seen = [], [], [], set()
+
+    def write(path, title, summary, body, day, kind="website"):
+        header = head(title + " · Physical AI Hub", summary, SITE + path, "blogs", kind)
+        header = header.replace('href="../"', 'href="./"').replace('="../', '="')
+        (ROOT / path).write_text(header + '<main class="prose tab-page" id="main" tabindex="-1">'
+                                 + body + '</main></body></html>\n')
+        urls.append((SITE + path, day))
+
+    for post in sorted(posts, key=lambda x: x["date"], reverse=True):
+        slug, day = post["slug"], post["date"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in seen:
+            raise ValueError(f"Invalid or duplicate blog slug: {slug}")
+        seen.add(slug)
+        date = datetime.strptime(day, "%Y-%m-%d")
+        title, summary = post["title"], post["summary"]
+        if not post["sections"] or not post["sources"] or any(not s["url"].startswith("https://") for s in post["sources"]):
+            raise ValueError(f"Missing blog content or HTTPS sources for {slug}")
+        path = f"blog-{slug}.html"
+        meta = f'{esc(post["category"])} · <time datetime="{day}">{date:%d %B %Y}</time>'
+        cards.append(item(f'<a href="{path}">{esc(title)}</a>', meta, summary).replace("h3>", "h2>"))
+        body = f'<article><a href="blogs.html">All blogs</a><p class="hint">{meta}</p><h1>{esc(title)}</h1>'
+        for section in post["sections"]:
+            body += f'<h2>{esc(section["heading"])}</h2>'
+            body += "".join(f"<p>{esc(p)}</p>" for p in section["paragraphs"])
+        body += "<h2>Sources</h2><ul>" + "".join(f'<li>{ext(s["url"], esc(s["label"]))}</li>' for s in post["sources"])
+        write(path, title, summary, body + "</ul></article>", day, "article")
+        rows.append(dict(added=day + "T00:00:00+05:30", date=day, title=title, category="Blog",
+                         text=summary, link=SITE + path, guid=SITE + path))
+    intro = "Practical guides to robot learning, perception and control."
+    write("blogs.html", "Blogs", intro, f'<h1>Blogs</h1><p>{intro}</p><ul class="tab-list">{"".join(cards)}</ul>', rows[0]["date"])
+    return rows, urls
 
 
 def main():
@@ -334,6 +373,8 @@ def main():
 
     rows = [{"added": e["_added"], "date": e["date"], "title": f"{e['title']} ({when(e)})", "category": CATS.get(e["category"], ""),
              "text": e["summary"], "link": f"{SITE}e/{e['id']}.html", "guid": f"{SITE}e/{e['id']}.html"} for e in data]
+    blogs, blog_urls = blog_pages()
+    rows.extend(blogs)
     since = (datetime.now(timezone.utc) - timedelta(days=NEW_DAYS)).isoformat()
     newest, arxiv = [], set()
     for row in sorted(rows + tab_items(), key=lambda r: (r["added"], r["date"]), reverse=True):
@@ -351,6 +392,7 @@ def main():
     learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
     urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None),
             (SITE + "new/", newest[0]["added"][:10])]
+    urls += blog_urls
     urls += [(SITE + path, d) for path, _, d in tabs]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
