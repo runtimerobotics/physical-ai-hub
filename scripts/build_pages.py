@@ -138,6 +138,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   {ld}
+  <script defer src="../js/navigation.js?v=1"></script>
   <script defer src="../js/analytics.js"></script>
 </head>
 <body>

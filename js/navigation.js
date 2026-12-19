@@ -1,0 +1,259 @@
+// Enhance the existing links in place so the site works without JavaScript too.
+(() => {
+  const nav = document.querySelector('.topbar .views');
+  if (!nav) return;
+  const header = nav.parentElement;
+  const root = new URL('../', document.currentScript.src);
+  const url = path => new URL(path, root).href;
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const paths = {
+    menu: 'M3 6h18M3 12h18M3 18h18', search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+    close: 'M5 5l14 14M19 5L5 19', timeline: 'M3 12a9 9 0 1 0 3-6L3 9M3 4v5h5M12 7v5l3 2',
+    news: 'M3 5h15v14H5a2 2 0 0 1-2-2ZM18 9h3v8q0 2-3 2M7 9h7M7 13h7',
+    paper: 'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h5',
+    model: 'M12 2l10 5v10l-10 5-10-5V7ZM2 7l10 5 10-5M12 12v10',
+    robot: 'M4 7h16v13H4ZM12 3v4M8 12v2M16 12v2M10 17h4M1 11v5M23 11v5',
+    code: 'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
+    chart: 'M4 20V10M11 20V4M18 20v-7M2 20h20',
+    office: 'M4 21V3h11v18M15 9h5v12M2 21h20M8 7h3M8 11h3M8 15h3',
+    jobs: 'M3 7h18v13H3ZM8 7V4h8v3M3 12h18M12 11v3',
+    book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    play: 'M5 3l15 9-15 9Z', events: 'M3 5h18v16H3ZM3 10h18M7 3v4M17 3v4',
+    chat: 'M3 4h18v13H9l-6 4ZM8 10h8', info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7v1'
+  };
+  function icon(key) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'icon');
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', paths[key]);
+    svg.append(path);
+    return svg;
+  }
+  const links = new Map([...nav.querySelectorAll('a')].map(a => [a.textContent.trim(), a]));
+  const groups = {
+    Research: [
+      ['Papers', 'paper', 'Publications and preprints'],
+      ['Models', 'model', 'Robot policies and foundation models']
+    ],
+    Technology: [
+      ['Robots', 'robot', 'Hardware, specifications and pricing'],
+      ['Simulation', 'model', 'Sim-to-real and synthetic data', 'learn.html#simulation'],
+      ['Software frameworks', 'code', 'Tools for building robots', 'learn.html#frameworks']
+    ],
+    Industry: [
+      ['Companies', 'office', 'Robotics companies worldwide'],
+      ['Funding', 'chart', 'Investments and acquisitions'],
+      ['Jobs', 'jobs', 'Open roles in robotics and AI']
+    ],
+    Learn: [
+      ['Learn', 'book', 'Follow the guided learning path'],
+      ['Blogs', 'paper', 'Practical engineering articles'],
+      ['Tutorials & courses', 'play', 'Lessons and videos', 'learn.html#tutorials'],
+      ['Projects', 'code', 'Hands-on robotics builds', 'learn.html#projects'],
+      ['Documentation', 'book', 'Technical references', 'learn.html#docs']
+    ],
+    Community: [
+      ['Community', 'chat', 'Join the discussion on Discord'],
+      ['Events', 'events', 'Conferences and competitions'],
+      ["What’s new", 'timeline', 'Recent additions across the hub', 'new/'],
+      ['About', 'info', 'Sources, methods and contributions']
+    ]
+  };
+  const menus = [];
+  for (const [label, entries] of Object.entries(groups)) {
+    const group = make('details', 'hub-group');
+    const toggle = make('summary', '', label);
+    const panel = make('div', 'hub-panel');
+    for (const [name, glyph, desc, path] of entries) {
+      const a = links.get(name) || make('a', '', name);
+      if (path) a.href = url(path);
+      a.dataset.hint = desc;
+      a.prepend(icon(glyph));
+      panel.append(a);
+      links.set(name, a);
+    }
+    group.append(toggle, panel);
+    nav.append(group);
+    menus.push(group);
+    group.addEventListener('toggle', () => {
+      if (group.open) for (const other of menus) if (other !== group) other.open = false;
+    });
+  }
+  const control = (glyph, label) => {
+    const button = make('button', 'hub-control');
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.append(icon(glyph));
+    return button;
+  };
+  const menu = control('menu', 'Menu');
+  const search = control('search', 'Search Physical AI Hub');
+  menu.classList.add('hub-menu');
+  nav.id = 'hub-nav';
+  menu.setAttribute('aria-controls', nav.id);
+  menu.setAttribute('aria-expanded', 'false');
+  header.insertBefore(menu, nav);
+  header.append(search);
+  header.classList.add('hub-header');
+  const dock = make('nav', 'hub-dock');
+  dock.setAttribute('aria-label', 'Shortcuts');
+  const shortcuts = new Map();
+  for (const [label, glyph] of [['Timeline','timeline'], ['News','news'], ['Robots','robot'], ['Models','model'], ['Learn','book']]) {
+    const a = make('a', '', label);
+    a.href = links.get(label).href;
+    a.prepend(icon(glyph));
+    shortcuts.set(label, a);
+    dock.append(a);
+  }
+  document.body.append(dock);
+  function updateCurrent() {
+    if (location.pathname.endsWith('/learn.html') || location.pathname.endsWith('/new/')) {
+      const exact = [...links.values()].find(a => a.href === location.href);
+      const active = exact || links.get(location.pathname.endsWith('/new/') ? 'What’s new' : 'Learn');
+      for (const a of links.values()) {
+        if (a === active) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      }
+    }
+    for (const group of menus) group.classList.toggle('selected', !!group.querySelector('a[aria-current]'));
+    for (const [name, a] of shortcuts) {
+      if (links.get(name).hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  if (document.querySelector('#view-story')) {
+    new MutationObserver(updateCurrent).observe(nav, {subtree:true, attributes:true, attributeFilter:['aria-current']});
+  }
+  updateCurrent();
+  function collapse() {
+    for (const group of menus) group.open = false;
+    nav.classList.remove('expanded');
+    menu.setAttribute('aria-expanded', 'false');
+  }
+  menu.onclick = () => {
+    if (nav.classList.contains('expanded')) return collapse();
+    nav.classList.add('expanded');
+    menu.setAttribute('aria-expanded', 'true');
+    nav.scrollTop = 0;
+  };
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a[data-view]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) window.scrollTo(0, 0);
+  });
+  document.addEventListener('click', e => {
+    if (!header.contains(e.target) || e.target.closest('a')) collapse();
+  });
+  header.addEventListener('focusout', e => {
+    if (e.relatedTarget && !header.contains(e.relatedTarget)) collapse();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = menus.find(g => g.open);
+    if (open) { open.open = false; open.firstElementChild.focus(); }
+    else if (nav.classList.contains('expanded')) { collapse(); menu.focus(); }
+  });
+  window.addEventListener('hashchange', () => { collapse(); updateCurrent(); });
+  matchMedia('(max-width: 68rem)').addEventListener('change', collapse);
+
+  // Load the site's public records only on first search. Never interpolate feed HTML.
+  const dialog = make('dialog', 'hub-search');
+  dialog.setAttribute('aria-label', 'Search Physical AI Hub');
+  const line = make('div', 'hub-input');
+  const input = make('input');
+  input.type = 'search';
+  input.placeholder = 'Search all sections';
+  input.setAttribute('aria-label', input.placeholder);
+  const close = control('close', 'Close search');
+  const status = make('p');
+  status.setAttribute('role', 'status');
+  const list = make('div', 'hub-results');
+  line.append(icon('search'), input, close);
+  dialog.append(line, status, list);
+  document.body.append(dialog);
+  let loading, missing = 0;
+  const records = [];
+  const normalize = s => s.toLowerCase().replace(/[-_]/g, ' ');
+  function add(label, title, href, more = '') {
+    if (!title || !href || !/^https?:\/\//i.test(href)) return;
+    records.push({label, title, href, name: normalize(title), terms:normalize(label + ' ' + title + ' ' + more)});
+  }
+  for (const [name, a] of links) add('Section', name, a.href, a.dataset.hint);
+  const sources = [
+    ['timeline', '', 'Timeline'], ['blogs', '', 'Blogs'], ['papers','papers','Papers'],
+    ['models','models','Models'], ['robots','robots','Robots'], ['companies','companies','Companies'],
+    ['events','events','Events'], ['learn','items','Learn'], ['news','items','News'],
+    ['tutorials','items','Videos'], ['jobs','jobs','Jobs']
+  ];
+  async function load([file, key, label]) {
+    try {
+      const response = await fetch(url('data/' + file + '.json'));
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      for (const x of key ? data[key] : data) {
+        let href = x.url || x.paper || x.code;
+        let kind = label;
+        if (file === 'timeline') {
+          href = url('e/' + x.id + '.html');
+          if (x.category === 'funding') kind = 'Funding';
+        }
+        if (file === 'blogs') href = url('blog-' + x.slug + '.html');
+        if (file === 'models' && !href) href = url('#/models?q=' + encodeURIComponent(x.name));
+        if (file === 'jobs') kind += ' · ' + x.company;
+        add(kind, x.title || x.name, href, [x.summary,x.maker,x.org,x.tags,x.category,x.authors,x.by,x.place,x.source,x.location,x.country,x.date,x.year].join(' '));
+      }
+    } catch { missing++; }
+  }
+  function render(limit = 40) {
+    const q = normalize(input.value.trim());
+    const words = q.split(/\s+/);
+    const rank = r => r.name === q ? 0 : r.name.startsWith(q) ? 1 : r.name.includes(q) ? 2 : 3;
+    const matches = q ? records.filter(r => words.every(w => r.terms.includes(w))).sort((a,b) => rank(a)-rank(b))
+                      : records.filter(r => r.label === 'Section');
+    status.textContent = (q ? (matches.length ? 'Showing ' + Math.min(limit, matches.length) + ' of ' + matches.length + ' matches' : 'No matches. Try a different term.') : 'Browse sections')
+      + (missing ? ' · Some sources unavailable' : '');
+    list.replaceChildren();
+    for (const r of matches.slice(0,limit)) {
+      const a = make('a');
+      a.href = r.href;
+      const external = a.origin !== root.origin;
+      if (external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.append(make('small', '', r.label + (external ? ' ↗' : '')), make('span', '', r.title));
+      list.append(a);
+    }
+    if (matches.length > limit) {
+      const more = make('button', 'ghost', 'Show more results');
+      more.onclick = () => {
+        render(limit + 40);
+        list.children[limit]?.focus();
+      };
+      list.append(more);
+    }
+    if (limit === 40) list.scrollTop = 0;
+  }
+  search.onclick = () => {
+    collapse();
+    dialog.showModal();
+    input.focus();
+    input.select();
+    render();
+    if (!loading) {
+      status.textContent = 'Loading search…';
+      loading = Promise.all(sources.map(load)).then(() => render());
+    }
+  };
+  input.oninput = () => render();
+  input.onkeydown = e => {
+    if (e.key === 'Enter' && input.value.trim()) list.firstElementChild?.click();
+    if (e.key === 'ArrowDown') { e.preventDefault(); list.firstElementChild?.focus(); }
+  };
+  close.onclick = () => dialog.close();
+  list.onclick = e => { if (e.target.closest('a')) dialog.close(); };
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+})();
