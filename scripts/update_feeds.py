@@ -317,6 +317,22 @@ def text(s, limit=240):
     return s if len(s) <= limit else s[:limit].rsplit(" ", 1)[0] + "…"
 
 
+def unique_jobs(jobs):
+    """A vacancy can be listed once per location under the same application URL."""
+    distinct = {}
+    for job in jobs:
+        key = job["url"]
+        if key not in distinct:
+            distinct[key] = job.copy()
+            continue
+        first = distinct[key]
+        locations = [v for row in (first, job) for v in (row.get("location") or "").split(" · ") if v]
+        first["location"] = " · ".join(dict.fromkeys(locations))
+        if job.get("remote"):
+            first["remote"] = True
+    return list(distinct.values())
+
+
 def jobs_for(name, kind, board):
     if kind == "greenhouse":
         raw = json.loads(get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs"))["jobs"]
@@ -328,7 +344,7 @@ def jobs_for(name, kind, board):
                      team=j.get("department") or "", remote=bool(j.get("isRemote"))) for j in raw if j.get("isListed", True)]
     elif kind == "workable":  # public embed ("widget") API: all published jobs in one response
         raw = json.loads(get(f"https://apply.workable.com/api/v1/widget/accounts/{board}"))["jobs"]
-        jobs = [dict(title=j["title"], location=", ".join(x for x in (j.get("city"), j.get("country")) if x), url=j.get("url") or j["shortlink"],
+        jobs = [dict(title=j["title"], location=", ".join(x for x in (j.get("city"), j.get("state") or j.get("region"), j.get("country")) if x), url=j.get("url") or j["shortlink"],
                      posted=day(j.get("published_on") or j.get("created_at")), team=j.get("department") or "",
                      remote=bool(j.get("telecommuting"))) for j in raw]
     elif kind == "smartrecruiters":  # public Posting API, 100 per page
@@ -353,6 +369,7 @@ def jobs_for(name, kind, board):
         j["company"] = name
     jobs = [j for j in jobs if j["url"].startswith("https://")]  # the address becomes a link on the site
     jobs.sort(key=lambda j: j["posted"], reverse=True)
+    jobs = unique_jobs(jobs)
     return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs), "logo": LOGOS.get(name)}, jobs[:JOBS_PER_COMPANY]
 
 
@@ -512,6 +529,7 @@ def run():
             companies.append(co)
             jobs += js
     jobs.sort(key=lambda j: j["posted"], reverse=True)
+    jobs = unique_jobs(jobs)
     jobs_path.write_text(json.dumps({"updated": now, "companies": companies, "jobs": jobs}, ensure_ascii=False, indent=0) + "\n")
 
     write = lambda name, items: (ROOT / "data" / name).write_text(json.dumps({"updated": now, "items": items}, ensure_ascii=False, indent=0) + "\n")
@@ -570,6 +588,7 @@ def run():
 
 
 def self_check():
+    assert unique_jobs([{"url": "a", "location": city} for city in ("A", "B", "A")]) == [{"url": "a", "location": "A · B"}]
     assert day("Fri, 11 Dec 2026 22:37:08 +0000") == "2026-12-11"
     assert day("2026-01-14T10:00:00.000Z") == "2026-01-14"
     assert day(1767225600000) == "2026-01-01"
@@ -599,14 +618,14 @@ def self_check():
     assert "thumb" not in parse_feed("S", media.replace(b"<media:content", b'<media:content width="90"'))[0]
     global get
     real_get, fake = get, {
-        "https://apply.workable.com/api/v1/widget/accounts/w": {"jobs": [{"title": "Robot  Engineer", "city": "Chennai", "country": "India",
+        "https://apply.workable.com/api/v1/widget/accounts/w": {"jobs": [{"title": "Robot  Engineer", "city": "Chennai", "state": "Tamil Nadu", "country": "India",
             "url": "https://apply.workable.com/j/AB12", "published_on": "2026-12-01", "department": "R&D", "telecommuting": False}]},
         "https://api.smartrecruiters.com/v1/companies/S/postings?limit=100&offset=0": {"totalFound": 1, "content": [{"id": "7", "name": "Controls Engineer",
             "releasedDate": "2026-12-02T10:00:00.000Z", "location": {"fullLocation": "Austin, TX, United States", "remote": True}, "department": {}, "function": {"label": "Engineering"}}]},
     }
     get = lambda url: json.dumps(fake[url]).encode()
     try:
-        assert jobs_for("W", "workable", "w")[1] == [{"title": "Robot Engineer", "location": "Chennai, India", "url": "https://apply.workable.com/j/AB12",
+        assert jobs_for("W", "workable", "w")[1] == [{"title": "Robot Engineer", "location": "Chennai, Tamil Nadu, India", "url": "https://apply.workable.com/j/AB12",
                                                       "posted": "2026-12-01", "team": "R&D", "remote": False, "company": "W"}]
         info, jobs = jobs_for("S", "smartrecruiters", "S")
         assert info["board"] == "https://careers.smartrecruiters.com/S" and jobs[0]["url"] == "https://jobs.smartrecruiters.com/S/7"

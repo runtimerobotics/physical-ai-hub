@@ -98,6 +98,8 @@ def when(e):
 
 
 def money(f):
+    if f and f.get("display_amount"):
+        return f["display_amount"]
     if not f or f.get("amount") is None:
         return ""
     n, sym = f["amount"], "$" if f.get("currency") == "USD" else f.get("currency", "") + " "
@@ -138,7 +140,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   {ld}
-  <script defer src="../js/navigation.js?v=1"></script>
+  <script defer src="../js/navigation.js?v=2"></script>
   <script defer src="../js/analytics.js"></script>
 </head>
 <body>
@@ -252,8 +254,8 @@ def tab_pages(data):
     models = sorted(m["models"], key=lambda x: -x["year"])
     pages.append((*tab_page("models", "AI models for robots: VLAs, robot policies and world models · Physical AI Hub", "AI models for robots",
         f"{len(models)} AI models that give robots perception, reasoning and control: vision-language-action models, imitation-learning policies, world models, perception and navigation models, newest first.",
-        [(y, [item(esc(x["name"]), f'{esc(MODEL_TYPES.get(x["type"], x["type"]))} · {esc(x["org"])}', x["summary"],
-                   [ext(x["paper"], "Paper") if x.get("paper") else "", ext(x["code"], "Code / weights") if x.get("code") else ""])
+        [(y, [item(esc(x["name"]), f'{esc(MODEL_TYPES.get(x["type"], x["type"]))} · {esc(x["org"])} · {esc(x.get("access", "Licence unverified"))}', x["summary"],
+                   [ext(x["licence_url"], "Terms") if x.get("licence_url") else "", ext(x["paper"], "Paper") if x.get("paper") else "", ext(x["code"], "Code / weights") if x.get("code") else ""])
               for x in rows]) for y, rows in groups(models, lambda x: x["year"])],
         [x["name"] for x in models]), m["checked"]))
 
@@ -353,7 +355,41 @@ def blog_pages():
     return rows, urls
 
 
+def search_index():
+    """Compact public search records, including freshly generated feeds, without image data."""
+    records = []
+    for file, key, label in [
+        ("timeline", "", "Timeline"), ("blogs", "", "Blogs"), ("papers", "papers", "Papers"),
+        ("models", "models", "Models"), ("robots", "robots", "Robots"), ("companies", "companies", "Companies"),
+        ("events", "events", "Events"), ("learn", "items", "Learn"), ("news", "items", "News"),
+        ("tutorials", "items", "Videos"), ("jobs", "jobs", "Jobs")
+    ]:
+        path = ROOT / "data" / (file + ".json")
+        if not path.exists() and file == "tutorials":
+            continue
+        data = json.loads(path.read_text())
+        for x in (data[key] if key else data):
+            href = x.get("url") or x.get("paper") or x.get("code")
+            kind = label
+            if file == "timeline":
+                href = "e/" + x["id"] + ".html"
+                if x["category"] == "funding":
+                    kind = "Funding"
+            elif file == "blogs":
+                href = "blog-" + x["slug"] + ".html"
+            elif file == "jobs":
+                kind += " · " + x["company"]
+            if not href or (file not in ("timeline", "blogs") and not href.startswith("https://")):
+                continue
+            fields = ("summary", "maker", "org", "tags", "category", "authors", "by", "place", "source",
+                      "location", "country", "date", "year", "access", "licence", "stack", "topic", "price")
+            terms = " ".join(str(x[k]) for k in fields if x.get(k))
+            records.append([kind, x.get("title") or x["name"], href, terms])
+    (ROOT / "data/search.json").write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")))
+
+
 def main():
+    search_index()
     data = json.loads((ROOT / "data/timeline.json").read_text())
     added = added_dates()
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()

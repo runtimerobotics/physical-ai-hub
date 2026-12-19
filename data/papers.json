@@ -1441,7 +1441,7 @@
    "year": 2022,
    "venue": "CoRL 2022",
    "topic": "perception",
-   "summary": "Visual representation for robot manipulation pre-trained on human videos.",
+   "summary": "Visual representation for robot manipulation pre-trained on human videos. The linked GitHub repository is archived.",
    "url": "https://arxiv.org/abs/2203.12601",
    "code": "https://github.com/facebookresearch/r3m",
    "timeline": null
@@ -1452,7 +1452,7 @@
    "year": 2022,
    "venue": "arXiv",
    "topic": "vla",
-   "summary": "A transformer policy trained on 130,000 real demonstrations across more than 700 tasks shows that robot policies improve with data and model size.",
+   "summary": "A transformer policy trained on 130,000 real demonstrations across more than 700 tasks shows that robot policies improve with data and model size. The linked GitHub repository is archived.",
    "url": "https://arxiv.org/abs/2212.06817",
    "code": "https://github.com/google-research/robotics_transformer",
    "timeline": "rt1-2022"
@@ -1595,7 +1595,7 @@
    "year": 2021,
    "venue": "arXiv",
    "topic": "simulation",
-   "summary": "Isaac Gym runs physics and policy training together on the GPU, with thousands of parallel robots.",
+   "summary": "Isaac Gym runs physics and policy training together on the GPU, with thousands of parallel robots. The linked GitHub repository is archived.",
    "url": "https://arxiv.org/abs/2108.10470",
    "code": "https://github.com/isaac-sim/IsaacGymEnvs",
    "timeline": "isaac-gym-2021"
@@ -1628,7 +1628,7 @@
    "year": 2021,
    "venue": "arXiv",
    "topic": "perception",
-   "summary": "Masked autoencoders learn visual features by reconstructing images with most patches hidden, a simple and scalable pretraining method.",
+   "summary": "Masked autoencoders learn visual features by reconstructing images with most patches hidden, a simple and scalable pretraining method. The linked GitHub repository is archived.",
    "url": "https://arxiv.org/abs/2111.06377",
    "code": "https://github.com/facebookresearch/mae",
    "timeline": null
@@ -1694,7 +1694,7 @@
    "year": 2020,
    "venue": "arXiv",
    "topic": "perception",
-   "summary": "DETR treats object detection as direct set prediction with a transformer, removing hand-designed parts of earlier detectors.",
+   "summary": "DETR treats object detection as direct set prediction with a transformer, removing hand-designed parts of earlier detectors. The linked GitHub repository is archived.",
    "url": "https://arxiv.org/abs/2005.12872",
    "code": "https://github.com/facebookresearch/detr",
    "timeline": null
@@ -1749,7 +1749,7 @@
    "year": 2020,
    "venue": "arXiv",
    "topic": "manipulation",
-   "summary": "Transporter Networks rearrange objects by learning where to pick and where to place from a few demonstrations, using spatial equivariance.",
+   "summary": "Transporter Networks rearrange objects by learning where to pick and where to place from a few demonstrations, using spatial equivariance. The linked GitHub repository is archived.",
    "url": "https://arxiv.org/abs/2010.14406",
    "code": "https://github.com/google-research/ravens",
    "timeline": null
@@ -3091,7 +3091,7 @@
    "year": 2020,
    "venue": "arXiv",
    "topic": "simulation",
-   "summary": "Simulates the images produced by DIGIT and OmniTact sensors for experiments with grasp stability and marble manipulation.",
+   "summary": "Simulates the images produced by DIGIT and OmniTact sensors for experiments with grasp stability and marble manipulation. The linked GitHub repository is archived.",
    "url": "https://arxiv.org/abs/2012.08456",
    "code": "https://github.com/facebookresearch/tacto",
    "timeline": null

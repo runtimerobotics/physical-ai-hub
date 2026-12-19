@@ -67,6 +67,8 @@ def validate(items):
         f = e.get("funding")
         if e["category"] == "funding" and not isinstance(f, dict):
             errors.append(f"{where}: funding entries need a 'funding' object")
+        if isinstance(f, dict) and "usd_equivalent" in f and (not isinstance(f["usd_equivalent"], (int, float)) or f["usd_equivalent"] <= 0 or not str(f.get("usd_source", "")).startswith("https://")):
+            errors.append(f"{where}: USD equivalent needs a positive amount and an HTTPS source")
         if f is not None and (not isinstance(f, dict) or not (f.get("amount") is None or isinstance(f.get("amount"), (int, float)))):
             errors.append(f"{where}: funding.amount must be a number or null")
     return errors
@@ -137,6 +139,8 @@ def validate_models(models, ids):
         for k in ("name", "org", "summary"):
             if not m.get(k):
                 errors.append(f"model {where}: missing {k}")
+        if m.get("access") and (m["access"] not in {"Open-source code", "Open weights", "Research only", "Non-commercial", "Mixed licences", "Proprietary", "API only", "Unreleased", "Limited access", "Specific terms"} or not m.get("licence") or not str(m.get("licence_url", "")).startswith("https://")):
+            errors.append(f"model {where}: access needs a recognised label, licence and source")
         if where in seen:
             errors.append(f"model {where}: duplicate")
         seen.add(where)
@@ -237,6 +241,15 @@ def validate_events(events):
                 errors.append(f"event {where}: {k} must be YYYY-MM-DD")
         if str(v.get("end")) < str(v.get("start")):
             errors.append(f"event {where}: ends before it starts")
+        if "deadline_at" not in v and ("deadline_zone" in v or "deadline_source" in v):
+            errors.append(f"event {where}: stale deadline metadata")
+        if "deadline_at" in v:
+            try:
+                at = datetime.fromisoformat(v["deadline_at"])
+                if at.tzinfo is None or at.date().isoformat() != v.get("deadline") or not str(v.get("deadline_source", "")).startswith("https://"):
+                    raise ValueError
+            except (ValueError, TypeError):
+                errors.append(f"event {where}: deadline_at must include an offset, match deadline and have an HTTPS source")
         if bool(v.get("deadline")) != bool(v.get("deadline_for")):
             errors.append(f"event {where}: deadline and deadline_for go together")
     return errors

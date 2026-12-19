@@ -29,7 +29,10 @@
       "summary": "Open vision-language family (dense 2B to 32B and MoE 30B and 235B) with 256K interleaved context, used as the backbone of robot models such as Cosmos-Reason2.",
       "paper": "https://arxiv.org/abs/2511.21631",
       "code": "https://github.com/QwenLM/Qwen3-VL",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/QwenLM/Qwen3-VL/blob/HEAD/LICENSE"
     },
     {
       "name": "SPEAR-1",
@@ -39,7 +42,11 @@
       "summary": "Open-weight robot foundation model from Bulgaria that adds 3D understanding to a VLM using non-robot images with 3D annotations before training on robot demonstrations.",
       "paper": "https://arxiv.org/abs/2511.17411",
       "code": "https://huggingface.co/INSAIT-Institute/spear1-franka",
-      "timeline": null
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Gemma Terms of Use for this checkpoint.",
+      "licence_url": "https://huggingface.co/INSAIT-Institute/spear1-franka",
+      "parameters": "4B (Franka)"
     },
     {
       "name": "Kairos 3.2",
@@ -49,7 +56,10 @@
       "summary": "Open world-action model that pairs a vision-language model with video and action generators, pretrained on about 200K hours of first-person video; weights are Apache-2.0.",
       "paper": "https://arxiv.org/abs/2612.00978",
       "code": "https://github.com/kairos-agi/kairos32",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/kairos-agi/kairos32/blob/HEAD/LICENSE"
     },
     {
       "name": "Praxis-1",
@@ -59,7 +69,10 @@
       "summary": "Video-action model on a 27B mixture-of-experts video backbone that predicts a short video clip and the matching robot actions together, with checkpoints for DROID, YAM and SO-101 arms.",
       "paper": "https://arxiv.org/abs/2612.04352",
       "code": "https://github.com/runwayml/praxis-1-oss",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/runwayml/praxis-1-oss/blob/HEAD/LICENSE"
     },
     {
       "name": "AIRoA-0",
@@ -69,7 +82,10 @@
       "summary": "Two-arm VLA built on π0.5 and trained only on handheld-gripper demonstrations, with no robot data.",
       "paper": "https://arxiv.org/abs/2611.03815",
       "code": "https://github.com/airoa-org/AIRoA-0",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/airoa-org/AIRoA-0/blob/HEAD/LICENSE"
     },
     {
       "name": "RLDX-1",
@@ -99,7 +115,10 @@
       "summary": "Compact 2.6B-parameter vision-language-action model on a Cosmos 3 Edge backbone that predicts navigation waypoints from camera frames and a goal, indoors and outdoors.",
       "paper": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
       "code": "https://github.com/NVlabs/alpamayo2-edge-robotics",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/NVlabs/alpamayo2-edge-robotics/blob/HEAD/LICENSE"
     },
     {
       "name": "GR00T 2",
@@ -119,7 +138,10 @@
       "summary": "Open VLA for tabletop manipulation pre-trained on vision-language data and about 15,000 hours of robot trajectories from 12 embodiments.",
       "paper": "https://arxiv.org/abs/2611.08577",
       "code": "https://github.com/Meituan-Robotics/Meituan-Robotics-0",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/Meituan-Robotics/Meituan-Robotics-0/blob/HEAD/LICENSE"
     },
     {
       "name": "Gemini Robotics 2",
@@ -149,7 +171,10 @@
       "summary": "World action model that predicts video and actions together, adapting to a new robot from about 30 minutes of play data.",
       "paper": "https://arxiv.org/abs/2602.15922",
       "code": "https://github.com/dreamzero0/dreamzero",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/dreamzero0/dreamzero/blob/HEAD/LICENSE"
     },
     {
       "name": "Cosmos Policy",
@@ -159,7 +184,10 @@
       "summary": "Fine-tunes the Cosmos video world model into a visuomotor policy that can also plan by imagining outcomes.",
       "paper": "https://arxiv.org/abs/2601.16163",
       "code": "https://github.com/NVlabs/cosmos-policy",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/NVlabs/cosmos-policy/blob/HEAD/LICENSE"
     },
     {
       "name": "LingBot-VLA",
@@ -169,7 +197,10 @@
       "summary": "Pragmatic open VLA built on Qwen-VL and trained on large real-robot data; version 2.0 adds hands, waist and mobile base.",
       "paper": "https://arxiv.org/abs/2601.18692",
       "code": "https://github.com/Robbyant/lingbot-vla",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/Robbyant/lingbot-vla/blob/HEAD/LICENSE"
     },
     {
       "name": "Being-H0.5",
@@ -179,7 +210,10 @@
       "summary": "Human-centric VLA pre-trained on human hand videos, transferring across arms and dexterous hands.",
       "paper": "https://arxiv.org/abs/2601.12993",
       "code": "https://github.com/BeingBeyond/Being-H",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/BeingBeyond/Being-H/blob/HEAD/LICENSE"
     },
     {
       "name": "InternVLA-A1",
@@ -189,7 +223,10 @@
       "summary": "Unifies scene understanding, future-image generation and action in one manipulation model.",
       "paper": "https://arxiv.org/abs/2601.02456",
       "code": "https://github.com/Sage-PhysicalAI/SageVLA-A-series",
-      "timeline": null
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC-SA 4.0 for the linked repository.",
+      "licence_url": "https://github.com/Sage-PhysicalAI/SageVLA-A-series/blob/HEAD/LICENSE"
     },
     {
       "name": "UnifoLM-VLA-0",
@@ -208,7 +245,10 @@
       "summary": "Embodied-native VLA; its DM0.5 successor is supported directly in LeRobot.",
       "paper": "https://arxiv.org/abs/2602.14974",
       "code": "https://github.com/dexmal/opendm",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/dexmal/opendm/blob/HEAD/LICENSE"
     },
     {
       "name": "Xiaomi-Robotics-0",
@@ -218,7 +258,10 @@
       "summary": "4.7B open VLA built for real-time execution, with strong LIBERO and CALVIN results; succeeded by Xiaomi-Robotics-1 (open code and weights, August 2026).",
       "paper": "https://arxiv.org/abs/2602.12684",
       "code": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-0",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-0/blob/HEAD/LICENSE"
     },
     {
       "name": "G0.5",
@@ -238,7 +281,10 @@
       "summary": "Hierarchical robot foundation model that uses a world model to think more at test time.",
       "paper": "https://arxiv.org/abs/2608.16885",
       "code": "https://github.com/sii-research/tau-0-vla",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/sii-research/tau-0-vla/blob/HEAD/LICENSE"
     },
     {
       "name": "SageVLA-A2",
@@ -248,7 +294,10 @@
       "summary": "Zero-shot instruction following with unified autoregressive reasoning, successor to InternVLA-A1.",
       "paper": "https://arxiv.org/abs/2612.06090",
       "code": "https://github.com/Sage-PhysicalAI/SageVLA-A-series",
-      "timeline": null
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC-SA 4.0 for the linked repository.",
+      "licence_url": "https://github.com/Sage-PhysicalAI/SageVLA-A-series/blob/HEAD/LICENSE"
     },
     {
       "name": "Ψ0",
@@ -258,7 +307,10 @@
       "summary": "Open humanoid loco-manipulation foundation model: a VLM backbone pretrained on egocentric human video plus a flow-based action expert post-trained on about 30 hours of humanoid robot data.",
       "paper": "https://arxiv.org/abs/2603.12263",
       "code": "https://github.com/physical-superintelligence-lab/Psi0",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/physical-superintelligence-lab/Psi0/blob/HEAD/LICENSE"
     },
     {
       "name": "ABot-N0",
@@ -278,7 +330,10 @@
       "summary": "Supersized motion-tracking controller for natural humanoid whole-body control, driven by teleoperation, video or a VLA.",
       "paper": "https://arxiv.org/abs/2511.07820",
       "code": "https://github.com/NVlabs/GR00T-WholeBodyControl",
-      "timeline": null
+      "timeline": null,
+      "licence": "Dual licence for the linked repository. Review the terms for your use.",
+      "licence_url": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/HEAD/LICENSE",
+      "access": "Specific terms"
     },
     {
       "name": "BFM-Zero",
@@ -288,7 +343,10 @@
       "summary": "Promptable behavioural foundation model for humanoids learned with unsupervised RL.",
       "paper": "https://arxiv.org/abs/2511.04131",
       "code": "https://github.com/LeCAR-Lab/BFM-Zero",
-      "timeline": null
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC 4.0 for the linked repository.",
+      "licence_url": "https://github.com/LeCAR-Lab/BFM-Zero/blob/HEAD/LICENSE"
     },
     {
       "name": "π*0.6",
@@ -307,7 +365,10 @@
       "summary": "Soft-prompted transformer that scales one VLA across many robot embodiments.",
       "paper": "https://arxiv.org/abs/2510.10274",
       "code": "https://github.com/2toinf/X-VLA",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/2toinf/X-VLA/blob/HEAD/LICENSE"
     },
     {
       "name": "Gemini Robotics 1.5",
@@ -326,7 +387,10 @@
       "summary": "World-model-powered VLA trained largely on generated data.",
       "paper": "https://arxiv.org/abs/2510.19430",
       "code": "https://github.com/open-gigaai/giga-brain-0",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/open-gigaai/giga-brain-0/blob/HEAD/LICENSE"
     },
     {
       "name": "Cosmos-Predict2.5",
@@ -336,7 +400,10 @@
       "summary": "World foundation model that simulates future video for robots and driving, used to generate training data.",
       "paper": "https://arxiv.org/abs/2511.00062",
       "code": "https://github.com/nvidia-cosmos/cosmos-predict2.5",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/nvidia-cosmos/cosmos-predict2.5/blob/HEAD/LICENSE"
     },
     {
       "name": "RDT2",
@@ -346,7 +413,10 @@
       "summary": "Successor to RDT-1B trained on UMI data for zero-shot use on new robot bodies.",
       "paper": "https://arxiv.org/abs/2602.03310",
       "code": "https://github.com/thu-ml/RDT2",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/thu-ml/RDT2/blob/HEAD/LICENSE"
     },
     {
       "name": "WALL-OSS",
@@ -356,7 +426,10 @@
       "summary": "Open embodied foundation model with chain-of-thought and action output.",
       "paper": "https://arxiv.org/abs/2509.11766",
       "code": "https://github.com/X-Square-Robot/wall-x",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/X-Square-Robot/wall-x/blob/HEAD/LICENSE"
     },
     {
       "name": "MolmoAct",
@@ -366,7 +439,10 @@
       "summary": "Action reasoning model that plans in space (depth and trajectory) before acting; succeeded in May 2026 by MolmoAct2, with open weights, data and the OpenFAST tokenizer.",
       "paper": "https://arxiv.org/abs/2508.07917",
       "code": "https://github.com/allenai/molmoact",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/allenai/molmoact/blob/HEAD/LICENSE"
     },
     {
       "name": "Genie Envisioner",
@@ -405,7 +481,10 @@
       "summary": "Fine-tuning recipe for OpenVLA with parallel decoding and action chunks for faster, more accurate control.",
       "paper": "https://arxiv.org/abs/2502.19645",
       "code": "https://github.com/moojink/openvla-oft",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/moojink/openvla-oft/blob/HEAD/LICENSE"
     },
     {
       "name": "π0-FAST",
@@ -415,7 +494,10 @@
       "summary": "Variant of π0 that uses the FAST action tokenizer for efficient autoregressive training.",
       "paper": "https://arxiv.org/abs/2501.09747",
       "code": "https://github.com/Physical-Intelligence/openpi",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/Physical-Intelligence/openpi/blob/HEAD/LICENSE"
     },
     {
       "name": "π0.5",
@@ -425,7 +507,10 @@
       "summary": "VLA trained on mixed data to generalise to cleaning tasks in new homes.",
       "paper": "https://arxiv.org/abs/2504.16054",
       "code": "https://github.com/Physical-Intelligence/openpi",
-      "timeline": "pi05-2025"
+      "timeline": "pi05-2025",
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/Physical-Intelligence/openpi/blob/HEAD/LICENSE"
     },
     {
       "name": "GR00T N1",
@@ -435,7 +520,10 @@
       "summary": "Open foundation model for humanoid robots with a fast action module and a slower vision-language module; the latest open release, N1.7, swaps in a new VLM backbone (Cosmos-Reason2-2B / Qwen3-VL).",
       "paper": "https://arxiv.org/abs/2503.14734",
       "code": "https://github.com/NVIDIA/Isaac-GR00T",
-      "timeline": "gr00t-n1-2025"
+      "timeline": "gr00t-n1-2025",
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/NVIDIA/Isaac-GR00T/blob/HEAD/LICENSE"
     },
     {
       "name": "Gemini Robotics",
@@ -465,7 +553,11 @@
       "summary": "Small open VLA trained on community LeRobot datasets that runs on consumer hardware.",
       "paper": "https://arxiv.org/abs/2506.01844",
       "code": "https://huggingface.co/lerobot/smolvla_base",
-      "timeline": "smolvla-2025"
+      "timeline": "smolvla-2025",
+      "access": "Open weights",
+      "licence": "Apache-2.0 for this checkpoint.",
+      "licence_url": "https://huggingface.co/lerobot/smolvla_base",
+      "parameters": "0.5B"
     },
     {
       "name": "SpatialVLA",
@@ -495,7 +587,10 @@
       "summary": "Multimodal foundation model for both digital (UI) and physical (robot) agents.",
       "paper": "https://arxiv.org/abs/2502.13130",
       "code": "https://github.com/microsoft/Magma",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/microsoft/Magma/blob/HEAD/LICENSE"
     },
     {
       "name": "Cosmos-Reason1",
@@ -505,7 +600,10 @@
       "summary": "Vision-language model trained for physical common sense and embodied reasoning. Its successor Cosmos-Reason2 (2B, 8B and 32B, built on Qwen3-VL) is at github.com/nvidia-cosmos/cosmos-reason2.",
       "paper": "https://arxiv.org/abs/2503.15558",
       "code": "https://github.com/nvidia-cosmos/cosmos-reason1",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/nvidia-cosmos/cosmos-reason1/blob/HEAD/LICENSE"
     },
     {
       "name": "Qwen2.5-VL",
@@ -535,7 +633,10 @@
       "summary": "Self-supervised video world model used for zero-shot robot planning; V-JEPA 2.1 checkpoints followed in March 2026.",
       "paper": "https://arxiv.org/abs/2506.09985",
       "code": "https://github.com/facebookresearch/vjepa2",
-      "timeline": "v-jepa-2-2025"
+      "timeline": "v-jepa-2-2025",
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/facebookresearch/vjepa2/blob/HEAD/LICENSE"
     },
     {
       "name": "OmniVLA",
@@ -545,7 +646,10 @@
       "summary": "Navigation VLA trained so that goals can be 2D poses, goal images, language instructions or any mix of them, generalising to unseen environments.",
       "paper": "https://arxiv.org/abs/2509.19480",
       "code": "https://github.com/NHirose/OmniVLA",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/NHirose/OmniVLA/blob/HEAD/LICENSE"
     },
     {
       "name": "NavFoM",
@@ -565,7 +669,10 @@
       "summary": "Open-source generalist transformer policy trained on Open X-Embodiment data, built for fine-tuning.",
       "paper": "https://arxiv.org/abs/2405.12213",
       "code": "https://github.com/octo-models/octo",
-      "timeline": "octo-2024"
+      "timeline": "octo-2024",
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/octo-models/octo/blob/HEAD/LICENSE"
     },
     {
       "name": "OpenVLA",
@@ -575,7 +682,11 @@
       "summary": "Open 7B vision-language-action model built on a Llama 2 backbone.",
       "paper": "https://arxiv.org/abs/2406.09246",
       "code": "https://github.com/openvla/openvla",
-      "timeline": "openvla-2024"
+      "timeline": "openvla-2024",
+      "access": "Open weights",
+      "licence": "MIT for the OpenVLA checkpoint and training code. Check base model terms.",
+      "licence_url": "https://huggingface.co/openvla/openvla-7b",
+      "parameters": "7B"
     },
     {
       "name": "π0",
@@ -585,7 +696,10 @@
       "summary": "Vision-language-action flow-matching model for dexterous tasks such as folding laundry; open weights in openpi.",
       "paper": "https://arxiv.org/abs/2410.24164",
       "code": "https://github.com/Physical-Intelligence/openpi",
-      "timeline": "pi0-2024"
+      "timeline": "pi0-2024",
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/Physical-Intelligence/openpi/blob/HEAD/LICENSE"
     },
     {
       "name": "RDT-1B",
@@ -595,7 +709,10 @@
       "summary": "1.2B-parameter diffusion transformer for bimanual manipulation.",
       "paper": "https://arxiv.org/abs/2410.07864",
       "code": "https://github.com/thu-ml/RoboticsDiffusionTransformer",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/thu-ml/RoboticsDiffusionTransformer/blob/HEAD/LICENSE"
     },
     {
       "name": "CogACT",
@@ -605,7 +722,10 @@
       "summary": "VLA that pairs a vision-language model with a diffusion action module.",
       "paper": "https://arxiv.org/abs/2411.19650",
       "code": "https://github.com/microsoft/CogACT",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/microsoft/CogACT/blob/HEAD/LICENSE"
     },
     {
       "name": "GR-2",
@@ -625,7 +745,10 @@
       "summary": "Heterogeneous Pre-trained Transformers: a shared trunk pre-trained across many robot bodies and sensors.",
       "paper": "https://arxiv.org/abs/2409.20537",
       "code": "https://github.com/liruiw/HPT",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/liruiw/HPT/blob/HEAD/LICENSE"
     },
     {
       "name": "TinyVLA",
@@ -635,7 +758,10 @@
       "summary": "Compact VLA designed for fast inference and data-efficient training.",
       "paper": "https://arxiv.org/abs/2409.12514",
       "code": "https://github.com/liyaxuanliyaxuan/TinyVLA",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/liyaxuanliyaxuan/TinyVLA/blob/HEAD/LICENSE"
     },
     {
       "name": "RVT-2",
@@ -645,7 +771,10 @@
       "summary": "Multi-view transformer that learns precise 3D manipulation from few demonstrations.",
       "paper": "https://arxiv.org/abs/2406.08545",
       "code": "https://github.com/NVlabs/RVT",
-      "timeline": null
+      "timeline": null,
+      "licence": "NVIDIA License for the linked repository. Review the terms for your use.",
+      "licence_url": "https://github.com/NVlabs/RVT/blob/HEAD/LICENSE",
+      "access": "Specific terms"
     },
     {
       "name": "3D Diffusion Policy",
@@ -655,7 +784,10 @@
       "summary": "Diffusion policy conditioned on compact 3D point-cloud features.",
       "paper": "https://arxiv.org/abs/2403.03954",
       "code": "https://github.com/YanjieZe/3D-Diffusion-Policy",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/YanjieZe/3D-Diffusion-Policy/blob/HEAD/LICENSE"
     },
     {
       "name": "VQ-BeT",
@@ -665,7 +797,10 @@
       "summary": "Behavior transformer that tokenises actions with residual vector quantisation.",
       "paper": "https://arxiv.org/abs/2403.03181",
       "code": "https://github.com/jayLEE0301/vq_bet_official",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/jayLEE0301/vq_bet_official/blob/HEAD/LICENSE"
     },
     {
       "name": "PaliGemma",
@@ -675,7 +810,11 @@
       "summary": "Open 3B vision-language model; the backbone of π0.",
       "paper": "https://arxiv.org/abs/2407.07726",
       "code": "https://huggingface.co/google/paligemma-3b-pt-224",
-      "timeline": null
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Gemma Terms of Use for this checkpoint.",
+      "licence_url": "https://huggingface.co/google/paligemma-3b-pt-224",
+      "parameters": "3B (PT-224)"
     },
     {
       "name": "Molmo",
@@ -685,7 +824,11 @@
       "summary": "Open vision-language model that can point to objects in images, useful for robot targets.",
       "paper": "https://arxiv.org/abs/2409.17146",
       "code": "https://huggingface.co/allenai/Molmo-7B-D-0924",
-      "timeline": null
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for this checkpoint.",
+      "licence_url": "https://huggingface.co/allenai/Molmo-7B-D-0924",
+      "parameters": "7B-D"
     },
     {
       "name": "Genie",
@@ -705,7 +848,10 @@
       "summary": "Extends Segment Anything to video with object tracking.",
       "paper": "https://arxiv.org/abs/2408.00714",
       "code": "https://github.com/facebookresearch/sam2",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/facebookresearch/sam2/blob/HEAD/LICENSE"
     },
     {
       "name": "Depth Anything",
@@ -715,7 +861,10 @@
       "summary": "Monocular depth estimation model trained on large unlabelled image sets.",
       "paper": "https://arxiv.org/abs/2401.10891",
       "code": "https://github.com/LiheYoung/Depth-Anything",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/LiheYoung/Depth-Anything/blob/HEAD/LICENSE"
     },
     {
       "name": "NaVILA",
@@ -725,7 +874,10 @@
       "summary": "Two-level system for legged robots: a VLA turns language instructions into mid-level moves written as text, such as 'move forward 75cm', and an RL locomotion policy carries them out.",
       "paper": "https://arxiv.org/abs/2412.04453",
       "code": "https://github.com/AnjieCheng/NaVILA",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/AnjieCheng/NaVILA/blob/HEAD/LICENSE"
     },
     {
       "name": "RT-2",
@@ -755,7 +907,10 @@
       "summary": "Adapts the OpenFlamingo vision-language model into a robot policy.",
       "paper": "https://arxiv.org/abs/2311.01378",
       "code": "https://github.com/RoboFlamingo/RoboFlamingo",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/RoboFlamingo/RoboFlamingo/blob/HEAD/LICENSE"
     },
     {
       "name": "RoboCat",
@@ -775,7 +930,10 @@
       "summary": "Generates robot actions with a denoising diffusion model; a standard baseline for imitation learning.",
       "paper": "https://arxiv.org/abs/2303.04137",
       "code": "https://github.com/real-stanford/diffusion_policy",
-      "timeline": "diffusion-policy-2023"
+      "timeline": "diffusion-policy-2023",
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/real-stanford/diffusion_policy/blob/HEAD/LICENSE"
     },
     {
       "name": "ACT (ALOHA)",
@@ -785,7 +943,10 @@
       "summary": "Action Chunking with Transformers, trained on low-cost ALOHA teleoperation data for fine bimanual tasks.",
       "paper": "https://arxiv.org/abs/2304.13705",
       "code": "https://github.com/tonyzhaozh/act",
-      "timeline": "aloha-act-2023"
+      "timeline": "aloha-act-2023",
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/tonyzhaozh/act/blob/HEAD/LICENSE"
     },
     {
       "name": "PaLM-E",
@@ -805,7 +966,10 @@
       "summary": "Composes 3D value maps with language and vision models to plan manipulation without training.",
       "paper": "https://arxiv.org/abs/2307.05973",
       "code": "https://github.com/huangwl18/VoxPoser",
-      "timeline": "voxposer-2023"
+      "timeline": "voxposer-2023",
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/huangwl18/VoxPoser/blob/HEAD/LICENSE"
     },
     {
       "name": "LLaVA",
@@ -815,7 +979,10 @@
       "summary": "Visual instruction tuning: an early open recipe for chat-style vision-language models.",
       "paper": "https://arxiv.org/abs/2304.08485",
       "code": "https://github.com/haotian-liu/LLaVA",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/haotian-liu/LLaVA/blob/HEAD/LICENSE"
     },
     {
       "name": "SigLIP",
@@ -825,7 +992,10 @@
       "summary": "Image-text encoder trained with a sigmoid loss; the vision encoder in many VLAs.",
       "paper": "https://arxiv.org/abs/2303.15343",
       "code": "https://github.com/google-research/big_vision",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/google-research/big_vision/blob/HEAD/LICENSE"
     },
     {
       "name": "DreamerV3",
@@ -845,7 +1015,10 @@
       "summary": "Scalable model-based RL with a learned latent world model for continuous control.",
       "paper": "https://arxiv.org/abs/2310.16828",
       "code": "https://github.com/nicklashansen/tdmpc2",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/nicklashansen/tdmpc2/blob/HEAD/LICENSE"
     },
     {
       "name": "UniSim",
@@ -875,7 +1048,10 @@
       "summary": "Segment Anything: promptable segmentation for any object in an image.",
       "paper": "https://arxiv.org/abs/2304.02643",
       "code": "https://github.com/facebookresearch/segment-anything",
-      "timeline": "sam-2023"
+      "timeline": "sam-2023",
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/facebookresearch/segment-anything/blob/HEAD/LICENSE"
     },
     {
       "name": "Grounding DINO",
@@ -885,7 +1061,10 @@
       "summary": "Open-set object detector that finds objects from text descriptions.",
       "paper": "https://arxiv.org/abs/2303.05499",
       "code": "https://github.com/IDEA-Research/GroundingDINO",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/IDEA-Research/GroundingDINO/blob/HEAD/LICENSE"
     },
     {
       "name": "DINOv2",
@@ -895,7 +1074,10 @@
       "summary": "Self-supervised visual features used by many robot policies.",
       "paper": "https://arxiv.org/abs/2304.07193",
       "code": "https://github.com/facebookresearch/dinov2",
-      "timeline": "dinov2-2023"
+      "timeline": "dinov2-2023",
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/facebookresearch/dinov2/blob/HEAD/LICENSE"
     },
     {
       "name": "FoundationPose",
@@ -915,7 +1097,10 @@
       "summary": "Reconstructs 3D scenes from uncalibrated image pairs without known camera poses.",
       "paper": "https://arxiv.org/abs/2312.14132",
       "code": "https://github.com/naver/dust3r",
-      "timeline": "dust3r-2023"
+      "timeline": "dust3r-2023",
+      "access": "Non-commercial",
+      "licence": "CC BY-NC-SA 4.0 for the linked repository.",
+      "licence_url": "https://github.com/naver/dust3r/blob/HEAD/LICENSE"
     },
     {
       "name": "VC-1",
@@ -925,7 +1110,10 @@
       "summary": "Visual cortex model for embodied AI, pre-trained on egocentric video and images.",
       "paper": "https://arxiv.org/abs/2303.18240",
       "code": "https://github.com/facebookresearch/eai-vc",
-      "timeline": null
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC 4.0 for the linked repository.",
+      "licence_url": "https://github.com/facebookresearch/eai-vc/blob/HEAD/LICENSE"
     },
     {
       "name": "ViNT",
@@ -935,7 +1123,10 @@
       "summary": "Visual Navigation Transformer: a foundation model for image-goal navigation.",
       "paper": "https://arxiv.org/abs/2306.14846",
       "code": "https://github.com/robodhruv/visualnav-transformer",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/robodhruv/visualnav-transformer/blob/HEAD/LICENSE"
     },
     {
       "name": "NoMaD",
@@ -945,17 +1136,23 @@
       "summary": "Diffusion policy for both goal-directed navigation and exploration.",
       "paper": "https://arxiv.org/abs/2310.07896",
       "code": "https://github.com/robodhruv/visualnav-transformer",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/robodhruv/visualnav-transformer/blob/HEAD/LICENSE"
     },
     {
       "name": "RT-1",
       "org": "Google",
       "type": "vla",
       "year": 2022,
-      "summary": "Transformer that maps camera images and text instructions to robot actions, trained on 130k real demonstrations.",
+      "summary": "Transformer that maps camera images and text instructions to robot actions, trained on 130k real demonstrations. The linked GitHub repository is archived.",
       "paper": "https://arxiv.org/abs/2212.06817",
       "code": "https://github.com/google-research/robotics_transformer",
-      "timeline": "rt1-2022"
+      "timeline": "rt1-2022",
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/google-research/robotics_transformer/blob/HEAD/LICENSE"
     },
     {
       "name": "Gato",
@@ -975,7 +1172,10 @@
       "summary": "Robot agent that follows multimodal prompts mixing text and images.",
       "paper": "https://arxiv.org/abs/2210.03094",
       "code": "https://github.com/vimalabs/VIMA",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/vimalabs/VIMA/blob/HEAD/LICENSE"
     },
     {
       "name": "PerAct",
@@ -985,7 +1185,10 @@
       "summary": "Perceiver-Actor: language-conditioned 3D voxel policy for multi-task manipulation.",
       "paper": "https://arxiv.org/abs/2209.05451",
       "code": "https://github.com/peract/peract",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/peract/peract/blob/HEAD/LICENSE"
     },
     {
       "name": "BC-Z",
@@ -1032,10 +1235,13 @@
       "org": "Meta, Stanford",
       "type": "perception",
       "year": 2022,
-      "summary": "Visual representation for robot manipulation pre-trained on human videos.",
+      "summary": "Visual representation for robot manipulation pre-trained on human videos. The linked GitHub repository is archived.",
       "paper": "https://arxiv.org/abs/2203.12601",
       "code": "https://github.com/facebookresearch/r3m",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/facebookresearch/r3m/blob/HEAD/LICENSE"
     },
     {
       "name": "AnyGrasp",
@@ -1055,7 +1261,10 @@
       "summary": "General Navigation Model trained on data from many robots to drive any of them.",
       "paper": "https://arxiv.org/abs/2210.03370",
       "code": "https://github.com/robodhruv/visualnav-transformer",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/robodhruv/visualnav-transformer/blob/HEAD/LICENSE"
     },
     {
       "name": "LM-Nav",
@@ -1075,7 +1284,10 @@
       "summary": "Learns joint image and text embeddings from 400M web pairs; widely used for open-vocabulary robot perception.",
       "paper": "https://arxiv.org/abs/2103.00020",
       "code": "https://github.com/openai/CLIP",
-      "timeline": "clip-2021"
+      "timeline": "clip-2021",
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/openai/CLIP/blob/HEAD/LICENSE"
     },
     {
       "name": "Contact-GraspNet",
@@ -1115,7 +1327,10 @@
       "summary": "Open VLA pretrained on over 100,000 hours of real-world UMI trajectories; Apache-2.0 code, a 5B base checkpoint and benchmark fine-tuned checkpoints released.",
       "paper": "https://arxiv.org/abs/2607.15330",
       "code": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-1",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-1/blob/HEAD/LICENSE"
     },
     {
       "name": "LingBot-VLA 2.0",
@@ -1125,7 +1340,10 @@
       "summary": "6B open VLA report on moving from large-scale pretraining to dependable real-robot use; Apache-2.0 code with a 6B base checkpoint and a RoboTwin post-trained variant.",
       "paper": "https://arxiv.org/abs/2607.06403",
       "code": "https://github.com/robbyant/lingbot-vla-v2",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/robbyant/lingbot-vla-v2/blob/HEAD/LICENSE"
     },
     {
       "name": "Wall-OSS-0.5",
@@ -1135,7 +1353,10 @@
       "summary": "Open 4B VLA built on a 3B vision-language backbone and aimed at real deployment; follows WALL-OSS, with Apache-2.0 code.",
       "paper": "https://arxiv.org/abs/2605.30877",
       "code": "https://github.com/X-Square-Robot/wall-x",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/X-Square-Robot/wall-x/blob/HEAD/LICENSE"
     },
     {
       "name": "Dexora",
@@ -1145,7 +1366,10 @@
       "summary": "Open VLA for a 36-DoF dual-arm, dual-hand system using a 400M diffusion transformer policy; training, inference, data-processing and teleoperation code plus a real-world dataset are released.",
       "paper": "https://arxiv.org/abs/2605.18722",
       "code": "https://github.com/dexoravla/Dexora",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/dexoravla/Dexora/blob/HEAD/LICENSE"
     },
     {
       "name": "Cosmos 3",
@@ -1155,7 +1379,10 @@
       "summary": "Open omnimodal world model for Physical AI, covering reasoning and generation across text, image, video, sound and action.",
       "paper": "https://arxiv.org/abs/2606.02800",
       "code": "https://github.com/nvidia/cosmos",
-      "timeline": null
+      "timeline": null,
+      "licence": "OpenMDW-1.1 for the linked repository. Review the terms for your use.",
+      "licence_url": "https://github.com/nvidia/cosmos/blob/HEAD/LICENSE",
+      "access": "Specific terms"
     },
     {
       "name": "SAM 3",
@@ -1165,17 +1392,25 @@
       "summary": "Detects, segments and tracks objects in images and video from short text phrases or image examples; weights are gated on Hugging Face under the SAM License.",
       "paper": "https://arxiv.org/abs/2511.16719",
       "code": "https://github.com/facebookresearch/sam3",
-      "timeline": null
+      "timeline": null,
+      "licence": "SAM License for the linked repository. Review the terms for your use.",
+      "licence_url": "https://github.com/facebookresearch/sam3/blob/HEAD/LICENSE",
+      "access": "Specific terms"
     },
     {
       "name": "Depth Anything 3",
       "org": "ByteDance Seed",
       "type": "perception",
       "year": 2025,
-      "summary": "Predicts spatially consistent depth and camera geometry from any number of views with a plain transformer; some models are Apache-2.0, larger ones non-commercial.",
+      "summary": "Estimates depth and camera geometry from one or more views. Check the licence for the specific checkpoint.",
       "paper": "https://arxiv.org/abs/2511.10647",
       "code": "https://github.com/ByteDance-Seed/Depth-Anything-3",
-      "timeline": null
+      "timeline": null,
+      "base_terms": "https://huggingface.co/depth-anything/DA3-BASE",
+      "access": "Mixed licences",
+      "licence": "DA3-Base uses Apache-2.0. DA3-Large uses CC BY-NC 4.0.",
+      "licence_url": "https://huggingface.co/depth-anything/DA3-LARGE",
+      "parameters": "0.12B Base · 0.35B Large"
     },
     {
       "name": "SenseNova-RoboRSI-27B",
@@ -1185,7 +1420,10 @@
       "summary": "27B embodied-reasoning model that decides whether to call a VLA policy, check a proposed trajectory or write code to compute a grasp, then adjusts from execution feedback. Apache-2.0 weights; a 9B version followed in December.",
       "paper": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B",
       "code": "https://github.com/OpenSenseNova/SenseNova-RoboRSI",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/OpenSenseNova/SenseNova-RoboRSI/blob/HEAD/LICENSE"
     },
     {
       "name": "Innata-0",
@@ -1195,7 +1433,10 @@
       "summary": "Embodied system pairing a world-action model (a three-tower mixture of transformers for understanding, video prediction and action) with an agent layer for memory, checking and recovery on long tasks. Apache-2.0 checkpoints on Hugging Face.",
       "paper": "https://arxiv.org/abs/2611.30254",
       "code": "https://github.com/baai-eai/innata-framework-inference",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/baai-eai/innata-framework-inference/blob/HEAD/LICENSE"
     },
     {
       "name": "HumanWAM",
@@ -1225,7 +1466,10 @@
       "summary": "Action-conditioned latent world models from 22M to 8B parameters on a frozen V-JEPA 2.1 encoder, trained across 12 embodiments, with predictable compute scaling and zero-shot goal-image planning. Non-commercial (CC BY-NC-SA 4.0) checkpoints.",
       "paper": "https://arxiv.org/abs/2610.10515",
       "code": "https://github.com/facebookresearch/robo_jepa",
-      "timeline": null
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC-SA 4.0",
+      "licence_url": "https://github.com/facebookresearch/robo_jepa/blob/HEAD/LICENSE"
     },
     {
       "name": "UnifoLM-WLA-1.0",
@@ -1235,7 +1479,11 @@
       "summary": "Unitree's 6B humanoid foundation model, trained on about 2,500 hours of real-robot data across 64 tabletop and whole-body manipulation tasks, for grippers and dexterous hands. Apache-2.0 base weights and fine-tuning code.",
       "paper": "https://unigen-x.github.io/unifolm-wla.github.io/",
       "code": "https://github.com/unitreerobotics/unifolm-wla",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
+      "licence_url": "https://github.com/unitreerobotics/unifolm-wla/blob/HEAD/LICENSE",
+      "parameters": "6B"
     },
     {
       "name": "Depth Pro 2",
@@ -1245,7 +1493,10 @@
       "summary": "Estimates metric depth from a single image or video. Apple releases the weights for research use only.",
       "paper": "https://arxiv.org/abs/2611.26603",
       "code": "https://github.com/apple-aiml-research/ml-depth-pro-2",
-      "timeline": null
+      "timeline": null,
+      "access": "Research only",
+      "licence": "Apple restricts the weights to non-commercial research.",
+      "licence_url": "https://github.com/apple-aiml-research/ml-depth-pro-2"
     }
   ]
 }

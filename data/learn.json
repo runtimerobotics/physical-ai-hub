@@ -46,7 +46,7 @@
       "by": "Meta FAIR",
       "url": "https://github.com/facebookresearch/sparsh",
       "topic": "perception",
-      "summary": "Self-supervised touch encoders for DIGIT and GelSight sensors, with pretrained weights, datasets and the TacBench force, slip and pose tasks. Non-commercial licence.",
+      "summary": "Self-supervised touch encoders for DIGIT and GelSight sensors, with pretrained weights, datasets and the TacBench force, slip and pose tasks. Non-commercial licence. The linked GitHub repository is archived.",
       "added": "2026-12"
     },
     {
@@ -687,9 +687,9 @@
       "category": "tutorial",
       "title": "Modern Robotics",
       "by": "Kevin Lynch and Frank Park, Northwestern",
-      "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+      "url": "https://modernrobotics.northwestern.edu/",
       "topic": "manipulation",
-      "summary": "Free textbook, videos and software on kinematics, dynamics, planning and control of robot arms.",
+      "summary": "Northwestern video lessons on robot motion, kinematics, dynamics, planning and control.",
       "level": "intermediate"
     },
     {

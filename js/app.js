@@ -46,6 +46,9 @@ const report = (kind, name) => `<a class="report" href="${esc(`${REPO}/issues/ne
 // static copy of an entry built at deploy by scripts/build_pages.py: shares with a proper preview and is what search engines index
 const entryPage = (id) => `${location.origin}${location.pathname.replace(/[^/]*$/, '')}e/${id}.html`;
 
+function saveItem(label, title, href) {
+  return `<button type="button" class="hub-save" data-save-card="${esc(label)}" data-save-title="${esc(title)}" data-save-url="${esc(href)}">Save</button>`;
+}
 let DATA = [];
 let BY_ID = new Map();
 let YEARS = [1940, 2030];
@@ -67,7 +70,9 @@ const fmtDate = (e) => {
   if (e.date_precision === 'day') opts.day = 'numeric';
   return e._date.toLocaleDateString('en-GB', opts);
 };
+const usdTotal = f => !f || f.completed === false ? 0 : (f.currency === 'USD' ? f.amount : f.usd_equivalent) || 0;
 const fmtMoney = (f) => {
+  if (f?.display_amount) return f.display_amount;
   if (!f || f.amount == null) return 'Undisclosed';
   const n = f.amount;
   const sym = f.currency === 'USD' ? '$' : f.currency + ' ';
@@ -345,11 +350,11 @@ function render() {
 
 function renderHeroStats() {
   const count = (c) => DATA.filter((e) => e.category === c).length;
-  const money = DATA.reduce((s, e) => s + (e.category === 'funding' && e.funding?.completed !== false ? e.funding?.amount || 0 : 0), 0);
+  const money = DATA.reduce((s, e) => s + (e.category === 'funding' ? usdTotal(e.funding) : 0), 0);
   const stats = [
     [YEARS[1] - FIRST_YEAR, '', '', 'years of history'], [count('publication'), '', '', 'landmark papers'],
     [count('robot'), '', '', 'robots'], [count('software'), '', '', 'frameworks & models'],
-    [Math.round(money / 1e9), '$', 'B', 'in disclosed deals'],
+    [Math.round(money / 1e9), '$', 'B', 'in reported USD'],
   ];
   $('#hero-stats').innerHTML = stats.map(([n, pre, suf, label]) =>
     `<div><dt>${label}</dt><dd>${pre}<span class="num" data-to="${n}">${REDUCED ? n : 0}</span>${suf}</dd></div>`).join('');
@@ -423,7 +428,7 @@ function card(e) {
         <time datetime="${e.date}">${esc(fmtDate(e))}</time>
         ${e.significance === 3 ? '<span class="key">★ Key milestone</span>' : ''}
       </header>
-      ${f && f.amount != null ? `<p class="amount">${esc(fmtMoney(f))}<small>${esc(f.round || '')}</small></p>` : ''}
+      ${f && (f.amount != null || f.display_amount) ? `<p class="amount">${esc(fmtMoney(f))}<small>${esc(f.round || '')}</small></p>` : ''}
       <h3><button type="button" class="card-title" data-open="${e.id}">${esc(e.title)}</button></h3>
       <p class="summary">${esc(e.summary)}</p>
       <footer class="card-foot">
@@ -523,13 +528,13 @@ function renderFunding() {
   const deals = filtered;
   const byYear = new Map();
   deals.forEach((e) => {
-    if (e.funding?.amount == null || e.funding.completed === false) return; // deals that are pending or never closed don't count
-    byYear.set(yr(e), (byYear.get(yr(e)) || 0) + e.funding.amount);
+    if (!usdTotal(e.funding)) return; // deals that are pending or never closed don't count
+    byYear.set(yr(e), (byYear.get(yr(e)) || 0) + usdTotal(e.funding));
   });
   const ys = [...byYear.keys()].sort((a, b) => a - b);
   const chart = $('#funding-chart');
   if (!ys.length) {
-    chart.innerHTML = '<p class="hint">No disclosed deals match these filters.</p>';
+    chart.innerHTML = '<p class="hint">No deals with reported USD amounts match these filters.</p>';
   } else {
     const years = [];
     for (let y = ys[0]; y <= ys[ys.length - 1]; y++) years.push(y);
@@ -538,7 +543,7 @@ function renderFunding() {
     const step = [0.25, 0.5, 1, 2, 5, 10].map((s) => s * 1e9).find((s) => max / s <= 5) || 1e10;
     const ticks = [];
     for (let v = 0; v <= max; v += step) ticks.push(v);
-    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Bar chart of disclosed funding per year. Choose a bar to go to that year's deals.">
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Bar chart of funding in USD per year. Choose a bar to go to that year's deals.">
       <defs><linearGradient id="barg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--c-funding)"/><stop offset="1" stop-color="var(--c-company)"/></linearGradient></defs>
       ${ticks.map((v) => { const y = H - pad.b - (v / max) * (H - pad.b - pad.t); return `<line class="grid" x1="${pad.l}" x2="${W}" y1="${y}" y2="${y}"/><text class="tick" x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${fmtMoney({ amount: v, currency: 'USD' })}</text>`; }).join('')}
       ${years.map((y, i) => {
@@ -563,7 +568,7 @@ function renderFunding() {
   $('#funding-tl').innerHTML = [...new Set(newest.map(yr))].map((y) => {
     const g = newest.filter((e) => yr(e) === y), total = byYear.get(y);
     return `<li class="tl-year" data-year="${y}"><h3 class="tl-year-label">${y} <small>${g.length} ${g.length === 1 ? 'deal' : 'deals'}${total ? ` · ${esc(fmtMoney({ amount: total, currency: 'USD' }))} disclosed` : ''}</small></h3>
-      <ul class="news">${g.map((e) => `<li class="news-item"><p class="meta"><span>${esc(fmtDate(e))}</span>${e.funding?.round ? ` · ${esc(e.funding.round)}` : ''}${e.funding?.amount != null ? ` · <b>${esc(fmtMoney(e.funding))}</b>` : ''}${e.funding?.completed === false ? ' · not in totals' : ''}</p>
+      <ul class="news">${g.map((e) => `<li class="news-item"><p class="meta"><span>${esc(fmtDate(e))}</span>${e.funding?.round ? ` · ${esc(e.funding.round)}` : ''}${(e.funding?.amount != null || e.funding?.display_amount) ? ` · <b>${esc(fmtMoney(e.funding))}</b>` : ''}${e.funding?.completed === false ? ' · not in totals' : ''}</p>
         <h3><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button></h3><p>${esc(e.summary)}</p></li>`).join('')}</ul></li>`;
   }).join('') || '<li class="hint">No deals match these filters.</li>';
 }
@@ -745,7 +750,7 @@ async function renderJobs() {
   $('#jobs-more').hidden = jobsShown >= jobs.length;
   $('#jobs-body').innerHTML = jobs.slice(0, jobsShown).map((j) => `
     <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
-      <td class="co">${logo[j.company] ? `<img class="co-logo" src="${esc(logo[j.company])}" alt="" loading="lazy" width="20" height="20" onerror="this.remove()">` : ''}${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
+      <td class="co">${brandMark(j.company, logo[j.company])}${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')
     || '<tr><td colspan="4">No roles match.</td></tr>';
 }
 
@@ -758,6 +763,8 @@ async function renderRobots() {
   try { feed = await loadFeed('robots'); } catch (err) { $('#robots-meta').textContent = `Could not load robots (${err.message}).`; return; }
   if (!robotsReady) {
     robotsReady = true;
+    for (const tag of [...new Set(feed.robots.flatMap(r => r.stack))].sort()) $('#robots-stack').add(new Option(tag, tag));
+    $('#robots-stack').addEventListener('change', renderRobots);
     const types = new Set(feed.robots.map((r) => r.type));
     $('#robots-type').insertAdjacentHTML('beforeend', Object.entries(ROBOT_TYPES).filter(([k]) => types.has(k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''));
     $('#robots-price').insertAdjacentHTML('beforeend', PRICES.map((p) => `<option>${esc(p)}</option>`).join(''));
@@ -776,7 +783,7 @@ async function renderRobots() {
     });
   }
   const q = $('#robots-q').value.trim().toLowerCase(), type = $('#robots-type').value, use = $('#robots-use').value, price = $('#robots-price').value;
-  const list = feed.robots.filter((r) => (!type || r.type === type) && (!use || r.use.includes(use)) && (!price || r.price === price)
+  const list = feed.robots.filter((r) => (!$('#robots-stack').value || r.stack.includes($('#robots-stack').value)) && (!type || r.type === type) && (!use || r.use.includes(use)) && (!price || r.price === price)
     && (!q || `${r.name} ${r.maker} ${r.summary} ${r.stack.join(' ')}`.toLowerCase().includes(q)));
   $('#robots-meta').textContent = `${feed.robots.length} robots you can buy and use to learn, collect data and train Physical AI models, from sub-$1,000 kits to research humanoids. `
     + `Prices are rough bands from public list prices, last checked ${feed.checked}; check the maker's site for current prices and availability. Listing is not an endorsement.`;
@@ -789,9 +796,10 @@ async function renderRobots() {
       <p>${esc(r.summary)}</p>
       <p class="tags">${r.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
       <p class="robot-actions">${ext(r.url, 'Buy / official page ↗')}${r.timeline ? ` <a href="#/item/${esc(r.timeline)}">On the timeline</a>` : ''}</p>
-      <p class="card-foot2"><label class="check"><input type="checkbox" data-compare="${esc(r.name)}"${compare.has(r.name) ? ' checked' : ''}> Compare</label>${report('Robot', r.name)}</p>
+      <p class="card-foot2"><label class="check"><input type="checkbox" data-compare="${esc(r.name)}"${compare.has(r.name) ? ' checked' : ''}> Compare</label>${saveItem('Robots', r.name, r.url)}${report('Robot', r.name)}</p>
     </li>`).join('') || '<li class="hint">No robots match.</li>';
   renderCompare(feed);
+  document.dispatchEvent(new Event('hub-cards'));
 }
 function renderCompare(feed) {
   const rows = feed.robots.filter((r) => compare.has(r.name));
@@ -805,8 +813,16 @@ function renderCompare(feed) {
       <thead><tr><th scope="col"></th>${rows.map((r) => `<th scope="col">${esc(r.name)}</th>`).join('')}</tr></thead>
       <tbody>${field('Maker', (r) => esc(r.maker))}${field('Type', (r) => esc(ROBOT_TYPES[r.type] || r.type))}
         ${field('Price band', (r) => esc(r.price || 'On request'))}${field('For', (r) => esc(r.use.join(' & ')))}
-        ${field('Software', (r) => esc(r.stack.join(', ') || '–'))}${field('About', (r) => esc(r.summary))}
+        ${field('About', (r) => esc(r.summary))}
         ${field('Link', (r) => ext(r.url, 'Official page ↗'))}</tbody></table></div>`;
+}
+
+function brandMark(name, src, event = false) {
+  const initials = name.split(/\s+/).slice(0,2).map(word => word[0]).join('').toUpperCase();
+  const cls = event ? 'event-logo' : 'co-logo';
+  const fallback = `<span aria-hidden="true" class="hub-initials ${cls}">${esc(initials)}</span>`;
+  if (!src) return fallback;
+  return `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">${fallback}`;
 }
 
 const SEGMENTS = { humanoids: 'Humanoids & general-purpose robots', foundation: 'Robot AI & foundation models', autonomy: 'Autonomous vehicles',
@@ -849,7 +865,7 @@ async function renderCompanies() {
     return `
     <li class="news-item company">
       <p class="meta"><span>${esc(SEGMENTS[c.segment] || c.segment)}</span> · ${esc(c.country)}</p>
-      <h3>${c.logo ? `<img class="co-logo" src="${esc(c.logo)}" alt="" loading="lazy" width="20" height="20" onerror="this.remove()">` : ''}${esc(c.name)}</h3>
+      <h3>${brandMark(c.name, c.logo)}${esc(c.name)}</h3>
       <p>${esc(c.summary)}</p>
       <p class="robot-actions">${ext(c.url, 'Website ↗')}${c.timeline_org ? ` <a href="#/list?q=${encodeURIComponent(c.timeline_org)}">On the timeline</a>` : ''}`
       + `${board ? ` ${ext(board.board, `${board.open} open roles ↗`)}` : ''}${report('Company', c.name)}</p>
@@ -859,6 +875,30 @@ async function renderCompanies() {
 
 const MODEL_TYPES = { vla: 'Vision-language-action (VLA)', policy: 'Imitation-learning policy', vlm: 'Vision-language & reasoning',
   'world-model': 'World model', perception: 'Perception & 3D vision', navigation: 'Navigation' };
+const modelChoices = new Set();
+function access(m) {
+  return m.access || 'Licence unverified';
+}
+function showModelComparison(feed) {
+  const rows = feed.models.filter(m => modelChoices.has(m.name));
+  const box = $('#models-compare');
+  box.hidden = !rows.length;
+  if (!rows.length) { box.replaceChildren(); return; }
+  const field = (label, value) => '<tr><th scope="row">' + label + '</th>' +
+    rows.map(m => '<td>' + value(m) + '</td>').join('') + '</tr>';
+  box.innerHTML = '<div class="compare-head"><h3>Compare models (' + rows.length + ')</h3>' +
+    (rows.length === 1 ? '<span>Choose another model below.</span>' : '') +
+    '<button class="ghost" type="button" data-clear>Clear</button></div>' +
+    '<div class="compare-scroll" tabindex="0"><table class="list compare-table"><thead><tr><th>Model</th>' +
+    rows.map(m => '<th scope="col">' + esc(m.name) + '</th>').join('') + '</tr></thead><tbody>' +
+    field('Organisation', m => esc(m.org)) + field('Year', m => esc(m.year)) +
+    field('Type', m => esc(MODEL_TYPES[m.type])) + field('Access', m => esc(access(m))) +
+    field('Parameters', m => esc(m.parameters || 'Not verified')) +
+    field('Licence', m => esc(m.licence || 'Check source')) +
+    field('Capabilities', m => esc(m.summary)) +
+    field('Sources', m => [m.paper && ext(m.paper, 'Publication ↗'), m.code && ext(m.code, 'Repository ↗'),
+      m.licence_url && ext(m.licence_url, 'Terms ↗')].filter(Boolean).join(' ')) + '</tbody></table></div>';
+}
 let modelsReady = false;
 async function renderModels() {
   let feed;
@@ -866,7 +906,23 @@ async function renderModels() {
   if (!modelsReady) {
     modelsReady = true;
     $('#models-type').insertAdjacentHTML('beforeend', Object.entries(MODEL_TYPES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join(''));
-    for (const id of ['#models-q', '#models-type', '#models-code']) $(id).addEventListener('input', renderModels);
+    for (const v of [...new Set(feed.models.map(access))].sort()) $('#models-access').add(new Option(v, v));
+    for (const year of [...new Set(feed.models.map(m => m.year))].sort((a,b) => b-a)) $('#models-year').add(new Option(year, year));
+    $('#models-list').addEventListener('change', e => {
+      const c = e.target.closest('[data-model-compare]');
+      if (!c) return;
+      if (c.checked) modelChoices.add(c.dataset.modelCompare);
+      else modelChoices.delete(c.dataset.modelCompare);
+      showModelComparison(feed);
+    });
+    $('#models-compare').addEventListener('click', e => {
+      if (e.target.closest('[data-clear]')) {
+        modelChoices.clear();
+        renderModels();
+        $('#models-q').focus({preventScroll:true});
+      }
+    });
+    for (const id of ['#models-q', '#models-type', '#models-code', '#models-year', '#models-access']) $(id).addEventListener('input', renderModels);
     document.querySelector('#view-models .view-switch').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-models-view]');
       if (!b) return;
@@ -876,31 +932,51 @@ async function renderModels() {
   }
   const asTimeline = document.querySelector('[data-models-view="timeline"]').getAttribute('aria-pressed') === 'true';
   const q = $('#models-q').value.trim().toLowerCase(), type = $('#models-type').value, code = $('#models-code').checked;
-  const list = feed.models.filter((m) => (!type || m.type === type) && (!code || m.code)
-    && (!q || `${m.name} ${m.org} ${m.summary}`.toLowerCase().includes(q)));
+  const rights = $('#models-access').value, year = $('#models-year').value;
+  const list = feed.models.filter((m) => (!rights || access(m) === rights) && (!year || String(m.year) === year) && (!type || m.type === type) && (!code || m.code)
+    && (!q || `${m.name} ${m.org} ${m.summary} ${access(m)} ${m.licence || ''}`.toLowerCase().includes(q)));
   $('#models-meta').textContent = `${feed.models.length} AI models used to give robots perception, reasoning and control: vision-language-action models, `
-    + `imitation-learning policies, vision-language models, world models, perception and navigation models. Newest first; each links to its paper and, where released, its code or weights. Last checked ${feed.checked}.`;
+    + `imitation-learning policies, vision-language models, world models, perception and navigation models. Newest first; a code licence covers the repository and may differ from the terms for weights. Last checked ${feed.checked}.`;
   const card = (m) => `
     <li class="news-item model">
-      <p class="meta"><span>${esc(MODEL_TYPES[m.type] || m.type)}</span> · ${m.year}${m.code ? ' <b class="open-badge">Open</b>' : ''}</p>
+      <p class="meta"><span>${esc(MODEL_TYPES[m.type] || m.type)}</span> · ${m.year} <b class="open-badge">${esc(access(m))}</b></p>
       <h3>${esc(m.name)}</h3><p class="maker">${esc(m.org)}</p>
       <p>${esc(m.summary)}</p>
-      <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, m.code.includes('huggingface.co') ? 'Weights on Hugging Face ↗' : 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}${report('Model', m.name)}</p>
+      ${m.licence ? `<p class="hint">${esc(m.licence)} · ${ext(m.licence_url, 'Terms ↗')}${m.base_terms ? ' · ' + ext(m.base_terms, 'Base terms ↗') : ''}</p>` : ''}
+      <label class="check"><input type="checkbox" data-model-compare="${esc(m.name)}"${modelChoices.has(m.name) ? ' checked' : ''}> Compare</label>
+      <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, m.code.includes('huggingface.co') ? 'Weights on Hugging Face ↗' : 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}${saveItem('Models', m.name, m.paper || m.code)}${report('Model', m.name)}</p>
     </li>`;
+  showModelComparison(feed);
   showCount('models', list.length, feed.models.length, 'models');
   const years = [...new Set(list.map((m) => m.year))].sort((a, b) => b - a);
   $('#models-list').classList.toggle('models-tl', asTimeline);
   $('#models-list').innerHTML = (asTimeline
     ? years.map((y) => `<li class="tl-year"><h3 class="tl-year-label">${y}</h3><ul class="news models">${list.filter((m) => m.year === y).map(card).join('')}</ul></li>`).join('')
     : list.map(card).join('')) || '<li class="hint">No models match.</li>';
+  document.dispatchEvent(new Event('hub-cards'));
 }
 
+function deadlineText(e, now = Date.now()) {
+  if (!e.deadline) return '';
+  if (e.deadline_at) {
+    const at = new Date(e.deadline_at);
+    if (!Number.isFinite(+at) || now > +at) return '';
+    const local = new Intl.DateTimeFormat(undefined, {dateStyle:'medium', timeStyle:'long'}).format(at);
+    return e.deadline_for + ' by ' + local + (e.deadline_zone ? ' (' + e.deadline + ' ' + e.deadline_at.slice(11,16) + ' ' + e.deadline_zone + ')' : '');
+  }
+  // A date alone does not establish a closing instant. Keep it through the last UTC−12 day.
+  if (now >= Date.parse(e.deadline + 'T00:00:00Z') + 36 * 3600000) return '';
+  return e.deadline_for + ' · ' + eventDates(e.deadline, e.deadline) + ' · Check organiser for closing time';
+}
 const EVENT_TYPES = { conference: 'Research conference', ros: 'ROS community', industry: 'Industry show', competition: 'Competition', school: 'Summer school' };
 const EVENT_REGIONS = { india: 'India', asia: 'Rest of Asia', europe: 'Europe', 'north-america': 'North America' };
 const eventDates = (start, end) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   .formatRange(new Date(`${start}T00:00`), new Date(`${end}T00:00`));
 let eventsReady = false;
+let eventTimer;
 async function renderEvents() {
+  clearTimeout(eventTimer);
+  eventTimer = setTimeout(() => { if (state.view === 'events') renderEvents(); }, 60000);
   let feed;
   try { feed = await loadFeed('events'); } catch (err) { $('#events-meta').textContent = `Could not load events (${err.message}).`; return; }
   if (!eventsReady) {
@@ -919,11 +995,11 @@ async function renderEvents() {
   showCount('events', list.length, upcoming.length, 'events');
   $('#events-list').innerHTML = list.map((e) => `
     <li class="news-item robot">
-      ${e.logo ? `<img class="event-logo" src="${esc(e.logo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+      ${brandMark(e.name, e.logo, true)}
       <p class="meta"><span>${esc(EVENT_TYPES[e.type] || e.type)}</span> · <time datetime="${esc(e.start)}">${esc(eventDates(e.start, e.end))}</time></p>
       <h3>${esc(e.name)}</h3><p class="maker">${esc(e.place)}</p>
       <p>${esc(e.summary)}</p>
-      ${e.deadline >= today ? `<p><strong>${esc(e.deadline_for)} by ${esc(eventDates(e.deadline, e.deadline))}</strong></p>` : ''}
+      ${deadlineText(e) ? `<p><strong>${esc(deadlineText(e))}</strong> ${e.deadline_source ? ext(e.deadline_source, 'Deadline details ↗') : ''}</p>` : ''}
       <p class="robot-actions">${ext(e.url, 'Official site ↗')} ${report('Event', e.name)}</p>
     </li>`).join('') || '<li class="hint">No upcoming events match.</li>';
 }

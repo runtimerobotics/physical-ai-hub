@@ -12,7 +12,7 @@
     return el;
   };
   const paths = {
-    menu: 'M3 6h18M3 12h18M3 18h18', search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+    saved: 'M6 3h12v18l-6-4-6 4Z', menu: 'M3 6h18M3 12h18M3 18h18', search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
     close: 'M5 5l14 14M19 5L5 19', timeline: 'M3 12a9 9 0 1 0 3-6L3 9M3 4v5h5M12 7v5l3 2',
     news: 'M3 5h15v14H5a2 2 0 0 1-2-2ZM18 9h3v8q0 2-3 2M7 9h7M7 13h7',
     paper: 'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h5',
@@ -101,7 +101,8 @@
   menu.setAttribute('aria-controls', nav.id);
   menu.setAttribute('aria-expanded', 'false');
   header.insertBefore(menu, nav);
-  header.append(search);
+  const savedButton = control('saved', 'Saved items');
+  header.append(savedButton, search);
   header.classList.add('hub-header');
   const dock = make('nav', 'hub-dock');
   dock.setAttribute('aria-label', 'Shortcuts');
@@ -175,7 +176,62 @@
   status.setAttribute('role', 'status');
   const list = make('div', 'hub-results');
   line.append(icon('search'), input, close);
-  dialog.append(line, status, list);
+  const filters = make('div', 'hub-filters');
+  const scope = make('select');
+  scope.setAttribute('aria-label', 'Search in');
+  scope.add(new Option('All sections', ''));
+  for (const label of ['Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs'])
+    scope.add(new Option(label, label));
+  const savedOnly = make('button', 'ghost', 'Saved');
+  savedOnly.type = 'button';
+  const storageKey = 'physical-ai-hub-saved-v1';
+  let saved = new Map(), temporary = false;
+  try {
+    const data = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    for (const item of data) {
+      if (typeof item.title === 'string' && typeof item.label === 'string' && /^https?:\/\//i.test(item.href))
+        saved.set(item.href, item);
+    }
+  } catch { temporary = true; }
+  let onlySaved = false;
+  function updateButtons() {
+    savedOnly.setAttribute('aria-pressed', String(onlySaved));
+    savedOnly.textContent = 'Saved (' + saved.size + ')';
+    savedButton.classList.toggle('has-saved', saved.size > 0);
+    document.querySelectorAll('button[data-save-url]').forEach(b => {
+      const active = saved.has(b.dataset.saveUrl);
+      b.setAttribute('aria-pressed', String(active));
+      b.textContent = active ? 'Saved' : 'Save';
+      b.setAttribute('aria-label', (active ? 'Unsave ' : 'Save ') + b.dataset.saveTitle);
+    });
+  }
+  function toggle(item) {
+    if (saved.has(item.href)) saved.delete(item.href);
+    else saved.set(item.href, {label:item.label, title:item.title, href:item.href});
+    try { localStorage.setItem(storageKey, JSON.stringify([...saved.values()])); }
+    catch { temporary = true; }
+    updateButtons();
+    if (dialog.open && onlySaved) render();
+    if (temporary) status.textContent = 'Browser storage unavailable. Saves last until reload.';
+  }
+  function saveControl(item) {
+    const b = make('button', 'hub-save');
+    b.type = 'button';
+    b.dataset.saveUrl = item.href;
+    b.dataset.saveTitle = item.title;
+    b.onclick = () => toggle(item);
+    return b;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-save-card]');
+    if (!b) return;
+    e.stopPropagation();
+    toggle({title:b.dataset.saveTitle, href:b.dataset.saveUrl, label:b.dataset.saveCard});
+  }, true);
+  document.addEventListener('hub-cards', updateButtons);
+  filters.append(scope, savedOnly);
+  dialog.append(line, filters, status, list);
+  updateButtons();
   document.body.append(dialog);
   let loading, missing = 0;
   const records = [];
@@ -210,14 +266,26 @@
       }
     } catch { missing++; }
   }
+  async function loadIndex() {
+    try {
+      const res = await fetch(url('data/search.json'));
+      if (!res.ok) throw new Error();
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.every(r => Array.isArray(r) && r.length === 4)) throw new Error();
+      for (const [kind, title, href, terms] of rows) add(kind, title, url(href), terms);
+    } catch { await Promise.all(sources.map(load)); }
+  }
   function render(limit = 40) {
     const q = normalize(input.value.trim());
     const words = q.split(/\s+/);
     const rank = r => r.name === q ? 0 : r.name.startsWith(q) ? 1 : r.name.includes(q) ? 2 : 3;
-    const matches = q ? records.filter(r => words.every(w => r.terms.includes(w))).sort((a,b) => rank(a)-rank(b))
-                      : records.filter(r => r.label === 'Section');
-    status.textContent = (q ? (matches.length ? 'Showing ' + Math.min(limit, matches.length) + ' of ' + matches.length + ' matches' : 'No matches. Try a different term.') : 'Browse sections')
-      + (missing ? ' · Some sources unavailable' : '');
+    const pool = onlySaved ? [...saved.values()].reverse().map(r => ({...r, name:normalize(r.title), terms:normalize(r.label + ' ' + r.title)})) : records;
+    const matches = pool.filter(r => (!scope.value || r.label.split(' · ')[0] === scope.value) &&
+      (q ? words.every(w => r.terms.includes(w)) : onlySaved || scope.value || r.label === 'Section'));
+    if (q) matches.sort((a,b) => rank(a)-rank(b));
+    status.textContent = (onlySaved && !saved.size ? 'Use Save beside a result to keep it in this browser.' :
+      (q || onlySaved || scope.value) ? (matches.length ? 'Showing ' + Math.min(limit,matches.length) + ' of ' + matches.length + ' matches' : 'No matches. Try a different term.') : 'Browse sections')
+      + (missing ? ' · Some sources unavailable' : '') + (temporary ? ' · Session only' : '');
     list.replaceChildren();
     for (const r of matches.slice(0,limit)) {
       const a = make('a');
@@ -225,33 +293,43 @@
       const external = a.origin !== root.origin;
       if (external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       a.append(make('small', '', r.label + (external ? ' ↗' : '')), make('span', '', r.title));
-      list.append(a);
+      const row = make('div', 'hub-result');
+      row.append(a, saveControl(r));
+      list.append(row);
     }
+    updateButtons();
     if (matches.length > limit) {
       const more = make('button', 'ghost', 'Show more results');
       more.onclick = () => {
         render(limit + 40);
-        list.children[limit]?.focus();
+        list.children[limit]?.querySelector('a')?.focus();
       };
       list.append(more);
     }
     if (limit === 40) list.scrollTop = 0;
   }
-  search.onclick = () => {
+  scope.onchange = () => render();
+  savedOnly.onclick = () => { onlySaved = !onlySaved; scope.value = ''; input.value = ''; render(); };
+  savedButton.onclick = () => openSearch(true);
+  search.onclick = () => openSearch(false);
+  function openSearch(savedMode) {
+    onlySaved = savedMode;
+    scope.value = '';
+    input.value = '';
     collapse();
     dialog.showModal();
     input.focus();
     input.select();
     render();
     if (!loading) {
-      status.textContent = 'Loading search…';
-      loading = Promise.all(sources.map(load)).then(() => render());
+      if (!savedMode) status.textContent = 'Loading search…';
+      loading = loadIndex().then(() => render());
     }
   };
   input.oninput = () => render();
   input.onkeydown = e => {
-    if (e.key === 'Enter' && input.value.trim()) list.firstElementChild?.click();
-    if (e.key === 'ArrowDown') { e.preventDefault(); list.firstElementChild?.focus(); }
+    if (e.key === 'Enter' && input.value.trim()) list.querySelector('a')?.click();
+    if (e.key === 'ArrowDown') { e.preventDefault(); list.querySelector('a')?.focus(); }
   };
   close.onclick = () => dialog.close();
   list.onclick = e => { if (e.target.closest('a')) dialog.close(); };

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <script defer src="js/navigation.js?v=1"></script>
+  <script defer src="js/navigation.js?v=2"></script>
   <script defer src="js/analytics.js"></script>
 </head>
 <body>
@@ -143,7 +143,7 @@
     </section>
     <section id="view-funding" class="view" aria-label="Funding" hidden>
       <h1 class="view-title">Follow the money</h1>
-      <p class="hint">Disclosed funding and acquisitions per year. Totals cover only the deals in this dataset that have a disclosed amount and that went through, so they show notable deals, not the whole market. Click a bar to go to that year's deals.</p>
+      <p class="hint">Totals use reported USD amounts for completed deals only. Local currencies appear on individual deals. Click a bar to go to that year's deals.</p>
       <div id="funding-chart"></div>
       <div class="feed-controls">
         <div class="mode-switch view-switch" role="group" aria-label="Funding view">
@@ -203,6 +203,7 @@
           <input id="robots-q" type="search" placeholder="Robot, maker or framework…" autocomplete="off"></label>
         <label>Type <select id="robots-type"><option value="">All types</option></select></label>
         <label>For <select id="robots-use"><option value="">Education or research</option><option value="education">Education</option><option value="research">Research</option></select></label>
+        <label>Software <select id="robots-stack"><option value="">Any stack</option></select></label>
         <label>Price <select id="robots-price"><option value="">Any price</option></select></label>
       </div>
       <p class="hint count" id="robots-count" role="status"></p>
@@ -218,7 +219,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="models-q" type="search" placeholder="Model, lab or idea…" autocomplete="off"></label>
         <label>Kind <select id="models-type"><option value="">All kinds</option></select></label>
-        <label><input id="models-code" type="checkbox"> Code or weights available</label>
+        <label>Access <select id="models-access"><option value="">All access types</option></select></label>
+        <label>Year <select id="models-year"><option value="">All years</option></select></label>
+        <label><input id="models-code" type="checkbox"> Has code or weights link</label>
         <div class="mode-switch view-switch" role="group" aria-label="Models view">
           <button type="button" data-models-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
           <button type="button" data-models-view="timeline" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 7h6M6 12h6M12 17h6"/></svg>Timeline</button>
@@ -226,6 +229,7 @@
       </div>
       <p class="hint count" id="models-count" role="status"></p>
       <h2 class="visually-hidden">Models</h2>
+      <section id="models-compare" class="compare" aria-live="polite" hidden></section>
       <ul id="models-list" class="news models"></ul>
     </section>
     <section id="view-companies" class="view" aria-label="Companies" hidden>

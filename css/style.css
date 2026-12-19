@@ -681,3 +681,40 @@ html:has(.hub-search[open]) { overflow: hidden; }
   .hub-dock { display: none; }
   body:has(.hub-dock) .consent { bottom: .5rem; }
 }
+
+/* Saved resources and section search */
+.hub-result { display: flex; gap: .45rem; align-items: center; padding-right: .35rem; }
+.hub-result a { flex: 1; min-width: 0; }
+.hub-filters { display: flex; justify-content: space-between; gap: .6rem; padding: .75rem 1rem 0; }
+.hub-filters select, .hub-save { font: inherit; font-size: .86rem; color: var(--fg); background: var(--card); border: 1px solid var(--border-2); border-radius: .6rem; padding: .45rem .7rem; cursor: pointer; }
+.hub-save[aria-pressed=true], .hub-filters [aria-pressed=true], .hub-control.has-saved { color: var(--accent); background: var(--bg-2); }
+.hub-save:hover { border-color: var(--accent); }
+.hub-save:focus-visible { outline-offset: 1px; }
+.hub-filters .ghost { font-size: .86rem; }
+.hub-result + .hub-result { border-top: 1px solid var(--border); }
+.model .open-badge { white-space: normal; line-height: 1.6; color: var(--accent); background: var(--bg-2); }
+.model label.check, .hub-save { min-height: 40px; display: inline-flex; align-items: center; gap: .4rem; }
+.model .robot-actions, .card-foot2 { flex-wrap: wrap; }
+.compare-scroll { max-width: 100%; overscroll-behavior-x: contain; }
+@media (max-width: 48rem) {
+  .hub-input input { font-size: 16px; }
+  .hub-search { margin-top: 3dvh; max-height: 92dvh; }
+  .hub-results { max-height: min(60dvh, calc(92dvh - 175px)); }
+  .hub-save { min-height: 44px; }
+  .feed-controls select { max-width: min(78vw, 19rem); }
+  .feed-controls label { max-width: 100%; flex-wrap: wrap; }
+  .compare-head { flex-wrap: wrap; }
+  .hub-header .views { padding-bottom: calc(1.3rem + env(safe-area-inset-bottom)); }
+  .hub-dock a { min-height: 54px; }
+}
+@media (max-width: 23rem) {
+  .hub-header { padding-inline: .35rem; gap: 0; }
+  .hub-header .logo { font-size: .92rem; gap: .25rem; }
+  .hub-header .logo-mark { width: 18px; height: 18px; }
+}
+@media (max-width: 19rem) { .hub-header .logo-mark { display: none; } }
+
+img + .hub-initials { display: none; }
+.hub-initials { display: inline-grid; place-items: center; background: var(--bg-2); color: var(--accent); font-size: .62rem; font-weight: 600; vertical-align: middle; }
+.hub-initials.event-logo { width: 56px; font-size: 1.05rem; }
+.hub-initials.co-logo { width: 24px; height: 24px; }
