@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17",
+  "checked": "2026-12-19",
   "models": [
     {
       "name": "HWM-0",
@@ -1235,6 +1235,16 @@
       "summary": "Unitree's 6B humanoid foundation model, trained on about 2,500 hours of real-robot data across 64 tabletop and whole-body manipulation tasks, for grippers and dexterous hands. Apache-2.0 base weights and fine-tuning code.",
       "paper": "https://unigen-x.github.io/unifolm-wla.github.io/",
       "code": "https://github.com/unitreerobotics/unifolm-wla",
+      "timeline": null
+    },
+    {
+      "name": "Depth Pro 2",
+      "org": "Apple",
+      "type": "perception",
+      "year": 2026,
+      "summary": "Estimates metric depth from a single image or video. Apple releases the weights for research use only.",
+      "paper": "https://arxiv.org/abs/2611.26603",
+      "code": "https://github.com/apple-aiml-research/ml-depth-pro-2",
       "timeline": null
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17",
+  "checked": "2026-12-19",
   "robots": [
     {
       "name": "SO-101",
@@ -913,6 +913,55 @@
       "url": "https://global.agilex.ai/products/nero-7-dof-humanoid-robot-arm",
       "timeline": null,
       "image": "https://global.agilex.ai/cdn/shop/files/7_-_45_3.png?v=1765176593&width=800"
+    },
+    {
+      "name": "EarthRover Mini+",
+      "maker": "FrodoBots",
+      "type": "mobile",
+      "use": [
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "EarthRovers SDK"
+      ],
+      "summary": "Use the EarthRovers SDK to test navigation models or drive the rover in a browser with front and rear camera views.",
+      "url": "https://shop.frodobots.com/collections/earth-rovers/products/miniplus",
+      "timeline": null,
+      "image": "https://shop.frodobots.com/cdn/shop/files/42.png?v=1758969833&width=1080"
+    },
+    {
+      "name": "ugo Pro R&D",
+      "maker": "ugo",
+      "type": "mobile-manipulator",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "ROS 2",
+        "LeRobot"
+      ],
+      "summary": "The imitation learning kit records video and the movements of two teleoperated arms for training.",
+      "url": "https://ugo.plus/ai/ugo-pro-rd/",
+      "timeline": null,
+      "image": "https://ugo.plus/wp-content/uploads/2025/10/rd-front-01.png"
+    },
+    {
+      "name": "Husky A300",
+      "maker": "Clearpath Robotics",
+      "type": "mobile",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [
+        "ROS 2"
+      ],
+      "summary": "An outdoor research platform with ROS 2 support and optional sensors for navigation experiments.",
+      "url": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/tutorials_husky/",
+      "timeline": null,
+      "image": "https://s3.amazonaws.com/assets.clearpathrobotics.com/wp-content/uploads/2024/09/24125735/Husky_A300_Webpage1.png"
     }
   ]
 }

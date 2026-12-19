@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17",
+  "checked": "2026-12-19",
   "companies": [
     {
       "name": "Figure AI",
@@ -1928,7 +1928,7 @@
       "timeline_org": null
     },
     {
-      "name": "Duality Robotics",
+      "name": "Duality AI",
       "segment": "software",
       "country": "USA",
       "url": "https://www.duality.ai/",
@@ -2367,6 +2367,24 @@
       "summary": "Makes the AuterionOS software and Skynode autopilot hardware that let drones and other robots operate autonomously and in swarms, mainly for defence.",
       "logo": null,
       "timeline_org": "Auterion"
+    },
+    {
+      "name": "Cyberbotics",
+      "segment": "software",
+      "country": "Switzerland",
+      "url": "https://www.cyberbotics.com/",
+      "summary": "Develops the Webots robot simulator and provides simulation services.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Rapyuta Robotics",
+      "segment": "warehouse",
+      "country": "Japan",
+      "url": "https://www.rapyuta-robotics.com/",
+      "summary": "Builds mobile robots for warehouse picking and systems for automated storage and retrieval.",
+      "logo": null,
+      "timeline_org": null
     }
   ]
 }

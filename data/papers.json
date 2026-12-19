@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-19",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -3061,6 +3061,39 @@
    "summary": "Treats humanoid control as next-token prediction with a causal transformer trained on simulated rollouts, motion capture and human videos, letting a full-size humanoid walk in San Francisco zero-shot.",
    "url": "https://arxiv.org/abs/2402.19469",
    "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth",
+   "authors": "Hu, Mihajlovic, Duong, Lipson, Dong, Delaunoy, Richter, Koltun",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "perception",
+   "summary": "Estimates metric depth from a single camera while preserving object boundaries and reducing variation across video frames.",
+   "url": "https://arxiv.org/abs/2611.26603",
+   "code": "https://github.com/apple-aiml-research/ml-depth-pro-2",
+   "timeline": null
+  },
+  {
+   "title": "DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning",
+   "authors": "Jiang, Xie, Lin, Xu, Wan, Mandlekar, Fan, Zhu",
+   "year": 2024,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Uses a small set of demonstrations to generate coordinated trajectories for two dexterous hands in simulation.",
+   "url": "https://arxiv.org/abs/2410.24185",
+   "code": "https://github.com/NVlabs/dexmimicgen",
+   "timeline": null
+  },
+  {
+   "title": "TACTO: A Fast, Flexible, and Open-source Simulator for High-Resolution Vision-based Tactile Sensors",
+   "authors": "Wang, Lambeta, Chou, Calandra",
+   "year": 2020,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Simulates the images produced by DIGIT and OmniTact sensors for experiments with grasp stability and marble manipulation.",
+   "url": "https://arxiv.org/abs/2012.08456",
+   "code": "https://github.com/facebookresearch/tacto",
    "timeline": null
   }
  ]

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17",
+  "checked": "2026-12-19",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -1516,6 +1516,36 @@
       "topic": "perception",
       "level": "advanced",
       "summary": "Design files, firmware, a Python and ROS 2 interface, simulation meshes and example models for Meta's multimodal fingertip touch sensor. Non-commercial licence.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Simulating sensors in Gazebo Harmonic",
+      "by": "Gazebo",
+      "url": "https://gazebosim.org/docs/harmonic/sensors/",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Add an IMU, a contact sensor and lidar to a simulated world and inspect their readings.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Webots",
+      "by": "Cyberbotics",
+      "url": "https://github.com/cyberbotics/webots",
+      "topic": "simulation",
+      "level": "beginner",
+      "summary": "Explore robot simulation with an open-source simulator and introductory tutorials.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "ros2_control demos",
+      "by": "ros-controls",
+      "url": "https://github.com/ros-controls/ros2_control_demos",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Use RRBot to explore hardware interfaces and switch between controllers.",
       "added": "2026-12"
     }
   ]
