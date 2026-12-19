@@ -932,9 +932,9 @@
       "category": "docs",
       "title": "ROS 2 documentation",
       "by": "Open Robotics",
-      "url": "https://docs.ros.org/en/jazzy/",
+      "url": "https://github.com/ros2/ros2_documentation/tree/jazzy/source",
       "topic": "software",
-      "summary": "Install guides, concepts, tutorials and API reference for ROS 2 Jazzy."
+      "summary": "Browse the official ROS 2 Jazzy documentation on GitHub. Start with Installation, Concepts or Tutorials."
     },
     {
       "category": "docs",

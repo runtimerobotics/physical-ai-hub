@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "models": [
     {
       "name": "HWM-0",
@@ -95,7 +95,10 @@
       "summary": "VLA for dexterous hands that adds memory and touch and torque sensing to a Qwen3-VL backbone; version 1.1 code (Apache-2.0) and checkpoints (non-commercial licence) came out in November 2026.",
       "paper": "https://arxiv.org/abs/2605.03269",
       "code": "https://github.com/RLWRLD/RLDX-1",
-      "timeline": null
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "Apache-2.0 code. RLDX-1-PT weights use the non-commercial RLWRLD Model License v1.0.",
+      "licence_url": "https://huggingface.co/RLWRLD/RLDX-1-PT"
     },
     {
       "name": "VGGT",
@@ -105,7 +108,10 @@
       "summary": "Feed-forward transformer that predicts camera poses, depth and point maps from one or many images in a single pass.",
       "paper": "https://arxiv.org/abs/2503.11651",
       "code": "https://github.com/facebookresearch/vggt",
-      "timeline": "vggt-2025"
+      "timeline": "vggt-2025",
+      "access": "Mixed licences",
+      "licence": "The original checkpoint is non-commercial. VGGT-1B-Commercial has separate terms and use restrictions.",
+      "licence_url": "https://github.com/facebookresearch/vggt"
     },
     {
       "name": "Alpamayo 2 Edge for Robotics",
@@ -151,7 +157,10 @@
       "summary": "VLA that adds whole-body control of humanoids such as Apptronik's Apollo 2 and dexterous five-finger manipulation, paired with the ER 2 reasoning model and an On-Device 2 version; available to early-access partners.",
       "paper": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
       "code": null,
-      "timeline": "gemini-robotics-2-2026"
+      "timeline": "gemini-robotics-2-2026",
+      "access": "Limited access",
+      "licence": "Early partner access for the VLA and On-Device models. ER 2 has a separate access route.",
+      "licence_url": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/"
     },
     {
       "name": "π0.7",
@@ -233,9 +242,12 @@
       "org": "Unitree Robotics",
       "type": "vla",
       "year": 2026,
-      "summary": "Unitree's open VLA for humanoid manipulation, released with code and weights.",
+      "summary": "Unitree’s VLA for humanoid manipulation, with code and downloadable weights.",
       "code": "https://github.com/unitreerobotics/unifolm-vla",
-      "timeline": null
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "UnifoLM-VLA-Base weights under CC BY-NC-SA 4.0.",
+      "licence_url": "https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base"
     },
     {
       "name": "DM0",
@@ -271,7 +283,10 @@
       "summary": "One autoregressive stream for robot reasoning and action, with an SO-101 checkpoint.",
       "paper": "https://arxiv.org/abs/2608.11739",
       "code": "https://github.com/OpenGalaxea/GalaxeaVLA",
-      "timeline": null
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "G0.5 Community License for current weights. Earlier revisions have separate terms.",
+      "licence_url": "https://huggingface.co/OpenGalaxea/G05"
     },
     {
       "name": "τ0-VLA",
@@ -377,7 +392,10 @@
       "year": 2025,
       "summary": "Thinks before acting and transfers motions across robots; paired with the Gemini Robotics-ER 1.5 reasoning model.",
       "paper": "https://arxiv.org/abs/2510.03342",
-      "timeline": "gemini-robotics-1-5-2025"
+      "timeline": "gemini-robotics-1-5-2025",
+      "access": "Limited access",
+      "licence": "DeepMind announced select partner access for the VLA. The ER 1.5 API is separate.",
+      "licence_url": "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/"
     },
     {
       "name": "GigaBrain-0",
@@ -452,7 +470,10 @@
       "summary": "Unified world foundation platform: video world model, action decoder and simulator for manipulation.",
       "paper": "https://arxiv.org/abs/2508.05635",
       "code": "https://github.com/AgibotTech/Genie-Envisioner-V1",
-      "timeline": null
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "GE_base_fast and GE_base_slow v0.1 follow LTX-Video 2B v0.9 terms. Other repository code and data use CC BY-NC-SA 4.0.",
+      "licence_url": "https://huggingface.co/agibot-world/Genie-Envisioner-v1.0"
     },
     {
       "name": "GR-3",
@@ -567,17 +588,23 @@
       "summary": "VLA with 3D spatial position encodings and adaptive action grids.",
       "paper": "https://arxiv.org/abs/2501.15830",
       "code": "https://github.com/SpatialVLA/SpatialVLA",
-      "timeline": null
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "MIT for the checkpoints and training code.",
+      "licence_url": "https://huggingface.co/IPEC-COMMUNITY/spatialvla-4b-224-pt"
     },
     {
       "name": "GO-1 (AgiBot World)",
       "org": "AgiBot",
       "type": "vla",
       "year": 2025,
-      "summary": "Generalist policy trained on the large AgiBot World real-robot dataset; weights open since September 2025, followed by GO-2 (April 2026) and a GO-3 preview (October 2026).",
+      "summary": "Generalist policy trained on the large AgiBot World real-robot dataset; weights available since September 2025, followed by GO-2 (April 2026) and a GO-3 preview (October 2026).",
       "paper": "https://arxiv.org/abs/2503.06669",
       "code": "https://github.com/OpenDriveLab/AgiBot-World",
-      "timeline": null
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "GO-1 weights under CC BY-NC-SA 4.0.",
+      "licence_url": "https://huggingface.co/agibot-world/GO-1/blob/main/README.md"
     },
     {
       "name": "Magma",
@@ -613,7 +640,10 @@
       "summary": "Open vision-language model family with strong grounding, used as a backbone in many VLAs.",
       "paper": "https://arxiv.org/abs/2502.13923",
       "code": "https://github.com/QwenLM/Qwen2.5-VL",
-      "timeline": null
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for Qwen2.5-VL-7B-Instruct. Check each size separately.",
+      "licence_url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct"
     },
     {
       "name": "Cosmos World Foundation Models",
@@ -623,7 +653,10 @@
       "summary": "Open world foundation models that generate physics-aware video for synthetic robot and AV data.",
       "paper": "https://arxiv.org/abs/2501.03575",
       "code": "https://github.com/nvidia-cosmos",
-      "timeline": "cosmos-2025"
+      "timeline": "cosmos-2025",
+      "access": "Specific terms",
+      "licence": "NVIDIA Open Model License for Cosmos-Predict1-12B. Other releases may differ.",
+      "licence_url": "https://huggingface.co/nvidia/Cosmos-Predict1-12B"
     },
     {
       "name": "V-JEPA 2",
@@ -896,8 +929,11 @@
       "year": 2023,
       "summary": "Policies trained on a pooled dataset from 22 robot types, showing transfer across robots.",
       "paper": "https://arxiv.org/abs/2310.08864",
-      "code": "https://robotics-transformer-x.github.io/",
-      "timeline": "open-x-embodiment-2023"
+      "code": "https://github.com/google-deepmind/open_x_embodiment",
+      "timeline": "open-x-embodiment-2023",
+      "access": "Mixed licences",
+      "licence": "Apache-2.0 software and CC BY 4.0 for other repository materials. Check individual dataset terms separately.",
+      "licence_url": "https://github.com/google-deepmind/open_x_embodiment#license-and-disclaimer"
     },
     {
       "name": "RoboFlamingo",
@@ -1005,7 +1041,10 @@
       "summary": "General model-based RL agent that learns a world model and masters many domains with one setup.",
       "paper": "https://arxiv.org/abs/2301.04104",
       "code": "https://github.com/danijar/dreamerv3",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for the DreamerV3 implementation.",
+      "licence_url": "https://github.com/danijar/dreamerv3/blob/main/LICENSE"
     },
     {
       "name": "TD-MPC2",
@@ -1087,7 +1126,10 @@
       "summary": "Unified 6D pose estimation and tracking for novel objects.",
       "paper": "https://arxiv.org/abs/2312.08344",
       "code": "https://github.com/NVlabs/FoundationPose",
-      "timeline": null
+      "timeline": null,
+      "access": "Research only",
+      "licence": "NVIDIA software licence, section 3.3. Third-party use is limited to research or evaluation.",
+      "licence_url": "https://github.com/NVlabs/FoundationPose/blob/main/LICENSE"
     },
     {
       "name": "DUSt3R",
@@ -1207,8 +1249,11 @@
       "year": 2022,
       "summary": "Grounds a language model's plans in what the robot's skills can actually do.",
       "paper": "https://arxiv.org/abs/2204.01691",
-      "code": null,
-      "timeline": "saycan-2022"
+      "code": "https://github.com/google-research/google-research/tree/master/saycan",
+      "timeline": "saycan-2022",
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for the example code. Language model access is separate.",
+      "licence_url": "https://github.com/google-research/google-research/blob/master/LICENSE"
     },
     {
       "name": "Code as Policies",
@@ -1217,8 +1262,11 @@
       "year": 2022,
       "summary": "Uses a language model to write Python code that controls a robot.",
       "paper": "https://arxiv.org/abs/2209.07753",
-      "code": "https://code-as-policies.github.io/",
-      "timeline": "code-as-policies-2022"
+      "code": "https://github.com/google-research/google-research/tree/master/code_as_policies",
+      "timeline": "code-as-policies-2022",
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for the example code. Language model access is separate.",
+      "licence_url": "https://github.com/google-research/google-research/blob/master/LICENSE"
     },
     {
       "name": "DayDreamer",
@@ -1251,7 +1299,10 @@
       "summary": "Dense grasp detection that works on cluttered and moving objects.",
       "paper": "https://arxiv.org/abs/2212.08333",
       "code": "https://github.com/graspnet/anygrasp_sdk",
-      "timeline": null
+      "timeline": null,
+      "access": "Limited access",
+      "licence": "The AnyGrasp SDK requires a licence tied to the machine’s feature ID.",
+      "licence_url": "https://github.com/graspnet/anygrasp_sdk#license-registration"
     },
     {
       "name": "GNM",
@@ -1273,8 +1324,11 @@
       "year": 2022,
       "summary": "Combines language, vision and navigation models to follow route instructions without new training.",
       "paper": "https://arxiv.org/abs/2207.04429",
-      "code": null,
-      "timeline": null
+      "code": "https://github.com/blazejosinski/lm_nav",
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "MIT for the LM-Nav code. Check the component models separately.",
+      "licence_url": "https://github.com/blazejosinski/lm_nav/blob/main/LICENSE"
     },
     {
       "name": "CLIP",
@@ -1297,7 +1351,10 @@
       "summary": "Generates 6-DoF grasps directly from depth point clouds in cluttered scenes.",
       "paper": "https://arxiv.org/abs/2103.14127",
       "code": "https://github.com/NVlabs/contact_graspnet",
-      "timeline": null
+      "timeline": null,
+      "access": "Research only",
+      "licence": "NVIDIA software licence, section 3.3. Third-party use is limited to research or evaluation.",
+      "licence_url": "https://github.com/NVlabs/contact_graspnet/blob/main/License.pdf"
     },
     {
       "name": "World Models",
@@ -1314,10 +1371,13 @@
       "org": "Google DeepMind",
       "type": "vla",
       "year": 2026,
-      "summary": "DeepMind's newer robot action model, rolled out to robotics partners with support for Apptronik Apollo 2; DeepMind reports a 96% success rate sorting and packing car parts in a Mercedes-Benz proof of concept. No weights or public API.",
+      "summary": "DeepMind's newer robot action model, rolled out to robotics partners with support for Apptronik Apollo 2; DeepMind reports a 96% success rate sorting and packing car parts in a Mercedes-Benz proof of concept.",
       "paper": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
       "code": null,
-      "timeline": "gemini-robotics-2-5-2026"
+      "timeline": "gemini-robotics-2-5-2026",
+      "access": "Limited access",
+      "licence": "Partner rollout with an early-access waitlist for the VLA.",
+      "licence_url": "https://deepmind.google/models/gemini-robotics/vla/"
     },
     {
       "name": "Xiaomi-Robotics-1",
@@ -1446,7 +1506,10 @@
       "summary": "World-action models from the Open-HumanWAM recipe, pretrained on 50,000 hours of egocentric human video, with a goal-image version that adds robot data; about 92.7% on RoboTwin 2.0 (Clean2Clean) after post-training. Base and RoboTwin checkpoints on Hugging Face.",
       "paper": "https://arxiv.org/abs/2611.06817",
       "code": "https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM",
-      "timeline": null
+      "timeline": null,
+      "access": "Open-source code",
+      "licence": "Apache-2.0 for Open-HumanWAM code. Checkpoint and corpus terms are separate.",
+      "licence_url": "https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM#license"
     },
     {
       "name": "GreenWAM",
@@ -1456,7 +1519,10 @@
       "summary": "Robotics world foundation model that serves as both world model and policy, with a shared joint-space action format for 20 robot families, adapted to a real humanoid. Benchmark checkpoints under the OpenMDW-1.1 licence.",
       "paper": "https://arxiv.org/abs/2610.18774",
       "code": "https://github.com/greenvla/GreenWAM",
-      "timeline": null
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "OpenMDW-1.1 for the GreenWAM weights.",
+      "licence_url": "https://huggingface.co/SberRoboticsCenter/GreenWAM"
     },
     {
       "name": "RoboJEPA",

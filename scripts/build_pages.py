@@ -255,7 +255,7 @@ def tab_pages(data):
     pages.append((*tab_page("models", "AI models for robots: VLAs, robot policies and world models · Physical AI Hub", "AI models for robots",
         f"{len(models)} AI models that give robots perception, reasoning and control: vision-language-action models, imitation-learning policies, world models, perception and navigation models, newest first.",
         [(y, [item(esc(x["name"]), f'{esc(MODEL_TYPES.get(x["type"], x["type"]))} · {esc(x["org"])} · {esc(x.get("access", "Licence unverified"))}', x["summary"],
-                   [ext(x["licence_url"], "Terms") if x.get("licence_url") else "", ext(x["paper"], "Paper") if x.get("paper") else "", ext(x["code"], "Code / weights") if x.get("code") else ""])
+                   [esc(x.get("licence", "")), ext(x["licence_url"], "Access details" if x.get("access") == "Limited access" else "Terms") if x.get("licence_url") else "", ext(x["paper"], "Paper") if x.get("paper") else "", ext(x["code"], "Code / weights") if x.get("code") else ""])
               for x in rows]) for y, rows in groups(models, lambda x: x["year"])],
         [x["name"] for x in models]), m["checked"]))
 

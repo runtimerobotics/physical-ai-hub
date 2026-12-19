@@ -894,10 +894,10 @@ function showModelComparison(feed) {
     field('Organisation', m => esc(m.org)) + field('Year', m => esc(m.year)) +
     field('Type', m => esc(MODEL_TYPES[m.type])) + field('Access', m => esc(access(m))) +
     field('Parameters', m => esc(m.parameters || 'Not verified')) +
-    field('Licence', m => esc(m.licence || 'Check source')) +
+    field('Licence or access details', m => esc(m.licence || 'Licence unverified')) +
     field('Capabilities', m => esc(m.summary)) +
     field('Sources', m => [m.paper && ext(m.paper, 'Publication ↗'), m.code && ext(m.code, 'Repository ↗'),
-      m.licence_url && ext(m.licence_url, 'Terms ↗')].filter(Boolean).join(' ')) + '</tbody></table></div>';
+      m.licence_url && ext(m.licence_url, m.access === 'Limited access' ? 'Access details ↗' : 'Terms ↗')].filter(Boolean).join(' ')) + '</tbody></table></div>';
 }
 let modelsReady = false;
 async function renderModels() {
@@ -942,7 +942,7 @@ async function renderModels() {
       <p class="meta"><span>${esc(MODEL_TYPES[m.type] || m.type)}</span> · ${m.year} <b class="open-badge">${esc(access(m))}</b></p>
       <h3>${esc(m.name)}</h3><p class="maker">${esc(m.org)}</p>
       <p>${esc(m.summary)}</p>
-      ${m.licence ? `<p class="hint">${esc(m.licence)} · ${ext(m.licence_url, 'Terms ↗')}${m.base_terms ? ' · ' + ext(m.base_terms, 'Base terms ↗') : ''}</p>` : ''}
+      ${m.licence ? `<p class="hint">${esc(m.licence)} · ${ext(m.licence_url, m.access === 'Limited access' ? 'Access details ↗' : 'Terms ↗')}${m.base_terms ? ' · ' + ext(m.base_terms, 'Base terms ↗') : ''}</p>` : ''}
       <label class="check"><input type="checkbox" data-model-compare="${esc(m.name)}"${modelChoices.has(m.name) ? ' checked' : ''}> Compare</label>
       <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, m.code.includes('huggingface.co') ? 'Weights on Hugging Face ↗' : 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}${saveItem('Models', m.name, m.paper || m.code)}${report('Model', m.name)}</p>
     </li>`;
