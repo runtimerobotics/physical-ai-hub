@@ -643,6 +643,9 @@ body[data-view="funding"] #cats, body[data-view="funding"] .era-to { display: no
 .hub-header .hub-panel a[aria-current] { color: var(--accent); background: var(--bg-2); }
 .hub-control { background: transparent; color: var(--fg); border: 0; padding: 0; border-radius: .7rem; display: grid; place-items: center; cursor: pointer; width: 44px; height: 44px; flex: none; font-size: 1.2rem; }
 .hub-menu, .hub-dock { display: none; }
+/* Keep the analytics prompt available after the visitor closes the menu. */
+body:has(.hub-header .views.expanded) .consent { visibility: hidden; }
+.hub-header:has(.hub-group[open]) { z-index: 41; }
 .hub-header ~ .toolbar { top: 68px; }
 .hub-header ~ main .paper-eras { top: 68px; }
 html:has(.hub-header) { scroll-padding-top: calc(84px + var(--toolbar-h, 0px)); }
