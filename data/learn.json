@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -1600,6 +1600,26 @@
       "by": "Space ROS",
       "url": "https://github.com/space-ros/demos",
       "summary": "Explore Space ROS examples for the Curiosity rover and a lunar exploration rover.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Raspberry Pi AI HAT installation",
+      "by": "Raspberry Pi",
+      "url": "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Connect an AI HAT+ to the PCIe port on a Raspberry Pi 5 and set up the software for neural inference.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Reinforcement learning with TurtleBot3",
+      "by": "ROBOTIS",
+      "url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/machine_learning/",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Use the Burger model in Gazebo to train a navigation agent and adjust its simulated lidar inputs.",
       "added": "2026-12"
     }
   ]

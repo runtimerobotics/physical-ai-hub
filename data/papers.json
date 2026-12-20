@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -3126,6 +3126,17 @@
    "topic": "driving",
    "summary": "EMMA uses prompts to predict driving trajectories, detect objects and infer road layouts from camera images. Navigation instructions and vehicle state are represented as text.",
    "url": "https://arxiv.org/abs/2410.23262",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents",
+   "authors": "Sun, Yang, Zhou, Zeng, Tao, Qin, Zhao, Qian, Wong",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "perception",
+   "summary": "A robot builds a metric point cloud from a moving RGB wrist camera and shares it across perception, planning and manipulation.",
+   "url": "https://arxiv.org/abs/2612.22483",
    "code": null,
    "timeline": null
   }

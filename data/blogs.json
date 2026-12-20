@@ -1,5 +1,45 @@
 [
   {
+    "slug": "depth-pixel-to-3d",
+    "date": "2026-12-21",
+    "category": "Perception and 3D vision",
+    "title": "Why a pixel at 2 metres can be 2.5 metres from the camera",
+    "summary": "Turn a depth pixel into a 3D point and use a flat wall to catch a common mistake in robot perception.",
+    "sections": [
+      {
+        "heading": "Two distances to the same point",
+        "paragraphs": [
+          "Imagine a camera facing a flat wall straight on. A point near the edge of the image is farther from the camera than the point in the centre. Yet a ROS depth image following REP 118 can give both points the same value. It records distance along the optical Z axis. The straight-line distance to the point also depends on its sideways and vertical offsets."
+        ]
+      },
+      {
+        "heading": "Work through one pixel",
+        "paragraphs": [
+          "Assume a rectified depth image with a matching CameraInfo projection matrix P. For this example both translation terms are zero. Use focal lengths fx = fy = 400 pixels and principal point (cx, cy) = (320, 240). These are illustrative calibration values.",
+          "Take pixel (u, v) = (620, 240) with Z = 2 metres. Invert the projection by computing X = (u − cx) × Z / fx and Y = (v − cy) × Z / fy. The result is X = 1.5 metres to the right and Y = 0. The point in the optical frame is (1.5, 0, 2) metres.",
+          "The straight-line distance is the square root of 1.5² + 2², or 2.5 metres. If you normalise the viewing ray to unit length and multiply by 2, you get (1.2, 0, 1.6). That places the wall 40 centimetres too close along Z."
+        ]
+      },
+      {
+        "heading": "Try the wall check",
+        "paragraphs": [
+          "Make a synthetic row with u values 20, 320 and 620. Keep v = 240 and set every depth to 2 metres. The three X coordinates should be −1.5, 0 and 1.5 metres. All three Z coordinates should stay at 2 metres. A centre pixel alone would let both calculations pass.",
+          "Before repeating the exercise with a sensor, check the depth representation. For the unsigned 16-bit raw format in REP 118, discard zero values and divide millimetres by 1,000 to obtain metres. For the canonical floating-point format, valid depth values are already in metres."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "ROS 2 Jazzy CameraInfo projection matrix",
+        "url": "https://raw.githubusercontent.com/ros2/common_interfaces/jazzy/sensor_msgs/msg/CameraInfo.msg"
+      },
+      {
+        "label": "ROS REP 118 depth image representations",
+        "url": "https://raw.githubusercontent.com/ros-infrastructure/rep/master/rep-0118.rst"
+      }
+    ]
+  },
+  {
     "slug": "ros2-wrist-camera-timing",
     "date": "2026-12-20",
     "category": "Robot manipulation",

@@ -142,6 +142,9 @@ COMPANIES = [
     ("Contoro", "ashby", "contoro"),
     ("XDOF", "ashby", "xdof"),
     ("General Robotics", "ashby", "generalrobotics"),
+    ("Promise Robotics", "lever", "promiserobotics"),
+    ("BRINC", "ashby", "brinc"),
+    ("Marso Robotics", "ashby", "marsorobotics"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
@@ -221,7 +224,7 @@ BOARD_URL = {
 # (display name, RSS or Atom feed, only_robotics). Sites that also cover other topics are filtered by ROBOTICS
 # on the headline. News only: research papers (arXiv) belong on the Papers page, not here.
 FEEDS = [
-    # The Robot Report answers the feed script with HTTP 403 since Dec 2026, and Robotics Update has no pictures, so neither is listed.
+    ("The Robot Report", "https://www.therobotreport.com/feed/", False),
     ("Humanoids Daily", "https://www.humanoidsdaily.com/feed.xml", False),
     ("IEEE Spectrum", "https://spectrum.ieee.org/feeds/topic/robotics.rss", False),
     ("TechCrunch", "https://techcrunch.com/category/robotics/feed/", False),

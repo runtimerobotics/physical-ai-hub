@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "companies": [
     {
       "name": "Figure AI",
@@ -708,7 +708,7 @@
       "segment": "autonomy",
       "country": "France",
       "url": "https://easymile.com/en/",
-      "summary": "Develops autonomous driving technology for heavy vehicles at airports, factories and logistics sites. ALVEST acquired EasyMile and TractEasy.",
+      "summary": "Develops autonomous driving systems for heavy vehicles. ALVEST brought EasyMile, TractEasy and the driverless operations of TLD together as TLD Robotics.",
       "logo": "https://easymile.com/favicon.ico",
       "timeline_org": null
     },
@@ -2448,6 +2448,24 @@
       "summary": "Provides robot development tools and the RDK X5 kit based on the Sunrise 5 chip.",
       "logo": null,
       "timeline_org": null
+    },
+    {
+      "name": "Orboh",
+      "segment": "industrial",
+      "country": "Japan",
+      "url": "https://www.orboh.com/ja",
+      "summary": "Uses imitation learning to automate physical tasks such as industrial waste sorting.",
+      "logo": null,
+      "timeline_org": "Orboh"
+    },
+    {
+      "name": "NARVO",
+      "segment": "autonomy",
+      "country": "UAE",
+      "url": "https://narvo.ae/",
+      "summary": "Develops and integrates robotics and autonomous systems in Abu Dhabi.",
+      "logo": null,
+      "timeline_org": "NARVO"
     }
   ]
 }

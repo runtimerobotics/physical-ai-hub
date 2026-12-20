@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "robots": [
     {
       "name": "SO-101",
@@ -962,6 +962,58 @@
       "url": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a300/tutorials_husky/",
       "timeline": null,
       "image": "https://s3.amazonaws.com/assets.clearpathrobotics.com/wp-content/uploads/2024/09/24125735/Husky_A300_Webpage1.png"
+    },
+    {
+      "name": "TurtleBot3 Burger",
+      "maker": "ROBOTIS",
+      "type": "mobile",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "ROS 2",
+        "Gazebo"
+      ],
+      "summary": "A mobile robot for mapping and navigation. ROBOTIS provides a reinforcement learning exercise using a simulated Burger in Gazebo.",
+      "url": "https://robotis.us/products/turtlebot-3-burger-rpi4-4gb-us",
+      "timeline": null,
+      "image": "https://robotis.us/cdn/shop/files/tb_burger_rp4_4gb_500__45301.1631229467.1280.1280.png?v=1785998322&width=400"
+    },
+    {
+      "name": "mechArm Pi",
+      "maker": "Elephant Robotics",
+      "type": "arm",
+      "use": [
+        "education"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "ROS",
+        "Python"
+      ],
+      "summary": "A six-axis desktop arm with a Raspberry Pi for programming manipulation tasks.",
+      "url": "https://shop.elephantrobotics.com/products/mecharm?variant=39871078694998",
+      "timeline": null,
+      "image": "https://shop.elephantrobotics.com/cdn/shop/files/mechArm_Pi_1200x1200.png?v=1788247616&width=400"
+    },
+    {
+      "name": "myPalletizer 260 M5Stack",
+      "maker": "Elephant Robotics",
+      "type": "arm",
+      "use": [
+        "education"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "ROS",
+        "Python"
+      ],
+      "summary": "A four-axis desktop arm that supports teaching by demonstration and Python control.",
+      "url": "https://shop.elephantrobotics.com/products/mypalletizer",
+      "timeline": null,
+      "image": "https://shop.elephantrobotics.com/cdn/shop/products/MyPalletizer-4-Axis-Robotic-Arm-3.jpg?v=1788244312&width=400"
     }
   ]
 }
