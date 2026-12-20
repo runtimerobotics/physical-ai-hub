@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -3094,6 +3094,39 @@
    "summary": "Simulates the images produced by DIGIT and OmniTact sensors for experiments with grasp stability and marble manipulation. The linked GitHub repository is archived.",
    "url": "https://arxiv.org/abs/2012.08456",
    "code": "https://github.com/facebookresearch/tacto",
+   "timeline": null
+  },
+  {
+   "title": "DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation",
+   "authors": "Lambeta, Chou, Tian, Yang, Maloon, Most, Stroud, Santos, et al.",
+   "year": 2020,
+   "venue": "IEEE Robotics and Automation Letters",
+   "topic": "manipulation",
+   "summary": "A compact optical touch sensor fits on robot fingers. The authors demonstrate learned control by moving glass marbles within a robotic hand.",
+   "url": "https://arxiv.org/abs/2005.14679",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Towards Human-Level Bimanual Dexterous Manipulation with Reinforcement Learning",
+   "authors": "Chen, Wu, Wang, Feng, Jiang, et al.",
+   "year": 2022,
+   "venue": "NeurIPS 2022 Datasets and Benchmarks",
+   "topic": "simulation",
+   "summary": "Bi-DexHands benchmarks two simulated hands in Isaac Gym on tasks including lifting a pot and pushing a block. The authors compare single-agent and multi-agent reinforcement learning.",
+   "url": "https://arxiv.org/abs/2206.08686",
+   "code": "https://github.com/PKU-MARL/DexterousHands",
+   "timeline": null
+  },
+  {
+   "title": "EMMA: End-to-End Multimodal Model for Autonomous Driving",
+   "authors": "Hwang, Xu, Lin, Hung, Ji, Choi, Huang, He, et al.",
+   "year": 2024,
+   "venue": "arXiv 2024, accepted by TMLR",
+   "topic": "driving",
+   "summary": "EMMA uses prompts to predict driving trajectories, detect objects and infer road layouts from camera images. Navigation instructions and vehicle state are represented as text.",
+   "url": "https://arxiv.org/abs/2410.23262",
+   "code": null,
    "timeline": null
   }
  ]

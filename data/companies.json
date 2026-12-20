@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "companies": [
     {
       "name": "Figure AI",
@@ -707,8 +707,8 @@
       "name": "EasyMile",
       "segment": "autonomy",
       "country": "France",
-      "url": "https://easymile.com/",
-      "summary": "Makes driverless tow tractors and shuttles for industrial sites.",
+      "url": "https://easymile.com/en/",
+      "summary": "Develops autonomous driving technology for heavy vehicles at airports, factories and logistics sites. ALVEST acquired EasyMile and TractEasy.",
       "logo": "https://easymile.com/favicon.ico",
       "timeline_org": null
     },
@@ -2383,6 +2383,69 @@
       "country": "Japan",
       "url": "https://www.rapyuta-robotics.com/",
       "summary": "Builds mobile robots for warehouse picking and systems for automated storage and retrieval.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Daimon Robotics",
+      "segment": "industrial",
+      "country": "China",
+      "url": "https://www.dmrobot.com/about.html",
+      "summary": "Develops optical tactile sensors and teleoperation systems for robot manipulation.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "LionsBot",
+      "segment": "industrial",
+      "country": "Singapore",
+      "url": "https://www.lionsbot.com/",
+      "summary": "Builds autonomous floor-cleaning robots for hospitals, airports and logistics centres.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Hakuou Robotics",
+      "segment": "warehouse",
+      "country": "Japan",
+      "url": "https://hakuou.co.jp/",
+      "summary": "Makes AutoFork autonomous forklifts that recognise pallets with onboard cameras.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Artly",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://artly.coffee/pages/about-artly",
+      "summary": "Uses machine vision and deep learning to teach robotic baristas to make coffee.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Noah Medical",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.noahmed.com/about-noah-medical",
+      "summary": "Develops robotic navigation systems for bronchoscopy.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Solinftec",
+      "segment": "field",
+      "country": "Brazil",
+      "url": "https://www.solinftec.com/",
+      "summary": "Makes Solix agricultural robots and the ALICE AI farming platform.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "D-Robotics",
+      "segment": "software",
+      "country": "China",
+      "url": "https://developer.d-robotics.cc/en/rdkx5",
+      "summary": "Provides robot development tools and the RDK X5 kit based on the Sunrise 5 chip.",
       "logo": null,
       "timeline_org": null
     }

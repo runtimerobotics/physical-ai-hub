@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "robots": [
     {
       "name": "SO-101",
@@ -213,7 +213,7 @@
         "ABC",
         "π0"
       ],
-      "summary": "6-DoF arm with a 2 kg payload, widely used in two-arm teleoperation stations to collect robot-learning data; NVIDIA's DreamZero research adapted to it with about 30 minutes of play data.",
+      "summary": "The $2,999 arm has a 2 kg nominal payload, 750 mm maximum workspace range and 95 mm gripper travel. A camera is not included.",
       "url": "https://i2rt.com/products/yam-6-dof-arm",
       "timeline": null,
       "image": "https://i2rt.com/cdn/shop/files/st0_768396f1-edfb-4839-96c1-f7b5dffa214a.png?v=1788854436&width=1200"
@@ -503,7 +503,7 @@
         "ROS 2",
         "GR00T"
       ],
-      "summary": "The most widely used research humanoid, with dexterous-hand options. The EDU version supports custom RL and VLA policies.",
+      "summary": "Unitree lists the base G1 from $13,500. The G1 EDU offers 23 to 43 joints depending on configuration, with optional three-fingered hands and tactile sensor arrays.",
       "url": "https://www.unitree.com/g1",
       "timeline": "unitree-g1-2024",
       "image": "assets/img/unitree-g1-2024.webp"

@@ -1563,6 +1563,16 @@
       "access": "Research only",
       "licence": "Apple restricts the weights to non-commercial research.",
       "licence_url": "https://github.com/apple-aiml-research/ml-depth-pro-2"
+    },
+    {
+      "name": "π1",
+      "org": "Physical Intelligence",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Learns from robot actions, video, images and text to plan and execute long sequences of physical tasks.",
+      "paper": "https://www.pi.website/blog/pi1",
+      "code": null,
+      "timeline": "pi1-2026"
     }
   ]
 }

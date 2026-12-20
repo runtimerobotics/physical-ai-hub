@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -1546,6 +1546,60 @@
       "topic": "software",
       "level": "intermediate",
       "summary": "Use RRBot to explore hardware interfaces and switch between controllers.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "topic": "simulation",
+      "title": "AWSIM Labs quick start",
+      "by": "Autoware Foundation",
+      "url": "https://autowarefoundation.github.io/AWSIM-Labs/main/GettingStarted/QuickStartDemo/",
+      "summary": "Set up an Autoware driving simulation in Tokyo with randomized traffic, lidar and a traffic light camera on Ubuntu 22.04 and ROS 2 Humble.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "topic": "simulation",
+      "title": "Getting started with CARLA",
+      "by": "CARLA team",
+      "url": "https://carla.readthedocs.io/en/latest/tuto_G_getting_started/",
+      "summary": "Spawn vehicles and pedestrians, navigate the scene and collect simulated camera and sensor data.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "topic": "software",
+      "title": "Astrobee Robot Software",
+      "by": "NASA",
+      "url": "https://github.com/nasa/astrobee",
+      "summary": "Explore the flight software for free-flying robots on the International Space Station and evaluate it in ROS and Gazebo.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "topic": "simulation",
+      "title": "SOFA",
+      "by": "SOFA Framework",
+      "url": "https://github.com/sofa-framework/sofa",
+      "summary": "Real-time multiphysics framework with a focus on medical simulation.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "topic": "simulation",
+      "title": "Flightmare",
+      "by": "UZH Robotics and Perception Group",
+      "url": "https://github.com/uzh-rpg/flightmare",
+      "summary": "Quadrotor simulator with independent physics and Unity rendering engines, simulated sensors and a reinforcement learning interface.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "topic": "software",
+      "title": "Space ROS demos",
+      "by": "Space ROS",
+      "url": "https://github.com/space-ros/demos",
+      "summary": "Explore Space ROS examples for the Curiosity rover and a lunar exploration rover.",
       "added": "2026-12"
     }
   ]
