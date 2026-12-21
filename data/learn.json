@@ -1665,6 +1665,26 @@
       "level": "advanced",
       "summary": "Evaluate navigation to coordinates or named entrances in environments reconstructed with 3D Gaussian splatting.",
       "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Running ROS 2 on the OAK4-D",
+      "by": "Luxonis",
+      "url": "https://docs.luxonis.com/overview/industry-examples/robotics/ros2_onboard_oak4",
+      "topic": "perception",
+      "level": "advanced",
+      "summary": "Run perception and control on the camera itself to make an iRobot Create 3 follow a person.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "ODrive CAN Bus Guide",
+      "by": "ODrive Robotics",
+      "url": "https://docs.odriverobotics.com/v/latest/guides/can-guide.html",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "Wire and terminate a CAN bus for ODrive Pro, S1 or Micro motor controllers and communicate using CANSimple.",
+      "added": "2026-12"
     }
   ]
 }

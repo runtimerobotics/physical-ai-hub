@@ -1014,6 +1014,23 @@
       "url": "https://shop.elephantrobotics.com/products/mypalletizer",
       "timeline": null,
       "image": "https://shop.elephantrobotics.com/cdn/shop/products/MyPalletizer-4-Axis-Robotic-Arm-3.jpg?v=1788244312&width=400"
+    },
+    {
+      "name": "myCobot 320 Pi 2022",
+      "maker": "Elephant Robotics",
+      "type": "arm",
+      "use": [
+        "education"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "ROS",
+        "Python"
+      ],
+      "summary": "A six-axis arm with a Raspberry Pi 4B for programming manipulation tasks. The gripper shown is optional.",
+      "url": "https://shop.elephantrobotics.com/products/mycobot-pro-raspberry-pi",
+      "timeline": null,
+      "image": "https://shop.elephantrobotics.com/cdn/shop/files/mycobot_320_pi.jpg?v=1788249028&width=400"
     }
   ]
 }

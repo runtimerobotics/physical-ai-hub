@@ -2466,6 +2466,33 @@
       "summary": "Develops and integrates robotics and autonomous systems in Abu Dhabi.",
       "logo": null,
       "timeline_org": "NARVO"
+    },
+    {
+      "name": "Nexxis Technology",
+      "segment": "industrial",
+      "country": "Australia",
+      "url": "https://nexxis.com/",
+      "summary": "Builds robots to inspect, maintain and repair industrial equipment in hazardous locations.",
+      "logo": null,
+      "timeline_org": "Nexxis Technology"
+    },
+    {
+      "name": "SENSYN ROBOTICS",
+      "segment": "drones",
+      "country": "Japan",
+      "url": "https://www.sensyn-robotics.com/",
+      "summary": "Uses drones, AI and 3D data to support infrastructure inspection.",
+      "logo": null,
+      "timeline_org": "SENSYN ROBOTICS"
+    },
+    {
+      "name": "Korben",
+      "segment": "software",
+      "country": "France",
+      "url": "https://www.korbenforpeople.com/",
+      "summary": "Develops software for service robots used in cleaning, delivery and reception.",
+      "logo": null,
+      "timeline_org": "Korben"
     }
   ]
 }
