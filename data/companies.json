@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "companies": [
     {
       "name": "Figure AI",
@@ -2493,6 +2493,24 @@
       "summary": "Develops software for service robots used in cleaning, delivery and reception.",
       "logo": null,
       "timeline_org": "Korben"
+    },
+    {
+      "name": "Generative Bionics",
+      "segment": "humanoids",
+      "country": "Italy",
+      "url": "https://gbionics.ai/",
+      "summary": "Develops humanoid robots and works with hospitals on logistics and rehabilitation research.",
+      "logo": null,
+      "timeline_org": "Generative Bionics"
+    },
+    {
+      "name": "Algomatic Dynamics",
+      "segment": "arms",
+      "country": "Japan",
+      "url": "https://algomatic-dynamics.com/",
+      "summary": "Develops multi-fingered robotic hands and collects motion data for robot learning.",
+      "logo": null,
+      "timeline_org": "Algomatic Dynamics"
     }
   ]
 }

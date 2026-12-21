@@ -145,6 +145,9 @@ COMPANIES = [
     ("Promise Robotics", "lever", "promiserobotics"),
     ("BRINC", "ashby", "brinc"),
     ("Marso Robotics", "ashby", "marsorobotics"),
+    ("Andromeda Surgical", "ashby", "andromedasurgical"),
+    ("Noah Medical", "greenhouse", "noahmedical"),
+    ("Analog", "ashby", "analog"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.

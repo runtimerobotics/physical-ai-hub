@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21",
+ "checked": "2026-12-22",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -3215,6 +3215,28 @@
    "summary": "Estimates disparity from a stereo image pair without requiring separate fine-tuning for each target dataset.",
    "url": "https://arxiv.org/abs/2501.09898",
    "code": "https://github.com/NVlabs/FoundationStereo",
+   "timeline": null
+  },
+  {
+   "title": "LIN-SLAM: Lightweight LiDAR--Inertial Neural SLAM for Real-Time Onboard Navigation",
+   "authors": "S. Che, Y. Liu, S. Wang, W. Liu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "Combines fast pose estimates from lidar and inertial measurements with a neural map that supports tracking and global refinement.",
+   "url": "https://arxiv.org/abs/2610.21199",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "OctoMap: an efficient probabilistic 3D mapping framework based on octrees",
+   "authors": "A. Hornung, K. M. Wurm, M. Bennewitz, C. Stachniss, W. Burgard",
+   "year": 2013,
+   "venue": "Autonomous Robots",
+   "topic": "slam-nav",
+   "summary": "Uses an octree to store occupancy probabilities in 3D while distinguishing free, occupied and unexplored space.",
+   "url": "https://doi.org/10.1007/s10514-012-9321-0",
+   "code": "https://github.com/octomap/octomap",
    "timeline": null
   }
  ]
