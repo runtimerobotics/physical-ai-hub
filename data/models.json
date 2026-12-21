@@ -1573,6 +1573,33 @@
       "paper": "https://www.pi.website/blog/pi1",
       "code": null,
       "timeline": "pi1-2026"
+    },
+    {
+      "name": "Alpamayo 2 Super",
+      "org": "NVIDIA",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Uses camera images, text and vehicle motion history to predict trajectories and answer visual questions. NVIDIA publishes weights on Hugging Face and reports testing on NVIDIA H100 80 GB GPUs.",
+      "paper": "https://blogs.nvidia.com/blog/alpamayo-2-super-open-model-now-available/",
+      "code": "https://github.com/NVlabs/alpamayo2",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "OpenMDW-1.1 for weights and Apache-2.0 for code.",
+      "licence_url": "https://huggingface.co/nvidia/Alpamayo2-Super",
+      "parameters": "34B"
+    },
+    {
+      "name": "FoundationStereo",
+      "org": "NVIDIA Research",
+      "type": "perception",
+      "year": 2025,
+      "summary": "Converts a pair of RGB images into a disparity map. NVIDIA provides research code and checkpoint instructions on GitHub and a separate commercial-use model on NGC.",
+      "paper": "https://arxiv.org/abs/2501.09898",
+      "code": "https://github.com/NVlabs/FoundationStereo",
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "The GitHub licence limits users outside NVIDIA and its affiliates to non-commercial research. The NGC model uses the NVIDIA Open Model License.",
+      "licence_url": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/foundationstereo"
     }
   ]
 }

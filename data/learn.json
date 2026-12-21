@@ -1102,7 +1102,8 @@
       "by": "Google DeepMind",
       "url": "https://github.com/google-deepmind/mujoco",
       "topic": "simulation",
-      "summary": "Fast, accurate physics for robotics and RL, with MJX for GPUs."
+      "summary": "Physics simulation for robotics. Version 4.2.0 models how friction at a bend in a spatial tendon depends on tension.",
+      "added": "2026-12"
     },
     {
       "category": "framework",
@@ -1118,7 +1119,8 @@
       "by": "NVIDIA",
       "url": "https://github.com/isaac-sim/IsaacLab",
       "topic": "simulation",
-      "summary": "Robot-learning framework on Isaac Sim for RL and imitation at scale."
+      "summary": "Robot learning in simulation. Version 3.1 adds experimental compiled Markov decision processes and camera rendering with Newton OptiX.",
+      "added": "2026-12"
     },
     {
       "category": "framework",
@@ -1126,7 +1128,8 @@
       "by": "Newton Physics (Linux Foundation)",
       "url": "https://github.com/newton-physics/newton",
       "topic": "simulation",
-      "summary": "Open GPU physics engine for robotics from NVIDIA, Google DeepMind and Disney Research."
+      "summary": "GPU physics for robotics. Version 1.9.0 adds experimental motor models that can share a power supply.",
+      "added": "2026-12"
     },
     {
       "category": "framework",
@@ -1134,7 +1137,8 @@
       "by": "Genesis Embodied AI",
       "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
       "topic": "simulation",
-      "summary": "Python physics platform for robotics and embodied AI, built for speed."
+      "summary": "Python simulation for robotics. Version 1.7.0 adds a GPU motion planner that handles batches of joint-space or Cartesian goals.",
+      "added": "2026-12"
     },
     {
       "category": "framework",
@@ -1620,6 +1624,46 @@
       "topic": "simulation",
       "level": "intermediate",
       "summary": "Use the Burger model in Gazebo to train a navigation agent and adjust its simulated lidar inputs.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "MetaDrive",
+      "by": "MetaDrive",
+      "url": "https://github.com/metadriverse/metadrive",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Generate roads for driving experiments or replay recorded traffic from nuScenes and Waymo.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Nerfstudio",
+      "by": "Nerfstudio",
+      "url": "https://github.com/nerfstudio-project/nerfstudio",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Train a neural radiance field and inspect the reconstructed scene in a browser.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "ROS 2 depth_image_proc",
+      "by": "ROS Index",
+      "url": "https://index.ros.org/p/depth_image_proc/",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Explore components for creating point clouds from depth images and registering depth to another camera frame.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "ABotN-Bench",
+      "by": "AMAP CV Lab",
+      "url": "https://github.com/amap-cvlab/ABot-Navigation",
+      "topic": "navigation",
+      "level": "advanced",
+      "summary": "Evaluate navigation to coordinates or named entrances in environments reconstructed with 3D Gaussian splatting.",
       "added": "2026-12"
     }
   ]

@@ -3139,6 +3139,83 @@
    "url": "https://arxiv.org/abs/2612.22483",
    "code": null,
    "timeline": null
+  },
+  {
+   "title": "RoboRookie: Benchmarking Embodied Manipulation in Realistic Hidden-State Search Tasks",
+   "authors": "Ye, Ding, Zhang, Ye, Dong, Wang, Hua, Wu, Xu, Zhao, Zhao",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Tests whether a two-arm agent can find hidden objects and decide when to stop searching, even when no target is present.",
+   "url": "https://arxiv.org/abs/2612.26252",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+   "authors": "Wang, Chen, Sun, Ding, Hu, Xiao, Feng, Guo, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "Combines scene understanding with predictions of future observations and robot actions using human video, robot demonstrations and simulation.",
+   "url": "https://arxiv.org/abs/2612.24933",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DriveDistill: A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models",
+   "authors": "Huang, Hua, Shen, Zhou, Sural, Rajkumar",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "driving",
+   "summary": "Trains smaller driving models to predict actions without waiting for an optional language explanation.",
+   "url": "https://arxiv.org/abs/2612.21380",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "IndoorUAV-v2: Benchmarking Indoor Vision-Language UAV Navigation at Larger Scale and Higher Fidelity",
+   "authors": "Liu, Zhang, Lim, Liu, Liu, Cui, Lian",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "Tests instruction following in simulated indoor flights using reconstructed scenes, collision geometry and flight dynamics.",
+   "url": "https://arxiv.org/abs/2612.20084",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "GWMDriveVLA: A Comprehensive Benchmark for Driving Vision-Language-Action Models",
+   "authors": "Fu, Guo, Zhou, Luo, Liang, Peng, Ye",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "driving",
+   "summary": "Applies a common image degradation protocol to driving policies across NAVSIM, nuScenes and Bench2Drive.",
+   "url": "https://arxiv.org/abs/2611.40897",
+   "code": "https://github.com/GWM-Drive-Research/GWMDriveVLA",
+   "timeline": null
+  },
+  {
+   "title": "DriveIndia: An Object Detection Dataset for Diverse Indian Traffic Scenes",
+   "authors": "Kumar, Reddy, Rajalakshmi",
+   "year": 2025,
+   "venue": "ITSC 2025",
+   "topic": "datasets",
+   "summary": "Provides 66,986 images with annotations for 24 categories across urban, rural and highway traffic in India.",
+   "url": "https://arxiv.org/abs/2507.19912",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "FoundationStereo: Zero-Shot Stereo Matching",
+   "authors": "Wen, Trepte, Aribido, Kautz, Gallo, Birchfield",
+   "year": 2025,
+   "venue": "CVPR 2025",
+   "topic": "perception",
+   "summary": "Estimates disparity from a stereo image pair without requiring separate fine-tuning for each target dataset.",
+   "url": "https://arxiv.org/abs/2501.09898",
+   "code": "https://github.com/NVlabs/FoundationStereo",
+   "timeline": null
   }
  ]
 }
