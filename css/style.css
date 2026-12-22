@@ -50,7 +50,7 @@ button.linklike { font: inherit; text-align: left; background: none; border: non
 .topbar, .site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem clamp(1rem, 4vw, 3rem); }
 .logo { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--fg); text-decoration: none; letter-spacing: -.01em; }
 .logo span { color: var(--muted); font-weight: 500; }
-.logo-mark { width: 22px; height: 22px; border-radius: 6px; background: conic-gradient(from 200deg, var(--e-foundations), var(--e-behaviour), var(--e-probabilistic), var(--e-deep), var(--e-foundation), var(--e-foundations)); }
+.logo-mark { width: 28px; height: 28px; flex: none; background: url(../assets/logo.svg) center / contain no-repeat; }
 .views { display: flex; gap: .2rem; flex-wrap: wrap; }
 .views a { padding: .4rem .85rem; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: .95rem; }
 .views a:hover { color: var(--fg); }
@@ -713,7 +713,7 @@ html:has(.hub-search[open]) { overflow: hidden; }
 @media (max-width: 23rem) {
   .hub-header { padding-inline: .35rem; gap: 0; }
   .hub-header .logo { font-size: .92rem; gap: .25rem; }
-  .hub-header .logo-mark { width: 18px; height: 18px; }
+  .hub-header .logo-mark { width: 22px; height: 22px; }
 }
 @media (max-width: 19rem) { .hub-header .logo-mark { display: none; } }
 
