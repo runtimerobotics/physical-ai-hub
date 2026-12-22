@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "robots": [
     {
       "name": "SO-101",
@@ -1031,6 +1031,22 @@
       "url": "https://shop.elephantrobotics.com/products/mycobot-pro-raspberry-pi",
       "timeline": null,
       "image": "https://shop.elephantrobotics.com/cdn/shop/files/mycobot_320_pi.jpg?v=1788249028&width=400"
+    },
+    {
+      "name": "myBuddy 280",
+      "maker": "Elephant Robotics",
+      "type": "bimanual",
+      "use": [
+        "education"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "ROS"
+      ],
+      "summary": "A Raspberry Pi powers this dual-arm robot. Its ROS examples cover slider control and path planning with RViz and MoveIt.",
+      "url": "https://shop.elephantrobotics.com/products/mybuddy-280",
+      "timeline": null,
+      "image": "https://shop.elephantrobotics.com/cdn/shop/products/myBuddy_280_double_6-axis_collaborative_robot_0.jpg?v=1788244555&width=400"
     }
   ]
 }

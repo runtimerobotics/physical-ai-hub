@@ -1746,6 +1746,26 @@
       "level": "advanced",
       "summary": "Connect the simulator to a model endpoint, select a dual-arm manipulation task and preview the evaluation with a dry run.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Connecting ZED X cameras to Jetson development kits",
+      "by": "Stereolabs",
+      "url": "https://support.stereolabs.com/articles/2878711998",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Match a GMSL2 capture card to your Jetson board and camera count, then check cabling and power requirements.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "DYNAMIXEL SDK overview",
+      "by": "ROBOTIS",
+      "url": "https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/overview/",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Review host options from PCs to Raspberry Pi and see how a U2D2 USB adapter connects to servos over TTL or RS-485.",
+      "added": "2026-12"
     }
   ]
 }

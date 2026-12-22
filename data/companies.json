@@ -2511,6 +2511,24 @@
       "summary": "Develops multi-fingered robotic hands and collects motion data for robot learning.",
       "logo": null,
       "timeline_org": "Algomatic Dynamics"
+    },
+    {
+      "name": "MoveEz",
+      "segment": "autonomy",
+      "country": "Japan",
+      "url": "https://moveez-inc.com/",
+      "summary": "Develops autonomous driving technology for robotaxis in adverse weather.",
+      "logo": null,
+      "timeline_org": "MoveEz"
+    },
+    {
+      "name": "XPENG",
+      "segment": "autonomy",
+      "country": "China",
+      "url": "https://www.xpeng.com/",
+      "summary": "Develops electric vehicles and operates the YOYO robotaxi service in Guangzhou.",
+      "logo": null,
+      "timeline_org": "XPENG"
     }
   ]
 }
