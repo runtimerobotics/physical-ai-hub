@@ -1178,7 +1178,8 @@
       "by": "Hugging Face",
       "url": "https://github.com/huggingface/lerobot",
       "topic": "learning",
-      "summary": "Datasets, policies (ACT, Diffusion, π0, SmolVLA) and tools for real-world robot learning in PyTorch."
+      "summary": "Train robot policies in PyTorch. LeRobot 0.7.1 enables Trackio by default for training. Logged-in users can set --trackio.push_to_hub=false to keep run logs local.",
+      "added": "2026-12"
     },
     {
       "category": "framework",
@@ -1704,6 +1705,46 @@
       "topic": "navigation",
       "level": "intermediate",
       "summary": "Build and update a 3D occupancy map from sensor measurements using a C++ octree library.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Habitat-Sim",
+      "by": "Meta AI",
+      "url": "https://github.com/facebookresearch/habitat-sim",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Simulate a robot in scanned 3D environments with physics, RGB-D cameras and motion sensors. Meta archived this repository in October 2026.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Habitat-Lab",
+      "by": "Meta AI",
+      "url": "https://github.com/facebookresearch/habitat-lab",
+      "topic": "learning",
+      "level": "advanced",
+      "summary": "Define tasks and train or evaluate agents on navigation, instruction following and object rearrangement. Meta no longer maintains this project beyond v0.3.4.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "ROS 2 pointcloud_to_laserscan",
+      "by": "ROS Perception",
+      "url": "https://index.ros.org/p/pointcloud_to_laserscan/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Project a 3D point cloud into a 2D laser scan for a mapping pipeline. Configure height limits to select which points contribute.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "RoboDojo evaluation with SenseNova-RoboRSI",
+      "by": "OpenSenseNova",
+      "url": "https://github.com/OpenSenseNova/SenseNova-RoboRSI/blob/main/benchmarks/robodojo/README.md",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Connect the simulator to a model endpoint, select a dual-arm manipulation task and preview the evaluation with a dry run.",
       "added": "2026-12"
     }
   ]

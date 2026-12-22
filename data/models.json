@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "models": [
     {
       "name": "HWM-0",
@@ -1477,13 +1477,13 @@
       "org": "SenseTime",
       "type": "vlm",
       "year": 2026,
-      "summary": "27B embodied-reasoning model that decides whether to call a VLA policy, check a proposed trajectory or write code to compute a grasp, then adjusts from execution feedback. Apache-2.0 weights; a 9B version followed in December.",
+      "summary": "This 27B vision-language model can call a robot policy, review motion plans or generate code to position a gripper. SenseTime provides weights on Hugging Face and evaluation code on GitHub.",
       "paper": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B",
       "code": "https://github.com/OpenSenseNova/SenseNova-RoboRSI",
       "timeline": null,
-      "access": "Open-source code",
-      "licence": "Apache-2.0 for repository code. Check weight terms separately.",
-      "licence_url": "https://github.com/OpenSenseNova/SenseNova-RoboRSI/blob/HEAD/LICENSE"
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the 27B weights and repository code.",
+      "licence_url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B"
     },
     {
       "name": "Innata-0",
@@ -1600,6 +1600,32 @@
       "access": "Mixed licences",
       "licence": "The GitHub licence limits users outside NVIDIA and its affiliates to non-commercial research. The NGC model uses the NVIDIA Open Model License.",
       "licence_url": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/foundationstereo"
+    },
+    {
+      "name": "SenseNova-RoboRSI-9B",
+      "org": "SenseTime",
+      "type": "vlm",
+      "year": 2026,
+      "summary": "This 9B vision-language model can switch between a robot policy and code that specifies gripper poses. Weights are available on Hugging Face. The serving example uses two NVIDIA GPUs with BF16 support.",
+      "paper": "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B",
+      "code": "https://github.com/OpenSenseNova/SenseNova-RoboRSI",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the 9B weights and repository code.",
+      "licence_url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B"
+    },
+    {
+      "name": "S2E (S2EBC-PG-Web100)",
+      "org": "UCLA VAIL",
+      "type": "navigation",
+      "year": 2025,
+      "summary": "The public ONNX checkpoint uses 11 camera frames and a point goal. It contains the policy pretrained by behaviour cloning. The authors exclude the reinforcement-learning fine-tuning stage from this download.",
+      "paper": "https://arxiv.org/abs/2507.22028",
+      "code": "https://huggingface.co/UCLA-VAIL/Navigation-Model-Zoo-Public",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "UCLA VAIL lists Apache-2.0 for its release. Other models in the collection retain their own terms.",
+      "licence_url": "https://huggingface.co/UCLA-VAIL/Navigation-Model-Zoo-Public"
     }
   ]
 }

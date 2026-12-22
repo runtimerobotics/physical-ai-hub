@@ -3238,6 +3238,116 @@
    "url": "https://doi.org/10.1007/s10514-012-9321-0",
    "code": "https://github.com/octomap/octomap",
    "timeline": null
+  },
+  {
+   "title": "ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback",
+   "authors": "Z. Wang, Z. Zhang, Z. Ma, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "Runs manipulation tasks in a reconstructed simulation and uses the results to revise the scene and the robot policy.",
+   "url": "https://arxiv.org/abs/2612.31059",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MiND-SLAM: A Microcontroller-deployable Neural Dense SLAM",
+   "authors": "L. Crupi, L. Lamberti, A. Giusti, D. Palossi",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "Reduces the memory and computation needed for neural mapping on microcontrollers by selecting keyframes and pixels and refining camera poses without backpropagation.",
+   "url": "https://arxiv.org/abs/2612.30703",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "AeroDive: Skydive as a Zero-Shot Pilot for Aerial Vision-Language Navigation",
+   "authors": "J. Lou, C. Sang, H. Zhou, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "Combines five camera views with motion feedback to guide a simulated drone from language instructions and uses depth to plan its descent.",
+   "url": "https://arxiv.org/abs/2612.30655",
+   "code": "https://github.com/Admire-ljb/AeroDive",
+   "timeline": null
+  },
+  {
+   "title": "Solis: Streaming Unified World Models for Robotic Interaction",
+   "authors": "C. Zhang, W. Zheng, R. Song, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "Uses one video diffusion transformer to predict observations, actions and task progress for simulation, planning and evaluation.",
+   "url": "https://arxiv.org/abs/2612.30630",
+   "code": "https://github.com/solis-robotics/Solis",
+   "timeline": null
+  },
+  {
+   "title": "TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control",
+   "authors": "Z. Liu, S. Ding, P. Tao, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Uses contact forces to train a differentiable world model for tracking hand and object motion. The authors also demonstrate rotations on a Wuji Hand 2 without tactile feedback at deployment.",
+   "url": "https://arxiv.org/abs/2612.30622",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "NaviWAM: Coupled World-Action Prediction for Embodied Navigation",
+   "authors": "L. Yue, J. Liu, S. Li, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "Trains a navigation policy to predict trajectories and shares parts of the network with a second task that predicts visual features of the next frame.",
+   "url": "https://arxiv.org/abs/2612.30565",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness",
+   "authors": "Y. Yan, S. Jiang, S. Chen, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "Links camera frames, routes and outcomes from past tasks so a robot can combine familiar route segments to reach a new goal.",
+   "url": "https://arxiv.org/abs/2612.30218",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
+   "authors": "Y. Zhou, Z. Huang, S. Li, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "Extends a coding agent with navigation tools and trains it on trajectories that interleave images and text.",
+   "url": "https://arxiv.org/abs/2612.30215",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Force-Aware Keypoint Policies: Visuo-Tactile Generalization for Tool-Use",
+   "authors": "Y. Ariki, T. Narita",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Combines visual landmarks on tongs with touch signals to predict the force transmitted through the tool and guide grasping and placement.",
+   "url": "https://arxiv.org/abs/2612.30865",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "From Seeing to Experiencing: Scaling Navigation Foundation Models with Reinforcement Learning",
+   "authors": "H. He, Y. Ma, B. Squicciarini, W. Wu, B. Zhou",
+   "year": 2026,
+   "venue": "ICLR",
+   "topic": "slam-nav",
+   "summary": "Combines offline video pretraining with reinforcement learning and evaluates navigation in scenes reconstructed from real environments.",
+   "url": "https://arxiv.org/abs/2507.22028",
+   "code": "https://github.com/VAIL-UCLA/S2E",
+   "timeline": null
   }
  ]
 }
