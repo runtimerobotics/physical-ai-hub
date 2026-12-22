@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "models": [
     {
       "name": "HWM-0",
@@ -1626,6 +1626,19 @@
       "access": "Open weights",
       "licence": "UCLA VAIL lists Apache-2.0 for its release. Other models in the collection retain their own terms.",
       "licence_url": "https://huggingface.co/UCLA-VAIL/Navigation-Model-Zoo-Public"
+    },
+    {
+      "name": "GPT-Ada",
+      "org": "OpenAI",
+      "type": "policy",
+      "year": 2026,
+      "summary": "OpenAI demonstrated this general-purpose model controlling a robot in simulation and in the lab. In one test, the robot removed a printed vase from a 3D printer. Access is limited to selected Voyager partners.",
+      "paper": "https://openai.com/index/voyager/",
+      "code": null,
+      "timeline": "openai-voyager-gpt-ada-2026",
+      "access": "Limited access",
+      "licence": "OpenAI grants access for specific partner use cases through Voyager.",
+      "licence_url": "https://openai.com/index/voyager/"
     }
   ]
 }

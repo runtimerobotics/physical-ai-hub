@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -1765,6 +1765,16 @@
       "topic": "manipulation",
       "level": "intermediate",
       "summary": "Review host options from PCs to Raspberry Pi and see how a U2D2 USB adapter connects to servos over TTL or RS-485.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Testing simulated grippers in robosuite",
+      "by": "robosuite",
+      "url": "https://robosuite.ai/docs/source/robosuite.models.grippers.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Use GripperTester to vary the size and density of a box and check whether the gripper lifts it past a chosen threshold.",
       "added": "2026-12"
     }
   ]

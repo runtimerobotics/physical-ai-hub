@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -3347,6 +3347,28 @@
    "summary": "Combines offline video pretraining with reinforcement learning and evaluates navigation in scenes reconstructed from real environments.",
    "url": "https://arxiv.org/abs/2507.22028",
    "code": "https://github.com/VAIL-UCLA/S2E",
+   "timeline": null
+  },
+  {
+   "title": "HandsOn: A Large-Scale Simulation Benchmark for Generalizable Dexterous Manipulation",
+   "authors": "Tianwei Luo et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "The benchmark provides demonstrations for 50 tasks and tests transfer on 16 more without target-task training demonstrations. It supports five robot arms and six dexterous hands.",
+   "url": "https://arxiv.org/abs/2610.26765",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DexYCB: A Benchmark for Capturing Hand Grasping of Objects",
+   "authors": "Yu-Wei Chao et al.",
+   "year": 2021,
+   "venue": "CVPR",
+   "topic": "manipulation",
+   "summary": "Uses images of people grasping objects to benchmark keypoint detection, 6D object pose estimation and 3D hand pose estimation.",
+   "url": "https://arxiv.org/abs/2104.04631",
+   "code": null,
    "timeline": null
   }
  ]

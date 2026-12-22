@@ -147,6 +147,8 @@ COMPANIES = [
     ("Marso Robotics", "ashby", "marsorobotics"),
     ("Andromeda Surgical", "ashby", "andromedasurgical"),
     ("Noah Medical", "greenhouse", "noahmedical"),
+    ("Maven Robotics", "greenhouse", "mavenrobotics"),
+    ("microagi", "ashby", "microagi"),
     ("Analog", "ashby", "analog"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
