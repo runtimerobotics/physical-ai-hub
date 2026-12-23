@@ -16,7 +16,6 @@ class DigestTests(unittest.TestCase):
             patch.object(post, "load", side_effect=lambda sha, path: self.data.get(path) if sha == "new" else None),
             patch.object(post, "hiring", return_value=[]),
             patch.object(post, "made", return_value=self.date),
-            patch.object(post, "fetch_image", return_value=None),
             patch.object(post.urllib.request, "urlopen", side_effect=AssertionError("unexpected network call")),
         ):
             mocker.start()
@@ -57,6 +56,12 @@ class DigestTests(unittest.TestCase):
         for message in messages:
             self.assertLessEqual(len(message["content"].encode("utf-16-le")) // 2, post.LIMIT)
             self.assertEqual(message["allowed_mentions"], {"parse": []})
+
+    def test_existing_url_repair_is_not_new(self):
+        old = {"papers": [{"title": "Same paper", "url": "https://example.org/old"}]}
+        new = {"papers": [{"title": "Same paper", "url": "https://example.org/new"}]}
+        with patch.object(post, "load", side_effect=lambda sha, path: old if sha == "old" else new):
+            self.assertEqual(post.added("old", "new", "data/papers.json", "papers", lambda x:x["url"]), [])
 
     def test_news_dates(self):
         items = [{"date": f"2026-12-{day}", "title": str(day), "url": f"https://example.org/{day}"} for day in (18, 19, 20)]

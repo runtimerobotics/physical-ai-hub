@@ -141,6 +141,28 @@ class Tests(unittest.TestCase):
         with patch.object(b,"query",return_value=response):
             self.assertEqual(b.existing("mock","org","one",NOW,URL),"scheduled")
 
+    def test_social_hides_maintenance(self):
+        for platform in b.TARGETS:
+            text = b.caption(platform, TITLE, DESC, URL, HIGHLIGHTS + [("Correction", "Removed robot")])
+            self.assertNotIn("correction", text.lower())
+            self.assertNotIn("Removed robot", text)
+        only = FEED.replace(DESC.encode(), b"0 additions and 1 correction across Physical AI Hub.")
+        with patch.object(b, "destinations", return_value=("org", CHANNELS)), patch.object(b, "get_public", return_value=only), patch.object(b, "create") as create, patch.object(b, "upload") as upload:
+            b.run("mock", NOW)
+            create.assert_not_called()
+            upload.assert_not_called()
+
+    def test_url_repair_is_correction_not_addition(self):
+        old = {"https://old.example": {"title":"Same paper","url":"https://old.example"}}
+        new = {"https://new.example": {"title":"Same paper","url":"https://new.example"}}
+        def records(sha, file, *args):
+            return (old if sha == "old" else new) if file == "papers" else {}
+        with patch.object(d,"records",side_effect=records), patch.object(d,"boards",return_value=set()):
+            rows, fixes = d.changes("old","new")
+            self.assertEqual(rows, [])
+            self.assertEqual(len(fixes), 1)
+            self.assertEqual(fixes[0]["fields"], ["url"])
+
     def test_x_caption_limit(self):
         self.assertLess(len(b.caption("twitter",TITLE,DESC,URL,HIGHLIGHTS)),280)
 

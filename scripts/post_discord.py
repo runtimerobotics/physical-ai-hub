@@ -5,6 +5,8 @@ Usage: post_discord.py OLD_SHA NEW_SHA [--post]   (without --post: print the mes
 Compare the committed directories at both revisions. News is generated at deployment, so use the live
 feed for completed publication days between the two daily updates. Run by .github/workflows/discord.yml after a deploy.
 """
+from build_digest import cover, headlines
+
 import io, json, os, pathlib, re, subprocess, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -32,7 +34,12 @@ def added(old, new, path, key, name):
     was, now = get(load(old, path)), get(load(new, path))
     before, names = {name(x) for x in was}, {name(x) for x in now}
     renamed = {link(x) for x in was if name(x) not in names} - {None}
-    return [x for x in now if name(x) not in before and link(x) not in renamed]
+    # URL corrections in URL-keyed directories must not look like additions.
+    # Match an unchanged title when the old identity disappears.
+    old_titles = {" ".join((x.get("title") or x.get("name") or "").casefold().split())
+                  for x in was if name(x) not in names}
+    return [x for x in now if name(x) not in before and link(x) not in renamed
+            and " ".join((x.get("title") or x.get("name") or "").casefold().split()) not in old_titles]
 
 
 def made(sha):
@@ -169,121 +176,17 @@ def payload(found, date):
     return [dict(base, content=t) for t in texts]
 
 
-def fetch_image(src):
-    """A picture from the repo (assets/...) or the web, or None if it cannot be read."""
-    from PIL import Image
-    try:
-        if src.startswith("https://"):
-            req = urllib.request.Request(src, headers={"User-Agent": USER_AGENT})
-            data = urllib.request.urlopen(req, timeout=20).read()
-        else:
-            data = (ROOT / src).read_bytes()
-        img = Image.open(io.BytesIO(data))
-        img.load()
-        return img.convert("RGBA")
-    except Exception as e:  # a missing picture only drops its tile
-        print("picture: skipped", src, e, file=sys.stderr)
-        return None
-
-
-def font(size, bold=False):
-    from PIL import ImageFont
-    for path in (f"/usr/share/fonts/truetype/liberation/LiberationSans-{'Bold' if bold else 'Regular'}.ttf",
-                 f"/usr/share/fonts/truetype/dejavu/DejaVuSans{'-Bold' if bold else ''}.ttf"):
-        if pathlib.Path(path).exists():
-            return ImageFont.truetype(path, size)
-    return ImageFont.load_default(size)
-
-
-def wrap(d, text, f, width, lines):
-    """`text` broken into at most `lines` lines of `width` pixels, ending in … when it does not fit."""
-    out = [""]
-    for word in text.split():
-        trial = f"{out[-1]} {word}".strip()
-        if out[-1] and d.textlength(trial, font=f) > width:
-            out.append(word)
-        else:
-            out[-1] = trial
-    if len(out) > lines:
-        out = out[:lines]
-        out[-1] += "…"
-    for i, row in enumerate(out):
-        while d.textlength(row, font=f) > width and len(row) > 2:
-            row = row.rstrip("…")[:-1].rstrip() + "…"
-        out[i] = row
-    return out
-
-
 def picture(found, date):
-    """PNG bytes of the day's thumbnail: title, date and counts on the left; on the right up to six robot
-    photos (event and company logos when there are few), or the day's headlines when nothing has a picture."""
-    from PIL import Image, ImageDraw
-    items = {title: rows for title, _, rows, *_ in found}
-    pics = []
-    for names, kind, most in ((["Robots"], "photo", 6), (["Events", "Companies"], "logo", 4)):
-        for x in [x for n in names for x in items.get(n, [])]:
-            src = x.get("image") or x.get("logo")
-            if src and len(pics) < most and (img := fetch_image(src)) and min(img.size) >= 48:
-                pics.append((x["name"], img, kind))
-    W, H, pad, gap, side = 1200, 675, 48, 20, 330
-    bg, ink, muted, accent, line = (11, 13, 18), (240, 242, 246), (160, 167, 180), (143, 180, 255), (38, 43, 54)
-    canvas = Image.new("RGB", (W, H), bg)
-    d = ImageDraw.Draw(canvas)
-    mark = fetch_image("assets/icon-256.png")
-    if mark:
-        mark = mark.resize((44, 44), Image.LANCZOS)
-        canvas.paste(mark, (pad, pad), mark)
-    d.text((pad + 58, pad + 22), "Physical AI Hub", font=font(27, True), fill=ink, anchor="lm")
-    d.text((pad, 128), "Daily update", font=font(48, True), fill=ink)
-    d.text((pad, 188), f"{date:%-d %B %Y}", font=font(25), fill=accent)
-    for i, (group, parts) in enumerate(grouped(found)):
-        y = 254 + i * 43
-        total = sum(len(part[2]) for part in parts)
-        d.text((pad + 40, y), str(total), font=font(24, True), fill=ink, anchor="ra")
-        d.text((pad + 54, y + 2), group.split(" ", 1)[1], font=font(21), fill=muted)
-    d.text((pad, H - pad), "physicalaihub.in", font=font(21, True), fill=accent, anchor="ls")
-    x0, right = pad + side + 24, W - pad
-    d.line((x0 - 22, pad, x0 - 22, H - pad), fill=line, width=2)
-    x0 += 12
-    if not pics:
-        heads = [(title, x.get("title") or x["name"]) for title, _, rows, *_ in found for x in rows][:5]
-        y = pad + 6
-        for title, head in heads:
-            lines = wrap(d, head, font(27, True), right - x0 - 24, 2)
-            d.rounded_rectangle((x0, y, x0 + 5, y + 26 + 35 * len(lines)), radius=2, fill=accent)
-            d.text((x0 + 24, y - 2), title, font=font(19), fill=accent)
-            for k, row in enumerate(lines):
-                d.text((x0 + 24, y + 24 + k * 35), row, font=font(27, True), fill=ink)
-            y += 118
-    else:
-        cols = 1 if len(pics) == 1 else 2 if len(pics) <= 4 else 3
-        rows = (len(pics) + cols - 1) // cols
-        caption = 34
-        th = (H - 2 * pad - (rows - 1) * gap) // rows
-        for i, (name, img, kind) in enumerate(pics):
-            r, c = divmod(i, cols)
-            in_row = min(cols, len(pics) - r * cols)  # a short last row is stretched to the full width
-            tw = (right - x0 - (in_row - 1) * gap) // in_row
-            x, y, box = x0 + c * (tw + gap), pad + r * (th + gap), (tw, th - caption)
-            tile = Image.new("RGBA", box, (255, 255, 255, 255))
-            # a photo on a plain background is shown whole, its margins blended in; any other photo fills the tile
-            corners = [img.getpixel(p) for p in ((2, 2), (img.width - 3, 2), (2, img.height - 3), (img.width - 3, img.height - 3))]
-            plain = all(max(abs(a - b) for a, b in zip(corners[0], q)) < 14 for q in corners)
-            fill, fit = max(box[0] / img.width, box[1] / img.height), min(box[0] / img.width, box[1] / img.height)
-            scale = min(fit * 0.6, 3) if kind == "logo" else fit if plain else fill
-            img = img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))), Image.LANCZOS)
-            if kind == "photo" and plain and corners[0][3] == 255:
-                tile.paste(corners[0], (0, 0, *box))
-            layer = Image.new("RGBA", box, (0, 0, 0, 0))
-            layer.paste(img, ((box[0] - img.width) // 2, (box[1] - img.height) // 2))
-            tile.alpha_composite(layer)
-            mask = Image.new("L", box, 0)
-            ImageDraw.Draw(mask).rounded_rectangle((0, 0, box[0] - 1, box[1] - 1), radius=14, fill=255)
-            canvas.paste(tile.convert("RGB"), (x, y), mask)
-            f = font(19, True)
-            d.text((x + 2, y + th - 5), wrap(d, name, f, tw - 4, 1)[0], font=f, fill=ink, anchor="ls")
+    """Use the same branded artwork and editorial headline layout as social covers."""
+    rows = [{"category": "Models" if title == "AI models" else title,
+             "title": item.get("title") or item.get("name"),
+             "url": item.get("url") or item.get("paper"),
+             "significance": item.get("significance", 0),
+             "date": str(item.get("date", item.get("year", "")))}
+            for title, _, items, *_ in found for item in items]
+    rows = [row for row in rows if row["title"]]
     out = io.BytesIO()
-    canvas.save(out, "PNG", optimize=True)
+    cover(out, date.date(), rows, [], headlines(rows, []))
     return out.getvalue()
 
 

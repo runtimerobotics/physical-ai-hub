@@ -82,7 +82,7 @@ def today_issue(now, xml):
         pair = (category, name)
         if pair not in highlights:
             highlights.append(pair)
-    if not highlights or len(highlights) > 6:
+    if (not highlights and not desc.startswith("0 additions ")) or len(highlights) > 6:
         raise RuntimeError("Completed issue lacks valid editorial highlights; wait for new deployment")
     return title, desc, url, highlights
 
@@ -132,6 +132,15 @@ def upload(token, org, image, day):
 
 
 def caption(service, title, desc, url, highlights, preview=False):
+    # The website and RSS retain maintenance history; social copy is editorial only.
+    count = re.match(r"^(\d+) additions? and ", desc)
+    if count:
+        n = int(count.group(1))
+        desc = f"{n} new {'entry' if n == 1 else 'entries'} across Physical AI Hub."
+    highlights = [(c, n) for c, n in highlights
+                  if c.casefold() not in ("correction", "corrections", "maintenance")]
+    if not highlights or (count and not int(count.group(1))):
+        raise RuntimeError("No additions to promote")
     prefix = PREVIEW_MARKER + "\n\n" if preview else ""
     if service == "twitter":
         # URLs count as 23 characters on X; use a conservative Unicode budget.
@@ -264,6 +273,11 @@ def run(token, now, check_only=False, preview_date=None):
             print("No completed issue for today; no publication or backfill.")
             return
     title, desc, url, highlights = issue
+    highlights = [(c, n) for c, n in highlights
+                  if c.casefold() not in ("correction", "corrections", "maintenance")]
+    if desc.startswith("0 additions ") or not highlights:
+        print("No new editorial additions; no social post.")
+        return
     if not preview and title.encode() not in get_public(url, 2_000_000):
         raise RuntimeError("Live digest page does not match RSS title")
     remaining = []

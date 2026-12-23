@@ -87,6 +87,12 @@ def changes(old, new):
         before, after = records(old, file, key, identity), records(new, file, key, identity)
         # Match renamed records by official link where a name disappeared.
         removed = {x.get("url") or x.get("paper"): k for k, x in before.items() if k not in after and (x.get("url") or x.get("paper"))}
+        # If a URL key was repaired, the unchanged title identifies the record.
+        # Only use a unique disappeared title, never an ambiguous match.
+        old_titles = defaultdict(list)
+        for k, x in before.items():
+            if k not in after:
+                old_titles[" ".join((x.get("title") or x.get("name") or "").casefold().split())].append(k)
         renamed = set()
         for k, x in after.items():
             previous = before.get(k)
@@ -94,6 +100,12 @@ def changes(old, new):
                 prior = removed[x.get("url") or x.get("paper")]
                 previous = before[prior]
                 renamed.add(prior)
+            if previous is None:
+                matches = old_titles.get(" ".join((x.get("title") or x.get("name") or "").casefold().split()), [])
+                if len(matches) == 1 and matches[0] not in renamed:
+                    prior = matches[0]
+                    previous = before[prior]
+                    renamed.add(prior)
             row = describe(file, category, x)
             if previous is None:
                 additions.append(row)
@@ -198,7 +210,8 @@ def daily_art(day):
 
 def cover_font(size, bold=False):
     from PIL import ImageFont
-    for family in ("dejavu/DejaVuSans", "liberation2/LiberationSans"):
+    # Condensed editorial type gives headlines room without tiny lettering.
+    for family in ("dejavu/DejaVuSansCondensed", "dejavu/DejaVuSans", "liberation2/LiberationSans", "liberation/LiberationSans"):
         p = "/usr/share/fonts/truetype/" + family + ("-Bold" if bold else "-Regular" if "liberation" in family else "") + ".ttf"
         if pathlib.Path(p).exists():
             return ImageFont.truetype(p, size)
@@ -228,69 +241,75 @@ def wrap_cover(draw, text, face, width, max_lines=2):
 
 
 def cover(path, day, rows, fixes, highlights=None, portrait=False):
-    """Daily social artwork (illustration, never a photo of a listed product)."""
+    """Editorial social artwork featuring three verified additions, never maintenance."""
     from PIL import Image, ImageDraw, ImageOps
     font = cover_font
     art = daily_art(day)
     accent = PALETTES[day.weekday()]
     highlights = highlights if highlights is not None else headlines(rows, fixes)
+    highlights = [(category, title) for category, title in highlights
+                  if category.casefold() not in ("correction", "corrections", "maintenance")][:3]
     date = day.strftime("%d %B %Y").lstrip("0")
-    stats = f"{len(rows)} new  •  {len(fixes)} {'fix' if len(fixes) == 1 else 'fixes'}"
+    bg, ink, muted = "#091320", "#f6f9fc", "#a9bdcf"
+    mark = Image.open(ROOT / "assets/icon-256.png").convert("RGBA")
+
+    def heading(d, x, y, category, title, width, size, step):
+        d.text((x, y), category.upper(), font=font(max(15, size - 7), True), fill=accent)
+        face = font(size, True)
+        # Keep long research titles readable, shrinking only a few points
+        # before using a clearly marked excerpt.
+        lines = wrap_cover(d, title, face, width, max_lines=2)
+        for smaller in range(size - 1, size - 5, -1):
+            if not any(line.endswith("…") for line in lines):
+                break
+            face = font(smaller, True)
+            lines = wrap_cover(d, title, face, width, max_lines=2)
+        for i, line in enumerate(lines):
+            d.text((x, y + size - 1 + i * step), line, font=face, fill=ink)
+
     if portrait:
-        # 4:5 Instagram: preserve the illustration and keep headlines readable
-        # in the feed. Text is well within the centered square profile preview.
-        im = Image.new("RGB",(1080,1350),"#091320")
-        im.paste(ImageOps.fit(art,(1080,655),centering=(0.5,0.4)),(0,115))
+        im = Image.new("RGB", (1080, 1350), bg)
+        im.paste(ImageOps.fit(art,(1080,495),centering=(0.5,0.38)),(0,107))
         d = ImageDraw.Draw(im)
-        d.rectangle((0,0,1080,115),fill="#091320")
-        d.rectangle((0,735,1080,1350),fill="#091320")
-        d.rectangle((0,733,1080,740),fill=accent)
-        mark = Image.open(ROOT / "assets/icon-256.png").convert("RGBA").resize((55,55),Image.Resampling.LANCZOS)
-        im.paste(mark,(44,30),mark)
-        d.text((117,38),"PHYSICAL AI HUB",font=font(32,True),fill="#eef7ff")
-        d.text((50,773),"Daily Digest",font=font(66,True),fill="#ffffff")
-        d.text((54,856),date,font=font(33,True),fill=accent)
-        d.text((54,912),"TODAY’S HIGHLIGHTS",font=font(22,True),fill="#d8e9f8")
-        y=952
-        face=font(29,True)
-        for category,title in highlights[:2]:
-            d.ellipse((55,y+10,68,y+23),fill=accent)
-            for line in wrap_cover(d,title,face,925):
-                d.text((86,y),line,font=face,fill="#ffffff")
-                y+=37
-            y+=14
-        d.line((52,1138,1028,1138),fill="#41546a",width=2)
-        d.text((54,1161),stats,font=font(32,True),fill=accent)
-        d.text((54,1215),"physicalaihub.in/digest/",font=font(29),fill="#d8e9f8")
-        d.text((54,1290),"Generic AI illustration",font=font(20),fill="#a6b7c7")
+        mark = mark.resize((54,54),Image.Resampling.LANCZOS)
+        im.paste(mark,(48,26),mark)
+        d.text((121,35),"PHYSICAL AI HUB",font=font(31,True),fill=ink)
+        d.text((1030,41),date,font=font(25,True),fill=accent,anchor="ra")
+        d.rounded_rectangle((826,554,1045,586),radius=7,fill=bg)
+        d.text((839,558),"AI illustration",font=font(19),fill=muted)
+        d.rectangle((0,598,1080,605),fill=accent)
+        d.text((49,625),"Daily Digest",font=font(72,True),fill=ink)
+        d.text((54,714),"TOP STORIES",font=font(25,True),fill=accent)
+        d.text((1026,718),f"{len(rows)} new entries",font=font(24),fill=muted,anchor="ra")
+        for i, (category, title) in enumerate(highlights):
+            y = 765 + i * 144
+            d.line((54,y-11,1026,y-11),fill="#31465b",width=2)
+            heading(d,54,y,category,title,972,35,42)
+        d.line((54,1191,1026,1191),fill="#31465b",width=2)
+        d.text((54,1220),"Read the complete digest",font=font(31,True),fill=ink)
+        d.text((54,1265),"physicalaihub.in/digest/",font=font(29),fill=accent)
     else:
-        im = Image.new("RGB",(1200,630),"#091320")
-        # Use a separate, full-height picture panel, not the same robot each day.
-        im.paste(ImageOps.fit(art,(565,630),centering=(0.5,0.28)),(635,0))
+        im = Image.new("RGB",(1200,630),bg)
+        im.paste(ImageOps.fit(art,(495,630),centering=(0.5,0.32)),(705,0))
         d = ImageDraw.Draw(im)
-        d.rectangle((625,0,635,630),fill=accent)
-        d.rounded_rectangle((20,20,1180,610),radius=23,outline="#4c657b",width=2)
-        mark = Image.open(ROOT / "assets/icon-256.png").convert("RGBA").resize((43,43),Image.Resampling.LANCZOS)
-        im.paste(mark,(47,46),mark)
-        d.text((103,52),"PHYSICAL AI HUB",font=font(25,True),fill="#eaf2ff")
-        d.text((47,110),"Daily Digest",font=font(60,True),fill="#ffffff")
-        d.text((51,189),date,font=font(28,True),fill=accent)
-        d.line((49,240,598,240),fill="#385469",width=2)
-        d.text((49,259),"TOP HIGHLIGHTS",font=font(19,True),fill=accent)
-        y=296
-        face=font(23,True)
-        for category,title in highlights[:2]:
-            d.ellipse((50,y+6,60,y+16),fill=accent)
-            for line in wrap_cover(d,title,face,518):
-                d.text((73,y),line,font=face,fill="#f3f8fb")
-                y+=30
-            y+=13
-        d.line((49,462,598,462),fill="#385469",width=2)
-        d.text((49,482),stats,font=font(27,True),fill=accent)
-        d.text((49,539),"physicalaihub.in/digest/",font=font(24),fill="#d7e5ed")
-        d.rounded_rectangle((957,566,1156,592),radius=7,fill="#0b1524")
-        d.text((968,571),"AI illustration",font=font(15),fill="#d7e5ed")
-    im.save(path,optimize=True)
+        d.rectangle((699,0,705,630),fill=accent)
+        mark = mark.resize((42,42),Image.Resampling.LANCZOS)
+        im.paste(mark,(40,27),mark)
+        d.text((95,36),"PHYSICAL AI HUB",font=font(24,True),fill=ink)
+        d.text((665,40),date,font=font(21,True),fill=accent,anchor="ra")
+        d.text((39,88),"Daily Digest",font=font(64,True),fill=ink)
+        d.text((43,165),"TOP STORIES",font=font(19,True),fill=accent)
+        d.text((665,165),f"{len(rows)} new entries",font=font(19),fill=muted,anchor="ra")
+        for i, (category, title) in enumerate(highlights):
+            y = 207 + i * 104
+            d.line((43,y-11,665,y-11),fill="#31465b",width=2)
+            heading(d,43,y,category,title,622,27,32)
+        d.line((43,510,665,510),fill="#31465b",width=2)
+        d.text((43,530),"Read the complete digest",font=font(26,True),fill=ink)
+        d.text((43,565),"physicalaihub.in/digest/",font=font(24),fill=accent)
+        d.rounded_rectangle((1003,580,1180,609),radius=7,fill=bg)
+        d.text((1014,585),"AI illustration",font=font(16),fill=muted)
+    im.save(path,format="PNG",optimize=True)
 
 
 
