@@ -175,69 +175,122 @@ def count_summary(rows, fixes):
     return f"{n} addition{'s' if n != 1 else ''} and {f} correction{'s' if f != 1 else ''} across Physical AI Hub."
 
 
-def cover(path, day, rows, fixes, highlights=None):
-    """Original generated editorial illustration, not a photo of any listed robot."""
-    from PIL import Image, ImageDraw, ImageFont, ImageOps
-    def font(size, bold=False):
-        for family in ("dejavu/DejaVuSans", "liberation2/LiberationSans"):
-            p = "/usr/share/fonts/truetype/" + family + ("-Bold" if bold else "-Regular" if "liberation" in family else "") + ".ttf"
-            if pathlib.Path(p).exists():
-                return ImageFont.truetype(p, size)
-        return ImageFont.load_default(size)
-    im = ImageOps.fit(Image.open(ROOT / "assets/digest-robot.jpg").convert("RGB"),
-                      (1200, 630), centering=(0.5, 0.0)).convert("RGBA")
-    overlay = Image.new("RGBA", im.size)
-    od = ImageDraw.Draw(overlay)
-    for x in range(780):
-        alpha = 230 if x < 625 else int(230 * (780-x)/155)
-        od.line((x,0,x,629), fill=(5,12,25,alpha))
-    im = Image.alpha_composite(im, overlay)
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((23,23,1177,607), radius=23, outline="#4c657b", width=2)
-    d.rectangle((42,58,49,569), fill="#53dcf2")
-    mark = Image.open(ROOT / "assets/icon-256.png").convert("RGBA").resize((43,43), Image.Resampling.LANCZOS)
-    im.paste(mark,(70,51),mark)
-    d.text((125,56),"PHYSICAL AI HUB",font=font(25,True),fill="#eaf2ff")
-    d.text((70,110),"Daily Digest",font=font(62,True),fill="#ffffff")
-    d.text((74,189),day.strftime("%d %B %Y").lstrip("0"),font=font(29),fill="#92e4f2")
-    d.line((73,239,642,239),fill="#385469",width=2)
-    d.text((73,259),"TOP HIGHLIGHTS",font=font(19,True),fill="#ffbd75")
-    def wrapped(text, face, width, max_lines=2):
-        lines, line = [], ""
-        for word in text.split():
-            trial = (line + " " + word).strip()
-            if d.textlength(trial,font=face) <= width:
-                line = trial
-            else:
-                if line:
-                    lines.append(line)
-                line = word
-        if line:
-            lines.append(line)
-        if len(lines) > max_lines:
-            lines = lines[:max_lines]
-            lines[-1] += "…"
-        for i, line in enumerate(lines):
-            while d.textlength(line,font=face) > width and len(line)>1:
-                line = line[:-2].rstrip()+"…"
-            lines[i] = line
-        return lines
-    y=295
-    face=font(23,True)
-    for category,title in (highlights if highlights is not None else headlines(rows,fixes))[:2]:
-        d.ellipse((75,y+6,85,y+16),fill="#55def3")
-        lines=wrapped(title,face,545)
-        for line in lines:
-            d.text((99,y),line,font=face,fill="#f3f8fb")
-            y+=30
-        y+=13
-    d.line((73,461,642,461),fill="#385469",width=2)
-    text=f"{len(rows)} new  •  {len(fixes)} {'fix' if len(fixes) == 1 else 'fixes'}"
-    d.text((73,481),text,font=font(27,True),fill="#8ce9f7")
-    d.text((73,538),"physicalaihub.in/digest/",font=font(24),fill="#d7e5ed")
-    d.rounded_rectangle((948,566,1154,592),radius=7,fill="#0b1524")
-    d.text((960,571),"AI illustration",font=font(15),fill="#d7e5ed")
-    im.convert("RGB").save(path,optimize=True)
+# Weekday themes (IST), different original robotics scenes every day of the week.
+SCENES = ((0,2), (1,1), (0,1), None, (0,0), (1,0), (1,2))
+PALETTES = ("#9ad7ff", "#68e9c9", "#b9a3ff", "#62def6", "#ffc27a", "#a4d6ff", "#f8b99b")
+
+
+def daily_art(day):
+    from PIL import Image
+    # Optional one-off artwork may be supplied for a date; the rotating
+    # original illustration set is the reliable zero-network fallback.
+    custom = ROOT / "assets" / "digest-art" / (day.isoformat() + ".jpg")
+    if custom.is_file():
+        return Image.open(custom).convert("RGB")
+    cell = SCENES[day.weekday()]
+    if cell is None:
+        return Image.open(ROOT / "assets/digest-robot.jpg").convert("RGB")
+    with Image.open(ROOT / "assets/digest-scenes.jpg") as sheet:
+        w,h = sheet.size
+        col,row = cell
+        return sheet.crop((w*col//2+2,h*row//3+2,w*(col+1)//2-2,h*(row+1)//3-2)).convert("RGB")
+
+
+def cover_font(size, bold=False):
+    from PIL import ImageFont
+    for family in ("dejavu/DejaVuSans", "liberation2/LiberationSans"):
+        p = "/usr/share/fonts/truetype/" + family + ("-Bold" if bold else "-Regular" if "liberation" in family else "") + ".ttf"
+        if pathlib.Path(p).exists():
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default(size)
+
+
+def wrap_cover(draw, text, face, width, max_lines=2):
+    lines, line = [], ""
+    for word in text.split():
+        trial = (line + " " + word).strip()
+        if draw.textlength(trial,font=face) <= width:
+            line = trial
+        else:
+            if line:
+                lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] += "…"
+    for i, line in enumerate(lines):
+        while draw.textlength(line,font=face) > width and len(line)>1:
+            line = line[:-2].rstrip()+"…"
+        lines[i] = line
+    return lines
+
+
+def cover(path, day, rows, fixes, highlights=None, portrait=False):
+    """Daily social artwork (illustration, never a photo of a listed product)."""
+    from PIL import Image, ImageDraw, ImageOps
+    font = cover_font
+    art = daily_art(day)
+    accent = PALETTES[day.weekday()]
+    highlights = highlights if highlights is not None else headlines(rows, fixes)
+    date = day.strftime("%d %B %Y").lstrip("0")
+    stats = f"{len(rows)} new  •  {len(fixes)} {'fix' if len(fixes) == 1 else 'fixes'}"
+    if portrait:
+        # 4:5 Instagram: preserve the illustration and keep headlines readable
+        # in the feed. Text is well within the centered square profile preview.
+        im = Image.new("RGB",(1080,1350),"#091320")
+        im.paste(ImageOps.fit(art,(1080,655),centering=(0.5,0.4)),(0,115))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0,0,1080,115),fill="#091320")
+        d.rectangle((0,735,1080,1350),fill="#091320")
+        d.rectangle((0,733,1080,740),fill=accent)
+        mark = Image.open(ROOT / "assets/icon-256.png").convert("RGBA").resize((55,55),Image.Resampling.LANCZOS)
+        im.paste(mark,(44,30),mark)
+        d.text((117,38),"PHYSICAL AI HUB",font=font(32,True),fill="#eef7ff")
+        d.text((50,773),"Daily Digest",font=font(66,True),fill="#ffffff")
+        d.text((54,856),date,font=font(33,True),fill=accent)
+        d.text((54,912),"TODAY’S HIGHLIGHTS",font=font(22,True),fill="#d8e9f8")
+        y=952
+        face=font(29,True)
+        for category,title in highlights[:2]:
+            d.ellipse((55,y+10,68,y+23),fill=accent)
+            for line in wrap_cover(d,title,face,925):
+                d.text((86,y),line,font=face,fill="#ffffff")
+                y+=37
+            y+=14
+        d.line((52,1138,1028,1138),fill="#41546a",width=2)
+        d.text((54,1161),stats,font=font(32,True),fill=accent)
+        d.text((54,1215),"physicalaihub.in/digest/",font=font(29),fill="#d8e9f8")
+        d.text((54,1290),"Generic AI illustration",font=font(20),fill="#a6b7c7")
+    else:
+        im = Image.new("RGB",(1200,630),"#091320")
+        # Use a separate, full-height picture panel, not the same robot each day.
+        im.paste(ImageOps.fit(art,(565,630),centering=(0.5,0.28)),(635,0))
+        d = ImageDraw.Draw(im)
+        d.rectangle((625,0,635,630),fill=accent)
+        d.rounded_rectangle((20,20,1180,610),radius=23,outline="#4c657b",width=2)
+        mark = Image.open(ROOT / "assets/icon-256.png").convert("RGBA").resize((43,43),Image.Resampling.LANCZOS)
+        im.paste(mark,(47,46),mark)
+        d.text((103,52),"PHYSICAL AI HUB",font=font(25,True),fill="#eaf2ff")
+        d.text((47,110),"Daily Digest",font=font(60,True),fill="#ffffff")
+        d.text((51,189),date,font=font(28,True),fill=accent)
+        d.line((49,240,598,240),fill="#385469",width=2)
+        d.text((49,259),"TOP HIGHLIGHTS",font=font(19,True),fill=accent)
+        y=296
+        face=font(23,True)
+        for category,title in highlights[:2]:
+            d.ellipse((50,y+6,60,y+16),fill=accent)
+            for line in wrap_cover(d,title,face,518):
+                d.text((73,y),line,font=face,fill="#f3f8fb")
+                y+=30
+            y+=13
+        d.line((49,462,598,462),fill="#385469",width=2)
+        d.text((49,482),stats,font=font(27,True),fill=accent)
+        d.text((49,539),"physicalaihub.in/digest/",font=font(24),fill="#d7e5ed")
+        d.rounded_rectangle((957,566,1156,592),radius=7,fill="#0b1524")
+        d.text((968,571),"AI illustration",font=font(15),fill="#d7e5ed")
+    im.save(path,optimize=True)
 
 
 
@@ -296,6 +349,7 @@ def issue_body(day, title, desc, url, complete, rows, fixes, highlights, commits
         f'<a class="digest-share-primary" href="https://www.linkedin.com/sharing/share-offsite/?url={quote(url, safe="")}" rel="noopener">Share on LinkedIn</a>'
         f'<a href="https://twitter.com/intent/tweet?text={quote(title, safe="")}&amp;url={quote(url, safe="")}" rel="noopener">Share on X</a>'
         '<a href="cover.png" download>Download cover</a>'
+        '<a href="cover-instagram.png" download>Instagram portrait</a>'
         '<a href="../feed.xml">RSS</a></div>'
         f'<label class="digest-copy">Issue link<input readonly value="{esc(url)}" aria-label="Permalink"></label>'
         '</div>')
@@ -381,6 +435,7 @@ def build(head, item, now=None):
         url = SITE + f"digest/{date}/"
         img = url + "cover.png"
         cover(path / "cover.png", day, rows, fixes, highlights)
+        cover(path / "cover-instagram.png", day, rows, fixes, highlights, portrait=True)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": title,
               "description": desc, "url": url, "image": img,
               "publisher": {"@type": "Organization", "name": "Physical AI Hub", "url": SITE}}
@@ -406,6 +461,7 @@ def build(head, item, now=None):
                 ET.SubElement(node, "{" + HEADLINE_NS + "}headline", category=category).text = name
             ET.SubElement(node, "enclosure", url=img, type="image/png", length=str((path / "cover.png").stat().st_size))
             ET.SubElement(node, "{" + ns + "}content", url=img, type="image/png", medium="image")
+            ET.SubElement(node, "{" + HEADLINE_NS + "}portrait", url=url + "cover-instagram.png", type="image/png")
     desc = "A permanent archive of the Hub’s research and industry updates, consolidated each evening at 8 PM IST."
     (output / "index.html").write_text(head("Daily Digest · Physical AI Hub", desc, SITE + "digest/", "digest") +
         '<main class="prose digest-page digest-archive" id="main" tabindex="-1"><div class="digest-archive-header">'

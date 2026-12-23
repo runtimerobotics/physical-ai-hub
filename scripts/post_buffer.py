@@ -7,6 +7,7 @@ import base64
 import json
 import os
 import re
+import struct
 import sys
 import urllib.error
 import urllib.request
@@ -62,10 +63,12 @@ def today_issue(now, xml):
         raise RuntimeError("Duplicate issue GUID in RSS")
     item = matches[0]
     image = item.find("enclosure")
+    portrait = item.find("{" + HEADLINE_NS + "}portrait")
     title, desc = item.findtext("title"), item.findtext("description")
     pub = parsedate_to_datetime(item.findtext("pubDate")).astimezone(IST)
     if (pub.date() != now.date() or pub.hour != 20 or pub.minute != 0 or pub > now
         or item.findtext("link") != url or image is None or image.get("url") != url + "cover.png"
+        or portrait is None or portrait.get("url") != url + "cover-instagram.png"
         or not title or not desc or not re.fullmatch(r"\d+ additions? and \d+ corrections? across Physical AI Hub\.", desc)):
         raise RuntimeError("RSS issue did not match expected finalized digest")
     highlights = []
@@ -125,8 +128,8 @@ def caption(service, title, desc, url, highlights):
     if service == "twitter":
         # URLs count as 23 characters on X; use a conservative Unicode budget.
         # Prefer full titles, but use a visibly marked excerpt if none fits.
-        intro = title + "\n"
-        ending = f"\nFull digest: {url}\n#PhysicalAI"
+        intro = "🤖 " + title + "\n"
+        ending = f"\nRead more: {url}\n#PhysicalAI"
         lines = []
         def fits(candidate):
             return sum(2 if ord(ch) > 127 else 1 for ch in intro + candidate + ending) - len(url) + 23 <= 260
@@ -147,13 +150,13 @@ def caption(service, title, desc, url, highlights):
     lines = "\n".join(f"• {category}: {name}" for category, name in highlights[:5])
     if service == "instagram":
         # Instagram captions do not make normal URLs clickable.
-        base = f"{title}\n\nToday's highlights:\n{lines}\n\n{desc}\n\nFull digest: {url}\n\n#PhysicalAI #Robotics #RobotLearning #EmbodiedAI"
+        base = f"🤖 {title}\n\nThe latest from the world of Physical AI 👇\n{lines}\n\n{desc}\n\nFull digest: {url}\n\n#PhysicalAI #Robotics #RobotLearning #EmbodiedAI"
         # Stay under Instagram's caption limit without cutting a permalink.
         while len(base) > 2100 and lines:
             lines = lines.rsplit("\n",1)[0] if "\n" in lines else ""
-            base = f"{title}\n\nToday's highlights:\n{lines}\n\n{desc}\n\nFull digest: {url}\n\n#PhysicalAI #Robotics #RobotLearning #EmbodiedAI"
+            base = f"🤖 {title}\n\nThe latest from the world of Physical AI 👇\n{lines}\n\n{desc}\n\nFull digest: {url}\n\n#PhysicalAI #Robotics #RobotLearning #EmbodiedAI"
         return base
-    return f"{title}\n\nWhat changed in Physical AI today?\n\n{lines}\n\n{desc}\n\nRead the complete update: {url}\n\n#PhysicalAI #Robotics #EmbodiedAI"
+    return f"🤖 {title}\n\nWhat changed in Physical AI? Here are the highlights worth exploring:\n\n{lines}\n\n{desc}\n\nRead the complete update: {url}\n\n#PhysicalAI #Robotics #EmbodiedAI"
 
 
 def create(token, service, channel, asset, title, desc, url, highlights):
@@ -196,11 +199,23 @@ def run(token, now, check_only=False):
             remaining.append(service)
     if not remaining:
         return
-    image = get_public(url + "cover.png", 2_000_000)
-    if not image.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise RuntimeError("Live digest cover is not a PNG")
-    asset = upload(token, org, image, now.date().isoformat())
+    # Verify both required public images before publishing anything. Reuse
+    # one landscape upload for LinkedIn and X, a separate portrait for Instagram.
+    formats = {}
     for service in remaining:
+        variant = "portrait" if service == "instagram" else "landscape"
+        if variant in formats:
+            continue
+        filename, shape = ("cover-instagram.png", (1080,1350)) if variant == "portrait" else ("cover.png", (1200,630))
+        image = get_public(url + filename, 2_000_000)
+        if (len(image) < 24 or not image.startswith(b"\x89PNG\r\n\x1a\n")
+                or image[12:16] != b"IHDR" or struct.unpack(">II", image[16:24]) != shape):
+            raise RuntimeError(f"Live {variant} cover is missing or has unexpected dimensions")
+        formats[variant] = image
+    assets = {variant: upload(token, org, image, now.date().isoformat() + "-" + variant)
+              for variant,image in formats.items()}
+    for service in remaining:
+        asset = assets["portrait" if service == "instagram" else "landscape"]
         status = create(token, service, targets[service], asset, title, desc, url, highlights)
         print(f"{service}: Buffer accepted digest ({status}); public delivery not independently verified")
 

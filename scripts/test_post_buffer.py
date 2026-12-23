@@ -1,4 +1,5 @@
 import unittest
+import struct
 from datetime import datetime
 from unittest.mock import patch
 import post_buffer as b
@@ -13,7 +14,8 @@ NOW = datetime.fromisoformat(DAY + "T20:10:00+05:30")
 FEED = f"""<rss xmlns:hub="https://physicalaihub.in/rss/digest"><channel><item><title>{TITLE}</title><description>{DESC}</description>
 <link>{URL}</link><guid>{URL}</guid><pubDate>Wed, 23 Dec 2026 20:00:00 +0530</pubDate>
 <hub:headline category="Models">Test model title</hub:headline><hub:headline category="Papers">Test paper title</hub:headline>
-<enclosure url="{URL}cover.png" type="image/png"/></item></channel></rss>""".encode()
+<enclosure url="{URL}cover.png" type="image/png"/><hub:portrait url="{URL}cover-instagram.png" type="image/png"/></item></channel></rss>""".encode()
+PNG = lambda w,h: b"\x89PNG\r\n\x1a\n" + struct.pack(">I",13) + b"IHDR" + struct.pack(">II",w,h)
 CHANNELS = {"linkedin":"one","instagram":"two","twitter":"three"}
 
 class Tests(unittest.TestCase):
@@ -30,9 +32,22 @@ class Tests(unittest.TestCase):
         with patch.object(b,"query",side_effect=[first,second]):
             self.assertEqual(b.existing("mock","org","one",NOW,URL),"error")
     def test_publish_only_missing(self):
-        with patch.object(b,"destinations",return_value=("org",CHANNELS)), patch.object(b,"get_public",side_effect=[FEED,TITLE.encode(),b"\x89PNG\r\n\x1a\n"]), patch.object(b,"existing",side_effect=["sent",None,"scheduled"]), patch.object(b,"upload",return_value="asset"), patch.object(b,"create",return_value="sending") as create:
+        with patch.object(b,"destinations",return_value=("org",CHANNELS)), patch.object(b,"get_public",side_effect=[FEED,TITLE.encode(),PNG(1080,1350)]), patch.object(b,"existing",side_effect=["sent",None,"scheduled"]), patch.object(b,"upload",return_value="asset"), patch.object(b,"create",return_value="sending") as create:
             b.run("mock",NOW)
             create.assert_called_once_with("mock","instagram","two","asset",TITLE,DESC,URL,HIGHLIGHTS)
+    def test_platform_correct_image(self):
+        with patch.object(b,"destinations",return_value=("org",CHANNELS)), patch.object(b,"get_public",side_effect=[FEED,TITLE.encode(),PNG(1200,630),PNG(1080,1350)]) as fetch, patch.object(b,"existing",return_value=None), patch.object(b,"upload",side_effect=["wide","tall"]) as upload, patch.object(b,"create",return_value="sending") as create:
+            b.run("mock",NOW)
+            self.assertEqual(upload.call_count,2)
+            self.assertEqual([c.args[3] for c in create.call_args_list],["wide","tall","wide"])
+            self.assertIn(URL+"cover-instagram.png",[c.args[0] for c in fetch.call_args_list])
+    def test_invalid_portrait_blocks_publish(self):
+        with patch.object(b,"destinations",return_value=("org",CHANNELS)), patch.object(b,"get_public",side_effect=[FEED,TITLE.encode(),PNG(1200,630),PNG(1200,630)]), patch.object(b,"existing",return_value=None), patch.object(b,"upload") as upload, patch.object(b,"create") as create:
+            with self.assertRaises(RuntimeError):
+                b.run("mock",NOW)
+            upload.assert_not_called()
+            create.assert_not_called()
+
     def test_all_duplicates_do_not_upload(self):
         with patch.object(b,"destinations",return_value=("org",CHANNELS)), patch.object(b,"get_public",side_effect=[FEED,TITLE.encode()]), patch.object(b,"existing",return_value="sent"), patch.object(b,"upload") as upload, patch.object(b,"create") as create:
             b.run("mock",NOW)
