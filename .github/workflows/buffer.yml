@@ -1,25 +1,52 @@
-name: Buffer connection check
+name: Buffer Daily Digest
 on:
   push:
     branches: [main]
     paths:
       - ".github/workflows/buffer.yml"
       - "scripts/buffer_check.py"
+      - "scripts/post_buffer.py"
+      - "scripts/test_post_buffer.py"
+  workflow_run:
+    workflows: ["Validate and deploy to GitHub Pages"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: buffer-digest
+  cancel-in-progress: false
+
 jobs:
   check:
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Check Buffer authentication and channels (read only)
+      - run: python3 scripts/test_post_buffer.py
+      - name: Read-only preflight
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: python3 scripts/buffer_check.py
+        run: python3 scripts/buffer_check.py && python3 scripts/post_buffer.py --check
+  publish:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Publish only today's completed digest
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 scripts/post_buffer.py

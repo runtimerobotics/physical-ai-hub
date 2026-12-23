@@ -1,0 +1,180 @@
+"""Publish the completed IST Daily Digest, once per connected target.
+
+Use Buffer's own post history for deduplication, including error and draft states.
+Never backfill earlier dates or retry failed posts by creating a second post.
+"""
+import base64
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from xml.etree import ElementTree as ET
+
+from buffer_check import query
+
+SITE = "https://physicalaihub.in"
+IST = timezone(timedelta(hours=5, minutes=30))
+TARGETS = ("linkedin", "instagram", "twitter")
+STATUSES = "draft, error, needs_approval, scheduled, sending, sent"
+
+
+def destinations(token):
+    orgs = query(token, "query { account { organizations { id } } }")["account"]["organizations"]
+    # Fail closed if the account setup changes; never choose an arbitrary profile.
+    if len(orgs) != 1:
+        raise RuntimeError("Expected exactly one Buffer organization; review destinations.")
+    org = orgs[0]["id"]
+    data = query(token, "query { channels(input: { organizationId: " + json.dumps(org) + " }) { id service } }")
+    result = {}
+    for service in TARGETS:
+        ids = [c["id"] for c in data["channels"] if c["service"] == service]
+        if len(ids) != 1:
+            raise RuntimeError(f"Expected one {service} channel; review destinations.")
+        result[service] = ids[0]
+    return org, result
+
+
+def get_public(url, limit):
+    request = urllib.request.Request(url, headers={"User-Agent": "PhysicalAIHub-Digest/1.0", "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        if response.geturl() != url or response.status != 200:
+            raise RuntimeError("Unexpected public digest URL or HTTP status")
+        data = response.read(limit + 1)
+        if len(data) > limit:
+            raise RuntimeError("Public digest data exceeded size limit")
+        return data
+
+
+def today_issue(now, xml):
+    if now.hour < 20:
+        return None
+    day = now.date().isoformat()
+    url = f"{SITE}/digest/{day}/"
+    matches = [item for item in ET.fromstring(xml).findall("channel/item") if item.findtext("guid") == url]
+    if not matches:
+        return None
+    if len(matches) != 1:
+        raise RuntimeError("Duplicate issue GUID in RSS")
+    item = matches[0]
+    image = item.find("enclosure")
+    title, desc = item.findtext("title"), item.findtext("description")
+    pub = parsedate_to_datetime(item.findtext("pubDate")).astimezone(IST)
+    if (pub.date() != now.date() or pub.hour != 20 or pub.minute != 0 or pub > now
+        or item.findtext("link") != url or image is None or image.get("url") != url + "cover.png"
+        or not title or not desc or not re.fullmatch(r"\d+ additions and \d+ corrections across Physical AI Hub\.", desc)):
+        raise RuntimeError("RSS issue did not match expected finalized digest")
+    return title, desc, url
+
+
+def existing(token, org, channel, now, marker):
+    start = datetime.combine(now.date(), datetime.min.time(), IST).isoformat()
+    cursor = None
+    seen = set()
+    for _ in range(50):
+        after = ", after: " + json.dumps(cursor) if cursor else ""
+        statement = ("query { posts(first: 100" + after + ", input: { organizationId: " + json.dumps(org)
+                     + ", filter: { channelIds: [" + json.dumps(channel) + "], status: [" + STATUSES
+                     + "], startDate: " + json.dumps(start) + " } }) { edges { node { text status } } pageInfo { hasNextPage endCursor } } }")
+        data = query(token, statement)["posts"]
+        for edge in data["edges"]:
+            post = edge["node"]
+            if marker in (post.get("text") or ""):
+                return post["status"]
+        info = data["pageInfo"]
+        if not info["hasNextPage"]:
+            return None
+        cursor = info["endCursor"]
+        if not cursor or cursor in seen:
+            raise RuntimeError("Buffer pagination incomplete")
+        seen.add(cursor)
+    raise RuntimeError("Buffer pagination limit reached; refusing duplicate risk")
+
+
+def upload(token, org, image, day):
+    def enc(s):
+        return base64.b64encode(s.encode()).decode()
+    request = urllib.request.Request(
+        "https://uploads.buffer.com/uploads", data=image,
+        headers={"Authorization": "Bearer " + token, "Tus-Resumable": "1.0.0",
+                 "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(image)),
+                 "Upload-Metadata": "filename " + enc(day + ".png") + ",organizationId " + enc(org)})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        asset = json.load(response)
+        if response.status != 201 or asset.get("status") != "ready" or asset.get("type") != "image":
+            raise RuntimeError("Buffer image upload not ready")
+        return asset["id"]
+
+
+def caption(service, title, desc, url):
+    if service == "twitter":
+        return f"{title}\n{desc}\n{url}\n#PhysicalAI #Robotics"
+    if service == "instagram":
+        return f"{title}\n\n{desc}\n\nRead the full digest at {url}\n\n#PhysicalAI #Robotics #RobotLearning #EmbodiedAI"
+    return f"{title}\n\n{desc}\nDiscover the latest research, robots, engineering resources and industry developments in this daily roundup.\n\nRead the full digest: {url}\n\n#PhysicalAI #Robotics #EmbodiedAI"
+
+
+def create(token, service, channel, asset, title, desc, url):
+    inp = {"text": caption(service, title, desc, url), "channelId": channel,
+           "mode": "shareNow", "schedulingType": "automatic", "aiAssisted": True,
+           "assets": [{"image": {"id": asset}}]}
+    if service == "instagram":
+        inp["metadata"] = {"instagram": {"type": "post", "shouldShareToFeed": True}}
+    result = query(token, "mutation Publish($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }", {"input": inp})["createPost"]
+    if not result.get("post", {}).get("id"):
+        raise RuntimeError(f"{service}: Buffer rejected post; inspect Buffer dashboard")
+    return result["post"]["status"]
+
+
+def run(token, now, check_only=False):
+    org, targets = destinations(token)
+    if check_only:
+        for service, channel in targets.items():
+            existing(token, org, channel, now, "https://physicalaihub.in/digest/connection-check/")
+            print(f"{service}: destination and post-history access verified")
+        print("Read-only preflight: no image uploaded or post created.")
+        return
+    if now.hour < 20:
+        print("Before 20:00 IST; no publication.")
+        return
+    issue = today_issue(now, get_public(SITE + "/digest/feed.xml", 2_000_000))
+    if not issue:
+        print("No completed issue for today; no publication or backfill.")
+        return
+    title, desc, url = issue
+    if title.encode() not in get_public(url, 2_000_000):
+        # HTML escaping may differ; check canonical URL and the known issue title.
+        raise RuntimeError("Live digest page does not match RSS title")
+    remaining = []
+    for service, channel in targets.items():
+        status = existing(token, org, channel, now, url)
+        if status:
+            print(f"{service}: existing digest ({status}); no duplicate")
+        else:
+            remaining.append(service)
+    if not remaining:
+        return
+    image = get_public(url + "cover.png", 2_000_000)
+    if not image.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise RuntimeError("Live digest cover is not a PNG")
+    asset = upload(token, org, image, now.date().isoformat())
+    for service in remaining:
+        status = create(token, service, targets[service], asset, title, desc, url)
+        print(f"{service}: Buffer accepted digest ({status}); public delivery not independently verified")
+
+
+if __name__ == "__main__":
+    try:
+        token = os.environ.get("BUFFER_API_KEY")
+        if not token:
+            raise RuntimeError("BUFFER_API_KEY missing")
+        run(token, datetime.now(IST), check_only="--check" in sys.argv)
+    except urllib.error.HTTPError as exc:
+        sys.exit(f"HTTP {exc.code}; no blind retry")
+    except RuntimeError as exc:
+        sys.exit(str(exc))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ET.ParseError):
+        sys.exit("Unexpected response; stopping without blind retry")

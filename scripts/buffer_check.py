@@ -8,10 +8,10 @@ import urllib.request
 
 ENDPOINT = "https://api.buffer.com"
 
-def query(token, statement):
+def query(token, statement, variables=None):
     req = urllib.request.Request(
         ENDPOINT,
-        data=json.dumps({"query": statement}).encode(),
+        data=json.dumps({"query": statement, "variables": variables or {}}).encode(),
         headers={"Content-Type": "application/json", "Authorization": "Bearer " + token},
     )
     try:
