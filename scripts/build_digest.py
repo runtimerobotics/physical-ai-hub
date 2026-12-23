@@ -130,10 +130,16 @@ def changes(old, new):
 
 def issues():
     batches = defaultdict(list)
-    for line in git("log", "--first-parent", "--reverse", "--format=%H %P %cI", "--grep=^Daily update ").splitlines():
-        sha, *parents, stamp = line.split()
-        if parents:
-            batches[issue_date(datetime.fromisoformat(stamp))].append((sha, parents[0]))
+    # Preserve completed historical issues; from the catalogue launch onward,
+    # include editorial changes regardless of commit subject, but not code-only commits.
+    paths = [f"data/{file}.json" for file, *_ in FILES] + ["scripts/update_feeds.py"]
+    editorial = set(git("log", "--first-parent", "--format=%H", "--", *paths).splitlines())
+    for line in git("log", "--first-parent", "--reverse", "--format=%H%x09%P%x09%cI%x09%s").splitlines():
+        sha, parents, stamp, subject = line.split("\t", 3)
+        day = issue_date(datetime.fromisoformat(stamp))
+        if parents and (subject.startswith("Daily update ") or
+                        (day.isoformat() >= "2026-12-23" and sha in editorial)):
+            batches[day].append((sha, parents.split()[0]))
     for day, commits in sorted(batches.items(), reverse=True):
         # Compare endpoints to capture net editorial changes and avoid counting
         # an item twice when successive research runs revise it.

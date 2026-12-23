@@ -103,6 +103,7 @@ def build(head, footer):
               <p class="directory-breadcrumb"><a href="./">Home</a> / Technology</p>
               <h1>{e(title)}</h1><p class="directory-intro">{e(desc)}</p>
               <nav aria-label="Related directories" class="directory-tabs">{hub_links}</nav>
+              <p class="stack-actions"><a class="cta" href="compare-{key}.html">Compare products →</a> <a href="stack-builder.html">Build a robot stack →</a></p>
               {catalogue}
               <section class="catalog-related"><h2>Related research and learning resources</h2><p class="hint">{len(rows)} existing Hub resources for further learning.</p><div class="directory-grid">{resource_cards}</div></section>
               </main>'''

@@ -35,6 +35,18 @@ jobs:
       - name: Build the pages, so data that breaks the build fails here and not after a merge
         run: python3 scripts/build_pages.py
 
+      - name: Offline regression tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Browser regression tests for code changes
+        if: github.event_name != 'schedule'
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/physical-ai-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          node scripts/test_browser.cjs
+
   links:  # its own job, so the few minutes it takes do not hold up the deploy
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
@@ -80,7 +92,7 @@ jobs:
       - name: Build entry pages, sitemap and RSS feed
         run: python3 scripts/build_pages.py
       - name: Version the CSS and JS links so browsers never mix a new page with an old cached file
-        run: sed -i -E "s#(css/style\.css|js/app\.js|js/analytics\.js)\"#\1?v=${GITHUB_SHA::8}\"#g" *.html e/*.html */index.html digest/*/index.html
+        run: sed -i -E "s#((css|js)/[a-zA-Z0-9_-]+\.(css|js))(\?v=[^\"]*)?\"#\1?v=${GITHUB_SHA::8}\"#g" *.html e/*.html */index.html digest/*/index.html
       - name: Copy only the site's own files, so notes and scripts are not published
         run: mkdir _site && cp -r *.html feed.xml sitemap.xml robots.txt LICENSE assets css data e js papers robots models companies funding news jobs events new digest _site/
       - uses: actions/configure-pages@v5

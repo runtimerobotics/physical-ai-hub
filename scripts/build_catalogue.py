@@ -2,7 +2,7 @@
 import html
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -128,6 +128,14 @@ def illustration(group, product):
             f'<figcaption>{caption}</figcaption></figure>')
 
 
+def checked_label(product, today=None):
+    today = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    checked = date.fromisoformat(product["checked"])
+    stale = (today-checked).days > 90
+    return (f'<p class="directory-meta">Sources checked <time datetime="{checked}">{checked}</time>'
+            + (' · <strong>Recheck recommended</strong>' if stale else '') + '</p>')
+
+
 def cards(group):
     rows = sorted(load(group), key=lambda x: (x["category"], x["maker"], x["name"]))
     filters = "".join(f'<option>{esc(c)}</option>' for c in sorted({p["category"] for p in rows}))
@@ -139,8 +147,9 @@ def cards(group):
 <p class="directory-meta">{esc(p["category"])} · {esc(p["maker"])}</p>
 <h2><a href="{path_for(p)}">{esc(p["name"])}</a></h2>
 <p>{esc(p["summary"])}</p>{specs(p, 3)}
+{checked_label(p)}
 <div class="directory-actions">{primary}</div>
-<a class="catalog-details" href="{path_for(p)}">Specifications &amp; all resources →</a>
+<p class="catalog-details"><a href="{path_for(p)}">Specifications &amp; all resources →</a> · <a href="compare-{group}.html?item={p["id"]}">Compare</a></p>
 </article>''')
     body = f'''<div class="directory-controls" hidden><label>Search products <input id="directory-query" type="search" placeholder="Name, brand, specification"></label><label>Category <select id="directory-kind"><option value="">All categories</option>{filters}</select></label></div>
 <p id="directory-count" role="status">{len(rows)} products</p><div class="directory-grid">{"".join(output)}</div><p id="directory-empty" hidden>No matching products.</p>'''
@@ -161,7 +170,8 @@ def build_details(head, footer):
 <h2>Technical specifications</h2>{specs(p)}
 <h2>Product, documentation and tutorials</h2><ul class="catalog-links">{resources}</ul>
 <p class="hint">Illustrations are conceptual, not exact depictions or wiring diagrams. Use the manufacturer links for official product photos, ordering information and technical documentation. Prices and availability are not inferred.</p>
-<a class="cta" href="{group}.html">Browse all {esc(title)} →</a></main>'''
+<p class="stack-actions"><a class="cta" href="compare-{group}.html?item={p["id"]}">Compare this product →</a> <a href="stack-builder.html?{group}={p["id"]}">Add to stack →</a></p>
+<a href="{group}.html">Browse all {esc(title)} →</a></main>'''
             header = head(p["name"]+" · Physical AI Hub", p["summary"], SITE+path, group).replace('="../','="')
             header = header.replace('href=""','href="./"')
             (ROOT/path).write_text(header+body+footer()+"</body></html>\n")

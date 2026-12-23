@@ -12,6 +12,8 @@ SITE = "https://physicalaihub.in/"
 IST = timezone(timedelta(hours=5, minutes=30))
 NAV = [
     ("compare-models", "Compare models"), ("compare-robots", "Compare robots"),
+    ("compare-compute", "Compare compute"), ("compare-sensors", "Compare sensors"),
+    ("compare-actuators", "Compare actuators"), ("stack-builder", "Robot Stack Builder"),
     ("funding-analytics", "Funding analytics"), ("landscape", "Physical AI landscape"),
 ]
 e = html.escape
@@ -111,6 +113,41 @@ def compare_page(head, footer, kind):
       <p><a href="./#/{kind}">Browse the interactive {kind} catalogue →</a></p>
       </div>'''
     return make_page(head, footer, f"compare-{kind}.html", title, desc, body, f"compare-{kind}", True)
+
+
+def engineering_pages(head, footer):
+    result = []
+    for kind, file, title in (("compute", "hardware", "Compare compute"),
+                               ("sensors", "sensors", "Compare sensors"),
+                               ("actuators", "actuators", "Compare actuators")):
+        body = f"""<div id="component-compare" data-file="{file}" class="insight-box">
+        <p class="hint">Choose up to four products. Specifications retain original units and test conditions; missing fields are not estimates. Compare like categories and verify requirements in official documentation.</p>
+        <p id="component-status" role="status">Loading catalogue…</p>
+        <div id="component-controls" class="insight-selectors" hidden></div><div id="component-output"></div>
+        <noscript><p><a href="{kind}.html">Browse the complete product catalogue</a>.</p></noscript>
+        <p><a href="{kind}.html">Browse products and documentation →</a></p></div>"""
+        result.append(make_page(head, footer, "compare-"+kind+".html", title,
+                      "Compare source-backed product specifications, manufacturer links, SDKs and documentation side by side.", body, "compare-"+kind))
+    body = """<div class="insight-box" id="stack-builder">
+    <p class="hint">Create a planning bill of materials, not an electrical or mechanical design. Parts are not certified compatible; review manufacturer documentation before purchase or connection.</p>
+    <p id="stack-status" role="status">Loading catalogues…</p>
+    <div id="stack-controls" hidden>
+      <div class="stack-options"><label>Platform<select id="stack-platform"><option value="Mobile robot">Mobile robot / AMR</option><option>Manipulator</option><option>Humanoid</option><option>Quadruped</option><option>Custom platform</option></select></label>
+      <label>Quote currency<select id="stack-currency"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>AED</option><option>JPY</option><option>CNY</option></select></label></div>
+      <div id="stack-pickers" class="stack-picker-grid"></div>
+      <div class="stack-actions"><button class="ghost" type="button" id="stack-export">Export parts list (CSV)</button><button class="ghost" type="button" id="stack-reset">Clear selections</button></div>
+    </div>
+    <section class="insight-section"><h2>System plan</h2><div class="stack-flow" id="stack-flow"></div></section>
+    <section class="insight-section"><h2>Bill of materials</h2><p class="hint">Enter supplier quotes for a planning total in one currency. Catalogue prices stay in their source currency; no conversion, tax, shipping or stock estimate is inferred.</p><div id="stack-bom"></div><p id="stack-total" role="status"></p></section>
+    <section class="insight-section"><h2>Engineering verification checklist</h2><div id="stack-checklist"></div></section>
+    </div>"""
+    result.append(make_page(head, footer, "stack-builder.html", "Robot Stack Builder",
+                  "Plan compute, perception, motion and software using the Hub's source-linked catalogues.", body, "stack-builder"))
+    # Both engineering views use one small, deferred, dependency-free script.
+    for url, _ in result:
+        path = ROOT / url.removeprefix(SITE)
+        path.write_text(path.read_text().replace("</head>", '<script defer src="js/engineering.js"></script>\n</head>'))
+    return result
 
 
 def profile_pages(head, footer, companies, robots, models, papers, timeline, jobs, segments):
@@ -222,6 +259,7 @@ def build(head,footer,timeline,segments):
     papers=load("papers")["papers"]
     jobs=load("jobs")
     urls=[compare_page(head,footer,k) for k in ("robots","models")]
+    urls.extend(engineering_pages(head,footer))
     urls.append(landscape_page(head,footer,companies,segments))
     urls.append(funding_page(head,footer,timeline,companies))
     urls.extend(profile_pages(head,footer,companies,robots,models,papers,timeline,jobs,segments))

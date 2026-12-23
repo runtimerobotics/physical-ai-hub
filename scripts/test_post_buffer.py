@@ -87,6 +87,19 @@ class Tests(unittest.TestCase):
         self.assertIn(("Funding", "Startup announces funding"), result)
         self.assertEqual(d.count_summary([1], [1]), "1 addition and 1 correction across Physical AI Hub.")
 
+    def test_manual_catalogue_commit_in_digest(self):
+        commits = ("aaa\troot\t2026-12-22T10:00:00+05:30\tDaily update old\n"
+                   "bbb\taaa\t2026-12-23T18:28:00+05:30\tBuild catalogue\n"
+                   "ccc\tbbb\t2026-12-23T19:00:00+05:30\tCode changes\n"
+                   "ddd\tccc\t2026-12-23T20:01:00+05:30\tDaily update next")
+        def git(*args):
+            return "bbb\n" if "--" in args else commits
+        with patch.object(d,"git",side_effect=git), patch.object(d,"changes",return_value=([{"title":"entry"}],[])) as change:
+            issues=list(d.issues())
+        self.assertEqual([str(x[0]) for x in issues],["2026-12-24","2026-12-23","2026-12-22"])
+        self.assertEqual(issues[1][3],["bbb"])
+        change.assert_any_call("aaa","bbb")
+
     def test_catalogue_digest(self):
         product = {"id":"a", "name":"Example compute", "checked":"2026-12-22", "summary":"Board"}
         new = {"id":"b", "name":"Example sensor", "checked":"2026-12-23", "summary":"Sensor"}

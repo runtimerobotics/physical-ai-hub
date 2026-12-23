@@ -46,3 +46,9 @@ __pycache__/
 
 # Generated hardware product pages
 /hardware-*.html
+
+/data/search-jobs.json
+/compare-compute.html
+/compare-sensors.html
+/compare-actuators.html
+/stack-builder.html

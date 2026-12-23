@@ -401,6 +401,7 @@ def blog_pages():
 def search_index():
     """Compact public search records, including freshly generated feeds, without image data."""
     records = []
+    jobs_by_key = {}
     for file, key, label in [
         ("timeline", "", "Timeline"), ("blogs", "", "Blogs"), ("papers", "papers", "Papers"),
         ("models", "models", "Models"), ("robots", "robots", "Robots"), ("companies", "companies", "Companies"),
@@ -423,13 +424,27 @@ def search_index():
             elif file == "companies":
                 href = build_insights.profile_path(x["name"])
             elif file == "jobs":
-                kind += " · " + x["company"]
+                # Same posting URL and title may be returned once per location.
+                # Aggregate location labels rather than hiding distinct locations.
+                if href and href.startswith("https://"):
+                    identity = (x["company"], x["title"], href)
+                    job = jobs_by_key.setdefault(identity, {"locations": set(), "terms": set()})
+                    if x.get("location"):
+                        job["locations"].add(x["location"])
+                    job["terms"].update(str(x[k]) for k in ("posted", "team", "remote") if x.get(k))
+                continue
             if not href or (file not in ("timeline", "blogs", "companies") and not href.startswith("https://")):
                 continue
             fields = ("summary", "maker", "org", "tags", "category", "authors", "by", "place", "source",
                       "location", "country", "date", "year", "access", "licence", "stack", "topic", "price")
             terms = " ".join(str(x[k]) for k in fields if x.get(k))
             records.append([kind, x.get("title") or x["name"], href, terms])
+    jobs = []
+    for (company, title, href), job in jobs_by_key.items():
+        locations = " / ".join(sorted(job["locations"]))
+        kind = "Jobs · " + company + (" · " + locations if locations else "")
+        jobs.append([kind, title, href, " ".join(sorted(job["terms"]))])
+    (ROOT / "data/search-jobs.json").write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")))
     (ROOT / "data/search.json").write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")))
 
 

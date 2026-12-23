@@ -53,7 +53,11 @@
       ['Software frameworks', 'code', 'Tools for building robots', 'frameworks.html'],
       ['Hardware & compute', 'model', 'Edge platforms and controllers', 'compute.html'],
       ['Sensors', 'model', 'Vision, touch and sensing', 'sensors.html'],
-      ['Actuators', 'robot', 'Drives, motors and control', 'actuators.html']
+      ['Actuators', 'robot', 'Drives, motors and control', 'actuators.html'],
+      ['Compare compute', 'chart', 'Compare edge platforms and controllers', 'compare-compute.html'],
+      ['Compare sensors', 'chart', 'Compare sensor specifications and SDKs', 'compare-sensors.html'],
+      ['Compare actuators', 'chart', 'Compare motors and drives', 'compare-actuators.html'],
+      ['Robot Stack Builder', 'code', 'Plan a source-linked architecture and parts list', 'stack-builder.html']
     ],
     Industry: [
       ['Companies', 'office', 'Robotics companies worldwide'],
@@ -245,7 +249,7 @@
   dialog.append(line, filters, status, list);
   updateButtons();
   document.body.append(dialog);
-  let loading, missing = 0;
+  let loading, jobLoading, jobsReady = false, missing = 0;
   const records = [];
   const normalize = s => s.toLowerCase().replace(/[-_]/g, ' ');
   function add(label, title, href, more = '') {
@@ -276,7 +280,7 @@
         if (file === 'models' && !href) href = url('#/models?q=' + encodeURIComponent(x.name));
         if (file === 'companies') href = url('company-' + x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.html');
         if (['hardware','sensors','actuators'].includes(file)) href = url('hardware-' + x.id + '.html');
-        if (file === 'jobs') kind += ' · ' + x.company;
+        if (file === 'jobs') kind += ' · ' + x.company + (x.location ? ' · ' + x.location : '');
         add(kind, x.title || x.name, href, [x.summary,x.maker,x.org,x.tags,x.category,x.authors,x.by,x.place,x.source,x.location,x.country,x.date,x.year, ...(Array.isArray(x.specs) ? x.specs : []).map(s => s.value)].join(' '));
       }
     } catch { missing++; }
@@ -287,10 +291,22 @@
       if (!res.ok) throw new Error();
       const rows = await res.json();
       if (!Array.isArray(rows) || !rows.every(r => Array.isArray(r) && r.length === 4)) throw new Error();
-      for (const [kind, title, href, terms] of rows) add(kind, title, url(href), terms);
-    } catch { await Promise.all(sources.map(load)); }
+      for (const [kind, title, href, terms] of rows) if (!kind.startsWith('Jobs · ')) add(kind, title, url(href), terms);
+    } catch { await Promise.all(sources.filter(x => x[0] !== 'jobs').map(load)); }
+  }
+  async function loadJobs() {
+    try {
+      const res = await fetch(url('data/search-jobs.json'));
+      if (!res.ok) throw Error();
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.every(r => Array.isArray(r) && r.length === 4)) throw Error();
+      for (const [kind,title,href,terms] of rows) add(kind,title,url(href),terms);
+    } catch { await load(sources.find(x => x[0] === 'jobs')); }
   }
   function render(limit = 40) {
+    if (!onlySaved && (scope.value === 'Jobs' || (!scope.value && input.value.trim())) && !jobLoading) {
+      jobLoading = loadJobs().then(() => { jobsReady = true; render(); });
+    }
     const q = normalize(input.value.trim());
     const words = q.split(/\s+/);
     const rank = r => r.name === q ? 0 : r.name.startsWith(q) ? 1 : r.name.includes(q) ? 2 : 3;
@@ -300,7 +316,7 @@
     if (q) matches.sort((a,b) => rank(a)-rank(b));
     status.textContent = (onlySaved && !saved.size ? 'Use Save beside a result to keep it in this browser.' :
       (q || onlySaved || scope.value) ? (matches.length ? 'Showing ' + Math.min(limit,matches.length) + ' of ' + matches.length + ' matches' : 'No matches. Try a different term.') : 'Browse sections')
-      + (missing ? ' · Some sources unavailable' : '') + (temporary ? ' · Session only' : '');
+      + (jobLoading && !jobsReady && !onlySaved && (!scope.value || scope.value === 'Jobs') ? ' · Loading job matches…' : '') + (missing ? ' · Some sources unavailable' : '') + (temporary ? ' · Session only' : '');
     list.replaceChildren();
     for (const r of matches.slice(0,limit)) {
       const a = make('a');
