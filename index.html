@@ -60,53 +60,12 @@
     </nav>
   </header>
 
-  <section class="hero" id="hero" aria-labelledby="hero-title">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <svg class="hero-art" viewBox="0 0 400 380" aria-hidden="true" focusable="false">
-      <line class="ha-ground" x1="20" y1="340" x2="380" y2="340"/>
-      <!-- sense: camera on a mast, its view cone on the block -->
-      <line class="ha-frame" x1="60" y1="340" x2="60" y2="122"/>
-      <rect class="ha-cam" x="44" y="100" width="34" height="22" rx="5"/>
-      <circle class="ha-lens" cx="78" cy="111" r="5"/>
-      <polygon class="ha-cone" points="82,106 82,116 306,340 262,340"/>
-      <!-- think: a small network, fed by the camera -->
-      <path class="ha-signal" d="M70 96 C 120 30, 220 40, 278 88"/>
-      <g class="ha-net">
-        <path class="ha-edges" d="M290 70 330 58M290 70 330 84M290 70 330 110M290 100 330 58M290 100 330 84M290 100 330 110M290 100 330 136M290 130 330 110M290 130 330 136M290 130 330 84M330 58 368 84M330 84 368 84M330 84 368 114M330 110 368 84M330 110 368 114M330 136 368 114"/>
-        <circle cx="290" cy="70" r="6"/><circle cx="290" cy="100" r="6"/><circle cx="290" cy="130" r="6"/>
-        <circle cx="330" cy="58" r="6"/><circle cx="330" cy="84" r="6"/><circle cx="330" cy="110" r="6"/><circle cx="330" cy="136" r="6"/>
-        <circle cx="368" cy="84" r="6"/><circle cx="368" cy="114" r="6"/>
-      </g>
-      <!-- act: a 3-joint arm that picks up the block -->
-      <g class="ha-block"><rect x="276" y="316" width="18" height="24" rx="3"/></g>
-      <rect class="ha-base" x="150" y="320" width="60" height="20" rx="4"/>
-      <g class="ha-upper">
-        <line class="ha-link" x1="180" y1="320" x2="180" y2="210"/>
-        <g class="ha-fore">
-          <line class="ha-link" x1="180" y1="210" x2="280" y2="210"/>
-          <g class="ha-wrist">
-            <rect class="ha-hand" x="266" y="206" width="28" height="10" rx="3"/>
-            <line class="ha-finger ha-fl" x1="267" y1="214" x2="267" y2="240"/>
-            <line class="ha-finger ha-fr" x1="293" y1="214" x2="293" y2="240"/>
-            <circle class="ha-joint" cx="280" cy="210" r="6"/>
-          </g>
-          <circle class="ha-joint" cx="180" cy="210" r="8"/>
-        </g>
-        <circle class="ha-joint" cx="180" cy="320" r="9"/>
-      </g>
-      <text class="ha-label ha-l-sense" x="44" y="88">sense</text>
-      <text class="ha-label ha-l-think" x="290" y="40">think</text>
-      <text class="ha-label ha-l-act" x="150" y="366">act</text>
-    </svg>
-    <p class="eyebrow">1948 → today</p>
-    <h1 id="hero-title">How machines learned to <em>sense, think and act</em> in the physical world</h1>
-    <p class="lede">From robot tortoises built with radio valves to humanoids run by vision-language-action models: the papers, software, robots, companies and money behind Physical AI. Every entry links to its source.</p>
-    <dl class="hero-stats" id="hero-stats"></dl>
-    <div class="whats-new" id="whats-new" hidden></div>
-    <div class="hero-actions">
-      <a class="cta" href="#main">Start the story <span aria-hidden="true">↓</span></a>
-      <a class="cta cta-ghost" href="#/list">See it as a list</a>
+  <section class="timeline-heading" aria-labelledby="timeline-title">
+    <div>
+      <h1 id="timeline-title">Physical AI Timeline</h1>
+      <p>Explore the milestones that shaped intelligent machines, from early robotics to today's Physical AI.</p>
     </div>
+    <dl class="timeline-stats" id="timeline-stats" aria-label="Timeline collection statistics"></dl>
   </section>
 
   <div class="toolbar" id="toolbar">
@@ -121,7 +80,7 @@
       </label>
       <div id="cats" class="cats" role="group" aria-label="Categories"></div>
       <label class="era-jump"><span class="visually-hidden">Order</span><select id="order"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title" data-list>By title</option><option value="category" data-list>By category</option><option value="org" data-list>By organization</option></select></label>
-      <label class="era-jump era-to"><span class="visually-hidden">Jump to era</span><select id="era-jump"><option value="">Jump to era…</option></select></label>
+      <label class="era-jump era-to"><span class="visually-hidden">Jump to year</span><select id="era-jump"><option value="">Jump to year…</option></select></label>
       <details class="more">
         <summary>Filters</summary>
         <div class="more-panel">
@@ -168,9 +127,8 @@
       <div class="home-topline"><h2>Research &amp; industry tools</h2></div><div class="home-tool-grid"><a class="home-tool" href="compare-robots.html"><h3>Compare robots</h3><p>Price, applications and software compatibility</p><span>Explore →</span></a><a class="home-tool" href="compare-models.html"><h3>Compare models</h3><p>Capabilities, access and licences</p><span>Explore →</span></a><a class="home-tool" href="landscape.html"><h3>Physical AI landscape</h3><p>Explore company profiles by sector and country</p><span>Explore →</span></a><a class="home-tool" href="funding-analytics.html"><h3>Funding analytics</h3><p>Reported deals, currencies and trends</p><span>Explore →</span></a></div>
       <div class="home-topline"><h2>Latest across the Hub</h2><a href="new/">All updates →</a></div><div class="home-live-grid"><section class="home-live"><div class="home-live-heading"><h3>Latest news</h3><a href="news/" aria-label="Browse latest news">View all →</a></div><ul data-highlight="news"><li><a href="news/">Browse latest news</a></li></ul></section><section class="home-live"><div class="home-live-heading"><h3>Recently added models</h3><a href="models/" aria-label="Browse recently added models">View all →</a></div><ul data-highlight="models"><li><a href="models/">Browse recently added models</a></li></ul></section><section class="home-live"><div class="home-live-heading"><h3>Recent funding</h3><a href="funding/" aria-label="Browse recent funding">View all →</a></div><ul data-highlight="funding"><li><a href="funding/">Browse recent funding</a></li></ul></section><section class="home-live"><div class="home-live-heading"><h3>Recently added papers</h3><a href="papers/" aria-label="Browse recently added papers">View all →</a></div><ul data-highlight="papers"><li><a href="papers/">Browse recently added papers</a></li></ul></section><section class="home-live"><div class="home-live-heading"><h3>Robot spotlight</h3><a href="robots/" aria-label="Browse robot spotlight">View all →</a></div><ul data-highlight="robot"><li><a href="robots/">Browse robot spotlight</a></li></ul></section><section class="home-live"><div class="home-live-heading"><h3>Engineering article</h3><a href="blogs.html" aria-label="Browse engineering article">View all →</a></div><ul data-highlight="blog"><li><a href="blogs.html">Browse engineering article</a></li></ul></section><section class="home-live"><div class="home-live-heading"><h3>Upcoming events</h3><a href="events/" aria-label="Browse upcoming events">View all →</a></div><ul data-highlight="events"><li><a href="events/">Browse upcoming events</a></li></ul></section><section class="home-live"><div class="home-live-heading"><h3>Recently listed jobs</h3><a href="jobs/" aria-label="Browse recently listed jobs">View all →</a></div><ul data-highlight="jobs"><li><a href="jobs/">Browse recently listed jobs</a></li></ul></section></div>
     </section>
-    <section id="view-story" class="view" aria-label="Story" hidden><div id="story"></div></section>
+    <section id="view-story" class="view" aria-label="Timeline story" hidden><div id="story"></div></section>
     <section id="view-list" class="view" aria-label="List" hidden>
-      <h1 class="visually-hidden">Timeline as a list</h1>
       <table class="list">
         <thead><tr>
           <th scope="col" data-sort="date" aria-sort="ascending"><button type="button">Date</button></th>

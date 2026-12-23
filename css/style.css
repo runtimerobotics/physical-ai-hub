@@ -56,68 +56,8 @@ button.linklike { font: inherit; text-align: left; background: none; border: non
 .views a:hover { color: var(--fg); }
 .views a[aria-current] { color: var(--bg); background: var(--fg); }
 
-/* ---------- hero ---------- */
-.hero { position: relative; padding: clamp(3rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); max-width: 1240px; margin: 0 auto; }
-body:not([data-view="story"]) .hero { display: none; }
-.hero-glow { position: absolute; inset: -40% -20% auto auto; width: 900px; height: 700px; pointer-events: none; opacity: .55; filter: blur(60px);
-  background: radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--e-deep) 55%, transparent), transparent 55%),
-              radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--e-foundation) 45%, transparent), transparent 50%),
-              radial-gradient(circle at 55% 20%, color-mix(in srgb, var(--e-probabilistic) 40%, transparent), transparent 45%); }
-.hero > :not(.hero-glow) { position: relative; }
-
-/* hero art: a sense → think → act run, played once (motion over 5 seconds would need a pause button), shown only where the right side is free */
-.hero > .hero-art { display: none; }
-@media (min-width: 1180px) {
-  .hero > .hero-art { display: block; position: absolute; top: clamp(3rem, 9vw, 7rem); right: clamp(1rem, 4vw, 3rem); width: min(31vw, 400px); height: auto; overflow: visible; }
-}
-.hero-art * { transform-box: view-box; }
-.ha-ground { stroke: var(--border-2); stroke-width: 2; }
-.ha-frame { stroke: var(--border-2); stroke-width: 4; stroke-linecap: round; }
-.ha-cam, .ha-base, .ha-hand { fill: var(--card-2); stroke: var(--border-2); stroke-width: 2; }
-.ha-lens { fill: var(--e-foundations); }
-.ha-cone { fill: var(--e-foundations); opacity: 0; animation: ha-sense 4.6s; }
-.ha-signal { fill: none; stroke: var(--e-probabilistic); stroke-width: 2; stroke-dasharray: 4 7; opacity: 0; animation: ha-signal 4.6s; }
-.ha-edges { fill: none; stroke: var(--e-probabilistic); stroke-width: 1.5; opacity: .25; animation: ha-think-edges 4.6s; }
-.ha-net circle { fill: var(--e-probabilistic); opacity: .35; animation: ha-think 4.6s; }
-.ha-net circle:nth-of-type(3n+2) { animation-delay: .15s; }
-.ha-net circle:nth-of-type(3n) { animation-delay: .3s; }
-.ha-link { stroke: var(--e-deep); stroke-width: 12; stroke-linecap: round; }
-.ha-joint { fill: var(--bg); stroke: var(--e-deep); stroke-width: 3; }
-.ha-finger { stroke: var(--e-deep); stroke-width: 5; stroke-linecap: round; }
-.ha-block rect { fill: color-mix(in srgb, var(--e-foundation) 35%, transparent); stroke: var(--e-foundation); stroke-width: 2; }
-.ha-label { font: 600 15px var(--display); letter-spacing: .04em; fill: var(--muted); }
-.ha-l-sense { animation: ha-l-sense 4.6s; }
-.ha-l-think { animation: ha-l-think 4.6s; }
-.ha-l-act { animation: ha-l-act 4.6s; }
-/* joint angles solve the arm so the gripper meets the block at (285,300) and lifts it 30 units */
-.ha-upper { transform-origin: 180px 320px; animation: ha-upper 4.6s ease-in-out; }
-.ha-fore { transform-origin: 180px 210px; animation: ha-fore 4.6s ease-in-out; }
-.ha-wrist { transform-origin: 280px 210px; animation: ha-wrist 4.6s ease-in-out; }
-.ha-fl { animation: ha-fl 4.6s; }
-.ha-fr { animation: ha-fr 4.6s; }
-.ha-block { animation: ha-block 4.6s ease-in-out; }
-@keyframes ha-sense { 0%, 4% { opacity: 0; } 10%, 26% { opacity: .22; } 32%, 100% { opacity: 0; } }
-@keyframes ha-signal { 0%, 18% { opacity: 0; stroke-dashoffset: 0; } 22% { opacity: .9; } 34% { opacity: .9; stroke-dashoffset: -66; } 38%, 100% { opacity: 0; stroke-dashoffset: -66; } }
-@keyframes ha-think { 0%, 27% { opacity: .35; } 31% { opacity: 1; } 35% { opacity: .5; } 39% { opacity: 1; } 46%, 100% { opacity: .35; } }
-@keyframes ha-think-edges { 0%, 27% { opacity: .25; } 33%, 40% { opacity: .75; } 46%, 100% { opacity: .25; } }
-@keyframes ha-l-sense { 0%, 4% { fill: var(--muted); } 10%, 26% { fill: var(--e-foundations); } 32%, 100% { fill: var(--muted); } }
-@keyframes ha-l-think { 0%, 27% { fill: var(--muted); } 31%, 42% { fill: var(--e-probabilistic); } 46%, 100% { fill: var(--muted); } }
-@keyframes ha-l-act { 0%, 46% { fill: var(--muted); } 52%, 90% { fill: var(--e-deep); } 96%, 100% { fill: var(--muted); } }
-@keyframes ha-upper { 0%, 45% { transform: rotate(-10deg); } 58%, 64% { transform: rotate(24.3deg); } 74%, 80% { transform: rotate(12.1deg); } 88%, 91% { transform: rotate(24.3deg); } 100% { transform: rotate(-10deg); } }
-@keyframes ha-fore { 0%, 45% { transform: rotate(10deg); } 58%, 64% { transform: rotate(29deg); } 74%, 80% { transform: rotate(23deg); } 88%, 91% { transform: rotate(29deg); } 100% { transform: rotate(10deg); } }
-@keyframes ha-wrist { 0%, 45% { transform: rotate(0deg); } 58%, 64% { transform: rotate(-53.3deg); } 74%, 80% { transform: rotate(-35.1deg); } 88%, 91% { transform: rotate(-53.3deg); } 100% { transform: rotate(0deg); } }
-@keyframes ha-fl { 0%, 60% { transform: none; } 63%, 88% { transform: translateX(4px); } 90%, 100% { transform: none; } }
-@keyframes ha-fr { 0%, 60% { transform: none; } 63%, 88% { transform: translateX(-4px); } 90%, 100% { transform: none; } }
-@keyframes ha-block { 0%, 64% { transform: none; } 74%, 80% { transform: translateY(-30px); } 88%, 100% { transform: none; } }
 .eyebrow { font-family: var(--display); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; color: var(--muted); margin: 0 0 1.2rem; }
-.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.3rem, 6.2vw, 5rem); line-height: 1.02; letter-spacing: -.035em; margin: 0; max-width: 15ch; }
-.hero h1 em { font-style: normal; background: linear-gradient(95deg, var(--e-foundations), var(--e-behaviour) 30%, var(--e-probabilistic) 55%, var(--e-deep) 75%, var(--e-foundation));
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { font-size: clamp(1.02rem, 1.6vw, 1.22rem); color: var(--muted); max-width: 60ch; margin: 1.5rem 0 2.2rem; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 1.2rem 2.6rem; margin: 0 0 2.4rem; }
-.hero-stats div { display: flex; flex-direction: column-reverse; }
-.hero-stats dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.hero-stats dt { color: var(--muted); font-size: .88rem; margin-top: .35rem; }
 .cta { display: inline-flex; gap: .5rem; align-items: center; padding: .75rem 1.3rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 600; text-decoration: none; }
 .cta span { display: inline-block; animation: bob 1.5s ease-in-out 3; }
 @keyframes bob { 50% { transform: translateY(3px); } }
@@ -462,19 +402,6 @@ td.co { white-space: nowrap; }
 .tutorials-sec { --t: var(--accent); }
 @media (max-width: 560px) { .topic-head { flex-wrap: wrap; } .done-btn { width: 100%; } }
 
-
-/* new on the hub (hero) */
-.whats-new { margin: -1rem 0 2.2rem; max-width: 980px; }
-.wn-head { margin: 0 0 .5rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-.wn-head a { margin-left: .5rem; font-size: .7rem; padding: .05rem .4rem; border: 1px solid var(--border-2); border-radius: 4px; text-decoration: none; }
-.whats-new ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
-.whats-new li a { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; padding: .35rem .7rem; border: 1px solid var(--border); border-radius: 999px;
-  background: var(--card); color: var(--fg); text-decoration: none; font-size: .84rem; }
-.whats-new li a:hover { border-color: var(--cat); }
-.whats-new .icon { color: var(--cat); flex: none; width: 15px; height: 15px; }
-.whats-new li { min-width: 0; max-width: 100%; }
-.whats-new span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34ch; min-width: 0; }
-.whats-new small { color: var(--muted); white-space: nowrap; }
 
 /* era menu: mostly for phones, where the year strip is small */
 .era-jump select { font: inherit; font-size: .84rem; padding: .36rem .6rem; border: 1px solid var(--control); border-radius: 999px; background: var(--card); color: var(--fg); }
@@ -997,3 +924,41 @@ body[data-view="home"] .toolbar { display:none; }
 .catalog-art-image {aspect-ratio:1;background-repeat:no-repeat;background-color:#e3edf6;}
 .catalog-art figcaption {color:var(--muted);font-size:.72rem;line-height:1.4;padding:.35rem .15rem;}
 .catalog-detail .catalog-art {max-width:400px;margin:1rem 0;}
+
+/* Timeline explorer: use the viewport for research, not a second landing page. */
+.timeline-heading {max-width:1600px;margin:0 auto;padding:1.05rem clamp(.85rem,3vw,2.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+body:not([data-view="story"]):not([data-view="list"]) .timeline-heading {display:none;}
+.timeline-heading h1 {font:700 clamp(1.65rem,2.8vw,2.4rem)/1.15 var(--display);letter-spacing:-.025em;margin:0;}
+.timeline-heading p {margin:.35rem 0 0;color:var(--muted);font-size:.9rem;}
+.timeline-stats {display:flex;gap:clamp(.8rem,2vw,1.8rem);margin:0;flex-wrap:wrap;}
+.timeline-stats div {display:flex;flex-direction:column-reverse;gap:.15rem;}
+.timeline-stats dt {font-size:.73rem;color:var(--muted);}
+.timeline-stats dd {font:600 1.1rem/1.2 var(--display);margin:0;font-variant-numeric:tabular-nums;}
+body:is([data-view="story"],[data-view="list"]) main {max-width:1600px;padding-inline:clamp(.85rem,3vw,2.5rem);}
+body:is([data-view="story"],[data-view="list"]) .toolbar {padding-inline:clamp(.85rem,3vw,2.5rem);}
+body:is([data-view="story"],[data-view="list"]) .toolbar > * {max-width:1520px;margin-inline:auto;}
+#story .era {padding-top:1.5rem;}
+#story .era-head {display:block;max-width:none;margin:0 0 .7rem;}
+#story .era-num {display:none;}
+#story .era-head h2 {font-size:clamp(1.35rem,2.4vw,2rem);margin:0 0 .3rem;}
+#story .era-years {margin:0 0 .25rem;letter-spacing:.055em;font-size:.77rem;}
+#story .era-intro {max-width:90ch;font-size:.9rem;}
+#story .track {row-gap:1rem;}
+#story .year-mark {margin:.65rem 0 .15rem;}
+#story .entry.right {margin-top:0;}
+#view-list {padding-top:.7rem;}
+#era-jump {max-width:10rem;}
+@media (max-width:760px) {
+  .timeline-heading {padding:.75rem .85rem;gap:.65rem;}
+  .timeline-heading p {font-size:.82rem;}
+  .timeline-stats {gap:1.2rem;}
+  body:is([data-view="story"],[data-view="list"]) .toolbar .overview {display:none;}
+  body:is([data-view="story"],[data-view="list"]) .toolbar-row {gap:.4rem;}
+  body:is([data-view="story"],[data-view="list"]) .toolbar .search {order:-1;}
+  body:is([data-view="story"],[data-view="list"]) .toolbar .cats {order:2;flex:1 1 100%;padding-bottom:.15rem;}
+  body:is([data-view="story"],[data-view="list"]) .mode-switch a {padding:.35rem .55rem;font-size:.82rem;}
+  body:is([data-view="story"],[data-view="list"]) .toolbar .now .stats {position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:.72rem;}
+  body:is([data-view="story"],[data-view="list"]) .now {gap:.4rem;}
+  #story .era {padding-top:.9rem;}
+  #story .era-intro {font-size:.83rem;}
+}

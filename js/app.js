@@ -199,7 +199,12 @@ function buildControls() {
     focusHeading();
   });
 
-  $('#era-jump').insertAdjacentHTML('beforeend', ERAS.map((er) => `<option value="${Math.max(er.from, FIRST_YEAR)}">${er.n} ${esc(er.name)} (${er.label})</option>`).join(''));
+  // Only actual milestone years are offered, grouped by era.
+  const years = [...new Set(DATA.map(yr))].sort((a, b) => b - a);
+  $('#era-jump').insertAdjacentHTML('beforeend', [...ERAS].reverse().map((er) => {
+    const entries = years.filter((y) => y >= er.from && y <= er.to);
+    return entries.length ? `<optgroup label="${esc(er.name)}">${entries.map((y) => `<option value="${y}">${y}</option>`).join('')}</optgroup>` : '';
+  }).join(''));
   $('#order').addEventListener('change', (ev) => {
     const v = ev.target.value;
     if (v === 'new' || v === 'old') { state.order = v; listSort.key = 'date'; } else listSort = { key: v, dir: 1 };
@@ -210,14 +215,6 @@ function buildControls() {
   $('#ov-bars').addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-year]');
     if (b) jumpToYear(+b.dataset.year);
-  });
-
-  // "New on the hub" opens the entry over the page, so closing it returns to the same link
-  $('#whats-new').addEventListener('click', (ev) => {
-    const a = ev.target.closest('a[href^="#/item/"]');
-    if (!a || newTab(ev)) return;
-    ev.preventDefault();
-    openItem(a.getAttribute('href').slice(7));
   });
 
   // a click anywhere on a card opens it, except on its source links
@@ -276,7 +273,8 @@ function buildControls() {
 const newTab = (ev) => ev.ctrlKey || ev.metaKey || ev.shiftKey;
 // after a tab change the keyboard and screen readers continue from the new tab's heading
 function focusHeading() {
-  const h = state.view === 'story' ? $('#hero-title') : $(`#view-${state.view} h1`);
+  const h = ['story', 'list'].includes(state.view) ? $('#timeline-title') : $(`#view-${state.view} h1`);
+  if (!h) return;
   h.tabIndex = -1;
   h.focus({ preventScroll: true });
 }
@@ -338,10 +336,12 @@ function render() {
   syncControls();
   const deals = state.view === 'funding', all = deals ? DATA.filter((e) => e.category === 'funding') : DATA;
   filtered = all.filter((e) => matches(e, deals));
+  const visibleYears = new Set(filtered.map(yr));
+  document.querySelectorAll('#era-jump option[value]:not([value=""])').forEach((option) => { option.disabled = !visibleYears.has(Number(option.value)); });
   $('#stats').textContent = `${filtered.length} of ${all.length} ${deals ? 'deals' : 'entries'}`;
   document.body.dataset.view = state.view;
   const tabName = { story: 'Timeline', list: 'Timeline' }[state.view] || document.querySelector(`.views [data-view="${state.view}"]`)?.textContent;
-  document.title = ['home','story'].includes(state.view) ? TITLE : `${tabName} · Physical AI Hub`;
+  document.title = state.view === 'home' ? TITLE : `${tabName} · Physical AI Hub`;
   window.pageView?.();
   const failed = loadError && TIMELINE_VIEWS.includes(state.view);
   for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view || Boolean(failed);
@@ -402,35 +402,15 @@ async function renderHome() {
   } catch { /* static links remain usable */ }
 }
 
-function renderHeroStats() {
-  const count = (c) => DATA.filter((e) => e.category === c).length;
-  const money = DATA.reduce((s, e) => s + (e.category === 'funding' ? usdTotal(e.funding) : 0), 0);
+function renderTimelineStats() {
+  const years = DATA.map(yr);
   const stats = [
-    [YEARS[1] - FIRST_YEAR, '', '', 'years of history'], [count('publication'), '', '', 'landmark papers'],
-    [count('robot'), '', '', 'robots'], [count('software'), '', '', 'frameworks & models'],
-    [Math.round(money / 1e9), '$', 'B', 'in reported USD'],
+    [DATA.length.toLocaleString(), 'Milestones'],
+    [`${Math.min(...years)}–${Math.max(...years)}`, 'Years covered'],
+    [new Set(DATA.map((e) => e.category)).size, 'Categories'],
   ];
-  $('#hero-stats').innerHTML = stats.map(([n, pre, suf, label]) =>
-    `<div><dt>${label}</dt><dd>${pre}<span class="num" data-to="${n}">${REDUCED ? n : 0}</span>${suf}</dd></div>`).join('');
-  if (REDUCED) return;
-  const t0 = performance.now();
-  const tick = (t) => {
-    const k = Math.min(1, (t - t0) / 1400), ease = 1 - (1 - k) ** 3;
-    document.querySelectorAll('#hero-stats .num').forEach((el) => { el.textContent = Math.round(+el.dataset.to * ease); });
-    if (k < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-
-// newest additions, from data/added.json (written at deploy by scripts/build_pages.py; absent when run locally)
-async function renderWhatsNew() {
-  let added;
-  try { added = await fetch('data/added.json').then((r) => (r.ok ? r.json() : {})); } catch { return; }
-  const items = Object.keys(added).map((id) => BY_ID.get(id)).filter(Boolean).slice(0, 6);
-  if (!items.length) return;
-  $('#whats-new').innerHTML = `<p class="wn-head">New on the hub <a href="new/" title="Everything new, by day">See all</a> <a href="feed.xml" title="RSS feed of new entries">RSS</a></p><ul>${items.map((e) =>
-    `<li><a href="#/item/${esc(e.id)}" class="cat-${e.category}">${icon(e.category)}<span>${esc(e.title)}</span><small>${esc(fmtDate(e))}</small></a></li>`).join('')}</ul>`;
-  $('#whats-new').hidden = false;
+  $('#timeline-stats').innerHTML = stats.map(([value, label]) =>
+    `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
 }
 
 function renderOverview() {
@@ -1173,7 +1153,7 @@ function renderPaperStory(list, topics) {
 }
 
 // ---------- boot ----------
-// "Skip to content" and "Start the story" move to the content without putting #main in the address, which is kept for the view
+// "Skip to content" moves to the content without putting #main in the address, which is kept for the view
 document.querySelectorAll('a[href="#main"]').forEach((a) => a.addEventListener('click', (ev) => {
   ev.preventDefault();
   $('#main').scrollIntoView();
@@ -1195,8 +1175,7 @@ async function main() {
   BY_ID = new Map(DATA.map((e) => [e.id, e]));
   YEARS = [Math.min(1940, ...DATA.slice(0, 1).map(yr)), new Date().getFullYear()];
   buildControls();
-  if (DATA.length) renderHeroStats();
-  renderWhatsNew();
+  if (DATA.length) renderTimelineStats();
   // the sticky toolbar wraps to more rows on a phone; jumps stop just below its real height
   if ('ResizeObserver' in window) new ResizeObserver(() => document.documentElement.style.setProperty('--toolbar-h', `${$('#toolbar').offsetHeight}px`)).observe($('#toolbar'));
   const route = () => {
