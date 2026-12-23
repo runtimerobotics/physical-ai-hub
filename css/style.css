@@ -899,8 +899,8 @@ body[data-view="home"] .toolbar { display:none; }
 @media(max-width:900px) { .home-sections {grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media(max-width:600px) {
   .home-dashboard {padding-top:.6rem;} .home-hero {min-height:390px; align-items:flex-end;}
-  .home-hero > img {object-position:72% center;} .home-hero::before {background:linear-gradient(0deg,#08121e 0%,#08121ee8 40%,#08121e22 100%);}
-  .home-hero-copy {padding:1.25rem 1.15rem 2.1rem;} .home-hero h1 {max-width:12ch;} .home-feature-grid {grid-template-columns:1fr;}
+  .home-hero > img {height:215px;object-position:80% center;} .home-hero::before {background:linear-gradient(180deg,transparent 10%,#08121e44 115px,#08121e 215px);}
+  .home-hero-copy {padding:178px 1.15rem 2.1rem;} .home-hero h1 {max-width:12ch;} .home-feature-grid {grid-template-columns:1fr;}
   .home-feature {padding:1rem;} .home-feature img {width:38%;} .home-section {padding:.7rem;}
   .home-section a {font-size:.82rem;} .directory-page {padding-top:1rem;}
 }
