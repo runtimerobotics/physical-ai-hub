@@ -240,6 +240,121 @@ def cover(path, day, rows, fixes, highlights=None):
     im.convert("RGB").save(path,optimize=True)
 
 
+
+GROUP_STYLE = {
+    "Timeline": "timeline", "Research": "research", "Technology": "technology",
+    "Industry": "industry", "Learn": "learn", "Community": "community",
+    "Corrections and maintenance": "corrections",
+}
+
+
+def digest_groups(rows, fixes):
+    groups = []
+    for group, categories in CATEGORIES:
+        parts = [(c, [r for r in rows if r["category"] == c]) for c in categories]
+        parts = [(c, entries) for c, entries in parts if entries]
+        if parts:
+            groups.append((group, parts))
+    if fixes:
+        groups.append(("Corrections and maintenance", [("Corrections", fixes)]))
+    return groups
+
+
+def row_title(row, removed=False):
+    title = esc(row["title"])
+    if row.get("url") and not removed:
+        return f'<a href="{esc(row["url"])}" rel="noopener">{title}</a>'
+    return title
+
+
+def bullet(row, correction=False):
+    fields = row.get("fields", [])
+    removed = "removed" in fields
+    title = row_title(row, removed)
+    summary = "Removed from the directory." if removed else row.get("summary", "")
+    change = (f'<span class="digest-change">{esc(row["category"] + " · " + ", ".join(fields))}</span>'
+              if correction else "")
+    return (f'<li>{change}<strong class="digest-bullet-title">{title}</strong>'
+            + (f'<p>{esc(summary)}</p>' if summary else "") + '</li>')
+
+
+def issue_body(day, title, desc, url, complete, rows, fixes, highlights, commits, older=None, newer=None):
+    """Accessible magazine-style issue, with Discord-style category bullets."""
+    date = day.isoformat()
+    status = "Completed issue" if complete else "In progress · closes at 8 PM IST"
+    pretty_date = day.strftime("%d %B %Y").lstrip("0")
+    groups = digest_groups(rows, fixes)
+    hero = (
+        '<div class="digest-intro">'
+        '<a class="digest-back" href="../">← All daily digests</a>'
+        f'<div class="digest-byline"><time datetime="{date}">{esc(pretty_date)}</time>'
+        f'<span aria-hidden="true">·</span><span class="digest-status{" is-complete" if complete else ""}">{esc(status)}</span></div>'
+        f'<h1>{esc(title)}</h1>'
+        f'<p class="digest-lede">{esc(desc)} Research, technology, industry and learning resources, collected in one place.</p>'
+        f'<figure class="digest-cover"><img src="cover.png" width="1200" height="630" alt="{esc(title + ": " + desc + " Generic AI-generated robot illustration.")}"></figure>'
+        '<div class="digest-share" aria-label="Share this issue">'
+        f'<a class="digest-share-primary" href="https://www.linkedin.com/sharing/share-offsite/?url={quote(url, safe="")}" rel="noopener">Share on LinkedIn</a>'
+        f'<a href="https://twitter.com/intent/tweet?text={quote(title, safe="")}&amp;url={quote(url, safe="")}" rel="noopener">Share on X</a>'
+        '<a href="cover.png" download>Download cover</a>'
+        '<a href="../feed.xml">RSS</a></div>'
+        f'<label class="digest-copy">Issue link<input readonly value="{esc(url)}" aria-label="Permalink"></label>'
+        '</div>')
+    counts = [(len(rows), "New entries"), (len(fixes), "Corrections"),
+              (len({r["category"] for r in rows + fixes}), "Categories")]
+    stats = '<dl class="digest-stats">' + "".join(f'<div><dt>{label}</dt><dd>{n}</dd></div>' for n,label in counts) + '</dl>'
+    toc = '<nav class="digest-toc" aria-label="In this issue"><h2>In this issue</h2><ul>'
+    if highlights:
+        toc += '<li><a href="#highlights">Top highlights</a></li>'
+    for group, parts in groups:
+        num = sum(len(entries) for _, entries in parts)
+        toc += f'<li><a href="#{GROUP_STYLE[group]}">{esc(group)} <span>{num}</span></a></li>'
+    toc += '</ul><p>Reporting window closes at 8 PM IST.</p></nav>'
+    body = [stats]
+    if highlights:
+        by_title = {(r["category"], " ".join(r["title"].split())): r for r in rows}
+        body.append('<section class="digest-highlights" id="highlights"><h2>Top highlights</h2><ul>')
+        for category, name in highlights:
+            row = by_title.get((category, name))
+            linked = row_title(row) if row else esc(name)
+            body.append(f'<li><span>{esc(category)}</span><strong>{linked}</strong></li>')
+        body.append('</ul></section>')
+    for group, parts in groups:
+        key = GROUP_STYLE[group]
+        num = sum(len(entries) for _, entries in parts)
+        body.append(f'<section class="digest-section digest-{key}" id="{key}">'
+                    f'<h2>{esc(group)}<span aria-label="{num} entries">{num}</span></h2>')
+        for category, entries in parts:
+            if category != group and group != "Corrections and maintenance":
+                body.append(f'<h3>{esc(category)} <small>({len(entries)})</small></h3>')
+            body.append('<ul class="digest-bullets">' + "".join(bullet(r, key == "corrections") for r in entries) + '</ul>')
+        body.append('</section>')
+    body.append('<aside class="digest-note"><h2>More from the Hub</h2>'
+                '<p>These updates reflect the committed editorial record for the reporting window. '
+                'For the latest articles and open roles, explore the live <a href="../../news/">News</a> '
+                'and <a href="../../jobs/">Jobs</a> sections.</p>'
+                '<p class="digest-source">Source commits: ' + " · ".join(
+                    f'<a href="{REPO}/commit/{sha}" rel="noopener">{sha[:7]}</a>' for sha in commits) + '</p></aside>')
+    pagination = '<nav class="digest-pagination" aria-label="Other issues">'
+    if older:
+        pagination += f'<a href="../{older.isoformat()}/"><span>← Older issue</span><strong>{esc(older.strftime("%d %B %Y"))}</strong></a>'
+    if newer:
+        pagination += f'<a href="../{newer.isoformat()}/"><span>Newer issue →</span><strong>{esc(newer.strftime("%d %B %Y"))}</strong></a>'
+    pagination += '</nav>' if older or newer else '</nav>'
+    return hero + '<div class="digest-layout">' + toc + '<article class="digest-article">' + "".join(body) + pagination + '</article></div>'
+
+
+def archive_card(day, title, desc, complete, highlights, first=False):
+    date = day.isoformat()
+    status = "Completed" if complete else "In progress"
+    lead = highlights[0][1] if highlights else ""
+    return (f'<article class="digest-archive-card{" digest-featured" if first else ""}">'
+            f'<a href="{date}/"><img src="{date}/cover.png" alt="" width="1200" height="630" loading="{"eager" if first else "lazy"}">'
+            f'<div class="digest-archive-info"><p class="digest-archive-meta"><time datetime="{date}">{esc(day.strftime("%d %B %Y"))}</time> · {status}</p>'
+            f'<h2>{esc(title)}</h2>'
+            + (f'<p class="digest-archive-lead">{esc(lead)}</p>' if lead else "")
+            + f'<p class="digest-archive-count">{esc(desc)}</p><span class="digest-read">Read issue →</span></div></a></article>')
+
+
 def build(head, item, now=None):
     now = (now or datetime.now(IST)).astimezone(IST)
     output = ROOT / "digest"
@@ -253,7 +368,8 @@ def build(head, item, now=None):
     for k, v in [("title", "Physical AI Hub Daily Digest"), ("link", SITE + "digest/"),
                  ("description", "One consolidated editorial issue per completed 20:00 IST reporting window."), ("language", "en")]:
         ET.SubElement(channel, k).text = v
-    for day, rows, fixes, commits in issues():
+    all_issues = list(issues())
+    for index, (day, rows, fixes, commits) in enumerate(all_issues):
         date = day.isoformat()
         cutoff = datetime.combine(day, datetime.min.time(), IST).replace(hour=20)
         complete = now >= cutoff
@@ -265,39 +381,19 @@ def build(head, item, now=None):
         url = SITE + f"digest/{date}/"
         img = url + "cover.png"
         cover(path / "cover.png", day, rows, fixes, highlights)
-        header = head(title + " · Physical AI Hub", desc, url, "digest", "article", img=img)
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": title,
+              "description": desc, "url": url, "image": img,
+              "publisher": {"@type": "Organization", "name": "Physical AI Hub", "url": SITE}}
+        if complete:
+            ld["datePublished"] = cutoff.isoformat()
+        header = head(title + " · Physical AI Hub", desc, url, "digest", "article", img=img, ld=ld)
         header = header.replace('="../', '="../../')
         header = header.replace("</head>", '<link rel="alternate" type="application/rss+xml" title="Daily Digest" href="../feed.xml">\n</head>')
-        status = "Completed issue" if complete else "In progress · closes at 8 PM IST"
-        share = (f'<div class="digest-share"><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(url, safe="")}" rel="noopener">Share on LinkedIn</a>'
-                 f'<a href="https://twitter.com/intent/tweet?text={quote(title, safe="")}&amp;url={quote(url, safe="")}" rel="noopener">Share on X</a>'
-                 '<a href="cover.png" download>Download cover</a></div>'
-                 f'<label class="digest-copy">Shareable link<input readonly value="{esc(url)}" aria-label="Permalink"></label>')
-        body = [f'<a href="../">← Daily Digest archive</a><p class="meta">{esc(status)} · {date}</p><h1>{esc(title)}</h1>',
-                f'<p>{esc(desc)} Covers the previous 24-hour reporting window ending at 20:00 India Standard Time.</p>',
-                f'<figure class="digest-cover"><img src="cover.png" width="1200" height="630" alt="{esc(title + ": " + desc + " Generic AI-generated robot illustration.")}"></figure>', share]
-        if highlights:
-            body.append('<section><h2>Top highlights</h2><ul>' + "".join(
-                f'<li><strong>{esc(category)}:</strong> {esc(name)}</li>' for category, name in highlights
-            ) + '</ul></section>')
-        for group, categories in CATEGORIES:
-            selected = [r for c in categories for r in rows if r["category"] == c]
-            if selected:
-                body.append(f'<section><h2>{esc(group)} <small>· {len(selected)}</small></h2><ul class="tab-list">')
-                for r in selected:
-                    label = esc(r["title"])
-                    link = f'<a href="{esc(r["url"])}" rel="noopener">{label}</a>' if r["url"] else label
-                    body.append(item(link, esc(r["category"]), r["summary"]))
-                body.append("</ul></section>")
-        if fixes:
-            body.append('<section><h2>Corrections and maintenance</h2><ul class="tab-list">')
-            for r in fixes:
-                body.append(item(esc(r["title"]), esc(r["category"] + " · " + ", ".join(r["fields"])), r["summary"] if "removed" not in r["fields"] else "Removed from the directory."))
-            body.append("</ul></section>")
-        body.append('<p class="hint">This archive records committed editorial updates. Live news stories and individual job vacancies change separately; see <a href="../../news/">News</a> and <a href="../../jobs/">Jobs</a>.</p>')
-        body.append('<p class="hint">Source commits: ' + " · ".join(f'<a href="{REPO}/commit/{sha}" rel="noopener">{sha[:7]}</a>' for sha in commits) + "</p>")
-        (path / "index.html").write_text(header + '<main class="prose tab-page digest-page" id="main" tabindex="-1">' + "".join(body) + '</main></body></html>\n')
-        cards.append(item(f'<a href="{date}/">{esc(title)}</a>', esc(status), desc).replace("h3>", "h2>"))
+        older = all_issues[index + 1][0] if index + 1 < len(all_issues) else None
+        newer = all_issues[index - 1][0] if index else None
+        body = issue_body(day, title, desc, url, complete, rows, fixes, highlights, commits, older, newer)
+        (path / "index.html").write_text(header + '<main class="prose digest-page digest-issue" id="main" tabindex="-1">' + body + '</main></body></html>\n')
+        cards.append(archive_card(day, title, desc, complete, highlights, first=index == 0))
         sitemap.append((url, date if complete else now.date().isoformat()))
         search.append(["Daily Digest", title, url, desc])
         if complete:
@@ -312,9 +408,10 @@ def build(head, item, now=None):
             ET.SubElement(node, "{" + ns + "}content", url=img, type="image/png", medium="image")
     desc = "A permanent archive of the Hub’s research and industry updates, consolidated each evening at 8 PM IST."
     (output / "index.html").write_text(head("Daily Digest · Physical AI Hub", desc, SITE + "digest/", "digest") +
-        '<main class="prose tab-page digest-page" id="main" tabindex="-1"><h1>Daily Digest</h1><p>' + esc(desc) +
-        '</p><p><a href="feed.xml">Subscribe to the daily RSS feed</a> · <a href="../blogs.html">Engineering blogs</a></p><ul class="tab-list">' +
-        "".join(cards) + "</ul></main></body></html>\n")
+        '<main class="prose digest-page digest-archive" id="main" tabindex="-1"><div class="digest-archive-header">'
+        '<h1>Daily Digest</h1><p>' + esc(desc) +
+        '</p><div class="digest-share"><a href="feed.xml">Subscribe via RSS</a><a href="../blogs.html">Engineering blogs</a></div></div>'
+        '<div class="digest-archive-grid">' + "".join(cards) + '</div></main></body></html>\n')
     ET.ElementTree(xml).write(output / "feed.xml", encoding="utf-8", xml_declaration=True)
     sitemap.append((SITE + "digest/", None))
     return rss, sitemap, search

@@ -72,6 +72,25 @@ class Tests(unittest.TestCase):
         self.assertIn(("Funding", "Startup announces funding"), result)
         self.assertEqual(d.count_summary([1], [1]), "1 addition and 1 correction across Physical AI Hub.")
 
+    def test_editorial_article_groups_and_links(self):
+        rows = [{"category":"Papers","title":"Example paper","url":"https://example.org/paper","summary":"Explanation."},
+                {"category":"Models","title":"Example model","url":"https://example.org/model","summary":"Model description."}]
+        fixes = [{"category":"Robots","title":"Obsolete robot","url":"https://example.org/old","summary":"Old summary","fields":["removed"]}]
+        out = d.issue_body(NOW.date(), TITLE, DESC, URL, True, rows, fixes,
+                           d.headlines(rows, fixes), ["a"*40], older=NOW.date().replace(day=22))
+        self.assertIn('id="research"', out)
+        self.assertIn('href="#research"', out)
+        self.assertIn('id="corrections"', out)
+        self.assertNotIn('id="industry"', out)
+        self.assertEqual(out.count('class="digest-bullet-title"'),3)
+        self.assertIn('href="https://example.org/paper"', out)
+        self.assertNotIn('https://example.org/old', out)
+        self.assertIn('Removed from the directory.', out)
+        self.assertIn('href="../2026-12-22/"', out)
+        card = d.archive_card(NOW.date(), TITLE, DESC, True, d.headlines(rows, fixes), True)
+        self.assertIn('digest-featured', card)
+        self.assertIn('2026-12-23/cover.png', card)
+
     def test_headline_feed_required(self):
         with self.assertRaises(RuntimeError):
             b.today_issue(NOW, FEED.replace(b"hub:headline", b"ignored"))
