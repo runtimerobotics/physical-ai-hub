@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "models": [
     {
       "name": "HWM-0",
@@ -1652,6 +1652,55 @@
       "access": "Open weights",
       "licence": "Apache-2.0 for the Small encoder weights and the LingBot-Touch repository code.",
       "licence_url": "https://huggingface.co/robbyant/lingbot-touch-small"
+    },
+    {
+      "name": "Ora",
+      "org": "Amazon FAR",
+      "type": "vla",
+      "year": 2026,
+      "summary": "A 9B vision-language-action model that reasons in words and controls two robot arms at 30 Hz. Several checkpoint precisions are on Hugging Face. The paper and training code are listed as coming soon.",
+      "paper": "https://ora-omni.github.io",
+      "code": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the released checkpoints.",
+      "licence_url": "https://huggingface.co/Amazon-FAR/Ora-BF16"
+    },
+    {
+      "name": "Awaken-HI",
+      "org": "EngineAI",
+      "type": "vla",
+      "year": 2026,
+      "summary": "A humanoid loco-manipulation model that predicts human motion and robot actions together. EngineAI reports tests on its T800 and provides pretrained and simulation-tuned weights.",
+      "paper": "https://arxiv.org/abs/2611.26420",
+      "code": "https://huggingface.co/EngineAI-Embodied/Awaken-HI",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the model weights. The required Qwen3-VL weights have their own terms.",
+      "licence_url": "https://huggingface.co/EngineAI-Embodied/Awaken-HI"
+    },
+    {
+      "name": "ZDTaichu5.1-4B",
+      "org": "TaichuAI",
+      "type": "vlm",
+      "year": 2026,
+      "summary": "A 4B model that reads text, images and video and outputs reasoning, plans or Python robot-control code. Weights are on Hugging Face.",
+      "paper": "https://huggingface.co/TaichuAI/ZDTaichu5.1-4B",
+      "code": "https://huggingface.co/TaichuAI/ZDTaichu5.1-4B",
+      "timeline": null,
+      "access": "Specific terms",
+      "licence": "Weights are subject to the upstream Qwen3.5 (Apache-2.0) and NVIDIA C-RADIOv4-H (NVIDIA Open Model License) terms.",
+      "licence_url": "https://huggingface.co/TaichuAI/ZDTaichu5.1-4B"
+    },
+    {
+      "name": "FAR-1",
+      "org": "Amazon FAR",
+      "type": "vlm",
+      "year": 2026,
+      "summary": "A robotics base model that handles text, images, depth maps, segmentation masks and robot actions. Amazon reports using it on production robots.",
+      "paper": "https://arxiv.org/abs/2612.06623",
+      "code": null,
+      "timeline": "amazon-far-1-2026"
     }
   ]
 }

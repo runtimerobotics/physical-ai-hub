@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -3468,6 +3468,226 @@
    "summary": "DexMachina teaches two robot hands to reproduce object motion from human demonstrations. Virtual controllers help move the object at first, then gradually reduce their assistance.",
    "url": "https://arxiv.org/abs/2505.24853",
    "code": "https://github.com/MandiZhao/dexmachina",
+   "timeline": null
+  },
+  {
+   "title": "Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video",
+   "authors": "Hojune Kim et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Keeps the contacts seen in a generated human video when training a humanoid to move objects, so its hands grasp where the demonstration did. The authors run three tasks on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.37691",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "HomeBody: A Humanoid That Explores, Remembers, and Acts on Its Own",
+   "authors": "Gio Huh et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "Combines vision-language models, a self-built map of the surroundings and reusable skills so a humanoid can attempt open-ended household tasks. It is demonstrated on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.36163",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Design and Control of an Open-Source Biped under Intrinsic Structural Compliance",
+   "authors": "Elena Sorina Lupu et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Presents a low-cost, 3D-printed research biped with flexible legs and compares a capture point controller with two reinforcement learning policies.",
+   "url": "https://arxiv.org/abs/2612.35944",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "From Dive to Rise: Motion-Driven Humanoid Goalkeeping with Diving Saves and Whole-Body Recovery",
+   "authors": "Shihe Zhou et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Trains a Booster K1 humanoid to dive for thrown balls, get up and walk again. A LiDAR behind the goal tracks the ball.",
+   "url": "https://arxiv.org/abs/2612.35238",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RITE: Reference Interrupts for Time-Critical Evasion in Humanoids",
+   "authors": "Rui Song et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Adds a reflex layer that uses head-mounted depth to interrupt a humanoid task and dodge incoming objects, then returns to the task.",
+   "url": "https://arxiv.org/abs/2612.33269",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Certified Exciting Trajectories to Identify the Limbs of a Full-Size Humanoid for Sim-to-Real Imitation",
+   "authors": "Constant Roux et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Designs short, collision-free motions for identifying a full-size humanoid's limb parameters with a stated accuracy bound, to narrow the gap between simulation and hardware.",
+   "url": "https://arxiv.org/abs/2612.33252",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "WBC-Agent: Scaling Self-Improving Agents for Humanoid Whole-Body Control",
+   "authors": "Siheng Zhao et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Uses software agents to write, test and refine whole-body skill programs in simulation, then adapts them to run from the robot's own perception.",
+   "url": "https://arxiv.org/abs/2612.32725",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MOTIF: A Language-Annotated Motion Capture Dataset with Integrated Fingers",
+   "authors": "Jooyoung Bae, Kyung-Rok Rho, Chaeyoung Lee, Seong-Woo Kim",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "A captioned motion capture dataset with 65.7 hours of clips including finger motion, released in BVH, SMPL-X and Unitree G1 formats.",
+   "url": "https://arxiv.org/abs/2612.28923",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "A Big BARK for a TinyDog: Kinematic Instinct for Locomotion and Recovery",
+   "authors": "Jordan Dowdy, Nicolas Kosanovic, Jean Chagas Vaz",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Trains a small quadruped to walk and stand up again using only joint position readings, with no inertial, force or camera sensing.",
+   "url": "https://arxiv.org/abs/2612.37229",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "CoLM: Controllable Generation for Text-Driven Humanoid Loco-Manipulation",
+   "authors": "Han Jiang, Siheng Zhao, Ting-Hsuan Chen, Yue Wang",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Generates humanoid and object motion together from a text description and object goals, then executes it on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.35354",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Counterfactual Residual Learning for Arm-Induced Dynamic Coupling in Wheeled Bipedal Robots",
+   "authors": "Runze Zheng, Wei Zhu, Mitsuhiro Hayashibe",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Adds a learned wheel-torque correction that reduces how much arm motion disturbs a wheeled biped, tested in simulation.",
+   "url": "https://arxiv.org/abs/2612.34182",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes",
+   "authors": "Haozhe Jia et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Uses a few minutes of real robot data to adapt humanoid motion trackers that were trained in simulation.",
+   "url": "https://arxiv.org/abs/2612.29055",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "FreeStrike: Learning Humanoid Badminton with Compatible Task Objectives",
+   "authors": "Bozhou Chen et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Trains whole-body humanoid policies that balance, hit a badminton shuttle and control the returned shot, with tests on hardware.",
+   "url": "https://arxiv.org/abs/2612.26546",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Passive Dynamic Walking",
+   "authors": "Tad McGeer",
+   "year": 1990,
+   "venue": "The International Journal of Robotics Research",
+   "topic": "locomotion",
+   "summary": "Shows that a two-legged machine can walk down a slope without motors or active control and analyses the stability of that gait.",
+   "url": "https://doi.org/10.1177/027836499000900206",
+   "code": null,
+   "timeline": "mcgeer-passive-dynamic-walking-1990"
+  },
+  {
+   "title": "Efficient Bipedal Robots Based on Passive-Dynamic Walkers",
+   "authors": "Steve Collins et al.",
+   "year": 2005,
+   "venue": "Science",
+   "topic": "locomotion",
+   "summary": "Adds small power sources to passive walker designs so three robots can walk on level ground with little control and energy.",
+   "url": "https://doi.org/10.1126/science.1107799",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Biped walking pattern generation by using preview control of zero-moment point",
+   "authors": "Shuuji Kajita et al.",
+   "year": 2003,
+   "venue": "ICRA",
+   "topic": "locomotion",
+   "summary": "Introduces a preview control method that plans a biped's centre of mass motion from a desired zero-moment point path.",
+   "url": "https://doi.org/10.1109/ROBOT.2003.1241826",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Capture Point: A Step toward Humanoid Push Recovery",
+   "authors": "Jerry Pratt, John Carff, Sergey Drakunov, Ambarish Goswami",
+   "year": 2006,
+   "venue": "Humanoids",
+   "topic": "locomotion",
+   "summary": "Defines the capture point, a place on the ground where a biped can step to come to a stop after a push.",
+   "url": "https://doi.org/10.1109/ICHR.2006.321385",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Optimization-based locomotion planning, estimation, and control design for the atlas humanoid robot",
+   "authors": "Scott Kuindersma et al.",
+   "year": 2016,
+   "venue": "Autonomous Robots",
+   "topic": "locomotion",
+   "summary": "Describes the planning, state estimation and control methods used to make the Atlas humanoid walk over uneven ground.",
+   "url": "https://doi.org/10.1007/s10514-015-9479-3",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning to Walk via Deep Reinforcement Learning",
+   "authors": "Tuomas Haarnoja et al.",
+   "year": 2019,
+   "venue": "RSS",
+   "topic": "locomotion",
+   "summary": "Learns walking directly on a real Minitaur quadruped in about two hours using a maximum entropy reinforcement learning method.",
+   "url": "https://arxiv.org/abs/1812.11103",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Emergence of Locomotion Behaviours in Rich Environments",
+   "authors": "Nicolas Heess et al.",
+   "year": 2017,
+   "venue": "arXiv preprint",
+   "topic": "rl",
+   "summary": "Shows that simulated bodies trained with a simple forward-progress reward in varied terrain learn to run, jump, crouch and turn.",
+   "url": "https://arxiv.org/abs/1707.02286",
+   "code": null,
    "timeline": null
   }
  ]

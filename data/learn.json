@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -1795,6 +1795,16 @@
       "topic": "simulation",
       "level": "advanced",
       "summary": "Train a teacher policy with simulator state and a student with camera and tactile images. The NVIDIA licence limits third-party use to research or evaluation on NVIDIA processors.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build the LeRobot Humanoid legs",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/blog/VirgileBatto/lerobot-humanoid",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "An open, mostly 3D-printed pair of bipedal legs with a parts list, wiring and motor setup instructions for robot learning experiments. It is experimental and covers the lower body only.",
       "added": "2026-12"
     }
   ]

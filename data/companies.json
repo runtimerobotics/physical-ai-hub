@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "companies": [
     {
       "name": "Figure AI",
@@ -2536,6 +2536,42 @@
       "country": "USA",
       "url": "https://www.mavenrobotics.ai/",
       "summary": "Develops autonomous robots for industrial tasks, combining hardware, software and AI.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "GENISOM AI",
+      "segment": "legged",
+      "country": "China",
+      "url": "https://www.genisomai.com/en/",
+      "summary": "Makes industrial and medium-sized quadruped robots and robot joint modules.",
+      "logo": null,
+      "timeline_org": "GENISOM AI"
+    },
+    {
+      "name": "BionIT Labs",
+      "segment": "medical",
+      "country": "Italy",
+      "url": "https://bionitlabs.com/",
+      "summary": "Makes Adam's Hand, an adaptive bionic prosthetic hand, and is adapting it for robots.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "CMES Robotics",
+      "segment": "warehouse",
+      "country": "South Korea",
+      "url": "https://cmesrobotics.ai/en/",
+      "summary": "Combines 3D vision, AI and robots to automate logistics and manufacturing work.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Aktoria",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://aktoria.com/",
+      "summary": "Collects teleoperation data for robot learning and supplies remote robot operators and software.",
       "logo": null,
       "timeline_org": null
     }

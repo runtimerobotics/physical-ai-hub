@@ -1,5 +1,70 @@
 [
   {
+    "slug": "humanoid-capture-point-push-recovery",
+    "date": "2026-12-24",
+    "category": "Legged robots and humanoids",
+    "title": "Where should a humanoid step after a push? Working out the capture point",
+    "summary": "A simple pendulum model gives a first estimate of where a pushed biped needs to step, and shows why a late step must go farther.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: the capture point is the place on the ground where a walking robot would have to step to come to rest. Why it matters: it turns a push into a distance that a controller can compare with the size of the foot and the reach of a leg.",
+          "Takeaways: a faster push moves the point farther from the body. While the point stays inside the support area, ankle control can deal with it. Once it leaves, the robot needs another strategy, such as a step, and waiting makes that step longer. All of this rests on a simplified model."
+        ]
+      },
+      {
+        "heading": "The model",
+        "paragraphs": [
+          "The linear inverted pendulum treats the robot as a point mass held at a constant height on a massless, extendable leg. Reher and Ames review it together with the zero-moment point, the point on the ground where the contact forces produce no horizontal moment. Pratt and co-authors, and independently Hof, introduced the capture point idea.",
+          "In one horizontal direction, let x be the position of the centre of mass, v its velocity, z its height and g gravity. The natural frequency is w = sqrt(g / z). The instantaneous capture point is xi = x + v / w.",
+          "With the centre of pressure held at p, no external force and no upper-body momentum, the capture point moves as d(xi)/dt = w (xi - p). Its solution is xi(t) = p + (xi(0) - p) exp(w t). The capture point therefore runs away from the centre of pressure, faster as time passes."
+        ]
+      },
+      {
+        "heading": "A worked example",
+        "paragraphs": [
+          "These values are assumptions chosen for illustration, not measurements of any robot: centre of mass height 0.80 m, gravity 9.81 m/s², centre of mass directly above the ankle, toe 0.12 m ahead of the ankle, and a push that leaves the body moving forward at 0.60 m/s.",
+          "The frequency is w = sqrt(9.81 / 0.80) = 3.50 per second. The capture point starts 0.60 / 3.50 = 0.171 m ahead of the ankle, about 5 cm beyond the toe. Pressing down at the toe is not enough in this model. The largest forward speed that the toe could absorb from this posture is 0.12 × 3.50 = 0.42 m/s.",
+          "Now suppose the robot pushes through its toe while the other leg swings. After 0.30 s the capture point is 0.12 + (0.171 - 0.12) × exp(3.50 × 0.30) = 0.267 m ahead. After 0.45 s it is 0.368 m ahead. An extra 0.15 s asks for about 10 cm more reach.",
+          "Ankle action matters too. If the centre of pressure stayed at the ankle instead, the point at 0.30 s would be 0.490 m ahead, not 0.267 m."
+        ]
+      },
+      {
+        "heading": "Exercise: check it yourself",
+        "paragraphs": [
+          "In Python, import math, set z = 0.80, g = 9.81, v = 0.60 and p = 0.12, then compute w = math.sqrt(g / z) and xi0 = v / w. For each step time t, print p + (xi0 - p) * math.exp(w * t).",
+          "Try z = 0.60. The frequency rises to about 4.04 per second and the starting capture point moves closer, to 0.148 m, but errors then grow faster. Next, find the step time at which the point passes the reach you assume for your own robot. Finally, set z back to 0.80 and v = 0.40. The point now starts behind the toe, at 0.114 m. Explain why holding the pressure at the toe would drive it backwards, and why a controller would instead move the pressure under the point."
+        ]
+      },
+      {
+        "heading": "What the model leaves out",
+        "paragraphs": [
+          "Real robots move their arms and torso, change height, slip, and have limited joint torque and swing speed. Shafiee-Ashtiani and co-authors study a predictive controller that steers the capture point using both the centre of pressure and upper-body angular momentum, modelled as a flywheel, so that balance strategies other than the ankle can help.",
+          "Hardware can also differ from the model. A preprint posted this week describes an open-source, 3D-printed biped with compliant legs, and reports that its capture point controller walks more steadily with compensation for that flexibility than without. Its authors say matched hardware tests across all their controllers are still planned."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Reher and Ames, Dynamic Walking: Toward Agile and Efficient Bipedal Robots (arXiv)",
+        "url": "https://arxiv.org/abs/2010.07451"
+      },
+      {
+        "label": "Pratt et al., Capture Point: A Step toward Humanoid Push Recovery (DOI)",
+        "url": "https://doi.org/10.1109/ICHR.2006.321385"
+      },
+      {
+        "label": "Shafiee-Ashtiani et al., Push Recovery of a Humanoid Robot Based on MPC and Capture Point (arXiv)",
+        "url": "https://arxiv.org/abs/1612.08034"
+      },
+      {
+        "label": "Lupu et al., Open-Source Biped under Intrinsic Structural Compliance (arXiv preprint)",
+        "url": "https://arxiv.org/abs/2612.35944"
+      }
+    ]
+  },
+  {
     "slug": "depth-pixel-to-3d",
     "date": "2026-12-21",
     "category": "Perception and 3D vision",

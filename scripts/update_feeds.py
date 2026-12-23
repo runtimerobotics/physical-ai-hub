@@ -150,6 +150,9 @@ COMPANIES = [
     ("Maven Robotics", "greenhouse", "mavenrobotics"),
     ("microagi", "ashby", "microagi"),
     ("Analog", "ashby", "analog"),
+    ("Shield AI", "ashby", "shield"),
+    ("42dot", "ashby", "42dot"),
+    ("ISEE", "lever", "isee"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
