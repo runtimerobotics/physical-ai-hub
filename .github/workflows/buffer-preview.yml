@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/test_post_buffer.py
       - run: python3 scripts/test_replace_buffer_preview.py
-      - name: Replace labeled test drafts only
+      - name: Replace verified labeled test drafts only
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python3 scripts/replace_buffer_preview.py

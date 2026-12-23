@@ -12,22 +12,30 @@ NEW_MARKER = b.PREVIEW_MARKER + " [V2]"
 
 def drafts(token, org, channel, day, url):
     cursor, seen, matches = None, set(), []
-    start = day + "T00:00:00+05:30"
+    # Do not rely on the API date filter for unscheduled drafts. Verify createdAt locally.
+    examined = marker_count = link_count = same_day_count = 0
     for _ in range(50):
         after = ", after: " + json.dumps(cursor) if cursor else ""
         sql = ("query { posts(first: 100" + after + ", input: { organizationId: " + json.dumps(org)
                + ", filter: { channelIds: [" + json.dumps(channel) + "], status: [" + b.STATUSES
-               + "], startDate: " + json.dumps(start) + " } }) { edges { node { id text status allowedActions } } pageInfo { hasNextPage endCursor } } }")
+               + "] } }) { edges { node { id text status allowedActions createdAt } } pageInfo { hasNextPage endCursor } } }")
         data = b.query(token, sql)["posts"]
         for edge in data["edges"]:
             p = edge["node"]
             text = p.get("text") or ""
-            if url in text and text.startswith(b.PREVIEW_MARKER):
+            examined += 1
+            marker_count += b.PREVIEW_MARKER in text
+            link_count += url in text
+            same_day = datetime.fromisoformat(p["createdAt"].replace("Z", "+00:00")).astimezone(b.IST).date().isoformat() == day
+            same_day_count += same_day
+            if same_day and url in text and text.lstrip().startswith(b.PREVIEW_MARKER):
+                p = dict(p, text=text.lstrip())
                 if p["status"] != "draft":
                     raise RuntimeError("Labeled test is no longer a draft; no change")
                 matches.append(p)
         page = data["pageInfo"]
         if not page["hasNextPage"]:
+            print(f"Draft scan: {examined} posts, {marker_count} labels, {link_count} exact issue links, {same_day_count} created today, {len(matches)} matching test drafts")
             return matches
         cursor = page["endCursor"]
         if not cursor or cursor in seen:
@@ -62,7 +70,10 @@ def replace(token, now):
     title, desc, url, highlights = b.preview_issue(now, DAY)
     org, targets = b.destinations(token)
     # Inspect every target before changing any. Read only the correct date and marker.
-    inventory = {s: classify(drafts(token, org, c, DAY, url)) for s, c in targets.items()}
+    inventory = {}
+    for s, c in targets.items():
+        print(f"Inspecting {s} test draft inventory")
+        inventory[s] = classify(drafts(token, org, c, DAY, url))
     assets = {}
     for service, (old, new) in inventory.items():
         if new:
