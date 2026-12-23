@@ -428,7 +428,7 @@ def archive_card(day, title, desc, complete, highlights, first=False):
             + f'<p class="digest-archive-count">{esc(desc)}</p><span class="digest-read">Read issue →</span></div></a></article>')
 
 
-def build(head, item, now=None):
+def build(head, item, now=None, footer=lambda: ""):
     now = (now or datetime.now(IST)).astimezone(IST)
     output = ROOT / "digest"
     output.mkdir(exist_ok=True)
@@ -466,7 +466,7 @@ def build(head, item, now=None):
         older = all_issues[index + 1][0] if index + 1 < len(all_issues) else None
         newer = all_issues[index - 1][0] if index else None
         body = issue_body(day, title, desc, url, complete, rows, fixes, highlights, commits, older, newer)
-        (path / "index.html").write_text(header + '<main class="prose digest-page digest-issue" id="main" tabindex="-1">' + body + '</main></body></html>\n')
+        (path / "index.html").write_text(header + '<main class="prose digest-page digest-issue" id="main" tabindex="-1">' + body + '</main>' + footer() + '</body></html>\n')
         cards.append(archive_card(day, title, desc, complete, highlights, first=index == 0))
         sitemap.append((url, date if complete else now.date().isoformat()))
         search.append(["Daily Digest", title, url, desc])
@@ -486,7 +486,7 @@ def build(head, item, now=None):
         '<main class="prose digest-page digest-archive" id="main" tabindex="-1"><div class="digest-archive-header">'
         '<h1>Daily Digest</h1><p>' + esc(desc) +
         '</p><div class="digest-share"><a href="feed.xml">Subscribe via RSS</a><a href="../blogs.html">Engineering blogs</a></div></div>'
-        '<div class="digest-archive-grid">' + "".join(cards) + '</div></main></body></html>\n')
+        '<div class="digest-archive-grid">' + "".join(cards) + '</div></main>' + footer() + '</body></html>\n')
     ET.ElementTree(xml).write(output / "feed.xml", encoding="utf-8", xml_declaration=True)
     sitemap.append((SITE + "digest/", None))
     return rss, sitemap, search

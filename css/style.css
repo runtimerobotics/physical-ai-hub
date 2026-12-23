@@ -829,3 +829,17 @@ img + .hub-initials { display: none; }
   .digest-stats div { padding: .65rem .5rem; }
   .digest-stats dt { font-size: .72rem; }
 }
+
+/* Community channels and optional support */
+.hub-social-links { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.hub-social-links a, a.coffee-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .45rem .95rem; border: 1px solid var(--border-2); border-radius: 10px; background: var(--card); color: var(--fg); text-decoration: none; font-weight: 600; font-size: .88rem; overflow-wrap: anywhere; }
+.hub-social-links a:hover { border-color: var(--accent); color: var(--accent); }
+.hub-social-links a.coffee-link, a.coffee-link { background: #ffdd54; color: #211b0a; border-color: #ffdd54; }
+.hub-social-links a.coffee-link:hover, a.coffee-link:hover { background: #ffe78a; color: #211b0a; border-color: #ffe78a; }
+.hub-community-card { margin: 1.2rem 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+.hub-community-card h2 { margin: 0 0 .4rem; font-family: var(--display); font-size: 1.2rem; }
+.hub-community-card p { margin: .45rem 0 1rem; color: var(--muted); }
+.hub-community-card p:last-child { margin-bottom: 0; }
+.hub-support-more { display: inline-block; margin: .5rem 0 .5rem .6rem; }
+.site-footer .hub-social-links { justify-content: center; margin-top: .75rem; }
+#support { scroll-margin-top: .5rem; }

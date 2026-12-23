@@ -110,12 +110,17 @@ def money(f):
 def nav(current=""):
     """Top menu for the static pages, which all sit one folder down (e/, papers/, ...)."""
     links = [f'<a href="../{path}"{' aria-current="page"' if key == current else ""}>{name}</a>' for key, name, path in TABS]
-    links += ['<a href="../#/community">Community</a>', '<a href="../blogs.html">Blogs</a>', '<a href="../digest/">Daily Digest</a>', '<a href="../learn.html">Learn</a>', '<a href="../about.html">About</a>']
+    links += ['<a href="../#/community">Community</a>', '<a href="../blogs.html">Blogs</a>', '<a href="../digest/">Daily Digest</a>', '<a href="../learn.html">Learn</a>', '<a href="../about.html#support">Support</a>', '<a href="../about.html">About</a>']
     if current == "blogs":
         links = [link.replace('">Blogs', '" aria-current="page">Blogs') for link in links]
     if current == "digest":
         links = [link.replace('">Daily Digest', '" aria-current="page">Daily Digest') for link in links]
     return f'<nav class="views" aria-label="Views">{"".join(links)}</nav>'
+
+
+def footer():
+    """Official outbound channels, available without JavaScript on every generated page."""
+    return """<footer class="site-footer"><nav class="hub-social-links" aria-label="Follow and support Physical AI Hub"><a href="https://x.com/physicalaihub" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/physicalaihub/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/showcase/physicalai-hub" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="coffee-link" href="https://buymeacoffee.com/physicalaihub" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></nav></footer>"""
 
 
 def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-image.png", ld=None):
@@ -143,7 +148,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   {ld}
-  <script defer src="../js/navigation.js?v=3"></script>
+  <script defer src="../js/navigation.js?v=4"></script>
   <script defer src="../js/analytics.js"></script>
 </head>
 <body>
@@ -188,6 +193,7 @@ def page(e):
     <p><a class="cta" href="../#/item/{esc(e['id'])}">See it on the interactive timeline →</a></p>
     <p class="hint"><a href="{esc(REPO + '/issues/new?template=correction.yml&title=' + quote('Correction: ' + e['title']) + '&page=' + quote(url))}" rel="noopener">Report a mistake on this page</a></p>
   </main>
+  {footer()}
 </body>
 </html>
 """
@@ -227,6 +233,7 @@ def tab_page(key, title, h1, intro, sections, names):
     <p><a class="cta" href="../#/{key}">Open the interactive view, with filters and search →</a></p>
     {body}
   </main>
+  {footer()}
 </body>
 </html>
 """
@@ -316,6 +323,7 @@ def new_page(rows):
     <p class="hint">{intro} Read the <a href="../digest/">Daily Digest</a>. Also on <a href="../#/community">Discord</a> and as an <a href="../feed.xml">RSS feed</a> for reader apps.</p>
     {body}
   </main>
+  {footer()}
 </body>
 </html>
 """
@@ -330,7 +338,7 @@ def blog_pages():
         header = head(title + " · Physical AI Hub", summary, SITE + path, "blogs", kind)
         header = header.replace('href="../"', 'href="./"').replace('="../', '="')
         (ROOT / path).write_text(header + '<main class="prose tab-page" id="main" tabindex="-1">'
-                                 + body + '</main></body></html>\n')
+                                 + body + '</main>' + footer() + '</body></html>\n')
         urls.append((SITE + path, day))
 
     for post in sorted(posts, key=lambda x: x["date"], reverse=True):
@@ -415,7 +423,7 @@ def main():
              "text": e["summary"], "link": f"{SITE}e/{e['id']}.html", "guid": f"{SITE}e/{e['id']}.html"} for e in data]
     blogs, blog_urls = blog_pages()
     rows.extend(blogs)
-    digests, digest_urls, digest_search = build_digest.build(head, item)
+    digests, digest_urls, digest_search = build_digest.build(head, item, footer=footer)
     rows.extend(digests)
     search_path = ROOT / "data/search.json"
     search_path.write_text(json.dumps(json.loads(search_path.read_text()) + digest_search, ensure_ascii=False, separators=(",", ":")))

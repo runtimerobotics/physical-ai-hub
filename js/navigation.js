@@ -24,7 +24,7 @@
     jobs: 'M3 7h18v13H3ZM8 7V4h8v3M3 12h18M12 11v3',
     book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
     play: 'M5 3l15 9-15 9Z', events: 'M3 5h18v16H3ZM3 10h18M7 3v4M17 3v4',
-    chat: 'M3 4h18v13H9l-6 4ZM8 10h8', info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7v1'
+    chat: 'M3 4h18v13H9l-6 4ZM8 10h8', heart: 'M12 21 3.5 12.5A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 8.5 6.5Z', info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7v1'
   };
   function icon(key) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -61,9 +61,10 @@
       ['Documentation', 'book', 'Technical references', 'learn.html#docs']
     ],
     Community: [
-      ['Community', 'chat', 'Join the discussion on Discord'],
+      ['Community', 'chat', 'Discord and official social channels'],
       ['Events', 'events', 'Conferences and competitions'],
       ["What’s new", 'timeline', 'Recent additions across the hub', 'new/'],
+      ['Support', 'heart', 'Support the free Hub', 'about.html#support'],
       ['About', 'info', 'Sources, methods and contributions']
     ]
   };
@@ -117,9 +118,9 @@
   }
   document.body.append(dock);
   function updateCurrent() {
-    if (location.pathname.endsWith('/learn.html') || location.pathname.endsWith('/new/')) {
+    if (location.pathname.endsWith('/learn.html') || location.pathname.endsWith('/new/') || location.pathname.endsWith('/about.html')) {
       const exact = [...links.values()].find(a => a.href === location.href);
-      const active = exact || links.get(location.pathname.endsWith('/new/') ? 'What’s new' : 'Learn');
+      const active = exact || links.get(location.pathname.endsWith('/about.html') ? 'About' : location.pathname.endsWith('/new/') ? 'What’s new' : 'Learn');
       for (const a of links.values()) {
         if (a === active) a.setAttribute('aria-current', 'page');
         else a.removeAttribute('aria-current');
