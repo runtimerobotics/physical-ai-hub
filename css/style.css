@@ -721,3 +721,11 @@ img + .hub-initials { display: none; }
 .hub-initials { display: inline-grid; place-items: center; background: var(--bg-2); color: var(--accent); font-size: .62rem; font-weight: 600; vertical-align: middle; }
 .hub-initials.event-logo { width: 56px; font-size: 1.05rem; }
 .hub-initials.co-logo { width: 24px; height: 24px; }
+
+/* Daily digest share cards and readable issue pages. */
+.digest-cover { margin: 1.4rem 0; }
+.digest-cover img { width: 100%; height: auto; display: block; border-radius: 16px; }
+.digest-share { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+.digest-share a { border: 1px solid var(--border-2); padding: .55rem .8rem; border-radius: .6rem; }
+.digest-copy { display: grid; gap: .4rem; color: var(--muted); font-size: .85rem; }
+.digest-copy input { width: 100%; min-width: 0; padding: .65rem; border: 1px solid var(--border-2); border-radius: .5rem; color: var(--fg); background: var(--card); font: inherit; }

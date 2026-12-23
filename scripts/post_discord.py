@@ -160,7 +160,7 @@ def payload(found, date):
                 else:
                     body += piece
                 first = False
-    footer = f"\n\n-# Explore everything at [physicalaihub.in](<{SITE}>)  ·  Spotted a mistake? [Tell us](<{REPORT}>)"
+    footer = f"\n\n-# Explore everything at [physicalaihub.in](<{SITE}>)  ·  [Daily Digest](<{SITE}digest/>)  ·  Spotted a mistake? [Tell us](<{REPORT}>)"
     if size(body + footer) > LIMIT:
         texts.append(body.strip())
         body = ""

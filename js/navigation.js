@@ -55,6 +55,7 @@
     Learn: [
       ['Learn', 'book', 'Follow the guided learning path'],
       ['Blogs', 'paper', 'Practical engineering articles'],
+      ['Daily Digest', 'timeline', 'Daily verified updates', 'digest/'],
       ['Tutorials & courses', 'play', 'Lessons and videos', 'learn.html#tutorials'],
       ['Projects', 'code', 'Hands-on robotics builds', 'learn.html#projects'],
       ['Documentation', 'book', 'Technical references', 'learn.html#docs']
@@ -180,7 +181,7 @@
   const scope = make('select');
   scope.setAttribute('aria-label', 'Search in');
   scope.add(new Option('All sections', ''));
-  for (const label of ['Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs'])
+  for (const label of ['Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs','Daily Digest'])
     scope.add(new Option(label, label));
   const savedOnly = make('button', 'ghost', 'Saved');
   savedOnly.type = 'button';

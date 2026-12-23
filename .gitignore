@@ -20,3 +20,8 @@ __pycache__/
 /data/news-archive.json
 /data/arxiv.json
 /.feed-cache/
+
+/digest/
+/blogs.html
+/blog-*.html
+/data/search.json

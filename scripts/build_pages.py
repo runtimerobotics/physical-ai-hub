@@ -12,6 +12,7 @@ Run at deploy by .github/workflows/pages.yml (needs the full git history for the
 These files are generated, so they are not committed. Standard library only.
 """
 import html
+import build_digest
 import json
 import pathlib
 import re
@@ -109,9 +110,11 @@ def money(f):
 def nav(current=""):
     """Top menu for the static pages, which all sit one folder down (e/, papers/, ...)."""
     links = [f'<a href="../{path}"{' aria-current="page"' if key == current else ""}>{name}</a>' for key, name, path in TABS]
-    links += ['<a href="../#/community">Community</a>', '<a href="../blogs.html">Blogs</a>', '<a href="../learn.html">Learn</a>', '<a href="../about.html">About</a>']
+    links += ['<a href="../#/community">Community</a>', '<a href="../blogs.html">Blogs</a>', '<a href="../digest/">Daily Digest</a>', '<a href="../learn.html">Learn</a>', '<a href="../about.html">About</a>']
     if current == "blogs":
         links = [link.replace('">Blogs', '" aria-current="page">Blogs') for link in links]
+    if current == "digest":
+        links = [link.replace('">Daily Digest', '" aria-current="page">Daily Digest') for link in links]
     return f'<nav class="views" aria-label="Views">{"".join(links)}</nav>'
 
 
@@ -140,7 +143,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   {ld}
-  <script defer src="../js/navigation.js?v=2"></script>
+  <script defer src="../js/navigation.js?v=3"></script>
   <script defer src="../js/analytics.js"></script>
 </head>
 <body>
@@ -310,7 +313,7 @@ def new_page(rows):
                    for day, items in groups(rows, lambda r: r["added"][:10]))
     return head(f"{title} · Physical AI Hub", intro, SITE + "new/") + f"""  <main class="prose tab-page" id="main" tabindex="-1">
     <h1>{title}</h1>
-    <p class="hint">{intro} Also on <a href="../#/community">Discord</a> and as an <a href="../feed.xml">RSS feed</a> for reader apps.</p>
+    <p class="hint">{intro} Read the <a href="../digest/">Daily Digest</a>. Also on <a href="../#/community">Discord</a> and as an <a href="../feed.xml">RSS feed</a> for reader apps.</p>
     {body}
   </main>
 </body>
@@ -351,7 +354,7 @@ def blog_pages():
         rows.append(dict(added=day + "T00:00:00+05:30", date=day, title=title, category="Blog",
                          text=summary, link=SITE + path, guid=SITE + path))
     intro = "Practical guides to robot learning, perception and control."
-    write("blogs.html", "Blogs", intro, f'<h1>Blogs</h1><p>{intro}</p><ul class="tab-list">{"".join(cards)}</ul>', rows[0]["date"])
+    write("blogs.html", "Blogs", intro, f'<h1>Blogs</h1><p>{intro}</p><p><a class="cta" href="digest/">Read the Daily Digest →</a></p><ul class="tab-list">{"".join(cards)}</ul>', rows[0]["date"])
     return rows, urls
 
 
@@ -412,6 +415,10 @@ def main():
              "text": e["summary"], "link": f"{SITE}e/{e['id']}.html", "guid": f"{SITE}e/{e['id']}.html"} for e in data]
     blogs, blog_urls = blog_pages()
     rows.extend(blogs)
+    digests, digest_urls, digest_search = build_digest.build(head, item)
+    rows.extend(digests)
+    search_path = ROOT / "data/search.json"
+    search_path.write_text(json.dumps(json.loads(search_path.read_text()) + digest_search, ensure_ascii=False, separators=(",", ":")))
     since = (datetime.now(timezone.utc) - timedelta(days=NEW_DAYS)).isoformat()
     newest, arxiv = [], set()
     for row in sorted(rows + tab_items(), key=lambda r: (r["added"], r["date"]), reverse=True):
@@ -429,7 +436,7 @@ def main():
     learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
     urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None),
             (SITE + "new/", newest[0]["added"][:10])]
-    urls += blog_urls
+    urls += blog_urls + digest_urls
     urls += [(SITE + path, d) for path, _, d in tabs]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

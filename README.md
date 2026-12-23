@@ -62,3 +62,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). To add a milestone, edit `data/timeline.
 ## License
 
 The code is under the MIT license ([LICENSE](LICENSE)). The timeline data (`data/timeline.json`) is under CC BY 4.0 ([data/LICENSE](data/LICENSE)). Images in `assets/img/` come from Wikimedia Commons and keep their own licences. Each entry's `image` field records the author, licence and source.
+
+### Daily Digest and social sharing
+
+The [Daily Digest](https://physicalaihub.in/digest/) consolidates committed editorial updates into dated, shareable web pages with a downloadable original cover, social preview metadata and links to LinkedIn and X. The reporting window is 20:00–20:00 IST; commits at or after the cutoff belong to the next issue. An in-progress issue can be browsed before cutoff; only completed issues enter the dedicated [digest RSS](https://physicalaihub.in/digest/feed.xml). If there are no editorial changes, no empty issue is generated. Scheduled Pages builds may be delayed. Live news and individual job vacancies are linked separately rather than reconstructed from incomplete historical caches.
+
+For Buffer, connect the desired channels and configure an RSS-to-Buffer integration (for example via Zapier), using the dedicated digest feed, not the general site feed. Map title, description, permalink and the image enclosure URL; use the enclosure as media for Instagram. Configure one destination per channel as needed, only new RSS GUIDs, and disable historical backfill. This repository does not store social credentials or send Buffer posts itself. Existing Discord delivery remains independent.
+
+Local build: install Pillow (`python3 -m pip install pillow`) and run `python3 scripts/build_pages.py` from a full Git checkout. Generated digest pages and images are not committed.
