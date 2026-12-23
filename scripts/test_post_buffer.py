@@ -110,6 +110,37 @@ class Tests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             b.today_issue(NOW, FEED.replace(b"hub:headline", b"ignored"))
 
+    def test_preview_markup(self):
+        rows = [{"category":cat,"title":name,"url":"https://example.org","summary":""} for cat,name in HIGHLIGHTS]
+        body = d.issue_body(NOW.date(), TITLE, DESC, URL, False, rows, [], HIGHLIGHTS, ["a"*40])
+        markup = f'<link rel="canonical" href="{URL}"><meta name="description" content="{DESC}">' + body
+        with patch.object(b,"get_public",return_value=markup.encode()):
+            self.assertEqual(b.preview_issue(NOW.replace(hour=15), DAY),(TITLE,DESC,URL,HIGHLIGHTS))
+            with self.assertRaises(RuntimeError):
+                b.preview_issue(NOW,DAY)
+
+    def test_draft_never_uses_share_now(self):
+        for service in b.TARGETS:
+            with patch.object(b,"query",return_value={"createPost":{"post":{"id":"post","status":"draft"}}}) as query:
+                self.assertEqual(b.create("mock",service,"channel","asset",TITLE,DESC,URL,HIGHLIGHTS,preview=True),"draft")
+                inp = query.call_args.args[2]["input"]
+                self.assertTrue(inp["saveToDraft"])
+                self.assertEqual(inp["mode"],"addToQueue")
+                self.assertTrue(inp["text"].startswith(b.PREVIEW_MARKER))
+        with patch.object(b,"query",return_value={"createPost":{"post":{"id":"post","status":"scheduled"}}}):
+            with self.assertRaises(RuntimeError):
+                b.create("mock","linkedin","channel","asset",TITLE,DESC,URL,HIGHLIGHTS,preview=True)
+
+    def test_preview_dedup_keeps_final_publication(self):
+        response = {"posts":{"edges":[{"node":{"text":b.PREVIEW_MARKER+" "+URL,"status":"draft"}}],
+                            "pageInfo":{"hasNextPage":False,"endCursor":None}}}
+        with patch.object(b,"query",return_value=response):
+            self.assertIsNone(b.existing("mock","org","one",NOW,URL))
+            self.assertEqual(b.existing("mock","org","one",NOW,URL,preview=True),"draft")
+        response["posts"]["edges"][0]["node"]["status"]="scheduled"
+        with patch.object(b,"query",return_value=response):
+            self.assertEqual(b.existing("mock","org","one",NOW,URL),"scheduled")
+
     def test_x_caption_limit(self):
         self.assertLess(len(b.caption("twitter",TITLE,DESC,URL,HIGHLIGHTS)),280)
 

@@ -1,0 +1,28 @@
+name: Buffer Draft Preview
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/buffer-preview.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: buffer-digest
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    # Draft-only test authorized by owner for 23 December 2026.
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/test_post_buffer.py
+      - name: Save labeled test drafts only
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 scripts/post_buffer.py --draft-preview=2026-12-23
