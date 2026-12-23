@@ -20,6 +20,7 @@ SITE = "https://physicalaihub.in"
 IST = timezone(timedelta(hours=5, minutes=30))
 TARGETS = ("linkedin", "instagram", "twitter")
 STATUSES = "draft, error, needs_approval, scheduled, sending, sent"
+HEADLINE_NS = "https://physicalaihub.in/rss/digest"
 
 
 def destinations(token):
@@ -65,9 +66,20 @@ def today_issue(now, xml):
     pub = parsedate_to_datetime(item.findtext("pubDate")).astimezone(IST)
     if (pub.date() != now.date() or pub.hour != 20 or pub.minute != 0 or pub > now
         or item.findtext("link") != url or image is None or image.get("url") != url + "cover.png"
-        or not title or not desc or not re.fullmatch(r"\d+ additions and \d+ corrections across Physical AI Hub\.", desc)):
+        or not title or not desc or not re.fullmatch(r"\d+ additions? and \d+ corrections? across Physical AI Hub\.", desc)):
         raise RuntimeError("RSS issue did not match expected finalized digest")
-    return title, desc, url
+    highlights = []
+    for h in item.findall("{" + HEADLINE_NS + "}headline"):
+        category = h.get("category", "")
+        name = " ".join((h.text or "").split())
+        if not category or not name or len(name) > 500 or len(category) > 40:
+            raise RuntimeError("Invalid RSS headline")
+        pair = (category, name)
+        if pair not in highlights:
+            highlights.append(pair)
+    if not highlights or len(highlights) > 6:
+        raise RuntimeError("Completed issue lacks valid editorial highlights; wait for new deployment")
+    return title, desc, url, highlights
 
 
 def existing(token, org, channel, now, marker):
@@ -109,16 +121,43 @@ def upload(token, org, image, day):
         return asset["id"]
 
 
-def caption(service, title, desc, url):
+def caption(service, title, desc, url, highlights):
     if service == "twitter":
-        return f"{title}\n{desc}\n{url}\n#PhysicalAI #Robotics"
+        # URLs count as 23 characters on X; use a conservative Unicode budget.
+        # Prefer full titles, but use a visibly marked excerpt if none fits.
+        intro = title + "\n"
+        ending = f"\nFull digest: {url}\n#PhysicalAI"
+        lines = []
+        def fits(candidate):
+            return sum(2 if ord(ch) > 127 else 1 for ch in intro + candidate + ending) - len(url) + 23 <= 260
+        for category, name in highlights:
+            line = f"• {category}: {name}"
+            candidate = "\n".join(lines + [line])
+            if fits(candidate):
+                lines.append(line)
+            if len(lines) == 3:
+                break
+        if not lines:
+            category, name = highlights[0]
+            words = name.split()
+            while words and not fits(f"• {category}: {' '.join(words)}…"):
+                words.pop()
+            lines = [f"• {category}: {' '.join(words)}…"] if words else [f"• {category} highlight"]
+        return intro + "\n".join(lines) + ending
+    lines = "\n".join(f"• {category}: {name}" for category, name in highlights[:5])
     if service == "instagram":
-        return f"{title}\n\n{desc}\n\nRead the full digest at {url}\n\n#PhysicalAI #Robotics #RobotLearning #EmbodiedAI"
-    return f"{title}\n\n{desc}\nDiscover the latest research, robots, engineering resources and industry developments in this daily roundup.\n\nRead the full digest: {url}\n\n#PhysicalAI #Robotics #EmbodiedAI"
+        # Instagram captions do not make normal URLs clickable.
+        base = f"{title}\n\nToday's highlights:\n{lines}\n\n{desc}\n\nFull digest: {url}\n\n#PhysicalAI #Robotics #RobotLearning #EmbodiedAI"
+        # Stay under Instagram's caption limit without cutting a permalink.
+        while len(base) > 2100 and lines:
+            lines = lines.rsplit("\n",1)[0] if "\n" in lines else ""
+            base = f"{title}\n\nToday's highlights:\n{lines}\n\n{desc}\n\nFull digest: {url}\n\n#PhysicalAI #Robotics #RobotLearning #EmbodiedAI"
+        return base
+    return f"{title}\n\nWhat changed in Physical AI today?\n\n{lines}\n\n{desc}\n\nRead the complete update: {url}\n\n#PhysicalAI #Robotics #EmbodiedAI"
 
 
-def create(token, service, channel, asset, title, desc, url):
-    inp = {"text": caption(service, title, desc, url), "channelId": channel,
+def create(token, service, channel, asset, title, desc, url, highlights):
+    inp = {"text": caption(service, title, desc, url, highlights), "channelId": channel,
            "mode": "shareNow", "schedulingType": "automatic", "aiAssisted": True,
            "assets": [{"image": {"id": asset}}]}
     if service == "instagram":
@@ -144,7 +183,7 @@ def run(token, now, check_only=False):
     if not issue:
         print("No completed issue for today; no publication or backfill.")
         return
-    title, desc, url = issue
+    title, desc, url, highlights = issue
     if title.encode() not in get_public(url, 2_000_000):
         # HTML escaping may differ; check canonical URL and the known issue title.
         raise RuntimeError("Live digest page does not match RSS title")
@@ -162,7 +201,7 @@ def run(token, now, check_only=False):
         raise RuntimeError("Live digest cover is not a PNG")
     asset = upload(token, org, image, now.date().isoformat())
     for service in remaining:
-        status = create(token, service, targets[service], asset, title, desc, url)
+        status = create(token, service, targets[service], asset, title, desc, url, highlights)
         print(f"{service}: Buffer accepted digest ({status}); public delivery not independently verified")
 
 

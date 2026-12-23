@@ -2,21 +2,24 @@ import unittest
 from datetime import datetime
 from unittest.mock import patch
 import post_buffer as b
+import build_digest as d
 
 DAY = "2026-12-23"
 URL = b.SITE + "/digest/" + DAY + "/"
 TITLE = "Physical AI Daily Digest — 23 December 2026"
-DESC = "22 additions and 1 corrections across Physical AI Hub."
+DESC = "22 additions and 1 correction across Physical AI Hub."
+HIGHLIGHTS = [("Models", "Test model title"), ("Papers", "Test paper title")]
 NOW = datetime.fromisoformat(DAY + "T20:10:00+05:30")
-FEED = f"""<rss><channel><item><title>{TITLE}</title><description>{DESC}</description>
+FEED = f"""<rss xmlns:hub="https://physicalaihub.in/rss/digest"><channel><item><title>{TITLE}</title><description>{DESC}</description>
 <link>{URL}</link><guid>{URL}</guid><pubDate>Wed, 23 Dec 2026 20:00:00 +0530</pubDate>
+<hub:headline category="Models">Test model title</hub:headline><hub:headline category="Papers">Test paper title</hub:headline>
 <enclosure url="{URL}cover.png" type="image/png"/></item></channel></rss>""".encode()
 CHANNELS = {"linkedin":"one","instagram":"two","twitter":"three"}
 
 class Tests(unittest.TestCase):
     def test_cutoff_and_no_backfill(self):
         self.assertIsNone(b.today_issue(NOW.replace(hour=19), FEED))
-        self.assertEqual(b.today_issue(NOW, FEED), (TITLE, DESC, URL))
+        self.assertEqual(b.today_issue(NOW, FEED), (TITLE, DESC, URL, HIGHLIGHTS))
         self.assertIsNone(b.today_issue(NOW.replace(day=24), FEED))
     def test_invalid_feed(self):
         with self.assertRaises(RuntimeError):
@@ -29,7 +32,7 @@ class Tests(unittest.TestCase):
     def test_publish_only_missing(self):
         with patch.object(b,"destinations",return_value=("org",CHANNELS)), patch.object(b,"get_public",side_effect=[FEED,TITLE.encode(),b"\x89PNG\r\n\x1a\n"]), patch.object(b,"existing",side_effect=["sent",None,"scheduled"]), patch.object(b,"upload",return_value="asset"), patch.object(b,"create",return_value="sending") as create:
             b.run("mock",NOW)
-            create.assert_called_once_with("mock","instagram","two","asset",TITLE,DESC,URL)
+            create.assert_called_once_with("mock","instagram","two","asset",TITLE,DESC,URL,HIGHLIGHTS)
     def test_all_duplicates_do_not_upload(self):
         with patch.object(b,"destinations",return_value=("org",CHANNELS)), patch.object(b,"get_public",side_effect=[FEED,TITLE.encode()]), patch.object(b,"existing",return_value="sent"), patch.object(b,"upload") as upload, patch.object(b,"create") as create:
             b.run("mock",NOW)
@@ -44,8 +47,37 @@ class Tests(unittest.TestCase):
         with patch.object(b,"query",side_effect=[{"account":{"organizations":[{"id":"org"}]}},{"channels":[{"id":"a","service":"linkedin"},{"id":"b","service":"linkedin"}]}]):
             with self.assertRaises(RuntimeError):
                 b.destinations("mock")
+    def test_headlines_in_captions(self):
+        for platform in b.TARGETS:
+            text = b.caption(platform, TITLE, DESC, URL, HIGHLIGHTS)
+            self.assertIn("Test model title", text)
+            self.assertIn(URL, text)
+        long = [("Papers", "Very long title " * 40)]
+        text = b.caption("twitter", TITLE, DESC, URL, long)
+        self.assertIn("…", text)
+        self.assertIn(URL, text)
+        self.assertLess(len(text), 280)
+
+    def test_selection_deduplicates_and_prioritizes(self):
+        rows = [
+            {"category":"Timeline","title":"Maker launches ExampleBot","significance":3},
+            {"category":"Robots","title":"ExampleBot"},
+            {"category":"Funding","title":"Startup announces funding"},
+            {"category":"Papers","title":"Paper A"},
+            {"category":"Papers","title":"Paper B"},
+        ]
+        result = d.headlines(rows, [])
+        self.assertEqual(result[0], ("Timeline", "Maker launches ExampleBot"))
+        self.assertNotIn(("Robots", "ExampleBot"), result)
+        self.assertIn(("Funding", "Startup announces funding"), result)
+        self.assertEqual(d.count_summary([1], [1]), "1 addition and 1 correction across Physical AI Hub.")
+
+    def test_headline_feed_required(self):
+        with self.assertRaises(RuntimeError):
+            b.today_issue(NOW, FEED.replace(b"hub:headline", b"ignored"))
+
     def test_x_caption_limit(self):
-        self.assertLess(len(b.caption("twitter",TITLE,DESC,URL)),280)
+        self.assertLess(len(b.caption("twitter",TITLE,DESC,URL,HIGHLIGHTS)),280)
 
 if __name__ == "__main__":
     unittest.main()

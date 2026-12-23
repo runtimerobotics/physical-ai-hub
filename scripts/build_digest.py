@@ -78,7 +78,7 @@ def describe(file, category, x):
         summary = f'{x["start"]} – {x["end"]} · {x["place"]}. {summary}'
         if x.get("deadline"):
             summary += f' {x["deadline_for"]}: {x["deadline"]}.'
-    return {"category": category, "title": title, "url": link, "summary": summary}
+    return {"category": category, "title": title, "url": link, "summary": summary, "significance": x.get("significance", 0), "date": str(x.get("date", x.get("year", "")))}
 
 
 def changes(old, new):
@@ -125,32 +125,119 @@ def issues():
             yield day, rows, fixes, [sha for sha, _ in commits]
 
 
-def cover(path, day, rows, fixes):
-    """Original branded graphic. No third-party photographs or network calls."""
-    from PIL import Image, ImageDraw, ImageFont
+HEADLINE_NS = "https://physicalaihub.in/rss/digest"
+PRIORITY = {"Timeline": 0, "Funding": 1, "Models": 2, "Robots": 3, "Papers": 4,
+            "Blogs": 5, "Companies": 6, "Events": 7, "Simulation": 8,
+            "Software frameworks": 8, "Projects": 9, "Tutorials & courses": 10,
+            "Documentation": 10, "Learn": 10, "Job boards": 11}
+
+
+def headlines(rows, fixes, limit=6):
+    """Select diverse editorial additions, prioritizing major verified milestones.
+    Only use recorded titles, never infer a launch or funding event.
+    """
+    def rank(row):
+        priority = PRIORITY.get(row["category"], 12)
+        significance = row.get("significance") or 0
+        return (priority, -significance)
+    # Stable sort, with newest dated records first within equal priority.
+    candidates = sorted(sorted(rows, key=lambda r: r.get("date", ""), reverse=True), key=rank)
+    chosen, seen_titles, seen_urls, categories = [], set(), set(), set()
+    for diverse in (True, False):
+        for row in candidates:
+            name = " ".join(row["title"].split())
+            key = name.casefold()
+            url = row.get("url")
+            # A model/robot name may be repeated in a timeline headline.
+            related = any((row["category"] in ("Models", "Robots") or cat in ("Models", "Robots"))
+                          and min(len(name), len(other)) >= 4
+                          and (re.search(r"(?<!\w)" + re.escape(key) + r"(?!\w)", other.casefold())
+                               or re.search(r"(?<!\w)" + re.escape(other.casefold()) + r"(?!\w)", key))
+                          for cat, other in chosen)
+            if (not name or related or key in seen_titles or (url and url in seen_urls)
+                    or (diverse and row["category"] in categories)):
+                continue
+            chosen.append((row["category"], name))
+            seen_titles.add(key)
+            if url:
+                seen_urls.add(url)
+            categories.add(row["category"])
+            if len(chosen) == limit:
+                return chosen
+    if not chosen:
+        for row in fixes[:limit]:
+            chosen.append(("Correction", " ".join(row["title"].split())))
+    return chosen
+
+
+def count_summary(rows, fixes):
+    n, f = len(rows), len(fixes)
+    return f"{n} addition{'s' if n != 1 else ''} and {f} correction{'s' if f != 1 else ''} across Physical AI Hub."
+
+
+def cover(path, day, rows, fixes, highlights=None):
+    """Original generated editorial illustration, not a photo of any listed robot."""
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
     def font(size, bold=False):
         for family in ("dejavu/DejaVuSans", "liberation2/LiberationSans"):
             p = "/usr/share/fonts/truetype/" + family + ("-Bold" if bold else "-Regular" if "liberation" in family else "") + ".ttf"
             if pathlib.Path(p).exists():
                 return ImageFont.truetype(p, size)
         return ImageFont.load_default(size)
-    im = Image.new("RGB", (1200, 630), "#101a2f")
+    im = ImageOps.fit(Image.open(ROOT / "assets/digest-robot.jpg").convert("RGB"),
+                      (1200, 630), centering=(0.5, 0.0)).convert("RGBA")
+    overlay = Image.new("RGBA", im.size)
+    od = ImageDraw.Draw(overlay)
+    for x in range(780):
+        alpha = 230 if x < 625 else int(230 * (780-x)/155)
+        od.line((x,0,x,629), fill=(5,12,25,alpha))
+    im = Image.alpha_composite(im, overlay)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((26, 26, 1174, 604), radius=32, outline="#344963", width=2)
-    d.rectangle((58, 66, 67, 561), fill="#579aff")
-    mark = Image.open(ROOT / "assets/icon-256.png").convert("RGBA").resize((54, 54), Image.Resampling.LANCZOS)
-    im.paste(mark, (96, 60), mark)
-    d.text((166, 69), "PHYSICAL AI HUB", font=font(30, True), fill="#eaf2ff")
-    d.text((94, 148), "Daily Digest", font=font(78, True), fill="white")
-    d.text((98, 253), day.strftime("%d %B %Y").lstrip("0"), font=font(36), fill="#acc7f6")
-    d.line((98, 329, 1100, 329), fill="#344963", width=2)
-    stats = [("Additions", len(rows)), ("Corrections", len(fixes)), ("Categories", len({r["category"] for r in rows + fixes}))]
-    for i, (label, n) in enumerate(stats):
-        x = 98 + i * 344
-        d.text((x, 368), str(n), font=font(66, True), fill="#8ab8ff")
-        d.text((x, 453), label, font=font(30), fill="#eaf2ff")
-    d.text((98, 548), "physicalaihub.in/digest/", font=font(25), fill="#acc7f6")
-    im.save(path, optimize=True)
+    d.rounded_rectangle((23,23,1177,607), radius=23, outline="#4c657b", width=2)
+    d.rectangle((42,58,49,569), fill="#53dcf2")
+    mark = Image.open(ROOT / "assets/icon-256.png").convert("RGBA").resize((43,43), Image.Resampling.LANCZOS)
+    im.paste(mark,(70,51),mark)
+    d.text((125,56),"PHYSICAL AI HUB",font=font(25,True),fill="#eaf2ff")
+    d.text((70,110),"Daily Digest",font=font(62,True),fill="#ffffff")
+    d.text((74,189),day.strftime("%d %B %Y").lstrip("0"),font=font(29),fill="#92e4f2")
+    d.line((73,239,642,239),fill="#385469",width=2)
+    d.text((73,259),"TOP HIGHLIGHTS",font=font(19,True),fill="#ffbd75")
+    def wrapped(text, face, width, max_lines=2):
+        lines, line = [], ""
+        for word in text.split():
+            trial = (line + " " + word).strip()
+            if d.textlength(trial,font=face) <= width:
+                line = trial
+            else:
+                if line:
+                    lines.append(line)
+                line = word
+        if line:
+            lines.append(line)
+        if len(lines) > max_lines:
+            lines = lines[:max_lines]
+            lines[-1] += "…"
+        for i, line in enumerate(lines):
+            while d.textlength(line,font=face) > width and len(line)>1:
+                line = line[:-2].rstrip()+"…"
+            lines[i] = line
+        return lines
+    y=295
+    face=font(23,True)
+    for category,title in (highlights if highlights is not None else headlines(rows,fixes))[:2]:
+        d.ellipse((75,y+6,85,y+16),fill="#55def3")
+        lines=wrapped(title,face,545)
+        for line in lines:
+            d.text((99,y),line,font=face,fill="#f3f8fb")
+            y+=30
+        y+=13
+    d.line((73,461,642,461),fill="#385469",width=2)
+    text=f"{len(rows)} new  •  {len(fixes)} {'fix' if len(fixes) == 1 else 'fixes'}"
+    d.text((73,481),text,font=font(27,True),fill="#8ce9f7")
+    d.text((73,538),"physicalaihub.in/digest/",font=font(24),fill="#d7e5ed")
+    d.rounded_rectangle((948,566,1154,592),radius=7,fill="#0b1524")
+    d.text((960,571),"AI illustration",font=font(15),fill="#d7e5ed")
+    im.convert("RGB").save(path,optimize=True)
 
 
 def build(head, item, now=None):
@@ -160,6 +247,7 @@ def build(head, item, now=None):
     cards, rss, sitemap, search = [], [], [], []
     ns = "http://search.yahoo.com/mrss/"
     ET.register_namespace("media", ns)
+    ET.register_namespace("hub", HEADLINE_NS)
     xml = ET.Element("rss", version="2.0")
     channel = ET.SubElement(xml, "channel")
     for k, v in [("title", "Physical AI Hub Daily Digest"), ("link", SITE + "digest/"),
@@ -170,12 +258,13 @@ def build(head, item, now=None):
         cutoff = datetime.combine(day, datetime.min.time(), IST).replace(hour=20)
         complete = now >= cutoff
         title = f"Physical AI Daily Digest — {day:%d %B %Y}"
-        desc = f"{len(rows)} additions and {len(fixes)} corrections across Physical AI Hub."
+        desc = count_summary(rows, fixes)
+        highlights = headlines(rows, fixes)
         path = output / date
         path.mkdir(exist_ok=True)
         url = SITE + f"digest/{date}/"
         img = url + "cover.png"
-        cover(path / "cover.png", day, rows, fixes)
+        cover(path / "cover.png", day, rows, fixes, highlights)
         header = head(title + " · Physical AI Hub", desc, url, "digest", "article", img=img)
         header = header.replace('="../', '="../../')
         header = header.replace("</head>", '<link rel="alternate" type="application/rss+xml" title="Daily Digest" href="../feed.xml">\n</head>')
@@ -186,7 +275,11 @@ def build(head, item, now=None):
                  f'<label class="digest-copy">Shareable link<input readonly value="{esc(url)}" aria-label="Permalink"></label>')
         body = [f'<a href="../">← Daily Digest archive</a><p class="meta">{esc(status)} · {date}</p><h1>{esc(title)}</h1>',
                 f'<p>{esc(desc)} Covers the previous 24-hour reporting window ending at 20:00 India Standard Time.</p>',
-                f'<figure class="digest-cover"><img src="cover.png" width="1200" height="630" alt="{esc(title + ": " + desc)}"></figure>', share]
+                f'<figure class="digest-cover"><img src="cover.png" width="1200" height="630" alt="{esc(title + ": " + desc + " Generic AI-generated robot illustration.")}"></figure>', share]
+        if highlights:
+            body.append('<section><h2>Top highlights</h2><ul>' + "".join(
+                f'<li><strong>{esc(category)}:</strong> {esc(name)}</li>' for category, name in highlights
+            ) + '</ul></section>')
         for group, categories in CATEGORIES:
             selected = [r for c in categories for r in rows if r["category"] == c]
             if selected:
@@ -213,6 +306,8 @@ def build(head, item, now=None):
             node = ET.SubElement(channel, "item")
             for k, v in [("title", title), ("link", url), ("guid", url), ("description", desc), ("pubDate", format_datetime(cutoff))]:
                 ET.SubElement(node, k).text = v
+            for category, name in highlights:
+                ET.SubElement(node, "{" + HEADLINE_NS + "}headline", category=category).text = name
             ET.SubElement(node, "enclosure", url=img, type="image/png", length=str((path / "cover.png").stat().st_size))
             ET.SubElement(node, "{" + ns + "}content", url=img, type="image/png", medium="image")
     desc = "A permanent archive of the Hub’s research and industry updates, consolidated each evening at 8 PM IST."
