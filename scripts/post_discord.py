@@ -33,6 +33,8 @@ def added(old, new, path, key, name):
     link = lambda x: x.get("url") or x.get("paper") or x.get("code")
     was, now = get(load(old, path)), get(load(new, path))
     before, names = {name(x) for x in was}, {name(x) for x in now}
+    if key == "products":
+        return [x for x in now if name(x) not in before]
     renamed = {link(x) for x in was if name(x) not in names} - {None}
     # URL corrections in URL-keyed directories must not look like additions.
     # Match an unchanged title when the old identity disappears.
@@ -69,7 +71,7 @@ GROUPS = [
     ("📅 Timeline", ("Timeline",)),
     ("📰 News", ("News",)),
     ("🔬 Research", ("Papers", "AI models")),
-    ("🤖 Technology", ("Robots", "Simulation", "Software frameworks")),
+    ("🤖 Technology", ("Robots", "Hardware & compute", "Sensors", "Actuators", "Simulation", "Software frameworks")),
     ("🏢 Industry", ("Companies", "Funding", "Job boards")),
     ("📚 Learn & Blogs", ("Blogs", "Tutorials & courses", "Projects", "Documentation", "Learn")),
     ("🌐 Community & Events", ("Events",)),
@@ -113,6 +115,11 @@ def sections(old, new):
         ("Funding", ("deal", "deals"), [e for e in timeline if e["category"] == "funding"], page, "list"),
         ("Robots", ("robot", "robots"), added(old, new, "data/robots.json", "robots", lambda x: x["name"]),
          lambda x: f"{link(x['name'], x['url'])} by {x['maker']}" + (f", {x['price'].replace('<', 'under ')}" if x.get("price") else ""), "list"),
+        *((label, words, added(old, new, f"data/{file}.json", "products", lambda x: x["id"]),
+           lambda x: f"{link(x['name'], SITE + 'hardware-' + x['id'] + '.html')} by {x['maker']}", "list")
+          for file, label, words in (("hardware", "Hardware & compute", ("compute product", "compute products")),
+                                    ("sensors", "Sensors", ("sensor", "sensors")),
+                                    ("actuators", "Actuators", ("actuator / controller", "actuators / controllers")))),
         ("AI models", ("AI model", "AI models"), added(old, new, "data/models.json", "models", lambda x: x["name"]),
          lambda x: f"{link(x['name'], x.get('paper') or x.get('code') or SITE + 'models/')} by {x['org']}", "list"),
         ("Papers", ("paper", "papers"), added(old, new, "data/papers.json", "papers", lambda x: x["url"]),

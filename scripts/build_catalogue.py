@@ -82,6 +82,35 @@ def specs(row, limit=None):
     ) + "</dl>"
 
 
+
+# Row-major positions in original AI-generated illustration sheets. Stable IDs,
+# not sort order, choose the illustration. Unknown products have no invented art.
+ART = {
+    "compute": (3, ("jetson-orin-nano-super", "jetson-agx-orin", "raspberry-pi-5", "raspberry-pi-ai-hat-plus",
+        "raspberry-pi-ai-hat-plus-2", "raspberry-pi-pico-2", "esp32-s3-devkitc-1", "pixhawk-6x",
+        "jetson-agx-thor", "radxa-rock-5b")),
+    "sensors": (4, ("realsense-d455", "orbbec-gemini-2", "zed-x", "oak-d-pro",
+        "livox-mid-360", "ouster-os1", "hokuyo-ust-10lx", "gelsight-mini",
+        "adafruit-bno085", "raspberry-pi-camera-module-3", "raspberry-pi-global-shutter", "pololu-vl53l1x",
+        "slamtec-rplidar-a2m7", "robotiq-ft-300-s")),
+    "actuators": (3, ("dynamixel-xm430-w350", "dynamixel-xl330-m288", "dynamixel-xl430-w250", "odrive-s1",
+        "odrive-pro", "pololu-maestro", "pololu-tic-t825", "adafruit-pca9685",
+        "cubemars-ak80-9-v3", "unitree-a1-motor")),
+}
+
+
+def illustration(group, product):
+    rows, ids = ART[group]
+    if product["id"] not in ids:
+        return ""
+    row, col = divmod(ids.index(product["id"]), 4)
+    style = (f"background-image:url('assets/catalogue/{group}.webp');"
+             f"background-size:400% {100*rows}%;background-position:{100*col/3:.5f}% {100*row/(rows-1):.5f}%")
+    return (f'<figure class="catalog-art"><div class="catalog-art-image" style="{style}" role="img" '
+            f'aria-label="AI-generated conceptual illustration of {esc(product["name"])}"></div>'
+            '<figcaption>AI-generated illustration · not an official product photo</figcaption></figure>')
+
+
 def cards(group):
     rows = sorted(load(group), key=lambda x: (x["category"], x["maker"], x["name"]))
     filters = "".join(f'<option>{esc(c)}</option>' for c in sorted({p["category"] for p in rows}))
@@ -89,6 +118,7 @@ def cards(group):
     for p in rows:
         primary = "".join(link(l["url"], l["label"]) for l in p["links"] if l["label"] in ("Product", "Documentation", "Tutorial", "SDK / integration"))
         output.append(f'''<article class="directory-card catalog-card" data-kind="{esc(p["category"])}">
+{illustration(group, p)}
 <p class="directory-meta">{esc(p["category"])} · {esc(p["maker"])}</p>
 <h2><a href="{path_for(p)}">{esc(p["name"])}</a></h2>
 <p>{esc(p["summary"])}</p>{specs(p, 3)}
@@ -110,9 +140,10 @@ def build_details(head, footer):
 <p class="directory-breadcrumb"><a href="./">Home</a> / <a href="{group}.html">{esc(title)}</a></p>
 <p class="directory-meta">{esc(p["maker"])} · {esc(p["category"])}</p><h1>{esc(p["name"])}</h1><p class="directory-intro">{esc(p["summary"])}</p>
 <p class="hint">Sources checked <time datetime="{p["checked"]}">{p["checked"]}</time>. Specifications vary by configuration; verify with the manufacturer before purchase or integration.</p>
+{illustration(group, p)}
 <h2>Technical specifications</h2>{specs(p)}
 <h2>Product, documentation and tutorials</h2><ul class="catalog-links">{resources}</ul>
-<p class="hint">Manufacturer links provide product photos, ordering information and the latest documentation. Prices and availability are not inferred.</p>
+<p class="hint">Illustrations are conceptual, not exact depictions or wiring diagrams. Use the manufacturer links for official product photos, ordering information and technical documentation. Prices and availability are not inferred.</p>
 <a class="cta" href="{group}.html">Browse all {esc(title)} →</a></main>'''
             header = head(p["name"]+" · Physical AI Hub", p["summary"], SITE+path, group).replace('="../','="')
             header = header.replace('href=""','href="./"')

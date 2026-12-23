@@ -19,6 +19,19 @@ class CatalogueTest(unittest.TestCase):
             self.assertIn('Documentation ↗', markup)
             self.assertIn('Tutorial ↗', markup)
 
+    def test_illustrations(self):
+        for group in c.GROUPS:
+            self.assertTrue((c.ROOT / "assets/catalogue" / (group + ".webp")).is_file())
+            _, ids = c.ART[group]
+            for row in c.load(group):
+                if row["id"] in ids:
+                    art = c.illustration(group, row)
+                    self.assertIn("AI-generated illustration", art)
+                    self.assertIn("not an official product photo", art)
+                else:
+                    self.assertEqual(c.illustration(group, row), "")
+        self.assertEqual(c.illustration("sensors", {"id": "future-model"}), "")
+
     def test_invalid_record(self):
         invalid = {"id":"Not Valid", "name":"x", "maker":"x", "category":"x", "summary":"s",
                    "checked":"2026-02-31", "links":[{"label":"Product","url":"http://x"}],

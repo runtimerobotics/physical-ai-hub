@@ -22,7 +22,7 @@ esc = html.escape
 CATEGORIES = [
     ("Timeline", ("Timeline",)),
     ("Research", ("Papers", "Models")),
-    ("Technology", ("Robots", "Simulation", "Software frameworks")),
+    ("Technology", ("Robots", "Hardware & compute", "Sensors", "Actuators", "Simulation", "Software frameworks")),
     ("Industry", ("Companies", "Funding", "Job boards")),
     ("Learn", ("Blogs", "Tutorials & courses", "Projects", "Documentation", "Learn")),
     ("Community", ("Events",)),
@@ -31,6 +31,8 @@ FILES = [
     ("timeline", None, "id", "Timeline"), ("papers", "papers", "url", "Papers"),
     ("models", "models", "name", "Models"), ("robots", "robots", "name", "Robots"),
     ("companies", "companies", "name", "Companies"), ("learn", "items", "title", "Learn"),
+    ("hardware", "products", "id", "Hardware & compute"),
+    ("sensors", "products", "id", "Sensors"), ("actuators", "products", "id", "Actuators"),
     ("events", "events", "name", "Events"), ("blogs", None, "slug", "Blogs"),
 ]
 
@@ -68,6 +70,8 @@ def describe(file, category, x):
     if file == "timeline":
         category = "Funding" if x["category"] == "funding" else "Timeline"
         link = SITE + "e/" + x["id"] + ".html"
+    elif file in ("hardware", "sensors", "actuators"):
+        link = SITE + "hardware-" + x["id"] + ".html"
     elif file == "blogs":
         link = SITE + "blog-" + x["slug"] + ".html"
     elif file == "learn":
@@ -96,11 +100,11 @@ def changes(old, new):
         renamed = set()
         for k, x in after.items():
             previous = before.get(k)
-            if previous is None and (x.get("url") or x.get("paper")) in removed:
+            if key != "products" and previous is None and (x.get("url") or x.get("paper")) in removed:
                 prior = removed[x.get("url") or x.get("paper")]
                 previous = before[prior]
                 renamed.add(prior)
-            if previous is None:
+            if key != "products" and previous is None:
                 matches = old_titles.get(" ".join((x.get("title") or x.get("name") or "").casefold().split()), [])
                 if len(matches) == 1 and matches[0] not in renamed:
                     prior = matches[0]
@@ -111,7 +115,8 @@ def changes(old, new):
                 additions.append(row)
             elif x != previous:
                 row["fields"] = [f for f in sorted(set(x) | set(previous)) if x.get(f) != previous.get(f)]
-                corrections.append(row)
+                if key != "products" or row["fields"] != ["checked"]:
+                    corrections.append(row)
         for k in sorted(before.keys() - after.keys() - renamed):
             x = describe(file, category, before[k])
             x["fields"] = ["removed"]
@@ -138,7 +143,7 @@ def issues():
 
 
 HEADLINE_NS = "https://physicalaihub.in/rss/digest"
-PRIORITY = {"Timeline": 0, "Funding": 1, "Models": 2, "Robots": 3, "Papers": 4,
+PRIORITY = {"Timeline": 0, "Funding": 1, "Models": 2, "Robots": 3, "Hardware & compute": 3.5, "Sensors": 3.5, "Actuators": 3.5, "Papers": 4,
             "Blogs": 5, "Companies": 6, "Events": 7, "Simulation": 8,
             "Software frameworks": 8, "Projects": 9, "Tutorials & courses": 10,
             "Documentation": 10, "Learn": 10, "Job boards": 11}

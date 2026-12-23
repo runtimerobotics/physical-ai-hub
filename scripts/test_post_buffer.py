@@ -87,6 +87,28 @@ class Tests(unittest.TestCase):
         self.assertIn(("Funding", "Startup announces funding"), result)
         self.assertEqual(d.count_summary([1], [1]), "1 addition and 1 correction across Physical AI Hub.")
 
+    def test_catalogue_digest(self):
+        product = {"id":"a", "name":"Example compute", "checked":"2026-12-22", "summary":"Board"}
+        new = {"id":"b", "name":"Example sensor", "checked":"2026-12-23", "summary":"Sensor"}
+        def records(sha, file, key, identity):
+            if file == "hardware":
+                return {"a":dict(product, checked="2026-12-23") if sha == "new" else product}
+            if file == "sensors":
+                return {"b":new} if sha == "new" else {}
+            return {}
+        with patch.object(d,"records",side_effect=records), patch.object(d,"boards",return_value=set()):
+            rows, fixes = d.changes("old", "new")
+        self.assertEqual(fixes, [])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["url"], d.SITE + "hardware-b.html")
+        self.assertEqual(d.headlines(rows, fixes), [("Sensors","Example sensor")])
+        out = d.issue_body(NOW.date(), TITLE, DESC, URL, True, rows, fixes,
+                           d.headlines(rows, fixes), ["a"*40])
+        self.assertIn('id="technology"', out)
+        self.assertIn(d.SITE + "hardware-b.html", out)
+        for platform in b.TARGETS:
+            self.assertIn("Example sensor", b.caption(platform,TITLE,DESC,URL,d.headlines(rows,fixes)))
+
     def test_editorial_article_groups_and_links(self):
         rows = [{"category":"Papers","title":"Example paper","url":"https://example.org/paper","summary":"Explanation."},
                 {"category":"Models","title":"Example model","url":"https://example.org/model","summary":"Model description."}]

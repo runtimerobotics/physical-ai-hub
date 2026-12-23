@@ -88,6 +88,26 @@ def tab_items():
             if added.get(name(x)):
                 rows.append({"added": added[name(x)], "date": "", "title": name(x), "category": category, "text": x["summary"],
                              "link": link(x) or page, "guid": f"{page}#{quote(name(x))}"})
+    # Stable product IDs: a documentation or specification correction is not a new product.
+    for group, (file, category) in build_catalogue.GROUPS.items():
+        path = f"data/{file}.json"
+        try:
+            history = list(reversed(git("log", "-60", "--format=%H %cI", "--", path).splitlines()))
+            created = set(git("log", "--diff-filter=A", "--format=%H", "--", path).splitlines())
+            observed = {}
+            for index, line in enumerate(history):
+                sha, stamp = line.split()
+                day = datetime.fromisoformat(stamp).astimezone(timezone.utc).isoformat() if index or sha in created else None
+                for x in json.loads(git("show", f"{sha}:{path}"))["products"]:
+                    observed.setdefault(x["id"], day)
+            for x in build_catalogue.load(group):
+                day = observed.get(x["id"])
+                if day:
+                    url = SITE + build_catalogue.path_for(x)
+                    rows.append({"added": day, "date": "", "title": x["name"], "category": category,
+                                 "text": x["summary"], "link": url, "guid": url})
+        except (OSError, subprocess.CalledProcessError):
+            continue
     return rows
 
 
@@ -325,7 +345,7 @@ def tab_pages(data):
 
 def new_page(rows):
     """The RSS feed as a page people can read: one section per day, sorted by kind within the day."""
-    title, intro = "What's new", f"The {len(rows)} newest additions to Physical AI Hub: milestones, deals, papers, robots, AI models, companies, events, blogs and learning resources."
+    title, intro = "What's new", f"The {len(rows)} newest additions to Physical AI Hub: milestones, deals, papers, robots, AI models, companies, hardware, sensors, actuators, events, blogs and learning resources."
     link = lambda r: (f'<a href="{esc(r["link"].replace(SITE, "../"))}">{esc(r["title"])}</a>' if r["link"].startswith(SITE) else ext(r["link"], esc(r["title"])))
     body = "".join(f'<section><h2>{when({"date": day, "date_precision": "day"})} <small>· {len(items)}</small></h2><ul class="tab-list">'
                    + "".join(item(link(r), esc(r["category"]), r["text"]) for r in sorted(items, key=lambda r: r["category"])) + "</ul></section>"

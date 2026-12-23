@@ -57,6 +57,18 @@ class DigestTests(unittest.TestCase):
             self.assertLessEqual(len(message["content"].encode("utf-16-le")) // 2, post.LIMIT)
             self.assertEqual(message["allowed_mentions"], {"parse": []})
 
+    def test_catalogue_technology(self):
+        for file, label in (("hardware", "Compute"), ("sensors", "Sensor"), ("actuators", "Motor")):
+            self.data[f"data/{file}.json"] = {"products": [{"id":file, "name":label, "maker":"Maker"}]}
+        found = post.sections("old", "new")
+        self.assertEqual([r[0] for r in found], ["Hardware & compute", "Sensors", "Actuators"])
+        text = "\n".join(x["content"] for x in post.payload(found, self.date))
+        self.assertEqual(text.count("🤖 Technology"), 1)
+        for file in ("hardware", "sensors", "actuators"):
+            self.assertIn(post.SITE + f"hardware-{file}.html", text)
+        with patch.object(post, "load", side_effect=lambda sha, path: {"products":[{"id":"same", "name":sha}]}):
+            self.assertEqual(post.added("old", "new", "data/sensors.json", "products", lambda x:x["id"]), [])
+
     def test_existing_url_repair_is_not_new(self):
         old = {"papers": [{"title": "Same paper", "url": "https://example.org/old"}]}
         new = {"papers": [{"title": "Same paper", "url": "https://example.org/new"}]}
