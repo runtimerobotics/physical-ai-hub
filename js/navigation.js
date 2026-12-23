@@ -41,12 +41,14 @@
     Research: [
       ['Papers', 'paper', 'Publications and preprints'],
       ['Models', 'model', 'Robot policies and foundation models'],
+      ['Compare models', 'chart', 'Side-by-side model access and capabilities', 'compare-models.html'],
       ['Datasets', 'paper', 'Robot data and collection resources', 'datasets.html'],
       ['Benchmarks', 'chart', 'Evaluation and test environments', 'benchmarks.html'],
       ['Research labs', 'office', 'Research organizations and institutions', 'labs.html']
     ],
     Technology: [
       ['Robots', 'robot', 'Hardware, specifications and pricing'],
+      ['Compare robots', 'chart', 'Compare price bands and compatibility', 'compare-robots.html'],
       ['Simulation', 'model', 'Sim-to-real and synthetic data', 'simulation.html'],
       ['Software frameworks', 'code', 'Tools for building robots', 'frameworks.html'],
       ['Hardware & compute', 'model', 'Edge platforms and controllers', 'compute.html'],
@@ -55,7 +57,9 @@
     ],
     Industry: [
       ['Companies', 'office', 'Robotics companies worldwide'],
+      ['Physical AI landscape', 'office', 'Company profiles by industry and country', 'landscape.html'],
       ['Funding', 'chart', 'Investments and acquisitions'],
+      ['Funding analytics', 'chart', 'Reported deal trends and currencies', 'funding-analytics.html'],
       ['Jobs', 'jobs', 'Open roles in robotics and AI']
     ],
     Learn: [
@@ -188,7 +192,7 @@
   const scope = make('select');
   scope.setAttribute('aria-label', 'Search in');
   scope.add(new Option('All sections', ''));
-  for (const label of ['Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs','Daily Digest'])
+  for (const label of ['Section','Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs','Daily Digest'])
     scope.add(new Option(label, label));
   const savedOnly = make('button', 'ghost', 'Saved');
   savedOnly.type = 'button';
@@ -269,6 +273,7 @@
         }
         if (file === 'blogs') href = url('blog-' + x.slug + '.html');
         if (file === 'models' && !href) href = url('#/models?q=' + encodeURIComponent(x.name));
+        if (file === 'companies') href = url('company-' + x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.html');
         if (file === 'jobs') kind += ' · ' + x.company;
         add(kind, x.title || x.name, href, [x.summary,x.maker,x.org,x.tags,x.category,x.authors,x.by,x.place,x.source,x.location,x.country,x.date,x.year].join(' '));
       }

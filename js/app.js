@@ -382,6 +382,22 @@ async function renderHome() {
       image.addEventListener('error', () => { image.hidden = true; }, { once: true });
       image.hidden = false;
     }
+    for (const list of document.querySelectorAll('[data-highlight]')) {
+      const items = data.highlights?.[list.dataset.highlight];
+      if (!Array.isArray(items) || !items.length) continue;
+      const children = [];
+      for (const item of items) {
+        if (!item.title || !item.url) continue;
+        const url = new URL(item.url, location.href);
+        if (url.protocol !== 'https:' && url.origin !== location.origin) continue;
+        const li = document.createElement('li');
+        const a = document.createElement('a'); a.href = url.href; a.textContent = item.title;
+        if (url.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        const small = document.createElement('small'); small.textContent = item.meta || '';
+        li.append(a, small); children.push(li);
+      }
+      if (children.length) list.replaceChildren(...children);
+    }
     homeLoaded = true;
   } catch { /* static links remain usable */ }
 }
@@ -846,11 +862,12 @@ function renderCompare(feed) {
   if (!rows.length) return;
   const field = (label, f) => `<tr><th scope="row">${label}</th>${rows.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
   box.innerHTML = `<div class="compare-head"><h3>Compare ${rows.length} robot${rows.length > 1 ? 's' : ''}</h3>`
-    + `${rows.length < 2 ? '<span class="muted">Tick another robot to compare.</span>' : ''}<button type="button" class="ghost" data-clear>Clear</button></div>
+    + `${rows.length < 2 ? '<span class="muted">Tick another robot to compare.</span>' : ''}<a href="compare-robots.html?${rows.map(r=>'item='+encodeURIComponent(r.name)).join('&amp;')}">Full comparison →</a><button type="button" class="ghost" data-clear>Clear</button></div>
     <div class="compare-scroll"><table class="list compare-table">
       <thead><tr><th scope="col"></th>${rows.map((r) => `<th scope="col">${esc(r.name)}</th>`).join('')}</tr></thead>
       <tbody>${field('Maker', (r) => esc(r.maker))}${field('Type', (r) => esc(ROBOT_TYPES[r.type] || r.type))}
         ${field('Price band', (r) => esc(r.price || 'On request'))}${field('For', (r) => esc(r.use.join(' & ')))}
+        ${field('Software / stack', (r) => esc(r.stack.join(', ') || 'Not recorded'))}
         ${field('About', (r) => esc(r.summary))}
         ${field('Link', (r) => ext(r.url, 'Official page ↗'))}</tbody></table></div>`;
 }
@@ -903,7 +920,7 @@ async function renderCompanies() {
     return `
     <li class="news-item company">
       <p class="meta"><span>${esc(SEGMENTS[c.segment] || c.segment)}</span> · ${esc(c.country)}</p>
-      <h3>${brandMark(c.name, c.logo)}${esc(c.name)}</h3>
+      <h3>${brandMark(c.name, c.logo)}<a href="company-${c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.html">${esc(c.name)}</a></h3>
       <p>${esc(c.summary)}</p>
       <p class="robot-actions">${ext(c.url, 'Website ↗')}${c.timeline_org ? ` <a href="#/list?q=${encodeURIComponent(c.timeline_org)}">On the timeline</a>` : ''}`
       + `${board ? ` ${ext(board.board, `${board.open} open roles ↗`)}` : ''}${report('Company', c.name)}</p>
@@ -926,7 +943,7 @@ function showModelComparison(feed) {
     rows.map(m => '<td>' + value(m) + '</td>').join('') + '</tr>';
   box.innerHTML = '<div class="compare-head"><h3>Compare models (' + rows.length + ')</h3>' +
     (rows.length === 1 ? '<span>Choose another model below.</span>' : '') +
-    '<button class="ghost" type="button" data-clear>Clear</button></div>' +
+    '<a href="compare-models.html?' + rows.map(m=>'item='+encodeURIComponent(m.name)).join('&amp;') + '">Full comparison →</a><button class="ghost" type="button" data-clear>Clear</button></div>' +
     '<div class="compare-scroll" tabindex="0"><table class="list compare-table"><thead><tr><th>Model</th>' +
     rows.map(m => '<th scope="col">' + esc(m.name) + '</th>').join('') + '</tr></thead><tbody>' +
     field('Organisation', m => esc(m.org)) + field('Year', m => esc(m.year)) +

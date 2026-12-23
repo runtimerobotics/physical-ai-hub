@@ -36,3 +36,10 @@ __pycache__/
 /actuators.html
 /labs.html
 /data/home.json
+
+# Generated research and industry tools
+/compare-robots.html
+/compare-models.html
+/funding-analytics.html
+/landscape.html
+/company-*.html

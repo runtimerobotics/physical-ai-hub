@@ -14,6 +14,7 @@ These files are generated, so they are not committed. Standard library only.
 import html
 import build_digest
 import build_directories
+import build_insights
 import json
 import pathlib
 import re
@@ -115,6 +116,9 @@ def nav(current=""):
     for key, label, _, _ in build_directories.SPECS:
         active = ' aria-current="page"' if current == key else ""
         links.append(f'<a href="../{key}.html"{active}>{esc(label)}</a>')
+    for key, label in build_insights.NAV:
+        active = ' aria-current="page"' if current == key else ""
+        links.append(f'<a href="../{key}.html"{active}>{esc(label)}</a>')
     if current == "blogs":
         links = [link.replace('">Blogs', '" aria-current="page">Blogs') for link in links]
     if current == "digest":
@@ -152,7 +156,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   {ld}
-  <script defer src="../js/navigation.js?v=5"></script>
+  <script defer src="../js/navigation.js?v=6"></script>
   <script defer src="../js/analytics.js"></script>
 </head>
 <body>
@@ -231,10 +235,13 @@ def tab_page(key, title, h1, intro, sections, names):
                          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n} for i, n in enumerate(names[:100])]}}
     body = "".join(f'<section><h2>{esc(h)} <small>· {len(rows)}</small></h2><ul class="tab-list">{"".join(rows)}</ul></section>'
                    for h, rows in sections)
+    tool = {"robots": ("compare-robots.html", "Compare robots"), "models": ("compare-models.html", "Compare models"), "companies": ("landscape.html", "Explore the landscape"), "funding": ("funding-analytics.html", "Funding analytics")}.get(key)
+    tool_link = f'<p><a class="cta" href="../{tool[0]}">{tool[1]} →</a></p>' if tool else ""
     return path, head(title, intro, url, key, ld=ld) + f"""  <main class="prose tab-page" id="main" tabindex="-1">
     <h1>{esc(h1)}</h1>
     <p class="hint">{esc(intro)}</p>
     <p><a class="cta" href="../#/{key}">Open the interactive view, with filters and search →</a></p>
+    {tool_link}
     {body}
   </main>
   {footer()}
@@ -277,7 +284,7 @@ def tab_pages(data):
     comps = sorted(c["companies"], key=lambda x: list(SEGMENTS).index(x["segment"]) if x["segment"] in SEGMENTS else 99)
     pages.append((*tab_page("companies", "Physical AI and robotics companies by sector · Physical AI Hub", "Physical AI companies",
         f"{len(comps)} companies building robots and Physical AI, grouped by sector: humanoids, robot foundation models, autonomous vehicles, warehouse, industrial, medical and more.",
-        [(s, [item(ext(x["url"], esc(x["name"])), esc(x.get("country", "")), x["summary"]) for x in rows])
+        [(s, [item(f'<a href="../{build_insights.profile_path(x["name"])}">{esc(x["name"])}</a>', esc(x.get("country", "")), x["summary"], [ext(x["url"], "Official website")]) for x in rows])
          for s, rows in groups(comps, lambda x: x["segment"], lambda k: SEGMENTS.get(k, k))],
         [x["name"] for x in comps]), c["checked"]))
 
@@ -392,9 +399,11 @@ def search_index():
                     kind = "Funding"
             elif file == "blogs":
                 href = "blog-" + x["slug"] + ".html"
+            elif file == "companies":
+                href = build_insights.profile_path(x["name"])
             elif file == "jobs":
                 kind += " · " + x["company"]
-            if not href or (file not in ("timeline", "blogs") and not href.startswith("https://")):
+            if not href or (file not in ("timeline", "blogs", "companies") and not href.startswith("https://")):
                 continue
             fields = ("summary", "maker", "org", "tags", "category", "authors", "by", "place", "source",
                       "location", "country", "date", "year", "access", "licence", "stack", "topic", "price")
@@ -430,8 +439,11 @@ def main():
     digests, digest_urls, digest_search = build_digest.build(head, item, footer=footer)
     rows.extend(digests)
     directory_urls, directory_counts = build_directories.build(head, footer)
+    insight_urls = build_insights.build(head, footer, data, SEGMENTS)
+    recent_tabs = tab_items()
+    home_counts, highlights = build_insights.home_content(recent_tabs)
     # A tiny generated summary keeps the homepage current without downloading all directories.
-    home = {"counts": directory_counts, "digest": None}
+    home = {"counts": {**directory_counts, **home_counts}, "digest": None, "highlights": highlights}
     if digest_search:
         latest = digest_search[0]
         home["digest"] = {"title": latest[1], "url": latest[2], "summary": latest[3]}
@@ -441,7 +453,7 @@ def main():
     search_path.write_text(json.dumps(json.loads(search_path.read_text()) + digest_search, ensure_ascii=False, separators=(",", ":")))
     since = (datetime.now(timezone.utc) - timedelta(days=NEW_DAYS)).isoformat()
     newest, arxiv = [], set()
-    for row in sorted(rows + tab_items(), key=lambda r: (r["added"], r["date"]), reverse=True):
+    for row in sorted(rows + recent_tabs, key=lambda r: (r["added"], r["date"]), reverse=True):
         if row["link"] in arxiv:  # the same paper listed under both Papers and Models
             continue
         if len(newest) >= FEED_SIZE and row["added"] < since:
@@ -456,7 +468,7 @@ def main():
     learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
     urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None),
             (SITE + "new/", newest[0]["added"][:10])]
-    urls += blog_urls + digest_urls + directory_urls
+    urls += blog_urls + digest_urls + directory_urls + insight_urls
     urls += [(SITE + path, d) for path, _, d in tabs]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
