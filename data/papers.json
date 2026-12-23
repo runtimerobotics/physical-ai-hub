@@ -3368,7 +3368,106 @@
    "topic": "manipulation",
    "summary": "Uses images of people grasping objects to benchmark keypoint detection, 6D object pose estimation and 3D hand pose estimation.",
    "url": "https://arxiv.org/abs/2104.04631",
+   "code": "https://github.com/NVlabs/dex-ycb-toolkit",
+   "timeline": null
+  },
+  {
+   "title": "Scaling Embodiments for Robot Manipulation",
+   "authors": "Bo Ai et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "CORES uses a token to describe the robot it controls. The authors vary simulated robots to study how a single policy transfers to unfamiliar hardware.",
+   "url": "https://arxiv.org/abs/2612.31577",
    "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Hidden Solver Dependencies in LLM-Generated Manipulation Controllers",
+   "authors": "Zijian Yang, Jianqin Yin",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Tests whether generated two-arm programs still work after changes to an inverse kinematics solver. A change that improved total successes also broke some previously successful trials.",
+   "url": "https://arxiv.org/abs/2612.32182",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Tactile World Models for Robotic Grasping and Manipulation",
+   "authors": "Mohsen Kaboli",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Reviews how tactile models can forecast contact under different actions and how feedback controllers can use those predictions during a grasp.",
+   "url": "https://arxiv.org/abs/2612.32297",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "EvoDex: Unlocking Complex Dexterous Manipulation with Self-Evolving Agents",
+   "authors": "Jiadong Pan, Juncheng Mu, Boyi Li",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "EvoDex uses contact information to revise manipulation plans and designs practice tasks for skills it lacks. The authors evaluate it on DexJoCo, Bench2Dex and HandsOn.",
+   "url": "https://arxiv.org/abs/2612.32395",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Think Slow, Act Fast: Distilling Slow Frontier Agents for Dynamic Manipulation",
+   "authors": "Yu Chan et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "A slow agent demonstrates a task by controlling how far a simulation advances between decisions. A faster policy learns to catch rolling and bouncing balls and toss a cube into a moving basket.",
+   "url": "https://arxiv.org/abs/2612.32909",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+   "authors": "Shuai Yang et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Agents turn task descriptions into simulated scenes with physics and scoring code. The authors use this process to build RoboCha-40 with three difficulty levels.",
+   "url": "https://arxiv.org/abs/2612.33569",
+   "code": "https://github.com/YS-IMTech/EmbodiedStudio",
+   "timeline": null
+  },
+  {
+   "title": "Learning Heterogeneous Tactile Representation for General Dexterous Manipulation",
+   "authors": "Bing Han et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "LingBot-Touch learns a shared representation for magnetic, piezoresistive and vision-based tactile sensors and tests how it transfers to dexterous manipulation.",
+   "url": "https://arxiv.org/abs/2611.12806",
+   "code": "https://github.com/Robbyant/lingbot-touch",
+   "timeline": null
+  },
+  {
+   "title": "Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands",
+   "authors": "Zhenjie Yang et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Bench2Dex compares two-handed manipulation across 12 hand designs and 26 tasks. It generates tactile observations from simulated contact geometry.",
+   "url": "https://arxiv.org/abs/2609.15726",
+   "code": "https://github.com/Bench2Dex/Bench2Dex",
+   "timeline": null
+  },
+  {
+   "title": "DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation",
+   "authors": "Zhao Mandi et al.",
+   "year": 2026,
+   "venue": "ICML",
+   "topic": "manipulation",
+   "summary": "DexMachina teaches two robot hands to reproduce object motion from human demonstrations. Virtual controllers help move the object at first, then gradually reduce their assistance.",
+   "url": "https://arxiv.org/abs/2505.24853",
+   "code": "https://github.com/MandiZhao/dexmachina",
    "timeline": null
   }
  ]

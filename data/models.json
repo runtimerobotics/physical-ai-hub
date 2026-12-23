@@ -1639,6 +1639,19 @@
       "access": "Limited access",
       "licence": "OpenAI grants access for specific partner use cases through Voyager.",
       "licence_url": "https://openai.com/index/voyager/"
+    },
+    {
+      "name": "LingBot-Touch-Small",
+      "org": "Robbyant",
+      "type": "perception",
+      "year": 2026,
+      "summary": "A tactile encoder for magnetic, piezoresistive and visuotactile sensors. It uses decoded measurements from vision-based sensors instead of raw RGB images. The downloadable weights support 16-frame or 32-frame clips with matching configurations.",
+      "paper": "https://arxiv.org/abs/2611.12806",
+      "code": "https://github.com/Robbyant/lingbot-touch",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the Small encoder weights and the LingBot-Touch repository code.",
+      "licence_url": "https://huggingface.co/robbyant/lingbot-touch-small"
     }
   ]
 }

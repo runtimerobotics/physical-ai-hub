@@ -1776,6 +1776,26 @@
       "level": "intermediate",
       "summary": "Use GripperTester to vary the size and density of a box and check whether the gripper lifts it past a chosen threshold.",
       "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Bench2Dex",
+      "by": "Bench2Dex",
+      "url": "https://github.com/Bench2Dex/Bench2Dex",
+      "topic": "simulation",
+      "level": "advanced",
+      "summary": "Use Isaac Lab to evaluate two-handed tasks with simulated touch. The Tactile 2.0 update improves sensor coverage and alignment across 12 hand designs.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Dex",
+      "by": "NVIDIA",
+      "url": "https://github.com/NVlabs/Dex",
+      "topic": "simulation",
+      "level": "advanced",
+      "summary": "Train a teacher policy with simulator state and a student with camera and tactile images. The NVIDIA licence limits third-party use to research or evaluation on NVIDIA processors.",
+      "added": "2026-12"
     }
   ]
 }
