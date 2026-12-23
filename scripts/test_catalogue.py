@@ -29,8 +29,9 @@ class CatalogueTest(unittest.TestCase):
                     self.assertIn("AI-generated illustration", art)
                     self.assertIn("not an official product photo", art)
                 else:
-                    self.assertEqual(c.illustration(group, row), "")
+                    self.assertNotIn("official product photo", c.illustration(group, row))
         self.assertEqual(c.illustration("sensors", {"id": "future-model"}), "")
+        self.assertIn("not this exact product", c.illustration("sensors", {"id": "future-lidar", "category": "3D LiDAR"}))
 
     def test_invalid_record(self):
         invalid = {"id":"Not Valid", "name":"x", "maker":"x", "category":"x", "summary":"s",

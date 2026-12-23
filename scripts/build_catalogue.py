@@ -84,7 +84,7 @@ def specs(row, limit=None):
 
 
 # Row-major positions in original AI-generated illustration sheets. Stable IDs,
-# not sort order, choose the illustration. Unknown products have no invented art.
+# not sort order, choose the illustration. Future products can reuse a clearly labelled category illustration.
 ART = {
     "compute": (3, ("jetson-orin-nano-super", "jetson-agx-orin", "raspberry-pi-5", "raspberry-pi-ai-hat-plus",
         "raspberry-pi-ai-hat-plus-2", "raspberry-pi-pico-2", "esp32-s3-devkitc-1", "pixhawk-6x",
@@ -99,16 +99,33 @@ ART = {
 }
 
 
+CATEGORY_ART = {
+    "compute": {"Edge AI computer":10, "Single-board computer":2, "AI accelerator":3,
+                "Microcontroller board":11, "Flight controller":7},
+    "sensors": {"RGB-D camera":0, "Stereo camera":2, "3D LiDAR":5, "2D LiDAR":12,
+                "Tactile sensor":7, "IMU":8, "RGB camera":9, "Time-of-flight range sensor":11,
+                "Force/torque sensor":13, "Radar":14, "Thermal camera":15},
+    "actuators": {"Smart servo":0, "Motor drive":3, "Servo controller":5,
+                  "Stepper motor controller":6, "Integrated joint actuator":8,
+                  "BLDC motor":10, "Stepper motor":11},
+}
+
+
 def illustration(group, product):
     rows, ids = ART[group]
-    if product["id"] not in ids:
+    exact = product["id"] in ids
+    category = product.get("category", "")
+    index = ids.index(product["id"]) if exact else CATEGORY_ART[group].get(category)
+    if index is None:
         return ""
-    row, col = divmod(ids.index(product["id"]), 4)
+    row, col = divmod(index, 4)
+    subject = product["name"] if exact else category
+    caption = "AI-generated illustration · not an official product photo" if exact else "AI-generated category illustration · not this exact product"
     style = (f"background-image:url('assets/catalogue/{group}.webp');"
              f"background-size:400% {100*rows}%;background-position:{100*col/3:.5f}% {100*row/(rows-1):.5f}%")
     return (f'<figure class="catalog-art"><div class="catalog-art-image" style="{style}" role="img" '
-            f'aria-label="AI-generated conceptual illustration of {esc(product["name"])}"></div>'
-            '<figcaption>AI-generated illustration · not an official product photo</figcaption></figure>')
+            f'aria-label="AI-generated conceptual illustration of {esc(subject)}"></div>'
+            f'<figcaption>{caption}</figcaption></figure>')
 
 
 def cards(group):
