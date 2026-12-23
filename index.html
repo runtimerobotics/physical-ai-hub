@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Physical AI Hub: history, learning, news, jobs and robots for embodied AI</title>
+  <title>Physical AI Hub: Research, Robots, Models & Learning</title>
   <meta name="description" content="Physical AI Hub: everything about AI that sees, thinks and moves, in one place. An interactive history from 1948 to today, a learning guide, daily news, jobs and robots you can buy.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Physical AI Hub">
-  <meta property="og:title" content="Physical AI Hub: history, learning, news, jobs and robots for embodied AI">
+  <meta property="og:title" content="Physical AI Hub: Research, Robots, Models & Learning">
   <meta property="og:description" content="Everything about AI that sees, thinks and moves, in one place: the papers, robots, companies and funding that built Physical AI, plus a learning guide, daily news, jobs and robots you can buy.">
   <meta property="og:url" content="https://physicalaihub.in/">
   <meta property="og:image" content="https://physicalaihub.in/assets/og-image.png">
@@ -15,17 +15,17 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://physicalaihub.in/">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
-    {"@type":"WebSite","@id":"https://physicalaihub.in/#site","name":"Physical AI Hub","url":"https://physicalaihub.in/","publisher":{"@id":"https://physicalaihub.in/#org"}},
+    {"@type":"WebSite","@id":"https://physicalaihub.in/#site","name":"Physical AI Hub","url":"https://physicalaihub.in/","sameAs":["https://x.com/physicalaihub","https://www.instagram.com/physicalaihub/","https://www.linkedin.com/showcase/physicalai-hub"],"publisher":{"@id":"https://physicalaihub.in/#org"}},
     {"@type":"Organization","@id":"https://physicalaihub.in/#org","name":"RUNTIME Robotics","url":"https://runtimerobotics.com/","sameAs":["https://github.com/runtimerobotics"]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="Physical AI Hub: new entries" href="feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <script defer src="js/navigation.js?v=4"></script>
+  <script defer src="js/navigation.js?v=5"></script>
   <script defer src="js/analytics.js"></script>
 </head>
-<body>
+<body data-view="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"></span>Physical AI <span>Hub</span></a>
@@ -43,6 +43,14 @@
       <a href="blogs.html">Blogs</a>
       <a href="digest/">Daily Digest</a>
       <a href="learn.html">Learn</a>
+      <a href="datasets.html">Datasets</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="labs.html">Research labs</a>
+      <a href="simulation.html">Simulation</a>
+      <a href="frameworks.html">Software frameworks</a>
+      <a href="compute.html">Hardware &amp; compute</a>
+      <a href="sensors.html">Sensors</a>
+      <a href="actuators.html">Actuators</a>
       <a href="about.html#support">Support</a>
       <a href="about.html">About</a>
     </nav>
@@ -130,7 +138,30 @@
 
   <main id="main" tabindex="-1">
     <p id="load-error" class="hint" role="alert"></p>
-    <section id="view-story" class="view" aria-label="Story"><div id="story"></div></section>
+    <section id="view-home" class="view home-dashboard" aria-label="Home">
+      <div class="home-hero">
+        <div class="home-hero-copy">
+          <h1>Explore the world of <em>Physical AI.</em></h1>
+          <p>Discover the research, robots, models and tools shaping intelligent machines. Learn how to build them, and follow the industry as it evolves.</p>
+          <div class="home-hero-actions"><a class="cta" href="learn.html">Start learning</a><a class="cta cta-ghost" href="#/story">Explore the timeline</a></div>
+        </div>
+        <img src="assets/digest-robot.jpg" alt="Illustration of a humanoid robot in a laboratory" width="1536" height="1024" fetchpriority="high">
+        <small class="home-art-credit">AI illustration</small>
+      </div>
+      <div class="home-topline"><h2>Stay up to date</h2><a href="new/">What’s new →</a></div>
+      <div class="home-feature-grid">
+        <a href="digest/" class="home-feature home-digest" id="home-digest"><div><p class="home-kicker">Daily Digest</p><h3 id="home-digest-title">Today's Physical AI updates</h3><p id="home-digest-summary">Research, technology and industry highlights, consolidated daily.</p><span>Read the digest →</span></div><img id="home-digest-image" alt="" hidden width="1200" height="630" loading="lazy"></a>
+        <a href="news/" data-home-view="news" class="home-feature"><div><p class="home-kicker">News</p><h3>Latest robotics headlines</h3><p>Follow global developments as they happen.</p><span>Browse news →</span></div></a>
+      </div>
+      <div class="home-topline"><h2>Explore the Hub</h2><a href="#/story">Timeline from 1948 to today →</a></div>
+      <div class="home-sections">
+        <div class="home-section"><h3>Research</h3><a href="papers/" data-home-view="papers">Research papers <span>→</span></a><a href="models/" data-home-view="models">AI models <span>→</span></a><a href="datasets.html">Datasets <small data-count="datasets"></small><span>→</span></a><a href="benchmarks.html">Benchmarks <small data-count="benchmarks"></small><span>→</span></a><a href="labs.html">Research labs <small data-count="labs"></small><span>→</span></a></div>
+        <div class="home-section"><h3>Technology</h3><a href="robots/" data-home-view="robots">Robots <span>→</span></a><a href="simulation.html">Simulation <small data-count="simulation"></small><span>→</span></a><a href="frameworks.html">Software frameworks <small data-count="frameworks"></small><span>→</span></a><a href="compute.html">Hardware &amp; compute <small data-count="compute"></small><span>→</span></a><a href="sensors.html">Sensors <small data-count="sensors"></small><span>→</span></a><a href="actuators.html">Actuators <small data-count="actuators"></small><span>→</span></a></div>
+        <div class="home-section"><h3>Industry</h3><a href="companies/" data-home-view="companies">Companies <span>→</span></a><a href="funding/" data-home-view="funding">Funding <span>→</span></a><a href="jobs/" data-home-view="jobs">Jobs <span>→</span></a><a href="events/" data-home-view="events">Events <span>→</span></a></div>
+        <div class="home-section"><h3>Learn &amp; build</h3><a href="learn.html">Learning path <span>→</span></a><a href="learn.html#tutorials">Tutorials &amp; courses <span>→</span></a><a href="learn.html#projects">Projects <span>→</span></a><a href="blogs.html">Engineering blogs <span>→</span></a><a href="#/community">Community <span>→</span></a></div>
+      </div>
+    </section>
+    <section id="view-story" class="view" aria-label="Story" hidden><div id="story"></div></section>
     <section id="view-list" class="view" aria-label="List" hidden>
       <h1 class="visually-hidden">Timeline as a list</h1>
       <table class="list">

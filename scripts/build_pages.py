@@ -13,6 +13,7 @@ These files are generated, so they are not committed. Standard library only.
 """
 import html
 import build_digest
+import build_directories
 import json
 import pathlib
 import re
@@ -25,7 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://physicalaihub.in/"
 REPO = "https://github.com/runtimerobotics/physical-ai-hub"
 NEW_DAYS, FEED_SIZE = 7, 100  # What's new and the RSS feed go back this many days, and hold at least this many items
-TABS = [("story", "Timeline", ""), ("news", "News", "news/"), ("funding", "Funding", "funding/"), ("papers", "Papers", "papers/"),
+TABS = [("story", "Timeline", "#/story"), ("news", "News", "news/"), ("funding", "Funding", "funding/"), ("papers", "Papers", "papers/"),
         ("robots", "Robots", "robots/"), ("models", "Models", "models/"), ("companies", "Companies", "companies/"), ("jobs", "Jobs", "jobs/"), ("events", "Events", "events/")]
 # Same names as SEGMENTS, ROBOT_TYPES, MODEL_TYPES and EVENT_TYPES in js/app.js
 SEGMENTS = {"humanoids": "Humanoids & general-purpose robots", "foundation": "Robot AI & foundation models", "autonomy": "Autonomous vehicles",
@@ -111,6 +112,9 @@ def nav(current=""):
     """Top menu for the static pages, which all sit one folder down (e/, papers/, ...)."""
     links = [f'<a href="../{path}"{' aria-current="page"' if key == current else ""}>{name}</a>' for key, name, path in TABS]
     links += ['<a href="../#/community">Community</a>', '<a href="../blogs.html">Blogs</a>', '<a href="../digest/">Daily Digest</a>', '<a href="../learn.html">Learn</a>', '<a href="../about.html#support">Support</a>', '<a href="../about.html">About</a>']
+    for key, label, _, _ in build_directories.SPECS:
+        active = ' aria-current="page"' if current == key else ""
+        links.append(f'<a href="../{key}.html"{active}>{esc(label)}</a>')
     if current == "blogs":
         links = [link.replace('">Blogs', '" aria-current="page">Blogs') for link in links]
     if current == "digest":
@@ -148,7 +152,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   {ld}
-  <script defer src="../js/navigation.js?v=4"></script>
+  <script defer src="../js/navigation.js?v=5"></script>
   <script defer src="../js/analytics.js"></script>
 </head>
 <body>
@@ -425,6 +429,14 @@ def main():
     rows.extend(blogs)
     digests, digest_urls, digest_search = build_digest.build(head, item, footer=footer)
     rows.extend(digests)
+    directory_urls, directory_counts = build_directories.build(head, footer)
+    # A tiny generated summary keeps the homepage current without downloading all directories.
+    home = {"counts": directory_counts, "digest": None}
+    if digest_search:
+        latest = digest_search[0]
+        home["digest"] = {"title": latest[1], "url": latest[2], "summary": latest[3]}
+    (ROOT / "data/home.json").write_text(json.dumps(home, ensure_ascii=False))
+
     search_path = ROOT / "data/search.json"
     search_path.write_text(json.dumps(json.loads(search_path.read_text()) + digest_search, ensure_ascii=False, separators=(",", ":")))
     since = (datetime.now(timezone.utc) - timedelta(days=NEW_DAYS)).isoformat()
@@ -444,7 +456,7 @@ def main():
     learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
     urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None),
             (SITE + "new/", newest[0]["added"][:10])]
-    urls += blog_urls + digest_urls
+    urls += blog_urls + digest_urls + directory_urls
     urls += [(SITE + path, d) for path, _, d in tabs]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -26,7 +26,7 @@ const ERAS = [
 const TITLE = document.title;
 // Placeholder tint for a news picture that fails to load.
 const THUMB_TINT = { 'Humanoids Daily': '--c-robot', 'The Robot Report': '--c-robot', 'IEEE Spectrum': '--c-event', TechCrunch: '--c-funding', 'NVIDIA Blog': '--c-software' };
-const VIEWS = ['story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models', 'events', 'community'];
+const VIEWS = ['home', 'story', 'list', 'funding', 'news', 'papers', 'jobs', 'robots', 'companies', 'models', 'events', 'community'];
 const TIMELINE_VIEWS = ['story', 'list', 'funding']; // drawn from data/timeline.json and share the toolbar
 const FIRST_YEAR = 1948;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,7 +80,7 @@ const fmtMoney = (f) => {
 };
 
 function defaultState() {
-  return { view: 'story', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '', order: 'new', paperOrder: 'new', older: false };
+  return { view: 'home', q: '', cats: new Set(Object.keys(CATS)), tag: '', from: YEARS[0], to: YEARS[1], key: false, item: '', order: 'new', paperOrder: 'new', older: false };
 }
 
 // URL hash <-> state. Forms: #/story?q=..&cats=a,b&tag=..&from=..&to=..&key=1&item=id  or  #/item/<id>
@@ -88,6 +88,7 @@ function parseHash() {
   const s = defaultState();
   const h = location.hash.replace(/^#\/?/, '');
   if (h.startsWith('item/')) {
+    s.view = 'story';
     s.item = h.slice(5);
     try { s.item = decodeURIComponent(s.item); } catch { /* a stray % stays as typed */ }
     return s;
@@ -184,6 +185,17 @@ function buildControls() {
     state.older = false;
     state.item = '';
     commit({ push: true });
+    focusHeading();
+  });
+
+  $('#view-home').addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[data-home-view]');
+    if (!a || newTab(ev)) return;
+    ev.preventDefault();
+    state.view = a.dataset.homeView;
+    state.item = '';
+    commit({ push: true });
+    window.scrollTo(0, 0);
     focusHeading();
   });
 
@@ -329,12 +341,13 @@ function render() {
   $('#stats').textContent = `${filtered.length} of ${all.length} ${deals ? 'deals' : 'entries'}`;
   document.body.dataset.view = state.view;
   const tabName = { story: 'Timeline', list: 'Timeline' }[state.view] || document.querySelector(`.views [data-view="${state.view}"]`)?.textContent;
-  document.title = state.view === 'story' ? TITLE : `${tabName} · Physical AI Hub`;
+  document.title = ['home','story'].includes(state.view) ? TITLE : `${tabName} · Physical AI Hub`;
   window.pageView?.();
   const failed = loadError && TIMELINE_VIEWS.includes(state.view);
   for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view || Boolean(failed);
   $('#load-error').textContent = failed ? loadError : '';
   renderOverview();
+  if (state.view === 'home') renderHome();
   if (state.view === 'story') renderStory();
   if (state.view === 'list') renderList();
   if (state.view === 'funding') renderFunding();
@@ -346,6 +359,31 @@ function render() {
   if (state.view === 'events') renderEvents();
   if (state.view === 'papers') renderPapers();
   renderDetail();
+}
+
+let homeLoaded = false;
+async function renderHome() {
+  if (homeLoaded) return;
+  try {
+    const response = await fetch('data/home.json');
+    if (!response.ok) return;
+    const data = await response.json();
+    for (const el of document.querySelectorAll('[data-count]')) {
+      const count = data.counts?.[el.dataset.count];
+      if (Number.isInteger(count)) el.textContent = count;
+    }
+    if (data.digest && /^https:\/\/physicalaihub\.in\/digest\/\d{4}-\d{2}-\d{2}\/$/.test(data.digest.url)) {
+      const path = new URL(data.digest.url).pathname.slice(1);
+      $('#home-digest').href = path;
+      $('#home-digest-title').textContent = data.digest.title;
+      $('#home-digest-summary').textContent = data.digest.summary;
+      const image = $('#home-digest-image');
+      image.src = path + 'cover.png';
+      image.addEventListener('error', () => { image.hidden = true; }, { once: true });
+      image.hidden = false;
+    }
+    homeLoaded = true;
+  } catch { /* static links remain usable */ }
 }
 
 function renderHeroStats() {

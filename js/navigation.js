@@ -40,12 +40,18 @@
   const groups = {
     Research: [
       ['Papers', 'paper', 'Publications and preprints'],
-      ['Models', 'model', 'Robot policies and foundation models']
+      ['Models', 'model', 'Robot policies and foundation models'],
+      ['Datasets', 'paper', 'Robot data and collection resources', 'datasets.html'],
+      ['Benchmarks', 'chart', 'Evaluation and test environments', 'benchmarks.html'],
+      ['Research labs', 'office', 'Research organizations and institutions', 'labs.html']
     ],
     Technology: [
       ['Robots', 'robot', 'Hardware, specifications and pricing'],
-      ['Simulation', 'model', 'Sim-to-real and synthetic data', 'learn.html#simulation'],
-      ['Software frameworks', 'code', 'Tools for building robots', 'learn.html#frameworks']
+      ['Simulation', 'model', 'Sim-to-real and synthetic data', 'simulation.html'],
+      ['Software frameworks', 'code', 'Tools for building robots', 'frameworks.html'],
+      ['Hardware & compute', 'model', 'Edge platforms and controllers', 'compute.html'],
+      ['Sensors', 'model', 'Vision, touch and sensing', 'sensors.html'],
+      ['Actuators', 'robot', 'Drives, motors and control', 'actuators.html']
     ],
     Industry: [
       ['Companies', 'office', 'Robotics companies worldwide'],
