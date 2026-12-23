@@ -975,3 +975,20 @@ body[data-view="home"] .toolbar { display:none; }
   .insight-bars>div {grid-template-columns:2.7rem minmax(0,1fr) 6.8rem; gap:.35rem;}
   .insight-bars small {grid-column:3;} .insight-table {font-size:.8rem;}
 }
+
+/* Product catalogues: compact specifications with directly linked evidence. */
+.catalog-card h2 a { color:var(--fg); text-decoration:none; }
+.catalog-card h2 a:hover { color:var(--accent); text-decoration:underline; }
+.catalog-specs { margin:.7rem 0; }
+.catalog-specs div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:.7rem; padding:.5rem 0; border-top:1px solid var(--border); font-size:.82rem; }
+.catalog-specs dt { color:var(--muted); overflow-wrap:anywhere; }
+.catalog-specs dd { margin:0; font-weight:500; overflow-wrap:anywhere; }
+.catalog-source { font-size:.8em; margin-left:.2rem; }
+.catalog-details { margin-top:.85rem; padding-top:.75rem; border-top:1px solid var(--border); font-size:.88rem; }
+.catalog-related { margin-top:2.8rem; }
+.catalog-related h2,.catalog-detail h2 {font:600 1.35rem var(--display); margin:1.4rem 0 .7rem;}
+.catalog-detail .catalog-specs {max-width:760px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.6rem 1rem;}
+.catalog-detail .catalog-specs div:first-child {border-top:0;}
+.catalog-detail .catalog-specs div {font-size:1rem;padding:.85rem 0;}
+.catalog-links {display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;padding:0;margin:1rem 0;}
+.catalog-links a {display:inline-block;border:1px solid var(--border-2);padding:.7rem .9rem;border-radius:8px;}

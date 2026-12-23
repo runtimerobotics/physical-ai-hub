@@ -4,6 +4,7 @@ No copies of editorial data are maintained: daily additions flow through these v
 import html
 import json
 import re
+import build_catalogue
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,9 +14,9 @@ SPECS = [
     ("benchmarks", "Benchmarks", "Robot evaluation and benchmarks", "Find benchmark papers and evaluation environments. Results from different protocols are not directly comparable."),
     ("simulation", "Simulation", "Robotics simulation and physics engines", "Discover simulators, physics engines, training environments and sim-to-real resources."),
     ("frameworks", "Software frameworks", "Robotics software frameworks", "Explore robotics middleware, inference tools, robot-learning frameworks and development libraries."),
-    ("compute", "Hardware & compute", "Robotics compute and controllers", "Explore edge computing, embedded platforms and controller documentation. These are resources, not a verified price catalogue."),
-    ("sensors", "Sensors", "Robotics sensors and perception hardware", "Find tactile, depth, camera and LiDAR resources, sensor research and integration guides."),
-    ("actuators", "Actuators", "Robot actuation and control hardware", "Find motor, drive and actuator resources and related research. Verify specifications with individual manufacturers."),
+    ("compute", "Hardware & compute", "Robotics compute and controllers", "Browse edge AI computers, accelerators, microcontrollers and robot controllers, with specifications and official integration guides."),
+    ("sensors", "Sensors", "Robotics sensors and perception hardware", "Browse perception and sensing hardware, with technical specifications, SDKs and setup guides."),
+    ("actuators", "Actuators", "Robot actuation and control hardware", "Browse smart servos, robot actuators and motor drives, with manufacturer specifications and programming guides."),
     ("labs", "Research labs", "Physical AI research labs and institutions", "Explore research organizations represented in the Hub and university courses that link to their research communities."),
 ]
 LABELS = {"papers": "Research paper", "learn": "Learning resource", "companies": "Organization"}
@@ -93,9 +94,21 @@ def build(head, footer):
           <p id="directory-empty" hidden>No matching resources. Clear your filters to see all entries.</p>
           <p class="hint">These pages share records with <a href="papers/">Papers</a>, <a href="learn.html">Learn</a> and <a href="companies/">Companies</a>. No additional entries are counted for these views.</p>
           </main>'''
+        if key in build_catalogue.GROUPS:
+            catalogue, count = build_catalogue.cards(key)
+            counts[key] = count
+            # Existing source-backed resources remain visible independently of product filters.
+            resource_cards = cards.replace('class="directory-card"', 'class="directory-card related-resource"')
+            body = f'''<main id="main" class="directory-page" tabindex="-1">
+              <p class="directory-breadcrumb"><a href="./">Home</a> / Technology</p>
+              <h1>{e(title)}</h1><p class="directory-intro">{e(desc)}</p>
+              <nav aria-label="Related directories" class="directory-tabs">{hub_links}</nav>
+              {catalogue}
+              <section class="catalog-related"><h2>Related research and learning resources</h2><p class="hint">{len(rows)} existing Hub resources for further learning.</p><div class="directory-grid">{resource_cards}</div></section>
+              </main>'''
         path = key + ".html"
         header = head(title+" · Physical AI Hub", desc, SITE+path, key).replace('href="../"', 'href="./"').replace('="../','="')
-        header = header.replace("</head>", '<script defer src="js/directory.js?v=1"></script>\n</head>')
+        header = header.replace("</head>", '<script defer src="js/directory.js?v=2"></script>\n</head>')
         (ROOT / path).write_text(header + body + footer() + "</body></html>\n")
         urls.append((SITE+path,None))
     return urls,counts

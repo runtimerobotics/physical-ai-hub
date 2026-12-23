@@ -86,6 +86,8 @@ def collect_links():
     for tab, key in (("papers", "papers"), ("models", "models"), ("robots", "robots"), ("companies", "companies"), ("events", "events"), ("learn", "items")):
         links += [(tab, x.get("title") or x["name"], x[k]) for x in data(f"{tab}.json")[key] for k in ("url", "paper", "code", "licence_url", "base_terms", "deadline_source") if x.get(k)]
     links += [("blogs", post["title"], src["url"]) for post in data("blogs.json") for src in post["sources"]]
+    for name in ("hardware", "sensors", "actuators"):
+        links += [(name, row["name"], item["url"]) for row in data(name+".json")["products"] for item in row["links"] + row["specs"]]
     return links
 
 

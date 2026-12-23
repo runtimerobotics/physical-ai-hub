@@ -1,0 +1,632 @@
+{
+  "products": [
+    {
+      "id": "realsense-d455",
+      "name": "RealSense D455",
+      "maker": "RealSense",
+      "category": "RGB-D camera",
+      "summary": "Stereo depth camera combining a matched RGB stream and inertial sensing for robot perception.",
+      "specs": [
+        {
+          "label": "Ideal range",
+          "value": "0.6–6 m",
+          "url": "https://www.realsenseai.com/products/450-series/"
+        },
+        {
+          "label": "Shutter",
+          "value": "Global shutter depth and RGB",
+          "url": "https://www.realsenseai.com/products/450-series/"
+        },
+        {
+          "label": "Connection",
+          "value": "USB",
+          "url": "https://www.realsenseai.com/products/450-series/"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 499",
+          "url": "https://www.realsenseai.com/products/450-series/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.realsenseai.com/products/450-series/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://github.com/realsenseai/librealsense"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/realsenseai/realsense-ros"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "orbbec-gemini-2",
+      "name": "Gemini 2",
+      "maker": "Orbbec",
+      "category": "RGB-D camera",
+      "summary": "Active infrared stereo camera with depth, color, and motion sensing.",
+      "specs": [
+        {
+          "label": "Depth range",
+          "value": "0.15–10 m (manufacturer conditions)",
+          "url": "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"
+        },
+        {
+          "label": "Depth stream",
+          "value": "Up to 1280 × 800 at 30 fps",
+          "url": "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"
+        },
+        {
+          "label": "Interface",
+          "value": "USB 3.0 Type-C",
+          "url": "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"
+        },
+        {
+          "label": "IMU",
+          "value": "Integrated",
+          "url": "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://github.com/orbbec/OrbbecSDK_v2"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/orbbec/OrbbecSDK_ROS2"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/orbbec/OrbbecSDK_v2"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "zed-x",
+      "name": "ZED X",
+      "maker": "Stereolabs",
+      "category": "Stereo camera",
+      "summary": "Industrial stereo camera with GMSL2 connectivity for compatible embedded systems.",
+      "specs": [
+        {
+          "label": "Interface",
+          "value": "GMSL2",
+          "url": "https://www.stereolabs.com/en-in/products/zed-x"
+        },
+        {
+          "label": "Image output",
+          "value": "Stereo video and depth",
+          "url": "https://www.stereolabs.com/en-in/products/zed-x"
+        },
+        {
+          "label": "IMU",
+          "value": "Integrated",
+          "url": "https://www.stereolabs.com/en-in/products/zed-x"
+        },
+        {
+          "label": "Host setup",
+          "value": "Compatible capture card and NVIDIA Jetson or certified ECU",
+          "url": "https://docs.stereolabs.com/docs/getting-started/set-up-your-device/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.stereolabs.com/en-in/products/zed-x"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.stereolabs.com/docs/getting-started/set-up-your-device/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.stereolabs.com/docs/integrations/ros-2"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/stereolabs/zed-ros2-wrapper"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "oak-d-pro",
+      "name": "OAK-D Pro",
+      "maker": "Luxonis",
+      "category": "Stereo camera",
+      "summary": "Stereo vision device with on-board processing and active illumination.",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "RVC2",
+          "url": "https://docs.luxonis.com/hardware/products/oak-d-pro"
+        },
+        {
+          "label": "Connection",
+          "value": "USB 2/3",
+          "url": "https://docs.luxonis.com/hardware/products/oak-d-pro"
+        },
+        {
+          "label": "Depth method",
+          "value": "Active stereo",
+          "url": "https://docs.luxonis.com/hardware/products/oak-d-pro"
+        },
+        {
+          "label": "IMU",
+          "value": "Integrated",
+          "url": "https://docs.luxonis.com/hardware/products/oak-d-pro"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.luxonis.com/products/oak-d-pro"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.luxonis.com/hardware/products/oak-d-pro"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.luxonis.com/software/depthai-components/nodes/stereo_depth"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/luxonis/depthai-ros"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "livox-mid-360",
+      "name": "Mid-360",
+      "maker": "Livox",
+      "category": "3D LiDAR",
+      "summary": "Compact scanning 3D LiDAR for mapping and mobile robot perception.",
+      "specs": [
+        {
+          "label": "Field of view",
+          "value": "360° horizontal, −7° to 52° vertical",
+          "url": "https://www.livoxtech.com/mid-360/specs"
+        },
+        {
+          "label": "Range at 100 klx",
+          "value": "40 m at 10% reflectivity",
+          "url": "https://www.livoxtech.com/mid-360/specs"
+        },
+        {
+          "label": "Point rate",
+          "value": "200,000 points/s first return",
+          "url": "https://www.livoxtech.com/mid-360/specs"
+        },
+        {
+          "label": "Interface",
+          "value": "100BASE-TX Ethernet",
+          "url": "https://www.livoxtech.com/mid-360/specs"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.livoxtech.com/mid-360/specs"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.livoxtech.com/mid-360/downloads"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/Livox-SDK/livox_ros_driver2"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/Livox-SDK/Livox-SDK2"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "ouster-os1",
+      "name": "OS1",
+      "maker": "Ouster",
+      "category": "3D LiDAR",
+      "summary": "Spinning 3D LiDAR for mid-range robotic perception; specifications vary by hardware generation.",
+      "specs": [
+        {
+          "label": "Vertical field of view",
+          "value": "45°",
+          "url": "https://ouster.com/products/hardware/os1-lidar-sensor"
+        },
+        {
+          "label": "Sensor class",
+          "value": "Mid-range digital LiDAR",
+          "url": "https://ouster.com/products/hardware/os1-lidar-sensor"
+        },
+        {
+          "label": "Configuration",
+          "value": "Ouster sensor web interface",
+          "url": "https://static.ouster.dev/sensor-docs/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://ouster.com/products/hardware/os1-lidar-sensor"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://static.ouster.dev/sensor-docs/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/ouster-lidar/ouster-ros"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://docs.ouster.com:443/sdk-docs/"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "hokuyo-ust-10lx",
+      "name": "UST-10LX",
+      "maker": "Hokuyo",
+      "category": "2D LiDAR",
+      "summary": "Compact planar laser rangefinder for mobile robot navigation.",
+      "specs": [
+        {
+          "label": "Detection range",
+          "value": "0.06–10 m on white Kent sheet",
+          "url": "https://www.hokuyo-aut.jp/search/single.php?serial=167"
+        },
+        {
+          "label": "Scan angle",
+          "value": "270°",
+          "url": "https://www.hokuyo-aut.jp/search/single.php?serial=167"
+        },
+        {
+          "label": "Scan period",
+          "value": "25 ms",
+          "url": "https://www.hokuyo-aut.jp/search/single.php?serial=167"
+        },
+        {
+          "label": "Interface",
+          "value": "100BASE-TX Ethernet",
+          "url": "https://www.hokuyo-aut.jp/search/single.php?serial=167"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.hokuyo-aut.jp/search/single.php?serial=167"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.hokuyo-aut.jp/search/single.php?serial=167"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/Hokuyo-aut/urg_node2"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "gelsight-mini",
+      "name": "GelSight Mini",
+      "maker": "GelSight",
+      "category": "Tactile sensor",
+      "summary": "Compact optical tactile sensor for contact geometry and surface perception.",
+      "specs": [
+        {
+          "label": "Sensing method",
+          "value": "Elastomer-based optical sensing",
+          "url": "https://www.gelsight.com/products/gelsightmini/"
+        },
+        {
+          "label": "Output",
+          "value": "2D and 3D surface data",
+          "url": "https://www.gelsight.com/products/gelsightmini/"
+        },
+        {
+          "label": "Integration",
+          "value": "Robot mountable",
+          "url": "https://www.gelsight.com/products/gelsightmini/"
+        },
+        {
+          "label": "Software ecosystem",
+          "value": "ROS, ROS 2 and PyTouch",
+          "url": "https://www.gelsight.com/products/gelsightmini/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.gelsight.com/products/gelsightmini/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://github.com/gelsightinc/gsrobotics"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/gelsightinc/gsrobotics"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "adafruit-bno085",
+      "name": "BNO085 breakout",
+      "maker": "Adafruit",
+      "category": "IMU",
+      "summary": "Breakout board combining inertial sensors and orientation fusion for embedded systems.",
+      "specs": [
+        {
+          "label": "Sensor",
+          "value": "BNO085",
+          "url": "https://www.adafruit.com/product/4754"
+        },
+        {
+          "label": "Orientation sensing",
+          "value": "9-DOF fusion",
+          "url": "https://www.adafruit.com/product/4754"
+        },
+        {
+          "label": "Host logic",
+          "value": "3.3 V or 5 V via level shifting",
+          "url": "https://www.adafruit.com/product/4754"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.adafruit.com/product/4754"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/python-circuitpython"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/adafruit/Adafruit_CircuitPython_BNO08x"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "raspberry-pi-camera-module-3",
+      "name": "Camera Module 3",
+      "maker": "Raspberry Pi",
+      "category": "RGB camera",
+      "summary": "Autofocus RGB camera for compatible Raspberry Pi boards.",
+      "specs": [
+        {
+          "label": "Image sensor",
+          "value": "Sony IMX708, 12 MP",
+          "url": "https://www.raspberrypi.com/products/camera-module-3/"
+        },
+        {
+          "label": "Focus",
+          "value": "Phase-detection autofocus",
+          "url": "https://www.raspberrypi.com/products/camera-module-3/"
+        },
+        {
+          "label": "Interface",
+          "value": "CSI-2",
+          "url": "https://www.raspberrypi.com/products/camera-module-3/"
+        },
+        {
+          "label": "HDR",
+          "value": "Up to 3 MP output",
+          "url": "https://www.raspberrypi.com/products/camera-module-3/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.raspberrypi.com/products/camera-module-3/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "raspberry-pi-global-shutter",
+      "name": "Global Shutter Camera",
+      "maker": "Raspberry Pi",
+      "category": "RGB camera",
+      "summary": "Global-shutter camera intended for computer vision with moving subjects.",
+      "specs": [
+        {
+          "label": "Image sensor",
+          "value": "Sony IMX296, 1.6 MP",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-global-shutter-camera/"
+        },
+        {
+          "label": "Shutter",
+          "value": "Global",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-global-shutter-camera/"
+        },
+        {
+          "label": "Lens mount",
+          "value": "C/CS",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-global-shutter-camera/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-global-shutter-camera/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.raspberrypi.com/documentation/accessories/camera.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "pololu-vl53l1x",
+      "name": "VL53L1X carrier",
+      "maker": "Pololu",
+      "category": "Time-of-flight range sensor",
+      "summary": "Small carrier board for single-point time-of-flight ranging.",
+      "specs": [
+        {
+          "label": "Maximum range",
+          "value": "Up to 4 m under suitable conditions",
+          "url": "https://www.pololu.com/product/3415"
+        },
+        {
+          "label": "Interface",
+          "value": "I²C",
+          "url": "https://www.pololu.com/product/3415"
+        },
+        {
+          "label": "Supply",
+          "value": "2.6–5.5 V",
+          "url": "https://www.pololu.com/product/3415"
+        },
+        {
+          "label": "Listed unit price",
+          "value": "USD 22.95",
+          "url": "https://www.pololu.com/product/3415"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.pololu.com/product/3415"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.pololu.com/product/3415"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/pololu/vl53l1x-arduino"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/pololu/vl53l1x-arduino"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "slamtec-rplidar-a2m7",
+      "name": "RPLIDAR A2M7",
+      "maker": "SLAMTEC",
+      "category": "2D LiDAR",
+      "summary": "Rotating planar laser scanner for mapping and navigation; this entry refers to the A2M7 variant.",
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.slamtec.com/en/lidar/a2spec"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.slamtec.com/en/lidar/a2spec"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/Slamtec/sllidar_ros2"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/Slamtec/rplidar_sdk"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Measuring range",
+          "value": "0.2–16 m",
+          "url": "https://www.slamtec.com/en/lidar/a2spec"
+        },
+        {
+          "label": "Sampling frequency",
+          "value": "16 kHz",
+          "url": "https://www.slamtec.com/en/lidar/a2spec"
+        },
+        {
+          "label": "Angular coverage",
+          "value": "360°",
+          "url": "https://www.slamtec.com/en/lidar/a2spec"
+        },
+        {
+          "label": "Interface",
+          "value": "UART serial, 256000 bps",
+          "url": "https://www.slamtec.com/en/lidar/a2spec"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "robotiq-ft-300-s",
+      "name": "FT 300-S",
+      "maker": "Robotiq",
+      "category": "Force/torque sensor",
+      "summary": "Multi-axis tool-flange sensor for force-sensitive manipulation. The linked quick-start guide is specifically for Universal Robots CB-series controllers.",
+      "specs": [
+        {
+          "label": "Force range",
+          "value": "±300 N",
+          "url": "https://robotiq.com/products/ft-300-force-torque-sensor"
+        },
+        {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "url": "https://robotiq.com/products/ft-300-force-torque-sensor"
+        },
+        {
+          "label": "Pricing",
+          "value": "Request quote",
+          "url": "https://robotiq.com/products/ft-300-force-torque-sensor"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://robotiq.com/products/ft-300-force-torque-sensor"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://blog.robotiq.com/hubfs/Support%20Documents/QSG/FT300_v3.0.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://blog.robotiq.com/hubfs/Support%20Documents/QSG/FT300_v3.0.pdf#page=2"
+        }
+      ],
+      "checked": "2026-12-23"
+    }
+  ]
+}

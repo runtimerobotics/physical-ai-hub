@@ -1,0 +1,458 @@
+{
+  "products": [
+    {
+      "id": "dynamixel-xm430-w350",
+      "name": "DYNAMIXEL XM430-W350",
+      "maker": "ROBOTIS",
+      "category": "Smart servo",
+      "summary": "Networked geared servo with selectable position, velocity and current control modes.",
+      "specs": [
+        {
+          "label": "Stall torque",
+          "value": "4.1 Nm at 12 V (not continuous)",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "353.5:1",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/"
+        },
+        {
+          "label": "Encoder",
+          "value": "12-bit absolute",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/"
+        },
+        {
+          "label": "Variants",
+          "value": "TTL or RS-485",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/sample_code/python_read_write_protocol_2_0/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/ROBOTIS-GIT/DynamixelSDK"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "dynamixel-xl330-m288",
+      "name": "DYNAMIXEL XL330-M288",
+      "maker": "ROBOTIS",
+      "category": "Smart servo",
+      "summary": "Compact low-voltage geared smart servo for small mechanisms.",
+      "specs": [
+        {
+          "label": "Stall torque",
+          "value": "0.52 Nm at 5 V (not continuous)",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "288.4:1",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+        },
+        {
+          "label": "Input",
+          "value": "3.7–6 V",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+        },
+        {
+          "label": "Encoder",
+          "value": "12-bit absolute",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/sample_code/python_read_write_protocol_2_0/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/ROBOTIS-GIT/DynamixelSDK"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "dynamixel-xl430-w250",
+      "name": "DYNAMIXEL XL430-W250",
+      "maker": "ROBOTIS",
+      "category": "Smart servo",
+      "summary": "Networked servo for position and velocity control. The older XL430-W250 revision is discontinued; check the exact current variant.",
+      "specs": [
+        {
+          "label": "Stall torque",
+          "value": "1.5 Nm at 12 V (not continuous)",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "258.5:1",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/"
+        },
+        {
+          "label": "Encoder",
+          "value": "12-bit absolute",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/sample_code/python_read_write_protocol_2_0/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/ROBOTIS-GIT/DynamixelSDK"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "odrive-s1",
+      "name": "ODrive S1",
+      "maker": "ODrive Robotics",
+      "category": "Motor drive",
+      "summary": "Single-motor brushless drive with several encoder and command interfaces.",
+      "specs": [
+        {
+          "label": "Operating voltage",
+          "value": "12–48 V",
+          "url": "https://shop.odriverobotics.com/products/odrive-s1"
+        },
+        {
+          "label": "Continuous current",
+          "value": "40 A with recommended heat spreader",
+          "url": "https://shop.odriverobotics.com/products/odrive-s1"
+        },
+        {
+          "label": "Control",
+          "value": "CAN, USB, isolated UART and step/direction",
+          "url": "https://shop.odriverobotics.com/products/odrive-s1"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 149 (stock not confirmed)",
+          "url": "https://shop.odriverobotics.com/products/odrive-s1"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.odriverobotics.com/products/odrive-s1"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.odriverobotics.com/v/latest/guides/getting-started.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://docs.odriverobotics.com/v/latest/guides/can-guide.html"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "odrive-pro",
+      "name": "ODrive Pro",
+      "maker": "ODrive Robotics",
+      "category": "Motor drive",
+      "summary": "Brushless motor drive with isolated control interfaces and configurable encoder feedback.",
+      "specs": [
+        {
+          "label": "Current rating",
+          "value": "Up to 70 A continuous, 100 A peak with heatsink and fan",
+          "url": "https://shop.odriverobotics.com/products/odrive-pro"
+        },
+        {
+          "label": "Control",
+          "value": "CAN, USB, isolated UART and step/direction",
+          "url": "https://shop.odriverobotics.com/products/odrive-pro"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 229 (stock not confirmed)",
+          "url": "https://shop.odriverobotics.com/products/odrive-pro"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.odriverobotics.com/products/odrive-pro"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.odriverobotics.com/v/latest/guides/getting-started.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://docs.odriverobotics.com/v/latest/guides/can-guide.html"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "pololu-maestro",
+      "name": "Micro Maestro 6-channel USB Servo Controller",
+      "maker": "Pololu",
+      "category": "Servo controller",
+      "summary": "Compact controller for coordinating multiple hobby servos over USB or serial.",
+      "specs": [
+        {
+          "label": "Channels",
+          "value": "6",
+          "url": "https://www.pololu.com/product/1350"
+        },
+        {
+          "label": "Control interface",
+          "value": "USB and serial",
+          "url": "https://www.pololu.com/product/1350"
+        },
+        {
+          "label": "Pulse resolution",
+          "value": "0.25 μs",
+          "url": "https://www.pololu.com/product/1350"
+        },
+        {
+          "label": "Listed unit price",
+          "value": "USD 27.95",
+          "url": "https://www.pololu.com/product/1350"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.pololu.com/product/1350"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.pololu.com/docs/0J40"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.pololu.com/docs/0J40/3.a"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "pololu-tic-t825",
+      "name": "Tic T825",
+      "maker": "Pololu",
+      "category": "Stepper motor controller",
+      "summary": "Multi-interface controller for one bipolar stepper motor.",
+      "specs": [
+        {
+          "label": "Voltage",
+          "value": "8.5–45 V",
+          "url": "https://www.pololu.com/product/3130"
+        },
+        {
+          "label": "Current",
+          "value": "Approx. 1.5 A per phase without added cooling",
+          "url": "https://www.pololu.com/product/3130"
+        },
+        {
+          "label": "Control",
+          "value": "USB, serial and I²C",
+          "url": "https://www.pololu.com/product/3130"
+        },
+        {
+          "label": "Listed unit price",
+          "value": "USD 44.95",
+          "url": "https://www.pololu.com/product/3130"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.pololu.com/product/3130"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.pololu.com/docs/0J71"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.pololu.com/docs/0J71/4"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "adafruit-pca9685",
+      "name": "16-channel PWM/Servo Driver (PCA9685)",
+      "maker": "Adafruit",
+      "category": "Servo controller",
+      "summary": "PWM breakout for controlling multiple hobby servos from a host without continuous software pulse generation.",
+      "specs": [
+        {
+          "label": "Channels",
+          "value": "16",
+          "url": "https://www.adafruit.com/product/815"
+        },
+        {
+          "label": "Resolution",
+          "value": "12-bit PWM",
+          "url": "https://www.adafruit.com/product/815"
+        },
+        {
+          "label": "Interface",
+          "value": "I²C",
+          "url": "https://www.adafruit.com/product/815"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.adafruit.com/product/815"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://learn.adafruit.com/16-channel-pwm-servo-driver"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://learn.adafruit.com/16-channel-pwm-servo-driver/python-circuitpython"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/adafruit/Adafruit_CircuitPython_PCA9685"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "cubemars-ak80-9-v3",
+      "name": "AK80-9 V3.0 KV100",
+      "maker": "CubeMars",
+      "category": "Integrated joint actuator",
+      "summary": "Integrated brushless motor, planetary gear stage, drive and encoder for robot joints.",
+      "specs": [
+        {
+          "label": "Gear ratio",
+          "value": "9:1",
+          "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+        },
+        {
+          "label": "Rated torque",
+          "value": "9 Nm",
+          "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+        },
+        {
+          "label": "Peak torque",
+          "value": "22 Nm",
+          "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+        },
+        {
+          "label": "Control",
+          "value": "Servo and MIT hybrid modes",
+          "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 479.90",
+          "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.cubemars.com/data/cms/202612/ak-akh-series-robotic-actuator-v4-driver-software-user-manual-new-en.pdf"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "unitree-a1-motor",
+      "name": "A1 Motor",
+      "maker": "Unitree",
+      "category": "Integrated joint actuator",
+      "summary": "Integrated joint motor with position, torque and temperature feedback for legged robots.",
+      "specs": [
+        {
+          "label": "Maximum instantaneous torque",
+          "value": "33.5 Nm",
+          "url": "https://www.unitree.com/a1/motor/"
+        },
+        {
+          "label": "Supply",
+          "value": "20–40 V",
+          "url": "https://www.unitree.com/a1/motor/"
+        },
+        {
+          "label": "Communication",
+          "value": "RS-485",
+          "url": "https://www.unitree.com/a1/motor/"
+        },
+        {
+          "label": "Encoder",
+          "value": "15-bit",
+          "url": "https://www.unitree.com/a1/motor/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.unitree.com/a1/motor/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://github.com/unitreerobotics/unitree_actuator_sdk"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/unitreerobotics/unitree_actuator_sdk#run"
+        }
+      ],
+      "checked": "2026-12-23"
+    }
+  ]
+}

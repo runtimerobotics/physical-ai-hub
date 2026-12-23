@@ -43,3 +43,6 @@ __pycache__/
 /funding-analytics.html
 /landscape.html
 /company-*.html
+
+# Generated hardware product pages
+/hardware-*.html

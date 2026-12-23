@@ -192,7 +192,7 @@
   const scope = make('select');
   scope.setAttribute('aria-label', 'Search in');
   scope.add(new Option('All sections', ''));
-  for (const label of ['Section','Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs','Daily Digest'])
+  for (const label of ['Section','Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs','Daily Digest','Hardware & compute','Sensors','Actuators'])
     scope.add(new Option(label, label));
   const savedOnly = make('button', 'ghost', 'Saved');
   savedOnly.type = 'button';
@@ -257,7 +257,8 @@
     ['timeline', '', 'Timeline'], ['blogs', '', 'Blogs'], ['papers','papers','Papers'],
     ['models','models','Models'], ['robots','robots','Robots'], ['companies','companies','Companies'],
     ['events','events','Events'], ['learn','items','Learn'], ['news','items','News'],
-    ['tutorials','items','Videos'], ['jobs','jobs','Jobs']
+    ['tutorials','items','Videos'], ['jobs','jobs','Jobs'],
+    ['hardware','products','Hardware & compute'], ['sensors','products','Sensors'], ['actuators','products','Actuators']
   ];
   async function load([file, key, label]) {
     try {
@@ -274,8 +275,9 @@
         if (file === 'blogs') href = url('blog-' + x.slug + '.html');
         if (file === 'models' && !href) href = url('#/models?q=' + encodeURIComponent(x.name));
         if (file === 'companies') href = url('company-' + x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.html');
+        if (['hardware','sensors','actuators'].includes(file)) href = url('hardware-' + x.id + '.html');
         if (file === 'jobs') kind += ' · ' + x.company;
-        add(kind, x.title || x.name, href, [x.summary,x.maker,x.org,x.tags,x.category,x.authors,x.by,x.place,x.source,x.location,x.country,x.date,x.year].join(' '));
+        add(kind, x.title || x.name, href, [x.summary,x.maker,x.org,x.tags,x.category,x.authors,x.by,x.place,x.source,x.location,x.country,x.date,x.year, ...(Array.isArray(x.specs) ? x.specs : []).map(s => s.value)].join(' '));
       }
     } catch { missing++; }
   }

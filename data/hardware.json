@@ -1,0 +1,458 @@
+{
+  "products": [
+    {
+      "id": "jetson-orin-nano-super",
+      "name": "Jetson Orin Nano Super Developer Kit",
+      "maker": "NVIDIA",
+      "category": "Edge AI computer",
+      "summary": "Compact NVIDIA edge platform for on-device perception and model inference.",
+      "specs": [
+        {
+          "label": "AI throughput",
+          "value": "Up to 67 INT8 TOPS",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/"
+        },
+        {
+          "label": "Memory bandwidth",
+          "value": "Up to 102 GB/s",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/"
+        },
+        {
+          "label": "Power mode",
+          "value": "7–25 W",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/"
+        },
+        {
+          "label": "Software",
+          "value": "JetPack SDK",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/index.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/quick_start.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://developer.nvidia.com/embedded/jetpack"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "jetson-agx-orin",
+      "name": "Jetson AGX Orin Developer Kit",
+      "maker": "NVIDIA",
+      "category": "Edge AI computer",
+      "summary": "Developer kit for prototyping edge inference and emulating the other Orin modules.",
+      "specs": [
+        {
+          "label": "Platform",
+          "value": "Jetson AGX Orin",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+        },
+        {
+          "label": "Emulation",
+          "value": "Orin NX and Orin Nano modules",
+          "url": "https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/index.html"
+        },
+        {
+          "label": "Software",
+          "value": "JetPack SDK",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+        },
+        {
+          "label": "Connectivity",
+          "value": "USB, PCIe and Ethernet",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/index.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.nvidia.com/jetson/agx-orin-devkit/user-guide/latest/howto.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://developer.nvidia.com/embedded/jetpack"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "raspberry-pi-5",
+      "name": "Raspberry Pi 5",
+      "maker": "Raspberry Pi",
+      "category": "Single-board computer",
+      "summary": "General-purpose single-board computer for robot middleware and lightweight perception.",
+      "specs": [
+        {
+          "label": "CPU",
+          "value": "Quad-core Arm Cortex-A76 at 2.4 GHz",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+        },
+        {
+          "label": "RAM variants",
+          "value": "1, 2, 4, 8 or 16 GB",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+        },
+        {
+          "label": "Expansion",
+          "value": "PCIe 2.0 x1",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+        },
+        {
+          "label": "Wireless",
+          "value": "802.11ac Wi-Fi and Bluetooth 5.0",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "raspberry-pi-ai-hat-plus",
+      "name": "Raspberry Pi AI HAT+",
+      "maker": "Raspberry Pi",
+      "category": "AI accelerator",
+      "summary": "Neural-network accelerator add-on for supported vision workloads on Raspberry Pi 5.",
+      "specs": [
+        {
+          "label": "Accelerator",
+          "value": "Hailo-8L or Hailo-8",
+          "url": "https://www.raspberrypi.com/products/ai-hat/"
+        },
+        {
+          "label": "Inference rating",
+          "value": "13 or 26 TOPS respectively",
+          "url": "https://www.raspberrypi.com/products/ai-hat/"
+        },
+        {
+          "label": "Host",
+          "value": "Raspberry Pi 5",
+          "url": "https://www.raspberrypi.com/products/ai-hat/"
+        },
+        {
+          "label": "Listed starting price",
+          "value": "USD 70",
+          "url": "https://www.raspberrypi.com/products/ai-hat/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.raspberrypi.com/products/ai-hat/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.raspberrypi.com/documentation/computers/ai.html"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "raspberry-pi-ai-hat-plus-2",
+      "name": "Raspberry Pi AI HAT+ 2",
+      "maker": "Raspberry Pi",
+      "category": "AI accelerator",
+      "summary": "Raspberry Pi 5 accelerator for supported vision and generative AI models.",
+      "specs": [
+        {
+          "label": "Accelerator",
+          "value": "Hailo-10H",
+          "url": "https://www.raspberrypi.com/products/ai-hat-plus-2/"
+        },
+        {
+          "label": "Inference rating",
+          "value": "40 INT4 TOPS",
+          "url": "https://www.raspberrypi.com/products/ai-hat-plus-2/"
+        },
+        {
+          "label": "On-board memory",
+          "value": "8 GB RAM",
+          "url": "https://www.raspberrypi.com/products/ai-hat-plus-2/"
+        },
+        {
+          "label": "Host",
+          "value": "Raspberry Pi 5",
+          "url": "https://www.raspberrypi.com/products/ai-hat-plus-2/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.raspberrypi.com/products/ai-hat-plus-2/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.raspberrypi.com/documentation/computers/ai.html"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "raspberry-pi-pico-2",
+      "name": "Raspberry Pi Pico 2",
+      "maker": "Raspberry Pi",
+      "category": "Microcontroller board",
+      "summary": "Low-cost programmable microcontroller board for embedded robot peripherals and timing-sensitive I/O.",
+      "specs": [
+        {
+          "label": "MCU",
+          "value": "RP2350",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/"
+        },
+        {
+          "label": "Architecture",
+          "value": "Arm or RISC-V cores",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/"
+        },
+        {
+          "label": "Input voltage",
+          "value": "1.8–5.5 V DC",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/"
+        },
+        {
+          "label": "Listed starting price",
+          "value": "USD 5",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.raspberrypi.com/documentation/microcontrollers/c_sdk.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/raspberrypi/pico-sdk"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "esp32-s3-devkitc-1",
+      "name": "ESP32-S3-DevKitC-1",
+      "maker": "Espressif",
+      "category": "Microcontroller board",
+      "summary": "Development board exposing ESP32-S3 module pins for wireless embedded control.",
+      "specs": [
+        {
+          "label": "MCU module",
+          "value": "ESP32-S3-WROOM family",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/"
+        },
+        {
+          "label": "Wireless",
+          "value": "Wi-Fi and Bluetooth LE",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/"
+        },
+        {
+          "label": "Expansion",
+          "value": "GPIO pin headers",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/index.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/espressif/esp-idf"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "pixhawk-6x",
+      "name": "Pixhawk 6X",
+      "maker": "Holybro",
+      "category": "Flight controller",
+      "summary": "Autopilot controller for robotics platforms supported by PX4. Verify the board revision and firmware before integration.",
+      "specs": [
+        {
+          "label": "FMU",
+          "value": "STM32H753/H743 (manufacturer listing)",
+          "url": "https://holybro.com/products/pixhawk-6x"
+        },
+        {
+          "label": "CPU clock",
+          "value": "480 MHz",
+          "url": "https://holybro.com/products/pixhawk-6x"
+        },
+        {
+          "label": "Networking",
+          "value": "Ethernet",
+          "url": "https://holybro.com/products/pixhawk-6x"
+        },
+        {
+          "label": "Firmware ecosystem",
+          "value": "PX4",
+          "url": "https://docs.px4.io/main/en/flight_controller/pixhawk6x"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://holybro.com/products/pixhawk-6x"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.px4.io/main/en/flight_controller/pixhawk6x"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.px4.io/main/en/assembly/quick_start_pixhawk6x"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/PX4/PX4-Autopilot"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "jetson-agx-thor",
+      "name": "Jetson AGX Thor Developer Kit",
+      "maker": "NVIDIA",
+      "category": "Edge AI computer",
+      "summary": "Blackwell-based edge development platform for robotics and larger multimodal models.",
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.nvidia.com/jetson/agx-thor-devkit/user-guide/latest/index.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.nvidia.com/jetson/agx-thor-devkit/user-guide/latest/quick_start.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://developer.nvidia.com/embedded/jetpack"
+        }
+      ],
+      "specs": [
+        {
+          "label": "AI compute (Thor series maximum)",
+          "value": "2,070 FP4 TFLOPS",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+        },
+        {
+          "label": "Memory (Thor series maximum)",
+          "value": "128 GB",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+        },
+        {
+          "label": "Architecture",
+          "value": "NVIDIA Blackwell",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+        }
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "radxa-rock-5b",
+      "name": "ROCK 5B",
+      "maker": "Radxa",
+      "category": "Single-board computer",
+      "summary": "Rockchip-based board for embedded inference and Linux robotic applications.",
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://docs.radxa.com/en/rock5/rock5b/getting-started/introduction"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.radxa.com/en/rock5/rock5b/getting-started/introduction"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.radxa.com/en/rock5/rock5b/getting-started/quick-start"
+        }
+      ],
+      "specs": [
+        {
+          "label": "SoC",
+          "value": "Rockchip RK3588",
+          "url": "https://docs.radxa.com/en/rock5/rock5b/getting-started/introduction"
+        },
+        {
+          "label": "NPU",
+          "value": "Up to 6 TOPS",
+          "url": "https://docs.radxa.com/en/rock5/rock5b/getting-started/introduction"
+        },
+        {
+          "label": "RAM variants",
+          "value": "4, 8, 16 GB LPDDR4X",
+          "url": "https://docs.radxa.com/en/rock5/rock5b/getting-started/introduction"
+        },
+        {
+          "label": "Networking",
+          "value": "2.5 Gb Ethernet",
+          "url": "https://docs.radxa.com/en/rock5/rock5b/getting-started/introduction"
+        }
+      ],
+      "checked": "2026-12-23"
+    }
+  ]
+}

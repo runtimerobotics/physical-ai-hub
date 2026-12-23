@@ -14,6 +14,7 @@ These files are generated, so they are not committed. Standard library only.
 import html
 import build_digest
 import build_directories
+import build_catalogue
 import build_insights
 import json
 import pathlib
@@ -156,7 +157,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   {ld}
-  <script defer src="../js/navigation.js?v=6"></script>
+  <script defer src="../js/navigation.js?v=7"></script>
   <script defer src="../js/analytics.js"></script>
 </head>
 <body>
@@ -439,6 +440,7 @@ def main():
     digests, digest_urls, digest_search = build_digest.build(head, item, footer=footer)
     rows.extend(digests)
     directory_urls, directory_counts = build_directories.build(head, footer)
+    catalog_urls, catalog_search = build_catalogue.build_details(head, footer)
     insight_urls = build_insights.build(head, footer, data, SEGMENTS)
     recent_tabs = tab_items()
     home_counts, highlights = build_insights.home_content(recent_tabs)
@@ -450,7 +452,7 @@ def main():
     (ROOT / "data/home.json").write_text(json.dumps(home, ensure_ascii=False))
 
     search_path = ROOT / "data/search.json"
-    search_path.write_text(json.dumps(json.loads(search_path.read_text()) + digest_search, ensure_ascii=False, separators=(",", ":")))
+    search_path.write_text(json.dumps(json.loads(search_path.read_text()) + digest_search + catalog_search, ensure_ascii=False, separators=(",", ":")))
     since = (datetime.now(timezone.utc) - timedelta(days=NEW_DAYS)).isoformat()
     newest, arxiv = [], set()
     for row in sorted(rows + recent_tabs, key=lambda r: (r["added"], r["date"]), reverse=True):
@@ -468,7 +470,7 @@ def main():
     learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
     urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None),
             (SITE + "new/", newest[0]["added"][:10])]
-    urls += blog_urls + digest_urls + directory_urls + insight_urls
+    urls += blog_urls + digest_urls + directory_urls + insight_urls + catalog_urls
     urls += [(SITE + path, d) for path, _, d in tabs]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
