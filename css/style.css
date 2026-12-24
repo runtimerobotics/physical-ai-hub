@@ -1000,7 +1000,7 @@ body:is([data-view="story"],[data-view="list"]) .toolbar > * {max-width:1520px;m
 .home-scene[data-scene="0 2"] i{background-position:0 100%}
 .home-scene[data-scene="1 2"] i{background-position:100% 100%}
 .home-latest-switch:not([hidden]){display:inline-flex;max-width:100%;overflow-x:auto;margin:0 0 .8rem}
-@media(max-width:23rem){.home-latest-switch button{padding-inline:.6rem}.home-metrics a{padding:.65rem .5rem}.home-metrics a span{font-size:.72rem}}
+@media(max-width:25rem){.home-latest-switch:not([hidden]){width:100%}.home-latest-switch button{flex:1;justify-content:center;padding-inline:.1rem;font-size:.8rem}.home-metrics a{padding:.65rem .5rem}.home-metrics a span{font-size:.7rem}}
 .home-live ul:not([data-highlight="blog"]){min-height:12.6rem}
 .home-latest{display:grid;gap:.8rem;margin-bottom:.8rem}
 .home-robot{display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:14px}
