@@ -1,4 +1,98 @@
 [
+{
+  "slug": "fleet-reinforcement-learning",
+  "date": "2026-12-24",
+  "category": "Robot learning and datasets",
+  "title": "400 robots, one learning loop: what fleet-scale reinforcement learning can test",
+  "summary": "Figure says 400 humanoids now practise dishwashing and share what they learn. What that changes, what is not disclosed, and a worked example on why fleet size matters.",
+  "cover": {
+    "src": "assets/blog/fleet-reinforcement-learning/cover.png",
+    "alt": "Grid of simple robot icons with the title Robots that practise as a fleet",
+    "width": 1200,
+    "height": 627
+  },
+  "sections": [
+    {
+      "heading": "Abstract",
+      "paragraphs": [
+        "Concept: in real-world reinforcement learning, a robot improves by acting, being scored on the result and updating its policy. Why it matters: a fleet can pool those attempts and compare learning methods side by side.",
+        "Takeaways: the announcement describes an experimental platform, not a measured result. Fleet size mainly buys faster and clearer comparisons. Reward design, resets, safety and transfer to new homes remain the questions to watch."
+      ]
+    },
+    {
+      "heading": "What Figure announced",
+      "paragraphs": [
+        "On 22 December 2026 Figure introduced The Loop, a research facility where it says 400 humanoid robots wash dishes and load dishwashers continuously at home-style stations.",
+        "According to Figure, the robots upload successes and failures every five minutes, the data is used to fine-tune its largest models, and updated policies return to the fleet over the air. The fleet can be split into groups that test different learning algorithms or rewards in parallel."
+      ],
+      "figure": {
+        "src": "assets/blog/fleet-reinforcement-learning/loop.png",
+        "alt": "Four step loop: practise, upload, fine-tune, update",
+        "caption": "The loop as described in Figure's announcement. Diagram by Physical AI Hub.",
+        "width": 1200,
+        "height": 720
+      }
+    },
+    {
+      "heading": "What it does not tell us",
+      "paragraphs": [
+        "The announcement we read gives no success rates, reward functions, algorithm, data volume or compute figures, and does not describe human supervision. Treat it as a description of infrastructure until results are published.",
+        "Homes are also more varied than identical stations in one building. Figure presents deployment in many homes as a goal."
+      ]
+    },
+    {
+      "heading": "The research behind the idea",
+      "paragraphs": [
+        "Luo and co-authors reported in HIL-SERL that a vision-based system using demonstrations and human corrections learned precise manipulation tasks in about 1 to 2.5 hours of real-world training, on their own set of tasks.",
+        "Xiao and co-authors proposed Probe, Learn, Distill: small residual reinforcement learning policies correct a frozen vision-language-action model where it fails, and the collected trajectories are then used to fine-tune the model itself.",
+        "Neither paper is about Figure's system. They show two ingredients that are useful to ask about: how people help during training, and how much of a large model is allowed to change."
+      ]
+    },
+    {
+      "heading": "A worked example: why fleet size matters",
+      "paragraphs": [
+        "Suppose you want to know whether a new policy succeeds 85% of the time instead of 80%. With a two-sided 5% significance level and 80% power, the usual two-proportion approximation asks for 906 trials for each policy.",
+        "Assume one trial takes a robot 2 minutes, including reset. One robot testing both policies needs about 60 hours, or 30.2 hours per policy. Two groups of 100 robots finish in about 18 minutes.",
+        "Smaller gains are much harder to see: telling 82% from 80% needs 6,039 trials per policy, about 2 hours for each group of 100 robots.",
+        "These are assumptions chosen for illustration, not Figure's measurements. The calculation treats trials as independent and policies as frozen during the test. A policy that changes every five minutes must be snapshotted for a comparison like this."
+      ],
+      "figure": {
+        "src": "assets/blog/fleet-reinforcement-learning/trials.png",
+        "alt": "Bar chart: 30.2 hours for one robot, 3 hours for 10, 18 minutes for 100, 9 minutes for 200",
+        "caption": "Time to collect 906 trials per policy under the stated assumptions. Chart by Physical AI Hub.",
+        "width": 1200,
+        "height": 640
+      }
+    },
+    {
+      "heading": "Exercise: check it yourself",
+      "paragraphs": [
+        "In Python, use statistics.NormalDist to get z values of 1.96 and 0.8416. For success rates p and q with mean m, compute n = ((1.96 * sqrt(2 m (1 - m)) + 0.8416 * sqrt(p (1 - p) + q (1 - q))) / (q - p)) squared, then round up.",
+        "Then change the trial time and fleet size to match your own lab. With one arm and a small expected gain, plan the evaluation before you start training."
+      ]
+    },
+    {
+      "heading": "Questions worth asking",
+      "paragraphs": [
+        "What scores an attempt, and how often is the score wrong? Who or what resets the scene? Which failures stop a robot? Does a policy that improves at the training stations also improve in a kitchen it has never seen?"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Figure: Introducing The Loop",
+      "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"
+    },
+    {
+      "label": "Luo et al.: Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2410.21845"
+    },
+    {
+      "label": "Xiao et al.: Self-Improving Vision-Language-Action Models with Data Generation via Residual RL",
+      "url": "https://arxiv.org/abs/2511.00091"
+    }
+  ]
+},
   {
     "slug": "humanoid-capture-point-push-recovery",
     "date": "2026-12-24",

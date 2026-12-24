@@ -101,3 +101,7 @@ Compare compute, sensors and actuators at `compare-compute.html`, `compare-senso
 The generated search index separates jobs so section-specific searches need not load the larger jobs index; repeated postings sharing company, title and URL retain all recorded locations in one result. Product cards show check dates and request rechecking after 90 days. From the 23 December 2026 reporting window onward, Daily Digest includes commits touching editorial files regardless of subject, without counting code-only edits as news. Earlier issues retain their historical selection logic.
 
 Pages CI runs offline Python tests and, on non-scheduled runs, a local Chromium smoke test for desktop and 390px mobile Timeline, comparison, parts planner and catalogue filters. These tests do not post to social networks. CSS and JavaScript asset references are versioned by the deploy SHA.
+
+## Blog images
+
+A post in `data/blogs.json` may have a `cover`, and each section may have a `figure`: `{"src": "assets/blog/<slug>/name.png", "alt": "...", "caption": "...", "width": 1200, "height": 627}`. Use only images made for the Hub or with a licence that permits reuse, and credit them in the caption. The cover is also the link preview on LinkedIn and X.

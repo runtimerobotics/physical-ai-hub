@@ -366,8 +366,16 @@ def blog_pages():
     posts = json.loads((ROOT / "data/blogs.json").read_text())
     rows, cards, urls, seen = [], [], [], set()
 
-    def write(path, title, summary, body, day, kind="website"):
-        header = head(title + " · Physical AI Hub", summary, SITE + path, "blogs", kind)
+    def figure(f):
+        if not (f["src"].startswith("assets/blog/") and (ROOT / f["src"]).is_file() and f.get("alt")):
+            raise ValueError(f"Blog image missing or without alt text: {f['src']}")
+        caption = f'<figcaption class="hint">{esc(f["caption"])}</figcaption>' if f.get("caption") else ""
+        return (f'<figure style="margin:1.5rem 0"><img src="{esc(f["src"])}" alt="{esc(f["alt"])}" width="{int(f["width"])}" '
+                f'height="{int(f["height"])}" style="max-width:100%;height:auto;border-radius:12px">{caption}</figure>')
+
+    def write(path, title, summary, body, day, kind="website", cover=None):
+        extra = {"img": SITE + cover["src"]} if cover else {}
+        header = head(title + " · Physical AI Hub", summary, SITE + path, "blogs", kind, **extra)
         header = header.replace('href="../"', 'href="./"').replace('="../', '="')
         (ROOT / path).write_text(header + '<main class="prose tab-page" id="main" tabindex="-1">'
                                  + body + '</main>' + footer() + '</body></html>\n')
@@ -386,11 +394,15 @@ def blog_pages():
         meta = f'{esc(post["category"])} · <time datetime="{day}">{date:%d %B %Y}</time>'
         cards.append(item(f'<a href="{path}">{esc(title)}</a>', meta, summary).replace("h3>", "h2>"))
         body = f'<article><a href="blogs.html">All blogs</a><p class="hint">{meta}</p><h1>{esc(title)}</h1>'
+        if post.get("cover"):
+            body += figure(post["cover"])
         for section in post["sections"]:
             body += f'<h2>{esc(section["heading"])}</h2>'
             body += "".join(f"<p>{esc(p)}</p>" for p in section["paragraphs"])
+            if section.get("figure"):
+                body += figure(section["figure"])
         body += "<h2>Sources</h2><ul>" + "".join(f'<li>{ext(s["url"], esc(s["label"]))}</li>' for s in post["sources"])
-        write(path, title, summary, body + "</ul></article>", day, "article")
+        write(path, title, summary, body + "</ul></article>", day, "article", post.get("cover"))
         rows.append(dict(added=day + "T00:00:00+05:30", date=day, title=title, category="Blog",
                          text=summary, link=SITE + path, guid=SITE + path))
     intro = "Practical guides to robot learning, perception and control."
