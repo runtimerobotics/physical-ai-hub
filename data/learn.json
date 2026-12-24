@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -1905,6 +1905,66 @@
       "topic": "software",
       "level": "intermediate",
       "summary": "Set up a Jetson-based ZED Box 2 computer for multi-camera robot perception.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Meta-World documentation",
+      "by": "Farama Foundation",
+      "url": "https://metaworld.farama.org/",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Set up and evaluate a benchmark of 50 simulated manipulation tasks for multi-task and meta learning.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Minari documentation",
+      "by": "Farama Foundation",
+      "url": "https://minari.farama.org/",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Record, share and load offline reinforcement learning datasets, with behaviour cloning and IQL tutorials.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "robosuite documentation",
+      "by": "ARISE Initiative",
+      "url": "https://robosuite.ai/docs/overview.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "A MuJoCo-based simulation framework with benchmark manipulation environments for robot learning.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "robomimic: getting started",
+      "by": "ARISE Initiative",
+      "url": "https://robomimic.github.io/docs/introduction/getting_started.html",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Download a demonstration dataset and train a first policy from it.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Gymnasium-Robotics documentation",
+      "by": "Farama Foundation",
+      "url": "https://robotics.farama.org/",
+      "topic": "learning",
+      "level": "beginner",
+      "summary": "Goal-based reinforcement learning environments including Fetch, Shadow Hand and Franka Kitchen.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "DROID platform documentation",
+      "by": "DROID team",
+      "url": "https://droid-dataset.github.io/droid/",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Hardware list, assembly and software setup for the robot platform used to collect the DROID dataset.",
       "added": "2026-12"
     }
   ]

@@ -1,5 +1,80 @@
 [
 {
+  "slug": "humanoid-dataset-metadata-before-download",
+  "date": "2026-12-25",
+  "category": "Robot learning and datasets",
+  "title": "Read the metadata before you download 300 hours of humanoid data",
+  "summary": "Unitree's new G1 dataset is about 2.17 TB across 213 repositories. A short exercise shows how to size it, check its action format and pick a subset.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "paragraphs": [
+        "Concept: a robot dataset in LeRobot format describes itself in a small metadata file, which you can read before downloading any video. Why it matters: together with the Hub's size figure, it tells you how much storage you need, how long the episodes are and what a policy trained on the data would actually output.",
+        "Takeaways: Unitree's UnifoLM-WBT-Dataset V3.0 adds up to about 307 hours and 2.17 TB. Start with one task. Check the action fields, not only the headline hours, because they decide what else you need before a robot can run the policy."
+      ]
+    },
+    {
+      "heading": "What was released",
+      "paragraphs": [
+        "Unitree published the release on 17 December 2026. It describes teleoperated whole-body manipulation on the G1 humanoid: 25,760 episodes across 213 tasks and eight kinds of scene, with four 480 by 640 cameras (a head stereo pair and two wrists). Each task is its own dataset repository on Hugging Face, and three end effectors are covered: BrainCo hands, Inspire hands and the Dex1 parallel gripper."
+      ]
+    },
+    {
+      "heading": "Checking the totals yourself",
+      "paragraphs": [
+        "For any task repository, fetch meta/info.json. It lists total_episodes, total_frames, fps and the shape of every feature. Hours are total_frames divided by fps, divided by 3,600. The size on disk comes from the Hub's treesize API: https://huggingface.co/api/datasets/OWNER/NAME/treesize/main.",
+        "We read all 213 files on 25 December 2026. Every repository reports 30 frames per second, and the sums are 25,760 episodes and 33,161,304 frames, or 307.0 hours. That matches the release. The repositories total 2.17 TB, and all 213 dataset cards give the Apache-2.0 licence.",
+        "The hours are not spread evenly over the hands. The 126 BrainCo tasks hold about 198 hours, the 75 Inspire tasks about 100 hours and the 12 Dex1 tasks about 8 hours. If your robot has a parallel gripper, the headline figure overstates what matches your hardware."
+      ]
+    },
+    {
+      "heading": "Worked example: one task",
+      "paragraphs": [
+        "The task Arrange Headset And Supplies (BrainCo) reports 70 episodes and 157,238 frames at 30 frames per second. That is 5,241 seconds, about 87 minutes, or roughly 75 seconds per episode. The repository is 9.45 GB.",
+        "Now assume you decode every camera frame into uncompressed 8-bit RGB. One frame is 640 × 480 × 3 = 921,600 bytes, so four cameras need 3,686,400 bytes per time step. Multiplied by 157,238 steps, that is about 580 GB, around 61 times the repository size. The assumption shows why training pipelines decode video on demand or resize it before caching.",
+        "Across the whole collection the same calculation gives about 122 TB of raw frames against 2.17 TB stored. At an assumed sustained 1 Gbit/s, downloading 2.17 TB takes about 4.8 hours, before any retries."
+      ]
+    },
+    {
+      "heading": "What the actions are",
+      "paragraphs": [
+        "The observed state has 36 numbers: root position, root orientation as a quaternion and 29 joint positions, with the hand state stored separately. The listed actions are different. action.frame_axis is a 24 by 3 array of axis-angle rotations for the joints of the SMPL human body model, taken from the teleoperator. action.robot_wrist_ref holds six values the dataset cards describe as expected robot wrist motor values, and action.hand holds 12 values for the dexterous hands or 2 for Dex1.",
+        "No full-body joint command appears among the action fields. The wrist values and finger commands are robot targets, but the body action is a human-pose reference, so something else has to turn that reference into motor commands for the rest of the G1. The release post, as read on 25 December, does not name that controller, so settle this before planning hardware tests.",
+        "Timing is the second check. Assume your controller runs at 50 Hz while the data is at 30 Hz. The control tick at 0.02 s falls 60% of the way from data frame 0 to frame 1; the tick at 0.04 s falls 20% of the way from frame 1 to frame 2. Positions can be interpolated linearly with those weights. Rotations are safer converted to quaternions and interpolated on the sphere, because axis-angle values can jump near a half turn."
+      ]
+    },
+    {
+      "heading": "Exercise and checklist",
+      "paragraphs": [
+        "Pick one task close to your own, then write down five things from its info.json: robot_type, fps, total_episodes, total_frames and the action shapes. Compute hours, mean episode length and decoded size, and compare the last with your free disk. Then load a few episodes and watch all four views before training.",
+        "Limits: the totals above are sums of published metadata, not a quality check. We did not download the videos, train a model or run a robot. Repositories can change after the date we read them."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Unitree release post: UnifoLM-WBT-Dataset V3.0",
+      "url": "https://huggingface.co/blog/unitreerobotics/unifolm-wbt-smpl-dataset-v30"
+    },
+    {
+      "label": "UnifoLM-WBT-Dataset V3.0 collection",
+      "url": "https://huggingface.co/collections/unitreerobotics/unifolm-wbt-dataset-v30-6b1a144e15b8dddf45816f8b"
+    },
+    {
+      "label": "Example task repository",
+      "url": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_SMPL_Brainco_Arrange_Headset_And_Supplies"
+    },
+    {
+      "label": "Example task metadata (info.json)",
+      "url": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_SMPL_Brainco_Arrange_Headset_And_Supplies/blob/main/meta/info.json"
+    },
+    {
+      "label": "LeRobotDataset v3 format",
+      "url": "https://huggingface.co/docs/lerobot/lerobot-dataset-v3"
+    }
+  ]
+},
+{
   "slug": "fleet-reinforcement-learning",
   "date": "2026-12-24",
   "category": "Robot learning and datasets",

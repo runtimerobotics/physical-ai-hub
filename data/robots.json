@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "robots": [
     {
       "name": "SO-101",
@@ -1063,6 +1063,35 @@
       "url": "https://robotis.us/products/omy-3m",
       "timeline": null,
       "image": "https://robotis.us/cdn/shop/files/tn_3M_500__58201.1752518012.1280.1280.png?v=1785999965"
+    },
+    {
+      "name": "Unitree G1-D",
+      "maker": "Unitree Robotics",
+      "type": "mobile-manipulator",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": null,
+      "stack": [],
+      "summary": "Wheeled version of the G1 with two 7-DoF arms on a lifting column; the Flagship has a mobile chassis with LiDAR. Unitree lists research, commercial, industrial and home uses, and no price on the product page.",
+      "url": "https://www.unitree.com/G1-D",
+      "timeline": "unitree-g1-d-auto-parts-2026",
+      "image": "https://www.unitree.com/images/91ebf8c507db4ae1b0072d7f2fd7f438_494x1146.png"
+    },
+    {
+      "name": "DOBOT X-Trainer",
+      "maker": "Dobot",
+      "type": "bimanual",
+      "use": [
+        "research"
+      ],
+      "price": null,
+      "stack": [],
+      "summary": "Two-arm teleoperation and data collection platform built on Nova 2 cobots, with leader hands, 625 mm reach per arm and open APIs for joint and camera data.",
+      "url": "https://www.dobot-robots.com/products/education/x-trainer.html",
+      "timeline": null,
+      "image": "https://www.dobot-robots.com/media/upload/2024/x-trainer/tab.png"
     }
   ]
 }

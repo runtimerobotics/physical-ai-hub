@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "companies": [
     {
       "name": "Figure AI",
@@ -2592,6 +2592,141 @@
       "summary": "Collects real-world data for training robotics and physical AI models.",
       "logo": null,
       "timeline_org": "Humyn Labs"
+    },
+    {
+      "name": "Foundry Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://foundryrobotics.ai/",
+      "summary": "Runs automated factories that assemble hardware for defense and commercial customers.",
+      "logo": null,
+      "timeline_org": "Foundry Robotics"
+    },
+    {
+      "name": "Slip Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://www.sliprobotics.com/",
+      "summary": "Builds automated loading robots that load and unload trucks at warehouse docks.",
+      "logo": null,
+      "timeline_org": "Slip Robotics"
+    },
+    {
+      "name": "Westmag",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.westmag.com/",
+      "summary": "Makes motors and actuators for robots and drones.",
+      "logo": null,
+      "timeline_org": "Westmag"
+    },
+    {
+      "name": "World Mechanics",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://worldmechanics.ai/",
+      "summary": "Research lab building interpretability tools for physical-AI models.",
+      "logo": null,
+      "timeline_org": "World Mechanics"
+    },
+    {
+      "name": "Rendezvous Robotics",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://www.rdvrobotics.com/",
+      "summary": "Builds modular spacecraft tiles that assemble and reconfigure themselves in orbit.",
+      "logo": null,
+      "timeline_org": "Rendezvous Robotics"
+    },
+    {
+      "name": "BrightAI",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://www.bright.ai/",
+      "summary": "Uses sensors, robots and drones to monitor water, power, oil and gas infrastructure.",
+      "logo": null,
+      "timeline_org": "BrightAI"
+    },
+    {
+      "name": "Remedy Robotics",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.remedyrobotics.com/",
+      "summary": "Develops AI-assisted robotic systems for endovascular procedures.",
+      "logo": null,
+      "timeline_org": "Remedy Robotics"
+    },
+    {
+      "name": "Enact Intelligence",
+      "segment": "foundation",
+      "country": "Switzerland",
+      "url": "https://enact-intelligence.com/",
+      "summary": "Develops force and touch sensing and models for dexterous robots.",
+      "logo": null,
+      "timeline_org": "Enact Intelligence"
+    },
+    {
+      "name": "Reflection Robotics",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://reflectionrobotics.co/",
+      "summary": "Builds a robot foundation model for precision manufacturing.",
+      "logo": null,
+      "timeline_org": "Reflection Robotics"
+    },
+    {
+      "name": "Botsync",
+      "segment": "warehouse",
+      "country": "Singapore",
+      "url": "https://www.botsync.co/",
+      "summary": "Makes mobile robots and software that connects factory machines.",
+      "logo": null,
+      "timeline_org": "Botsync"
+    },
+    {
+      "name": "RLWRLD",
+      "segment": "foundation",
+      "country": "South Korea",
+      "url": "https://www.rlwrld.ai/en",
+      "summary": "Builds dexterity-focused foundation models for robot hands.",
+      "logo": null,
+      "timeline_org": "RLWRLD"
+    },
+    {
+      "name": "cellumation",
+      "segment": "warehouse",
+      "country": "Germany",
+      "url": "https://cellumation.com/en/",
+      "summary": "Makes modular cell conveyors for sorting and moving goods; acquired by Symbotic.",
+      "logo": null,
+      "timeline_org": "cellumation"
+    },
+    {
+      "name": "Tekever",
+      "segment": "drones",
+      "country": "Portugal",
+      "url": "https://www.tekever.com/",
+      "summary": "Builds autonomous drones for defense and security.",
+      "logo": null,
+      "timeline_org": "Tekever"
+    },
+    {
+      "name": "AGILOX",
+      "segment": "warehouse",
+      "country": "Austria",
+      "url": "https://www.agilox.net/",
+      "summary": "Makes autonomous forklift robots; Rockwell Automation agreed to acquire it.",
+      "logo": null,
+      "timeline_org": "AGILOX"
+    },
+    {
+      "name": "Apricity Robotics",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.apricityrobotics.com/",
+      "summary": "Develops a robotic system that assists sonographers with ultrasound scans.",
+      "logo": null,
+      "timeline_org": "Apricity Robotics"
     }
   ]
 }

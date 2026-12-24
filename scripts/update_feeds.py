@@ -151,6 +151,15 @@ COMPANIES = [
     ("Analog", "ashby", "analog"),
     ("Shield AI", "ashby", "shield"),
     ("42dot", "ashby", "42dot"),
+    ("Slip Robotics", "workable", "slip-robotics"),
+    ("Westmag", "ashby", "westmag"),
+    ("World Mechanics", "ashby", "worldmechanics"),
+    ("Rendezvous Robotics", "greenhouse", "rendezvousrobotics"),
+    ("Foundry Robotics", "ashby", "foundry-robotics"),
+    ("BrightAI", "greenhouse", "brightai"),
+    ("Remedy Robotics", "ashby", "remedyrobotics"),
+    ("Enact Intelligence", "ashby", "enactintelligence"),
+    ("Reflection Robotics", "ashby", "reflectionrobotics"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
@@ -266,6 +275,8 @@ FEEDS = [
     ("CleanTechnica", "https://cleantechnica.com/tag/robots/feed/", True),
     ("Edge AI and Vision Alliance", "https://www.edge-ai-vision.com/feed/", True),
     ("Live Science", "https://www.livescience.com/feeds/tag/robots", True),
+    ("Unite.AI", "https://www.unite.ai/feed/", True),
+    ("Interesting Engineering", "https://interestingengineering.com/feed", True),
 ]
 ROBOTICS = re.compile(r"robot|humanoid|\bcobots?\b|physical ai|embodied|exoskeleton|quadruped|dexterous|self-driving|driverless|"
                       r"autonomous (vehicle|driving|truck|car|mobile)|\boptimus\b|boston dynamics|unitree", re.I)

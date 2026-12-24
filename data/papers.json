@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -3863,6 +3863,182 @@
    "topic": "slam-nav",
    "summary": "RoamBench tests vision-language models on long-range route finding and revisiting places in 90 reconstructed real-world scenes.",
    "url": "https://arxiv.org/abs/2612.36406",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "In-Context Learning for Robots: Methods and Applications",
+   "authors": "Huang, Li, Guo, Zhang, Peng, Zhou, Ruan, Wu, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "imitation",
+   "summary": "A survey of robots that adapt from demonstrations at deployment without changing weights, grouped by how context reaches execution.",
+   "url": "https://arxiv.org/abs/2609.36012",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "HubEgo-100K: In-the-Wild Egocentric Video of Skilled Work for Robot Learning",
+   "authors": "Amirian, Kiani, Schaeffer, Sprecher, Taha, Yadati",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "An egocentric video dataset of skilled work in real workplaces, built to add environment diversity for robot learning.",
+   "url": "https://arxiv.org/abs/2611.21938",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Hidden Variables Behind Real-Robot Data Quality: Lessons from Hundreds of Thousands of Hours",
+   "authors": "Maniformer Real-World Manipulation Team",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "Studies how workspace limits, control-interface friction and latency in teleoperation shape the data and the policies trained on it.",
+   "url": "https://arxiv.org/abs/2611.22388",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Parallelizing Flows for One-Pass Action Generation",
+   "authors": "Ji, Zou, Cui, Fang, Huang, Jiang, Wu, Meng, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "imitation",
+   "summary": "Speeds up flow-based robot policies by denoising successive action chunks in parallel within one forward pass.",
+   "url": "https://arxiv.org/abs/2612.37079",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "WAMology: What Matters in World Action Modeling",
+   "authors": "Aljalbout, Reuss, Degirmenci, Yang, Narang, Ramos",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "A large study of design choices in world action models, with over 200 trained policies evaluated on four simulation benchmarks.",
+   "url": "https://arxiv.org/abs/2612.29375",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+   "authors": "Yang, Jin, Yang, Wang, Li, Zhou, Miao, Zhang, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Predicts hand pose, contact and relative touch response from egocentric video, using measured geometry and touch for training.",
+   "url": "https://arxiv.org/abs/2612.37032",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+   "authors": "Yang, Yi, Bai, Yin, Chen, Tang, Lv, Niu, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "A benchmark that splits generalization into 10 controlled dimensions, with few-shot, zero-shot and in-context tracks.",
+   "url": "https://arxiv.org/abs/2612.34004",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Roll-JEPA: Compressing the World Without Losing Control",
+   "authors": "Yang, Su, You, Gan, Fan, Zhao, Wang, Jing",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "Learns compact representations for manipulation by combining future prediction with action supervision.",
+   "url": "https://arxiv.org/abs/2612.37438",
+   "code": "https://github.com/teee000/Roll-JEPA",
+   "timeline": null
+  },
+  {
+   "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+   "authors": "Wu, Qin, Luan, Song, Li, Wang, Zheng, Liu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "A language-model agent builds its own world model while acting and rehearses each program there before running steps on the robot.",
+   "url": "https://arxiv.org/abs/2612.38306",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Understanding Active Perception in MLLM-Based Robot Policies",
+   "authors": "An, Xie, Hsieh",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "perception",
+   "summary": "Lets a multimodal language model decide whether and from which viewpoint to look again while manipulating.",
+   "url": "https://arxiv.org/abs/2612.20083",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Supersizing Self-supervision: Learning to Grasp from 50K Tries and 700 Robot Hours",
+   "authors": "Pinto, Gupta",
+   "year": 2015,
+   "venue": "ICRA 2016",
+   "topic": "manipulation",
+   "summary": "Trains a grasp predictor from about 50,000 self-supervised attempts instead of human labels.",
+   "url": "https://arxiv.org/abs/1509.06825",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning",
+   "authors": "Yu, Quillen, He, Julian, Narayan, Shively, Bellathur, Hausman, et al.",
+   "year": 2019,
+   "venue": "CoRL 2019",
+   "topic": "simulation",
+   "summary": "A simulated benchmark of 50 manipulation tasks for multi-task and meta reinforcement learning.",
+   "url": "https://arxiv.org/abs/1910.10897",
+   "code": "https://github.com/Farama-Foundation/Metaworld",
+   "timeline": null
+  },
+  {
+   "title": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning",
+   "authors": "Fu, Kumar, Nachum, Tucker, Levine",
+   "year": 2020,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "Benchmarks and datasets designed for offline reinforcement learning, where a policy is learned from fixed data.",
+   "url": "https://arxiv.org/abs/2004.07219",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MT-Opt: Continuous Multi-Task Robotic Reinforcement Learning at Scale",
+   "authors": "Kalashnikov, Varley, Chebotar, Swanson, Jonschkowski, Finn, Levine, Hausman",
+   "year": 2021,
+   "venue": "arXiv preprint",
+   "topic": "rl",
+   "summary": "Learns a repertoire of real robot skills together, sharing exploration and experience across tasks.",
+   "url": "https://arxiv.org/abs/2104.08212",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MimicPlay: Long-Horizon Imitation Learning by Watching Human Play",
+   "authors": "Wang, Fan, Sun, Zhang, Fei-Fei, Xu, Zhu, Anandkumar",
+   "year": 2023,
+   "venue": "CoRL 2023",
+   "topic": "imitation",
+   "summary": "Uses video of people playing freely with objects to reduce the robot demonstrations needed for long tasks.",
+   "url": "https://arxiv.org/abs/2302.12422",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RoboMIND: Benchmark on Multi-embodiment Intelligence Normative Data for Robot Manipulation",
+   "authors": "Wu, Hou, Liu, Che, Ju, Yang, Li, Zhao, et al.",
+   "year": 2024,
+   "venue": "RSS 2025",
+   "topic": "datasets",
+   "summary": "A teleoperated dataset of 107,000 trajectories across 479 tasks, collected with a shared protocol on several robot types.",
+   "url": "https://arxiv.org/abs/2412.13877",
    "code": null,
    "timeline": null
   }
