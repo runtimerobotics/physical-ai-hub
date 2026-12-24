@@ -93,7 +93,7 @@ def deal_amount(f):
 
 
 def table(headings, rows, attributes=""):
-    return '<div class="insight-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="insight-table" '+attributes+'><thead><tr>'+''.join(f'<th scope="col">{label(h)}</th>' for h in headings)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{v}</td>' for v in row)+'</tr>' for row in rows)+'</tbody></table></div>'
+    return '<div class="insight-scroll" tabindex="0" role="region" aria-label="'+label(" and ".join(headings[:2]))+' table"><table class="insight-table" '+attributes+'><thead><tr>'+''.join(f'<th scope="col">{label(h)}</th>' for h in headings)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{v}</td>' for v in row)+'</tr>' for row in rows)+'</tbody></table></div>'
 
 
 def metric(value, text):
@@ -147,7 +147,7 @@ def engineering_pages(head, footer):
     <div id="stack-controls" hidden>
       <div class="stack-options"><label>Platform<select id="stack-platform"><option value="Mobile robot">Mobile robot / AMR</option><option>Manipulator</option><option>Humanoid</option><option>Quadruped</option><option>Custom platform</option></select></label>
       <label>Quote currency<select id="stack-currency"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>AED</option><option>JPY</option><option>CNY</option></select></label></div>
-      <div id="stack-pickers" class="stack-picker-grid"></div>
+      <h2>Choose parts</h2><div id="stack-pickers" class="stack-picker-grid"></div>
       <div class="stack-actions"><button class="ghost" type="button" id="stack-export">Export parts list (CSV)</button><button class="ghost" type="button" id="stack-reset">Clear selections</button></div>
     </div>
     <section class="insight-section"><h2>System plan</h2><div class="stack-flow" id="stack-flow"></div></section>

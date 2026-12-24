@@ -127,6 +127,50 @@ const BASE = 'http://127.0.0.1:8765/';
       assert(await page.evaluate(()=>document.querySelector('#toolbar').getBoundingClientRect().bottom<0));
       await page.setViewportSize({width:320,height:700});await page.goto(BASE+'#/home');await page.waitForSelector('.home-robot h3');
       assert(await page.evaluate(()=>document.querySelector('[data-latest="funding"]').getBoundingClientRect().right<=innerWidth));
+      await page.goto(BASE+'funding-analytics.html');await page.waitForSelector('#deal-controls:not([hidden])');
+      assert(await page.evaluate(()=>[...document.querySelectorAll('#deal-controls :is(input,select)')].every(e=>e.getBoundingClientRect().right<=innerWidth)));
+      assert(await page.locator('#deal-table tbody td:first-child').first().evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1;}));
+      // Keyboard: focus stays where the visitor is working. A fresh visitor also has the cookie bar.
+      const keys=await browser.newPage({viewport,reducedMotion:'reduce'});keys.on('pageerror',e=>errors.push(e.message));
+      await keys.clock.install();
+      await keys.route('**/*',route=>route.request().url().startsWith(BASE)?route.continue():route.abort());
+      const at=()=>keys.evaluate(()=>{const e=document.activeElement;return e.id||e.dataset.open||e.dataset.saveTitle||e.className||e.textContent.trim()||e.tagName;});
+      await keys.goto(BASE+'#/robots');await keys.waitForSelector('#robots-list .card-main');
+      assert.match(await keys.locator('#robots-list label.check').first().innerText(),/Compare\s+\S/);
+      const hidden=[];
+      for(let i=0;i<60;i++){await keys.keyboard.press('Tab');
+        const bad=await keys.evaluate(()=>{const e=document.activeElement,b=document.querySelector('.consent').getBoundingClientRect(),r=e.getBoundingClientRect();return !e.closest('.consent')&&r.height&&r.top>=b.top&&r.top<innerHeight?e.outerHTML.slice(0,120):'';});if(bad)hidden.push(bad);}
+      assert.deepEqual(hidden,[]);
+      await keys.goto(BASE+'#/events');await keys.waitForSelector('#events-list a');
+      await keys.locator('#events-list a').nth(4).focus();
+      await keys.evaluate(()=>{window.held=document.activeElement;});await keys.clock.runFor(61000);
+      assert(await keys.evaluate(()=>held.isConnected&&held===document.activeElement));
+      await keys.goto(BASE+'#/story?q=zzzz');await keys.waitForSelector('#clear-empty');await keys.locator('#clear-empty').press('Enter');
+      assert.equal(await at(),'timeline-title');
+      // An open entry: the cookie bar stays usable, covered controls are skipped, and Back returns to the entry's card.
+      await keys.waitForSelector('#story [data-open]');
+      const opener=keys.locator('#story [data-open]').nth(2),id=await opener.getAttribute('data-open');
+      await opener.focus();await keys.keyboard.press('Enter');await keys.waitForSelector('#detail:not([hidden])');
+      assert(await keys.evaluate(()=>{const b=document.querySelector('.consent [data-choice="yes"]').getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.dataset.choice==='yes';}));
+      for(let i=0;i<25;i++){await keys.keyboard.press('Shift+Tab');
+        assert(await keys.evaluate(()=>{const e=document.activeElement,r=e.getBoundingClientRect(),d=document.querySelector('#detail');return e===document.body||e.closest('#detail,.consent')||!r.width||r.left+r.width/2<=d.offsetLeft;}),'focus behind the entry');}
+      await keys.goBack();await keys.waitForSelector('#detail',{state:'hidden'});assert.equal(await at(),id);
+      assert.equal(await keys.locator('[data-covered]').count(),0);
+      await keys.click('.consent [data-choice="no"]');
+      assert.equal(await keys.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--consent-h')),'');
+      // Saved window: unsaving moves to the next saved item, then to the Saved button.
+      await keys.goto(BASE+'#/robots');await keys.waitForSelector('#robots-list .hub-save');
+      for(const i of [0,1])await keys.locator('#robots-list .hub-save').nth(i).click();
+      await keys.locator('.hub-control.has-saved').click();await keys.waitForSelector('dialog[open] .hub-result');
+      for(const left of [1,0]){await keys.locator('dialog[open] .hub-result .hub-save').first().press('Enter');
+        assert.equal(await keys.locator('dialog[open] .hub-result').count(),left);
+        assert.match(await keys.evaluate(()=>document.activeElement.textContent),left?/^Saved$/:/^Saved \(0\)$/);}
+      // Stack Builder: a quantity change keeps the next field; Remove moves to the next part.
+      await keys.goto(BASE+'stack-builder.html?sensors=realsense-d455&compute=jetson-orin-nano-super');await keys.waitForFunction(()=>document.querySelectorAll('.stack-bom-row').length===2);
+      await keys.locator('.stack-bom-row input').first().fill('3');await keys.keyboard.press('Tab');await keys.keyboard.type('100');
+      assert.match(await keys.locator('#stack-total').innerText(),/300/);assert.match(await keys.locator('#stack-flow').innerText(),/× 3/);
+      await keys.locator('.stack-remove').first().press('Enter');assert.match(await at(),/stack-remove/);
+      await keys.close();
       assert.equal(errors.length,0,errors.join('\n'));
       console.log('PASS',viewport.width, 'Timeline, comparison, stack, product filters and overflow');
       await page.close();

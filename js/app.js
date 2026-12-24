@@ -265,7 +265,7 @@ function buildControls() {
     const more = $('.more');
     if (more.open) { more.open = false; more.querySelector('summary').focus(); } else if (state.item) closeDetail();
   });
-  PHONE.addEventListener('change', holdPage);
+  window.addEventListener('resize', holdPage);
   $('#detail').addEventListener('click', (ev) => {
     const t = ev.target.closest('[data-tag]');
     if (t) { state.tag = t.dataset.tag; state.item = ''; commit(); $('#main').focus(); }
@@ -301,12 +301,16 @@ function openItem(id) {
   state.item = id;
   commit({ push, detailOnly: true });
 }
+// back to whatever opened the entry
+function focusOpener(id) {
+  const from = lastFocus?.isConnected && lastFocus.getClientRects().length ? lastFocus : document.querySelector(`#story [data-open="${CSS.escape(id)}"]`);
+  (from || $('#main')).focus({ preventScroll: true });
+}
 function closeDetail() {
   const id = state.item;
   state.item = '';
   renderDetail();
-  const from = lastFocus?.isConnected && lastFocus.getClientRects().length ? lastFocus : document.querySelector(`#story [data-open="${CSS.escape(id)}"]`);
-  (from || $('#main')).focus({ preventScroll: true });
+  focusOpener(id);
   if (history.state?.back !== hashFor(state)) { commit({ detailOnly: true }); return; }
   const y = scrollY; // stepping back would also restore the scroll position from when the entry was opened
   window.addEventListener('popstate', () => requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' })), { once: true });
@@ -316,8 +320,26 @@ const PHONE = window.matchMedia('(max-width: 760px)');
 // on a phone the open entry covers the page, so nothing behind it can be reached or scrolled
 function holdPage() {
   const hold = PHONE.matches && !$('#detail').hidden;
-  for (const el of document.body.children) if (el.id !== 'detail') el.inert = hold;
+  for (const el of document.body.children) if (el.id !== 'detail' && !el.matches('.consent')) el.inert = hold;
   document.documentElement.classList.toggle('held', hold);
+  skipCovered();
+}
+// On a wide screen the entry covers only the right-hand side: Tab passes over the controls under it.
+function skipCovered() {
+  for (const el of document.querySelectorAll('[data-covered]')) {
+    if (el.dataset.covered) el.setAttribute('tabindex', el.dataset.covered); else el.removeAttribute('tabindex');
+    delete el.dataset.covered;
+  }
+  const panel = $('#detail');
+  if (panel.hidden || PHONE.matches) return;
+  for (const el of document.querySelectorAll('a[href], button, input, select, summary, [tabindex="0"]')) {
+    if (el.tabIndex < 0 || el.closest('#detail, .consent, dialog')) continue;
+    const { left, width } = el.getBoundingClientRect();
+    if (width && left + width / 2 > panel.offsetLeft) {
+      el.dataset.covered = el.getAttribute('tabindex') ?? '';
+      el.tabIndex = -1;
+    }
+  }
 }
 
 function syncControls() {
@@ -524,7 +546,7 @@ function renderStory() {
     out.push('</ol></section>');
   }
   $('#story').innerHTML = out.join('') || '<p class="empty">No entries match these filters. <button type="button" class="linklike" id="clear-empty">Reset filters</button></p>';
-  $('#clear-empty')?.addEventListener('click', () => $('#reset').click());
+  $('#clear-empty')?.addEventListener('click', () => { $('#reset').click(); focusHeading(); });
   observeStory();
 }
 
@@ -865,7 +887,7 @@ async function renderRobots() {
       <p>${esc(r.summary)}</p>
       <p class="tags">${r.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
       <p class="robot-actions">${mainLink(r.url, 'Official page ↗')}${r.timeline ? ` <a href="#/item/${esc(r.timeline)}">On the timeline</a>` : ''}</p>
-      <p class="card-foot2"><label class="check"><input type="checkbox" data-compare="${esc(r.name)}"${compare.has(r.name) ? ' checked' : ''}> Compare</label>${saveItem('Robots', r.name, r.url)}${report('Robot', r.name)}</p>
+      <p class="card-foot2"><label class="check"><input type="checkbox" data-compare="${esc(r.name)}"${compare.has(r.name) ? ' checked' : ''}> Compare<span class="visually-hidden"> ${esc(r.name)}</span></label>${saveItem('Robots', r.name, r.url)}${report('Robot', r.name)}</p>
     </li>`).join('') || '<li class="hint">No robots match.</li>';
   renderCompare(feed);
   document.dispatchEvent(new Event('hub-cards'));
@@ -1019,7 +1041,7 @@ async function renderModels() {
       <p>${esc(m.summary)}</p>
       ${m.licence ? `<p class="hint">${esc(m.licence)} · ${ext(m.licence_url, m.access === 'Limited access' ? 'Access details ↗' : 'Terms ↗')}${m.base_terms ? ' · ' + ext(m.base_terms, 'Base terms ↗') : ''}</p>` : ''}
       <p class="robot-actions">${mainLink(...main)}${other ? ` ${ext(...other)}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}</p>
-      <p class="card-foot2"><label class="check"><input type="checkbox" data-model-compare="${esc(m.name)}"${modelChoices.has(m.name) ? ' checked' : ''}> Compare</label>${saveItem('Models', m.name, m.paper || m.code)}${report('Model', m.name)}</p>
+      <p class="card-foot2"><label class="check"><input type="checkbox" data-model-compare="${esc(m.name)}"${modelChoices.has(m.name) ? ' checked' : ''}> Compare<span class="visually-hidden"> ${esc(m.name)}</span></label>${saveItem('Models', m.name, m.paper || m.code)}${report('Model', m.name)}</p>
     </li>`;
   };
   showModelComparison(feed);
@@ -1049,7 +1071,7 @@ const EVENT_REGIONS = { india: 'India', asia: 'Rest of Asia', europe: 'Europe', 
 const eventDates = (start, end) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   .formatRange(new Date(`${start}T00:00`), new Date(`${end}T00:00`));
 let eventsReady = false;
-let eventTimer;
+let eventTimer, eventsDrawn;
 async function renderEvents() {
   clearTimeout(eventTimer);
   eventTimer = setTimeout(() => { if (state.view === 'events') renderEvents(); }, 60000);
@@ -1069,7 +1091,7 @@ async function renderEvents() {
   $('#events-meta').textContent = `${upcoming.length} upcoming conferences, ROS meetings, industry shows, competitions and summer schools, soonest first. `
     + `Check the official site before you book.${feed.awaiting?.length ? ` Dates not announced yet: ${feed.awaiting.join(', ')}.` : ''} Last checked ${feed.checked}.`;
   showCount('events', list.length, upcoming.length, 'events');
-  $('#events-list').innerHTML = list.map((e) => `
+  const cards = list.map((e) => `
     <li class="news-item robot">
       ${brandMark(e.name, e.logo, true)}
       <p class="meta"><span>${esc(EVENT_TYPES[e.type] || e.type)}</span> · <time datetime="${esc(e.start)}">${esc(eventDates(e.start, e.end))}</time></p>
@@ -1078,6 +1100,7 @@ async function renderEvents() {
       ${deadlineText(e) ? `<p><strong>${esc(deadlineText(e))}</strong> ${e.deadline_source ? ext(e.deadline_source, 'Deadline details ↗') : ''}</p>` : ''}
       <p class="robot-actions">${ext(e.url, 'Official site ↗')} ${report('Event', e.name)}</p>
     </li>`).join('') || '<li class="hint">No upcoming events match.</li>';
+  if (cards !== eventsDrawn) $('#events-list').innerHTML = eventsDrawn = cards; // the minute timer must not take the focus away for nothing
 }
 
 let papersReady = false;
@@ -1235,7 +1258,10 @@ async function main() {
     const fresh = history.state === null; // a link was followed; Back and Forward find the mark left here
     if (fresh) history.replaceState({}, '');
     // back/forward that only opens or closes an entry should not rebuild the story
-    if (prev && hashFor({ ...prev, item: '' }) === hashFor({ ...state, item: '' })) renderDetail();
+    if (prev && hashFor({ ...prev, item: '' }) === hashFor({ ...state, item: '' })) {
+      renderDetail();
+      if (prev.item && !state.item) focusOpener(prev.item);
+    }
     else {
       lastFocus = null;
       render();

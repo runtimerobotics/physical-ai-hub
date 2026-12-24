@@ -109,12 +109,15 @@
         const hardware=items.filter(x=>x.group!=='software').length;
         total.textContent=!hardware?'No hardware selected.':(missing?'Partial quoted subtotal: ':'Quoted parts total: ')+new Intl.NumberFormat(undefined,{style:'currency',currency:currency.value}).format(n)+(missing?' · '+missing+' unpriced line(s).':'')+' · Excludes software, tax, shipping and other parts.';
       }
-      function render(){
-        status.textContent=items.length+' selected line(s) · Compatibility not verified';
-        flow.replaceChildren();bom.replaceChildren();
+      function drawFlow(){
+        flow.replaceChildren();
         for(const [group,,,title] of groups){
           const section=el('div',undefined,'stack-node');section.append(el('h3',title));const list=items.filter(x=>x.group===group);if(list.length)list.forEach(x=>section.append(el('p',x.r.name+' × '+x.qty)));else section.append(el('p','Not selected','hint'));flow.append(section);
         }
+      }
+      function render(){
+        status.textContent=items.length+' selected line(s) · Compatibility not verified';
+        bom.replaceChildren();drawFlow();
         if(!items.length)bom.append(el('p','Add parts above to build your list.','hint'));
         for(const x of items){
           const card=el('article',undefined,'stack-bom-row'),info=el('div');info.append(el('p',x.r.category+' · '+x.r.maker,'directory-meta'));
@@ -123,9 +126,12 @@
           prices.forEach(s=>{const p=el('p',s.label+': '+s.value+' ');p.append(a(s.url,'Source ↗'));info.append(p);});
           card.append(info);const actions=el('div',undefined,'stack-row-controls');
           const qty=el('input');qty.type='number';qty.min=1;qty.max=999;qty.step=1;qty.value=x.qty;
-          qty.addEventListener('change',()=>{x.qty=Math.max(1,Math.min(999,Math.floor(Number(qty.value)||1)));render();});actions.append(label('Quantity',qty));
+          qty.addEventListener('change',()=>{qty.value=x.qty=Math.max(1,Math.min(999,Math.floor(Number(qty.value)||1)));drawFlow();calculate();});actions.append(label('Quantity',qty));
           if(x.group!=='software'){const price=el('input');price.type='number';price.min=0;price.step='any';price.placeholder='Optional';price.value=x.price;price.addEventListener('input',()=>{x.price=price.value;calculate();});actions.append(label('Unit quote ('+currency.value+')',price));}
-          actions.append(button('Remove',()=>{items=items.filter(y=>y!==x);render();}));card.append(actions);bom.append(card);
+          const remove=button('Remove',()=>{
+            const place=items.indexOf(x);items=items.filter(y=>y!==x);render();
+            (bom.querySelectorAll('.stack-remove')[Math.min(place,items.length-1)]||pickers.get(x.group)).focus();
+          });remove.classList.add('stack-remove');remove.setAttribute('aria-label','Remove '+x.r.name);actions.append(remove);card.append(actions);bom.append(card);
         }
         calculate();const check=$('stack-checklist');check.replaceChildren();const ul=el('ul');[...common,...(platformChecks[platform.value]||[])].forEach(t=>ul.append(el('li',t)));check.append(ul);
       }

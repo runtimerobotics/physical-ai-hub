@@ -34,14 +34,18 @@
     bar.setAttribute('aria-label', 'Analytics choice');
     bar.innerHTML = `<p>May we use Google Analytics cookies to count visits and see which pages are useful? <a href="/about.html#privacy">Privacy</a></p>
       <div><button type="button" class="ghost" data-choice="no">Decline</button> <button type="button" class="ghost" data-choice="yes">Accept</button></div>`;
+    const size = new ResizeObserver(() => document.documentElement.style.setProperty('--consent-h', `${bar.offsetHeight + 16}px`));
     bar.addEventListener('click', (e) => {
       const v = e.target.dataset.choice;
       if (!v) return;
       save(v);
+      size.disconnect();
       bar.remove();
+      document.documentElement.style.removeProperty('--consent-h');
       if (v === 'yes') { start(); window.pageView(); }
     });
     document.querySelector('.skip').after(bar);
+    size.observe(bar);
   }
 
   if (choice === 'yes') start();

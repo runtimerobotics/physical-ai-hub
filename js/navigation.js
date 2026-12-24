@@ -237,7 +237,11 @@
     b.type = 'button';
     b.dataset.saveUrl = item.href;
     b.dataset.saveTitle = item.title;
-    b.onclick = () => toggle(item);
+    b.onclick = () => {
+      const place = [...list.children].indexOf(b.parentElement);
+      toggle(item);
+      if (!b.isConnected) (list.children[Math.min(place, list.children.length - 1)]?.querySelector('.hub-save') || savedOnly).focus();
+    };
     return b;
   }
   document.addEventListener('click', e => {
