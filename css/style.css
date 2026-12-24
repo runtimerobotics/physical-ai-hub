@@ -1052,14 +1052,14 @@ body[data-view] main{min-height:100vh}
 @media(max-width:68rem){.js .topbar:not(.hub-header){box-sizing:border-box;height:58px;overflow:hidden}}
 
 /* ---------- glossy blue marks the main thing to click; filters, menus and tables stay flat ---------- */
-:root { --gloss-blue: linear-gradient(180deg, #3f6fe0 0%, #2c5bd4 48%, #2049b8 52%, #2a56cc 100%); --gloss-shine: inset 0 1px 0 rgba(255, 255, 255, .45); }
+:root { --gloss-blue: linear-gradient(180deg, #3d6de0, #2551c8); --gloss-shine: inset 0 1px 0 rgba(255, 255, 255, .28); }
 :is(.cta, .home-path div a, .home-latest-switch button) { transition: transform .15s, box-shadow .15s, filter .15s; }
-.cta:not(.cta-ghost) { background: var(--gloss-blue); color: #fff; border: 1px solid #1b3f9f; box-shadow: var(--gloss-shine), 0 2px 4px rgba(10, 25, 80, .35), 0 8px 20px rgba(44, 91, 212, .38); text-shadow: 0 1px 1px rgba(8, 20, 70, .45); }
+.cta:not(.cta-ghost) { background: var(--gloss-blue); color: #fff; border: 1px solid #2149b4; box-shadow: var(--gloss-shine), 0 1px 2px rgba(10, 25, 80, .2), 0 3px 8px rgba(10, 25, 80, .16); }
 .home-hero .cta-ghost { background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .06)), rgba(11, 21, 33, .62); color: #f4f7fb !important; border-color: rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .compare-head .cta { padding: .45rem 1rem; font-size: .9rem; }
 /* Home: topic pills with a soft sheen, blue on hover; the chosen Latest tab */
 .home-path div a { padding: 8px 14px; border-color: var(--border-2); background: linear-gradient(180deg, var(--card-2), var(--bg-2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(0, 0, 0, .14), 0 3px 8px rgba(0, 0, 0, .1); font-weight: 600; }
-.home-path div a:hover, .home-latest-switch button[aria-pressed="true"] { background: var(--gloss-blue); border-color: #1b3f9f; color: #fff; box-shadow: var(--gloss-shine), 0 2px 6px rgba(20, 45, 120, .4); }
+.home-path div a:hover, .home-latest-switch button[aria-pressed="true"] { background: var(--gloss-blue); border-color: #2149b4; color: #fff; box-shadow: var(--gloss-shine), 0 1px 3px rgba(10, 25, 80, .2); }
 :is(.cta, .home-path div a):hover { transform: translateY(-2px); filter: brightness(1.08); }
 :is(.cta, .home-path div a, .home-latest-switch button):active { transform: translateY(1px); filter: brightness(.95); }
 @media (prefers-reduced-motion: reduce) { :is(.cta, .home-path div a):is(:hover, :active) { transform: none; } }
