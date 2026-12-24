@@ -71,7 +71,6 @@ COMPANIES = [
     ("Machina Labs", "ashby", "machina-labs"),
     ("Standard Bots", "ashby", "standardbots"),
     ("Collaborative Robotics", "ashby", "cobot"),
-    ("World Labs", "ashby", "worldlabs"),
     ("Wayve", "ashby", "wayve"),
     ("Skydio", "ashby", "skydio"),
     ("Gecko Robotics", "ashby", "gecko-robotics"),
@@ -111,7 +110,6 @@ COMPANIES = [
     ("WeRide", "lever", "weride"),
     ("Toyota Research Institute", "lever", "tri"),
     ("Waabi", "lever", "waabi"),
-    ("Exotec", "workable", "exotec"),
     ("Rapyuta Robotics", "workable", "rapyuta-robotics"),
     ("Origin", "workable", "origin-10x"),
     ("Andromeda Robotics", "workable", "andromeda-robotics"),
@@ -152,7 +150,6 @@ COMPANIES = [
     ("Analog", "ashby", "analog"),
     ("Shield AI", "ashby", "shield"),
     ("42dot", "ashby", "42dot"),
-    ("ISEE", "lever", "isee"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.
@@ -205,14 +202,12 @@ LOGOS = {
     "Machina Labs": "https://machinalabs.ai/hubfs/Machina-Labs_Brandmark-Logo.png",
     "Standard Bots": "https://cdn.prod.website-files.com/6a79c2eee1f5842051c44586/6a7da982c54bf3baff2db784_standard-bots_icon_256w.png",
     "Collaborative Robotics": "https://www.co.bot/apple-touch-icon.png",
-    "World Labs": "https://worldlabs.ai/favicon.ico",
     "Wayve": "https://wayve.ai/wp-content/uploads/2026/06/cropped-wayve-favicon-2026-1-180x180.png",
     "FieldAI": "https://cdn.prod.website-files.com/66f60ba0b55a2bf61129d179/69b5f837f86ed7221ee9a84c_FAI_favicon_256x256.png",
     "Dexterity": "https://dexterity.ai/apple-icon.png",
     "Robust AI": "https://images.squarespace-cdn.com/content/v1/6658c5126fe477069fe8a5ed/96bbee7b-d581-44e1-845b-b13d394ac232/favicon.ico?format=100w",
     "Zoox": "https://zoox.com/common/favicons/apple-touch-icon.png",
     "Toyota Research Institute": "https://www.tri.global/sites/default/files/favicon-32x32.png",
-    "Exotec": "https://www.exotec.com/apple-touch-icon.png",
     "Rapyuta Robotics": "https://www.rapyuta-robotics.com/wp-content/uploads/2022/03/rr-favicon2022-150x150.png",
     "Origin": "https://cdn.prod.website-files.com/696078aa3ca6c4aceece5d00/699813e4ff3cfe0c4aba4267_origin_autonomy_logo_imresizer.jpg",
     "Andromeda Robotics": "https://cdn.prod.website-files.com/68df6f147a002d319954fff7/68df6f147a002d3199550096_Webclip.jpg",
@@ -384,6 +379,26 @@ def jobs_for(name, kind, board):
     return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs), "logo": LOGOS.get(name)}, jobs[:JOBS_PER_COMPANY]
 
 
+def gone(url):
+    """True only when the page says it does not exist; a blocked or slow page counts as open."""
+    try:
+        get(url)
+    except urllib.error.HTTPError as err:
+        return err.code in (404, 410)
+    except Exception:
+        return False
+    return False
+
+
+def open_board(name, kind, board):
+    """jobs_for(), or (None, []) when the public board and its newest advert are both gone: a job service's API can keep
+    answering long after a company has left. Both must be gone, as some careers pages answer 404 to scripts for live adverts."""
+    info, jobs = jobs_for(name, kind, board)
+    if gone(info["board"]) and (not jobs or gone(jobs[0]["url"])):
+        return None, []
+    return info, jobs
+
+
 MEDIA = "{http://search.yahoo.com/mrss/}"
 
 
@@ -528,7 +543,7 @@ def run():
     old_jobs, old_cos = previous("jobs.json", "jobs"), {c["name"]: c for c in previous("jobs.json", "companies")}
     companies, jobs = [], []
     with cf.ThreadPoolExecutor(6) as ex:
-        futures = {ex.submit(retry, jobs_for, *c): c[0] for c in COMPANIES}
+        futures = {ex.submit(retry, open_board, *c): c[0] for c in COMPANIES}
         for fut, name in futures.items():
             try:
                 co, js = fut.result()
@@ -537,6 +552,9 @@ def run():
                 co, js = old_cos.get(name), [j for j in old_jobs if j["company"] == name]
                 if not co:
                     continue
+            if not co:
+                failed.append(f"{name}: job board closed, so it is left out. Remove or replace its line in COMPANIES")
+                continue
             companies.append(co)
             jobs += js
     jobs.sort(key=lambda j: j["posted"], reverse=True)
@@ -641,6 +659,16 @@ def self_check():
         info, jobs = jobs_for("S", "smartrecruiters", "S")
         assert info["board"] == "https://careers.smartrecruiters.com/S" and jobs[0]["url"] == "https://jobs.smartrecruiters.com/S/7"
         assert jobs[0]["posted"] == "2026-12-02" and jobs[0]["team"] == "Engineering" and jobs[0]["remote"] is True
+        def missing(*urls):
+            def fetch(url):
+                if any(u in url for u in urls):
+                    raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+                return json.dumps(fake.get(url, {})).encode()
+            return fetch
+        get = missing("apply.workable.com/w/", "/j/AB12")
+        assert open_board("W", "workable", "w") == (None, [])
+        get = missing("/j/AB12")  # the board opens: keep it
+        assert open_board("W", "workable", "w")[0]["open"] == 1
         get = lambda url: b'<head><meta content="https://x.org/a.jpg?w=1&amp;h=2" property="og:image"></head>'
         assert page_image("https://x.org/post") == "https://x.org/a.jpg?w=1&h=2"
         get = lambda url: b'<meta property="og:image" content="https://stage1.wpenginepowered.com/wp-content/uploads/p.jpg" />'

@@ -185,15 +185,10 @@ function buildControls() {
     state.older = false;
     state.item = '';
     commit({ push: true });
+    window.scrollTo(0, 0); // after the new page is recorded, so Back finds the old reading position
     focusHeading();
   });
 
-  $('#home-latest-switch').hidden = false;
-  showLatest('news');
-  $('#home-latest-switch').addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-latest]');
-    if (b) showLatest(b.dataset.latest);
-  });
   $('#view-home').addEventListener('click', (ev) => {
     const a = ev.target.closest('a[data-home-view]');
     if (!a || newTab(ev)) return;
@@ -338,6 +333,18 @@ function syncControls() {
 }
 
 // ---------- render ----------
+// Views with their own data file, so they need not wait for the timeline.
+const OWN_DATA = { home: renderHome, news: renderNews, jobs: renderJobs, robots: renderRobots, companies: renderCompanies,
+  models: renderModels, events: renderEvents, papers: renderPapers };
+let drawnEarly = '';
+function drawEarly() {
+  state = parseHash();
+  document.body.dataset.view = state.view;
+  for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view;
+  document.documentElement.classList.remove('booting');
+  OWN_DATA[state.view]?.();
+  drawnEarly = state.view;
+}
 function render() {
   syncControls();
   const deals = state.view === 'funding', all = deals ? DATA.filter((e) => e.category === 'funding') : DATA;
@@ -353,17 +360,11 @@ function render() {
   for (const v of VIEWS) $('#view-' + v).hidden = v !== state.view || Boolean(failed);
   $('#load-error').textContent = failed ? loadError : '';
   renderOverview();
-  if (state.view === 'home') renderHome();
   if (state.view === 'story') renderStory();
   if (state.view === 'list') renderList();
   if (state.view === 'funding') renderFunding();
-  if (state.view === 'news') renderNews();
-  if (state.view === 'jobs') renderJobs();
-  if (state.view === 'robots') renderRobots();
-  if (state.view === 'companies') renderCompanies();
-  if (state.view === 'models') renderModels();
-  if (state.view === 'events') renderEvents();
-  if (state.view === 'papers') renderPapers();
+  if (drawnEarly !== state.view) OWN_DATA[state.view]?.();
+  drawnEarly = '';
   renderDetail();
 }
 
@@ -396,7 +397,6 @@ async function renderHome() {
     if (robot?.length) {
       const [r] = robot;
       $('#home-robot .home-robot').innerHTML = `<a class="home-robot-pic" href="${esc(r.url)}" tabindex="-1" aria-hidden="true">${homePicture(r)}</a><div><p class="home-kicker">${esc(r.meta)}</p><h3><a href="${esc(r.url)}">${esc(r.title)}</a></h3><p>${esc(r.text)}</p><a class="cta" href="${esc(r.url)}">Compare this robot →</a></div>`;
-      $('#home-robot').hidden = false;
     }
     for (const list of document.querySelectorAll('[data-highlight]')) {
       const items = data.highlights?.[list.dataset.highlight];
@@ -605,7 +605,8 @@ function renderFunding() {
     </svg>`;
     chart.scrollLeft = chart.scrollWidth; // on a phone the chart scrolls sideways: start at the newest years
   }
-  $('#funding-body').innerHTML = deals.length ? deals.map((e) => `
+  const sorted = [...deals].sort((a, b) => (state.order === 'old' ? a._date - b._date : b._date - a._date));
+  $('#funding-body').innerHTML = sorted.length ? sorted.map((e) => `
     <tr data-year="${yr(e)}"><td class="date">${esc(fmtDate(e))}</td>
       <td><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button></td>
       <td>${esc(e.funding?.round || '')}${e.funding?.completed === false ? ' · not in totals' : ''}</td><td class="num">${esc(fmtMoney(e.funding))}</td></tr>`).join('')
@@ -614,9 +615,8 @@ function renderFunding() {
   $('.funding-table').hidden = asTimeline;
   $('#funding-tl').hidden = !asTimeline;
   if (!asTimeline) return;
-  const newest = [...deals].sort((a, b) => (state.order === 'old' ? a._date - b._date : b._date - a._date));
-  $('#funding-tl').innerHTML = [...new Set(newest.map(yr))].map((y) => {
-    const g = newest.filter((e) => yr(e) === y), total = byYear.get(y);
+  $('#funding-tl').innerHTML = [...new Set(sorted.map(yr))].map((y) => {
+    const g = sorted.filter((e) => yr(e) === y), total = byYear.get(y);
     return `<li class="tl-year" data-year="${y}"><h3 class="tl-year-label">${y} <small>${g.length} ${g.length === 1 ? 'deal' : 'deals'}${total ? ` · ${esc(fmtMoney({ amount: total, currency: 'USD' }))} disclosed` : ''}</small></h3>
       <ul class="news">${g.map((e) => `<li class="news-item"><p class="meta"><span>${esc(fmtDate(e))}</span>${e.funding?.round ? ` · ${esc(e.funding.round)}` : ''}${(e.funding?.amount != null || e.funding?.display_amount) ? ` · <b>${esc(fmtMoney(e.funding))}</b>` : ''}${e.funding?.completed === false ? ' · not in totals' : ''}</p>
         <h3><button type="button" class="linklike" data-open="${e.id}">${esc(e.title)}</button></h3><p>${esc(e.summary)}</p></li>`).join('')}</ul></li>`;
@@ -1182,7 +1182,15 @@ document.querySelectorAll('a[href="#main"]').forEach((a) => a.addEventListener('
   $('#main').scrollIntoView();
   $('#main').focus({ preventScroll: true });
 }));
+$('#home-latest-switch').hidden = false;
+showLatest('news');
+$('#home-latest-switch').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-latest]');
+  if (b) showLatest(b.dataset.latest);
+});
 async function main() {
+  drawEarly();
+  window.addEventListener('hashchange', drawEarly);
   try {
     const res = await fetch('data/timeline.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1222,6 +1230,8 @@ async function main() {
       }
     }
   };
+  window.removeEventListener('hashchange', drawEarly);
+  state = undefined; // from here on route() decides what to draw
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
   route();

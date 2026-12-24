@@ -77,7 +77,8 @@ def problems(robots, companies, events):
         def board(entry):
             for attempt in range(3):  # Greenhouse answers 429 under load; wait and retry
                 try:
-                    return len(feeds.jobs_for(*entry)[1])
+                    info, jobs = feeds.open_board(*entry)
+                    return len(jobs) if info else "closed: the board and its adverts answer 404"
                 except Exception as e:
                     error = f"{type(e).__name__} {getattr(e, 'code', '')}".strip()
                     time.sleep(5 * (attempt + 1))

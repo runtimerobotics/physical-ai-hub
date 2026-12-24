@@ -266,7 +266,7 @@ def build(head,footer,timeline,segments):
     return urls
 
 
-# Scenes on assets/digest-scenes.jpg as "column row", with the timeline tags each one suits.
+# Scenes on assets/home-scenes.webp as "column row", with the timeline tags each one suits.
 SCENES=[("1 2",{"drones","aerial","defense","field","agriculture","robotaxi","self-driving","autonomous-driving","autonomous-vehicles","autonomy"}),
         ("1 1",{"logistics","warehouse","autonomous-mobile-robots","navigation"}),
         ("0 1",{"humanoid","humanoids","dexterous-hands","tactile"}),
@@ -315,8 +315,9 @@ def robot_spotlight(robots,timeline,day):
     for r in sorted(robots,key=lambda x:x["name"].casefold()):
         if r["name"] in REPO_PHOTOS:
             ready.append((r,r["image"],REPO_PHOTOS[r["name"]]))
-        elif r.get("timeline") in photos and r["image"]==photos[r["timeline"]]["src"]:
-            ready.append((r,r["image"],photo_credit(photos[r["timeline"]])))
+        elif r.get("timeline") in photos:
+            photo=photos[r["timeline"]]
+            ready.append((r,photo["src"],photo_credit(photo)))
     if not ready:
         return []
     r,image,credit=ready[day.toordinal()%len(ready)]

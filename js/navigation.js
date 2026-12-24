@@ -161,9 +161,6 @@
     menu.setAttribute('aria-expanded', 'true');
     nav.scrollTop = 0;
   };
-  nav.addEventListener('click', e => {
-    if (e.target.closest('a[data-view]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) window.scrollTo(0, 0);
-  });
   document.addEventListener('click', e => {
     if (!header.contains(e.target) || e.target.closest('a')) collapse();
   });
@@ -202,13 +199,17 @@
   savedOnly.type = 'button';
   const storageKey = 'physical-ai-hub-saved-v1';
   let saved = new Map(), temporary = false;
-  try {
-    const data = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    for (const item of data) {
-      if (typeof item.title === 'string' && typeof item.label === 'string' && /^https?:\/\//i.test(item.href))
-        saved.set(item.href, item);
-    }
-  } catch { temporary = true; }
+  // Read again before every change: another tab, or a page left with Back, may have saved something since.
+  function readSaved() {
+    if (temporary) return;
+    let raw, data;
+    try { raw = localStorage.getItem(storageKey); } catch { temporary = true; return; }
+    try { data = JSON.parse(raw); } catch { /* damaged list: start again */ }
+    saved = new Map((Array.isArray(data) ? data : [])
+      .filter(item => typeof item?.title === 'string' && typeof item.label === 'string' && /^https?:\/\//i.test(item.href))
+      .map(item => [item.href, item]));
+  }
+  readSaved();
   let onlySaved = false;
   function updateButtons() {
     savedOnly.setAttribute('aria-pressed', String(onlySaved));
@@ -222,6 +223,7 @@
     });
   }
   function toggle(item) {
+    readSaved();
     if (saved.has(item.href)) saved.delete(item.href);
     else saved.set(item.href, {label:item.label, title:item.title, href:item.href});
     try { localStorage.setItem(storageKey, JSON.stringify([...saved.values()])); }
@@ -245,6 +247,13 @@
     toggle({title:b.dataset.saveTitle, href:b.dataset.saveUrl, label:b.dataset.saveCard});
   }, true);
   document.addEventListener('hub-cards', updateButtons);
+  const refreshSaved = () => {
+    readSaved();
+    updateButtons();
+    if (dialog.open && onlySaved) render();
+  };
+  window.addEventListener('storage', e => { if (e.key === storageKey || e.key === null) refreshSaved(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) refreshSaved(); });
   filters.append(scope, savedOnly);
   dialog.append(line, filters, status, list);
   updateButtons();

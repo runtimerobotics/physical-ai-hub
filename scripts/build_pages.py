@@ -55,8 +55,8 @@ def added_dates():
     for line in log.splitlines():
         if line.startswith("@@") and not line.startswith("@@ "):
             day = datetime.fromisoformat(line[2:]).astimezone(timezone.utc).isoformat()  # one zone, so they sort as text
-        elif line.startswith('+{"id": "'):
-            seen.setdefault(line[9:line.index('"', 9)], day)
+        elif entry := re.match(r'\+\{.*?"id": "([^"]+)"', line):  # "id" is not always the first key
+            seen.setdefault(entry[1], day)
     return seen
 
 

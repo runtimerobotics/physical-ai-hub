@@ -57,6 +57,42 @@ const BASE = 'http://127.0.0.1:8765/';
       assert.match(await page.locator('#component-output').innerText(),/Stall torque/);
       await page.goto(BASE+'sensors.html');await page.waitForSelector('.directory-controls:not([hidden])');
       await page.fill('#directory-query','RealSense');assert.match(await page.locator('#directory-count').innerText(),/1 of /);
+      // A link to another tab is drawn without waiting for the timeline, and never shows Home.
+      let release;const held=new Promise(r=>{release=r;});
+      const slow=await browser.newPage({viewport,reducedMotion:'reduce'});
+      await slow.route('**/*',async route=>{const u=route.request().url();if(!u.startsWith(BASE))return route.abort();if(u.includes('timeline.json'))await held;await route.continue();});
+      await slow.goto(BASE+'#/robots');await slow.waitForSelector('#robots-list .card-main');
+      assert(!await slow.locator('#view-home').isVisible());
+      release();await slow.waitForFunction(()=>document.title.startsWith('Robots'));
+      assert(await slow.locator('#robots-list .card-main').count()>0);
+      await slow.close();
+      // Back returns to the reading position after using the menu.
+      await page.goto(BASE+'#/story');await page.waitForSelector('#story .entry');
+      await page.evaluate(()=>scrollTo(0,3000));await page.waitForTimeout(200);
+      await page.evaluate(()=>document.querySelector('.views a[data-view="robots"]').click());
+      await page.waitForSelector('#robots-list .card-main');assert.equal(await page.evaluate(()=>scrollY),0);
+      await page.goBack();await page.waitForFunction(()=>scrollY>2000);
+      // The Funding table follows the order menu.
+      await page.goto(BASE+'#/funding');await page.waitForSelector('#funding-body tr[data-year]',{state:'attached'});
+      const years=()=>page.locator('#funding-body tr').evaluateAll(l=>[l[0].dataset.year,l.at(-1).dataset.year].map(Number));
+      let [top,bottom]=await years();assert(top>bottom);
+      await page.selectOption('#order','old');[top,bottom]=await years();assert(top<bottom);
+      // Saving in a second tab keeps what the first one saved.
+      const visitor=await browser.newContext({viewport});
+      await visitor.route('**/*',route=>route.request().url().startsWith(BASE)?route.continue():route.abort());
+      const first=await visitor.newPage(),second=await visitor.newPage();
+      for(const [tab,view] of [[first,'robots'],[second,'models']]){await tab.goto(BASE+'#/'+view);await tab.waitForSelector(`#${view}-list .hub-save`);}
+      await first.locator('#robots-list .hub-save').nth(0).click();
+      await second.locator('#models-list .hub-save').nth(0).click();
+      await first.locator('#robots-list .hub-save').nth(1).click();
+      assert.equal(await first.evaluate(()=>JSON.parse(localStorage.getItem('physical-ai-hub-saved-v1')).length),3);
+      await visitor.close();
+      // Short screens: the toolbar scrolls away. Narrow ones: the Latest switch fits.
+      await page.setViewportSize({width:844,height:390});await page.goto(BASE+'#/story');await page.waitForSelector('#story .entry');
+      await page.evaluate(()=>scrollTo(0,3000));
+      assert(await page.evaluate(()=>document.querySelector('#toolbar').getBoundingClientRect().bottom<0));
+      await page.setViewportSize({width:320,height:700});await page.goto(BASE+'#/home');await page.waitForSelector('.home-robot h3');
+      assert(await page.evaluate(()=>document.querySelector('[data-latest="funding"]').getBoundingClientRect().right<=innerWidth));
       assert.equal(errors.length,0,errors.join('\n'));
       console.log('PASS',viewport.width, 'Timeline, comparison, stack, product filters and overflow');
       await page.close();
