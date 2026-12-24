@@ -745,59 +745,6 @@
       "checked": "2026-12-24"
     },
     {
-      "id": "realsense-d405",
-      "name": "Depth Camera D405",
-      "maker": "RealSense",
-      "category": "RGB-D camera",
-      "summary": "Close-range stereo depth camera for manipulation and inspection.",
-      "specs": [
-        {
-          "label": "Ideal range",
-          "value": "7-50 cm",
-          "url": "https://www.realsenseai.com/products/d405-series/"
-        },
-        {
-          "label": "Field of view",
-          "value": "87 x 58 degrees",
-          "url": "https://www.realsenseai.com/products/d405-series/"
-        },
-        {
-          "label": "Depth mode",
-          "value": "Up to 1280 x 720; up to 90 fps",
-          "url": "https://www.realsenseai.com/products/d405-series/"
-        },
-        {
-          "label": "Depth accuracy",
-          "value": "+/-2% at 50 cm",
-          "url": "https://www.realsenseai.com/products/d405-series/"
-        },
-        {
-          "label": "Listed price",
-          "value": "USD 325",
-          "url": "https://www.realsenseai.com/products/d405-series/"
-        }
-      ],
-      "links": [
-        {
-          "label": "Product",
-          "url": "https://www.realsenseai.com/products/d405-series/"
-        },
-        {
-          "label": "Documentation",
-          "url": "https://www.realsenseai.com/product-datasheets/"
-        },
-        {
-          "label": "Tutorial",
-          "url": "https://www.realsenseai.com/get-started-depth-camera/"
-        },
-        {
-          "label": "SDK",
-          "url": "https://www.realsenseai.com/developers/"
-        }
-      ],
-      "checked": "2026-12-24"
-    },
-    {
       "id": "unitree-l2",
       "name": "4D LiDAR L2",
       "maker": "Unitree",
