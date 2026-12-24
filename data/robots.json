@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-24",
   "robots": [
     {
       "name": "SO-101",
@@ -1047,6 +1047,22 @@
       "url": "https://shop.elephantrobotics.com/products/mybuddy-280",
       "timeline": null,
       "image": "https://shop.elephantrobotics.com/cdn/shop/products/myBuddy_280_double_6-axis_collaborative_robot_0.jpg?v=1788244555&width=400"
+    },
+    {
+      "name": "ROBOTIS OMY-3M",
+      "maker": "ROBOTIS",
+      "type": "arm",
+      "use": [
+        "research"
+      ],
+      "price": "$10k–50k",
+      "stack": [
+        "ROS 2"
+      ],
+      "summary": "A 6-DoF arm with DYNAMIXEL-Y actuators, 3 kg payload, 580 mm reach and ros2_control support. Gripper, camera and leader arm are not included. Made to order; ROBOTIS's US store lists it at $11,498.85 and ships across the Americas only.",
+      "url": "https://robotis.us/products/omy-3m",
+      "timeline": null,
+      "image": "https://robotis.us/cdn/shop/files/tn_3M_500__58201.1752518012.1280.1280.png?v=1785999965"
     }
   ]
 }

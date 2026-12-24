@@ -453,6 +453,340 @@
         }
       ],
       "checked": "2026-12-23"
+    },
+    {
+      "id": "dynamixel-xm540-w270",
+      "name": "DYNAMIXEL XM540-W270-T",
+      "maker": "ROBOTIS",
+      "category": "Smart servo",
+      "summary": "High-torque TTL-bus smart servo for arm joints.",
+      "specs": [
+        {
+          "label": "Stall torque",
+          "value": "10.6 Nm at 12 V",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/"
+        },
+        {
+          "label": "No-load speed",
+          "value": "30 rpm at 12 V",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/"
+        },
+        {
+          "label": "Resolution",
+          "value": "4096 steps per revolution",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/"
+        },
+        {
+          "label": "Bus",
+          "value": "TTL, up to 4.5 Mbps",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/"
+        },
+        {
+          "label": "Weight",
+          "value": "165 g",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 482.89",
+          "url": "https://robotis.us/products/dynamixel-xm540-w270-t"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://robotis.us/products/dynamixel-xm540-w270-t"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://emanual.robotis.com/docs/en/dxl/dxl-quick-start-insert/"
+        },
+        {
+          "label": "SDK",
+          "url": "https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/overview/"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "dynamixel-xc330-t288",
+      "name": "DYNAMIXEL XC330-T288-T",
+      "maker": "ROBOTIS",
+      "category": "Smart servo",
+      "summary": "Small TTL-bus smart servo for grippers, hands and light joints.",
+      "specs": [
+        {
+          "label": "Stall torque",
+          "value": "0.92 Nm at 11.1 V",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/"
+        },
+        {
+          "label": "No-load speed",
+          "value": "65 rpm at 11.1 V",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/"
+        },
+        {
+          "label": "Resolution",
+          "value": "4096 steps per revolution",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/"
+        },
+        {
+          "label": "Bus",
+          "value": "TTL",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/"
+        },
+        {
+          "label": "Weight",
+          "value": "23 g",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://robotis.us/products/dynamixel-xc330-t288-t"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://emanual.robotis.com/docs/en/dxl/dxl-quick-start-insert/"
+        },
+        {
+          "label": "SDK",
+          "url": "https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/overview/"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cubemars-ak60-6-v3",
+      "name": "AK60-6 V3.0",
+      "maker": "CubeMars",
+      "category": "Integrated joint actuator",
+      "summary": "Geared brushless joint actuator with integrated drive for legged robots and arms.",
+      "specs": [
+        {
+          "label": "Rated torque",
+          "value": "3 Nm",
+          "url": "https://www.cubemars.com/goods-1174-AK606V30.html"
+        },
+        {
+          "label": "Peak torque",
+          "value": "9 Nm",
+          "url": "https://www.cubemars.com/goods-1174-AK606V30.html"
+        },
+        {
+          "label": "Supply",
+          "value": "24/48 V",
+          "url": "https://www.cubemars.com/goods-1174-AK606V30.html"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "6:1",
+          "url": "https://www.cubemars.com/goods-1174-AK606V30.html"
+        },
+        {
+          "label": "Weight",
+          "value": "380 g",
+          "url": "https://www.cubemars.com/goods-1174-AK606V30.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 229.90",
+          "url": "https://www.cubemars.com/goods-1174-AK606V30.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.cubemars.com/goods-1174-AK606V30.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://img.cubemars.com/products/cubemars-product-parameter/AK-Series-Module-Product-Manual-v3.0.0-Download.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.cubemars.com/how-to-use-cubemars-actuators.html"
+        },
+        {
+          "label": "SDK",
+          "url": "https://www.cubemars.com/technical-support-and-software-download.html"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "waveshare-st3215",
+      "name": "ST3215 Servo (12 V)",
+      "maker": "Waveshare",
+      "category": "Smart servo",
+      "summary": "Serial-bus servo with magnetic encoder and position, load and speed feedback for low-cost arms.",
+      "specs": [
+        {
+          "label": "Torque",
+          "value": "30 kg.cm at 12 V",
+          "url": "https://www.waveshare.com/st3215-servo.htm"
+        },
+        {
+          "label": "Speed",
+          "value": "45 rpm",
+          "url": "https://www.waveshare.com/st3215-servo.htm"
+        },
+        {
+          "label": "Position sensing",
+          "value": "4096-step magnetic encoder",
+          "url": "https://www.waveshare.com/st3215-servo.htm"
+        },
+        {
+          "label": "Bus",
+          "value": "TTL serial bus, 1 Mbps",
+          "url": "https://www.waveshare.com/st3215-servo.htm"
+        },
+        {
+          "label": "Feedback",
+          "value": "Position, load and speed",
+          "url": "https://www.waveshare.com/st3215-servo.htm"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.waveshare.com/st3215-servo.htm"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.waveshare.com/ST3215_Servo"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.waveshare.com/ST3215_Servo/Serial-Debugging-Tool-Use"
+        },
+        {
+          "label": "SDK",
+          "url": "https://docs.waveshare.com/ST3215_Servo/Python-Use"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mjbots-moteus-c1",
+      "name": "moteus-c1",
+      "maker": "mjbots",
+      "category": "Motor drive",
+      "summary": "Compact CAN-FD brushless motor controller for small robot joints.",
+      "specs": [
+        {
+          "label": "Input voltage",
+          "value": "10-51 V",
+          "url": "https://mjbots.com/products/moteus-c1"
+        },
+        {
+          "label": "Peak phase current",
+          "value": "20 A",
+          "url": "https://mjbots.com/products/moteus-c1"
+        },
+        {
+          "label": "Peak power",
+          "value": "250 W",
+          "url": "https://mjbots.com/products/moteus-c1"
+        },
+        {
+          "label": "Data rate",
+          "value": "5 Mbps CAN-FD",
+          "url": "https://mjbots.com/products/moteus-c1"
+        },
+        {
+          "label": "Size and weight",
+          "value": "38 x 38 x 9 mm, 8.9 g",
+          "url": "https://mjbots.com/products/moteus-c1"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 69",
+          "url": "https://mjbots.com/products/moteus-c1"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://mjbots.com/products/moteus-c1"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://mjbots.github.io/moteus/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://mjbots.github.io/moteus/quick-start/"
+        },
+        {
+          "label": "SDK",
+          "url": "https://github.com/mjbots/moteus"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "odrive-micro",
+      "name": "ODrive Micro",
+      "maker": "ODrive Robotics",
+      "category": "Motor drive",
+      "summary": "Small brushless motor controller with onboard encoder and CAN for compact joints.",
+      "specs": [
+        {
+          "label": "Input voltage",
+          "value": "10-30 V",
+          "url": "https://shop.odriverobotics.com/products/odrive-micro"
+        },
+        {
+          "label": "Current",
+          "value": "3.5 A continuous, 7 A peak",
+          "url": "https://shop.odriverobotics.com/products/odrive-micro"
+        },
+        {
+          "label": "Encoder",
+          "value": "Onboard",
+          "url": "https://shop.odriverobotics.com/products/odrive-micro"
+        },
+        {
+          "label": "Bus",
+          "value": "CAN 2.0B",
+          "url": "https://shop.odriverobotics.com/products/odrive-micro"
+        },
+        {
+          "label": "Size",
+          "value": "32 x 32 x 7.5 mm",
+          "url": "https://shop.odriverobotics.com/products/odrive-micro"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 89",
+          "url": "https://shop.odriverobotics.com/products/odrive-micro"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.odriverobotics.com/products/odrive-micro"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.odriverobotics.com/v/latest/index.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.odriverobotics.com/v/latest/guides/getting-started.html"
+        }
+      ],
+      "checked": "2026-12-24"
     }
   ]
 }

@@ -791,7 +791,7 @@
       "url": "https://mujin.co.jp/en/",
       "summary": "Builds MujinController software that lets industrial robots pick and palletise without hand programming.",
       "logo": "https://mujin.co.jp/wp-content/themes/mujin/assets/jp/img/favicon.ico",
-      "timeline_org": null
+      "timeline_org": "Mujin"
     },
     {
       "name": "Telexistence",
@@ -1466,7 +1466,7 @@
       "url": "https://quantum-systems.com/",
       "summary": "Makes electric vertical take-off drones for mapping and surveillance.",
       "logo": "https://quantum-systems.com/wp-content/uploads/2025/05/favicon512x512-300x300.png",
-      "timeline_org": null
+      "timeline_org": "Quantum Systems"
     },
     {
       "name": "Parrot",
@@ -2573,7 +2573,25 @@
       "url": "https://aktoria.com/",
       "summary": "Collects teleoperation data for robot learning and supplies remote robot operators and software.",
       "logo": null,
+      "timeline_org": "Aktoria"
+    },
+    {
+      "name": "Asylon Robotics",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://asylonrobotics.com/",
+      "summary": "Builds robot dogs and drones for security patrols and inspection.",
+      "logo": null,
       "timeline_org": null
+    },
+    {
+      "name": "Humyn Labs",
+      "segment": "software",
+      "country": "India",
+      "url": "https://humynlabs.ai/",
+      "summary": "Collects real-world data for training robotics and physical AI models.",
+      "logo": null,
+      "timeline_org": "Humyn Labs"
     }
   ]
 }

@@ -453,6 +453,161 @@
         }
       ],
       "checked": "2026-12-23"
+    },
+    {
+      "id": "zed-box-2-orin-nx",
+      "name": "ZED Box 2 (Orin NX)",
+      "maker": "Stereolabs",
+      "category": "Edge AI computer",
+      "summary": "Jetson Orin NX computer with GMSL2 camera inputs and CAN for mobile robot perception.",
+      "specs": [
+        {
+          "label": "AI performance",
+          "value": "Up to 117 TOPS (8 GB) or 157 TOPS (16 GB)",
+          "url": "https://www.stereolabs.com/en-ca/series/zed-box-2"
+        },
+        {
+          "label": "Camera inputs",
+          "value": "8 x GMSL2",
+          "url": "https://www.stereolabs.com/en-ca/series/zed-box-2"
+        },
+        {
+          "label": "Networking",
+          "value": "2 x GbE and 2 x CAN",
+          "url": "https://www.stereolabs.com/en-ca/series/zed-box-2"
+        },
+        {
+          "label": "Power",
+          "value": "10-32 V DC, 80 W maximum",
+          "url": "https://www.stereolabs.com/en-ca/series/zed-box-2"
+        },
+        {
+          "label": "Dimensions",
+          "value": "234.4 x 176.3 x 54 mm",
+          "url": "https://www.stereolabs.com/en-ca/series/zed-box-2"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.stereolabs.com/en-ca/series/zed-box-2"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.stereolabs.com/docs/products/embedded/zed-box-series/zed-box-2"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.stereolabs.com/docs/products/embedded/zed-box-series/zed-box-2/installation"
+        },
+        {
+          "label": "SDK",
+          "url": "https://www.stereolabs.com/en-ca/developers/release"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "arduino-ventuno-q",
+      "name": "VENTUNO Q",
+      "maker": "Arduino",
+      "category": "Single-board computer",
+      "summary": "Board pairing a Qualcomm Dragonwing processor with a real-time microcontroller for edge AI and control.",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "Qualcomm Dragonwing IQ-8275, up to 40 dense TOPS",
+          "url": "https://www.arduino.cc/product-ventuno-q/"
+        },
+        {
+          "label": "Microcontroller",
+          "value": "STM32H5F5",
+          "url": "https://www.arduino.cc/product-ventuno-q/"
+        },
+        {
+          "label": "Memory",
+          "value": "16 GB LPDDR5 and 64 GB eMMC",
+          "url": "https://www.arduino.cc/product-ventuno-q/"
+        },
+        {
+          "label": "Expansion",
+          "value": "M.2 NVMe",
+          "url": "https://www.arduino.cc/product-ventuno-q/"
+        },
+        {
+          "label": "Networking",
+          "value": "2.5 GbE and Wi-Fi 6",
+          "url": "https://www.arduino.cc/product-ventuno-q/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.arduino.cc/product-ventuno-q/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.arduino.cc/hardware/ventuno-q/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.arduino.cc/tutorials/ventuno-q/first-setup/"
+        },
+        {
+          "label": "SDK",
+          "url": "https://docs.arduino.cc/software/app-lab"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "teensy-4-1",
+      "name": "Teensy 4.1",
+      "maker": "PJRC",
+      "category": "Microcontroller board",
+      "summary": "600 MHz microcontroller board with CAN and USB host for low-level robot control.",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "ARM Cortex-M7 at 600 MHz",
+          "url": "https://www.pjrc.com/store/teensy41.html"
+        },
+        {
+          "label": "Memory",
+          "value": "1024 KB RAM and 8 MB flash",
+          "url": "https://www.pjrc.com/store/teensy41.html"
+        },
+        {
+          "label": "I/O",
+          "value": "55 digital pins, 35 PWM",
+          "url": "https://www.pjrc.com/store/teensy41.html"
+        },
+        {
+          "label": "CAN",
+          "value": "3 CAN buses",
+          "url": "https://www.pjrc.com/store/teensy41.html"
+        },
+        {
+          "label": "USB",
+          "value": "480 Mbit/s device and host",
+          "url": "https://www.pjrc.com/store/teensy41.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.pjrc.com/store/teensy41.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.pjrc.com/teensy/td_usage.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.pjrc.com/teensy/tutorial.html"
+        }
+      ],
+      "checked": "2026-12-24"
     }
   ]
 }

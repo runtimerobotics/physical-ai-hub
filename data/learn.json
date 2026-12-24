@@ -1876,6 +1876,36 @@
       "level": "advanced",
       "summary": "A toolkit for teleoperated data collection, digital twins and policy evaluation on bimanual YAM arms.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "moteus quick start",
+      "by": "mjbots",
+      "url": "https://mjbots.github.io/moteus/quick-start/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Set up, calibrate and command a moteus brushless motor controller over CAN-FD.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "ODrive getting started guide",
+      "by": "ODrive Robotics",
+      "url": "https://docs.odriverobotics.com/v/latest/guides/getting-started.html",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Wire, configure and calibrate an ODrive motor controller for a first closed-loop move.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Installing the ZED Box 2",
+      "by": "Stereolabs",
+      "url": "https://docs.stereolabs.com/docs/products/embedded/zed-box-series/zed-box-2/installation",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Set up a Jetson-based ZED Box 2 computer for multi-camera robot perception.",
+      "added": "2026-12"
     }
   ]
 }

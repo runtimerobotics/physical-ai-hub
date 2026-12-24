@@ -627,6 +627,273 @@
         }
       ],
       "checked": "2026-12-23"
+    },
+    {
+      "id": "zed-x-nano",
+      "name": "ZED X Nano",
+      "maker": "Stereolabs",
+      "category": "Stereo camera",
+      "summary": "Small global-shutter GMSL2 stereo camera with a built-in IMU for close-range robot perception.",
+      "specs": [
+        {
+          "label": "Sensors",
+          "value": "Dual 1920 x 1200 global shutter",
+          "url": "https://www.stereolabs.com/store/products/zed-x-nano-stereo-camera"
+        },
+        {
+          "label": "Frame rate",
+          "value": "Up to 120 fps at 600p",
+          "url": "https://www.stereolabs.com/store/products/zed-x-nano-stereo-camera"
+        },
+        {
+          "label": "Connection",
+          "value": "GMSL2",
+          "url": "https://www.stereolabs.com/store/products/zed-x-nano-stereo-camera"
+        },
+        {
+          "label": "IMU",
+          "value": "Built in",
+          "url": "https://www.stereolabs.com/store/products/zed-x-nano-stereo-camera"
+        },
+        {
+          "label": "Weight",
+          "value": "75 g",
+          "url": "https://www.stereolabs.com/store/products/zed-x-nano-stereo-camera"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 399",
+          "url": "https://www.stereolabs.com/store/products/zed-x-nano-stereo-camera"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.stereolabs.com/store/products/zed-x-nano-stereo-camera"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.stereolabs.com/docs/products/cameras/zedx"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.stereolabs.com/docs/products/cameras/zedx"
+        },
+        {
+          "label": "SDK",
+          "url": "https://www.stereolabs.com/en-ca/developers/release"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "orbbec-gemini-305",
+      "name": "Gemini 305",
+      "maker": "Orbbec",
+      "category": "RGB-D camera",
+      "summary": "Short-range stereo depth camera sized for wrist mounting on manipulators.",
+      "specs": [
+        {
+          "label": "Depth range",
+          "value": "4-100 cm",
+          "url": "https://store.orbbec.com/products/gemini-305"
+        },
+        {
+          "label": "Depth mode",
+          "value": "1280 x 800 at 30 fps",
+          "url": "https://store.orbbec.com/products/gemini-305"
+        },
+        {
+          "label": "RGB shutter",
+          "value": "Global shutter",
+          "url": "https://store.orbbec.com/products/gemini-305"
+        },
+        {
+          "label": "Connection",
+          "value": "USB 3.0",
+          "url": "https://store.orbbec.com/products/gemini-305"
+        },
+        {
+          "label": "Weight",
+          "value": "68 g",
+          "url": "https://store.orbbec.com/products/gemini-305"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 229",
+          "url": "https://store.orbbec.com/products/gemini-305"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://store.orbbec.com/products/gemini-305"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://doc.orbbec.com/documentation/Gemini%20305%20Documentation"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://orbbec.github.io/OrbbecSDK_v2/docs/tutorial/orbbecviewer.html"
+        },
+        {
+          "label": "SDK",
+          "url": "https://github.com/orbbec/OrbbecSDK_v2"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "realsense-d405",
+      "name": "Depth Camera D405",
+      "maker": "RealSense",
+      "category": "RGB-D camera",
+      "summary": "Close-range stereo depth camera for manipulation and inspection.",
+      "specs": [
+        {
+          "label": "Ideal range",
+          "value": "7-50 cm",
+          "url": "https://www.realsenseai.com/products/d405-series/"
+        },
+        {
+          "label": "Field of view",
+          "value": "87 x 58 degrees",
+          "url": "https://www.realsenseai.com/products/d405-series/"
+        },
+        {
+          "label": "Depth mode",
+          "value": "Up to 1280 x 720; up to 90 fps",
+          "url": "https://www.realsenseai.com/products/d405-series/"
+        },
+        {
+          "label": "Depth accuracy",
+          "value": "+/-2% at 50 cm",
+          "url": "https://www.realsenseai.com/products/d405-series/"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 325",
+          "url": "https://www.realsenseai.com/products/d405-series/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.realsenseai.com/products/d405-series/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.realsenseai.com/product-datasheets/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.realsenseai.com/get-started-depth-camera/"
+        },
+        {
+          "label": "SDK",
+          "url": "https://www.realsenseai.com/developers/"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "unitree-l2",
+      "name": "4D LiDAR L2",
+      "maker": "Unitree",
+      "category": "3D LiDAR",
+      "summary": "Compact 3D LiDAR with a built-in IMU for mapping and navigation on mobile robots.",
+      "specs": [
+        {
+          "label": "Field of view",
+          "value": "360 x 96 degrees",
+          "url": "https://www.unitree.com/L2"
+        },
+        {
+          "label": "Range",
+          "value": "30 m at 90% reflectivity",
+          "url": "https://www.unitree.com/L2"
+        },
+        {
+          "label": "Point rate",
+          "value": "64,000 points/s",
+          "url": "https://www.unitree.com/L2"
+        },
+        {
+          "label": "Interface",
+          "value": "Ethernet or UART",
+          "url": "https://www.unitree.com/L2"
+        },
+        {
+          "label": "Weight",
+          "value": "230 g",
+          "url": "https://www.unitree.com/L2"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 419",
+          "url": "https://www.unitree.com/L2"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.unitree.com/L2"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.unitree.com/download/L2"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/unitreerobotics/unilidar_sdk2"
+        }
+      ],
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "adafruit-as5600",
+      "name": "AS5600 Magnetic Angle Sensor breakout",
+      "maker": "Adafruit",
+      "category": "Magnetic encoder",
+      "summary": "Contactless angle sensor breakout for reading joint or motor shaft position over I2C.",
+      "specs": [
+        {
+          "label": "Interface",
+          "value": "I2C, STEMMA QT connector",
+          "url": "https://www.adafruit.com/product/6357"
+        },
+        {
+          "label": "Measurement range",
+          "value": "0-359 degrees",
+          "url": "https://www.adafruit.com/product/6357"
+        },
+        {
+          "label": "Magnet distance",
+          "value": "Within 3 mm",
+          "url": "https://www.adafruit.com/product/6357"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 5.95 (quantity 1-9)",
+          "url": "https://www.adafruit.com/product/6357"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.adafruit.com/product/6357"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://learn.adafruit.com/adafruit-as5600-magnetic-angle-sensor/overview"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://learn.adafruit.com/adafruit-as5600-magnetic-angle-sensor/arduino"
+        }
+      ],
+      "checked": "2026-12-24"
     }
   ]
 }
