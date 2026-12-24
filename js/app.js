@@ -877,7 +877,7 @@ function renderCompare(feed) {
   if (!rows.length) return;
   const field = (label, f) => `<tr><th scope="row">${label}</th>${rows.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
   box.innerHTML = `<div class="compare-head"><h3>Compare ${rows.length} robot${rows.length > 1 ? 's' : ''}</h3>`
-    + `${rows.length < 2 ? '<span class="muted">Tick another robot to compare.</span>' : ''}<a href="compare-robots.html?${rows.map(r=>'item='+encodeURIComponent(r.name)).join('&amp;')}">Full comparison →</a><button type="button" class="ghost" data-clear>Clear</button></div>
+    + `${rows.length < 2 ? '<span class="muted">Tick another robot to compare.</span>' : ''}<a class="cta" href="compare-robots.html?${rows.map(r=>'item='+encodeURIComponent(r.name)).join('&amp;')}">Full comparison →</a><button type="button" class="ghost" data-clear>Clear</button></div>
     <div class="compare-scroll"><table class="list compare-table">
       <thead><tr><th scope="col"></th>${rows.map((r) => `<th scope="col">${esc(r.name)}</th>`).join('')}</tr></thead>
       <tbody>${field('Maker', (r) => esc(r.maker))}${field('Type', (r) => esc(ROBOT_TYPES[r.type] || r.type))}
@@ -958,7 +958,7 @@ function showModelComparison(feed) {
     rows.map(m => '<td>' + value(m) + '</td>').join('') + '</tr>';
   box.innerHTML = '<div class="compare-head"><h3>Compare models (' + rows.length + ')</h3>' +
     (rows.length === 1 ? '<span>Choose another model below.</span>' : '') +
-    '<a href="compare-models.html?' + rows.map(m=>'item='+encodeURIComponent(m.name)).join('&amp;') + '">Full comparison →</a><button class="ghost" type="button" data-clear>Clear</button></div>' +
+    '<a class="cta" href="compare-models.html?' + rows.map(m=>'item='+encodeURIComponent(m.name)).join('&amp;') + '">Full comparison →</a><button class="ghost" type="button" data-clear>Clear</button></div>' +
     '<div class="compare-scroll" tabindex="0"><table class="list compare-table"><thead><tr><th>Model</th>' +
     rows.map(m => '<th scope="col">' + esc(m.name) + '</th>').join('') + '</tr></thead><tbody>' +
     field('Organisation', m => esc(m.org)) + field('Year', m => esc(m.year)) +
