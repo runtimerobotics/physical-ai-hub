@@ -399,10 +399,14 @@ def blog_pages():
         for section in post["sections"]:
             body += f'<h2>{esc(section["heading"])}</h2>'
             body += "".join(f"<p>{esc(p)}</p>" for p in section["paragraphs"])
+            if section.get("widget"):
+                if section["widget"] not in {"capture-point", "pixel-depth", "timing-error", "fleet-trials"}:
+                    raise ValueError(f"Unknown blog widget: {section['widget']}")
+                body += f'<div class="blog-widget" data-widget="{section["widget"]}"></div>'
             if section.get("figure"):
                 body += figure(section["figure"])
         body += "<h2>Sources</h2><ul>" + "".join(f'<li>{ext(s["url"], esc(s["label"]))}</li>' for s in post["sources"])
-        write(path, title, summary, body + "</ul></article>", day, "article", post.get("cover"))
+        write(path, title, summary, body + "</ul></article>" + ('<script src="js/blog-widgets.js" defer></script>' if any(s.get("widget") for s in post["sections"]) else ""), day, "article", post.get("cover"))
         rows.append(dict(added=day + "T00:00:00+05:30", date=day, title=title, category="Blog",
                          text=summary, link=SITE + path, guid=SITE + path))
     intro = "Practical guides to robot learning, perception and control."

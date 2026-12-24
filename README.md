@@ -105,3 +105,5 @@ Pages CI runs offline Python tests and, on non-scheduled runs, a local Chromium 
 ## Blog images
 
 A post in `data/blogs.json` may have a `cover`, and each section may have a `figure`: `{"src": "assets/blog/<slug>/name.png", "alt": "...", "caption": "...", "width": 1200, "height": 627}`. Use only images made for the Hub or with a licence that permits reuse, and credit them in the caption. The cover is also the link preview on LinkedIn and X.
+
+A section may also name a `widget` (an interactive calculator from `js/blog-widgets.js`): `capture-point`, `pixel-depth`, `timing-error` or `fleet-trials`.
