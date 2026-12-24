@@ -149,7 +149,7 @@ def nav(current=""):
 
 def footer():
     """Official outbound channels, available without JavaScript on every generated page."""
-    return """<footer class="site-footer"><nav class="hub-social-links" aria-label="Follow and support Physical AI Hub"><a href="https://x.com/physicalaihub" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/physicalaihub/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/showcase/physicalai-hub" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="coffee-link" href="https://buymeacoffee.com/physicalaihub" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></nav></footer>"""
+    return """<footer class="site-footer"><nav class="hub-social-links" aria-label="Follow and support Physical AI Hub"><a href="https://x.com/physicalaihub" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/physicalaihub/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/showcase/physicalai-hub" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:hubphysicalai@gmail.com">Email us</a><a class="coffee-link" href="https://buymeacoffee.com/physicalaihub" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></nav></footer>"""
 
 
 def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-image.png", ld=None):
