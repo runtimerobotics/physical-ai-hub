@@ -328,7 +328,7 @@ def tab_pages(data):
     j = load("jobs.json")
     hiring = sorted(j["companies"], key=lambda x: -x.get("open", 0))
     pages.append((*tab_page("jobs", "Jobs in Physical AI and robotics · Physical AI Hub", "Jobs in Physical AI",
-        f"{len(j['jobs'])} open jobs at {len(hiring)} robotics and Physical AI companies, refreshed several times a day. Each company links to its own job board.",
+        f"{sum(x.get('open', 0) for x in hiring):,} open roles at {len(hiring)} robotics and Physical AI companies, refreshed several times a day. Each company links to its own job board.",
         [("Companies hiring", [item(ext(x["board"], esc(x["name"])), f'{x.get("open", 0)} open roles') for x in hiring])],
         [x["name"] for x in hiring]), j["updated"][:10]))
 

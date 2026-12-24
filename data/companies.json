@@ -71,7 +71,7 @@
       "url": "https://www.ubtrobot.com/",
       "summary": "Builds Walker humanoids for factories and service and education robots.",
       "logo": "https://owebsite-cdn.ubtrobot.com/zhandian.ico",
-      "timeline_org": null
+      "timeline_org": "UBTECH"
     },
     {
       "name": "Fourier",
@@ -89,7 +89,7 @@
       "url": "https://www.agibot.com/",
       "summary": "Builds humanoid and wheeled general-purpose robots and releases large robot-learning datasets.",
       "logo": "https://www.agibot.com/favicon.ico",
-      "timeline_org": null
+      "timeline_org": "AGIBOT"
     },
     {
       "name": "Galbot",
@@ -161,7 +161,7 @@
       "url": "https://thehumanoid.ai/",
       "summary": "Builds general-purpose humanoid robots for industrial work.",
       "logo": "https://thehumanoid.ai/wp-content/uploads/2024/12/cropped-DARK_W_BG_ROUNDED-180x180.png",
-      "timeline_org": null
+      "timeline_org": "Humanoid"
     },
     {
       "name": "The Bot Company",
@@ -314,7 +314,7 @@
       "url": "https://generalistai.com/",
       "summary": "Trains large robot models on its own large-scale manipulation data.",
       "logo": "https://generalistai.com/assets/favicon/apple-touch-icon.png",
-      "timeline_org": null
+      "timeline_org": "Generalist AI"
     },
     {
       "name": "Dyna Robotics",
@@ -330,9 +330,9 @@
       "segment": "foundation",
       "country": "USA",
       "url": "https://www.worldlabs.ai/",
-      "summary": "Builds large world models that generate explorable 3D worlds.",
+      "summary": "Builds large world models that generate explorable 3D worlds. Owned by AMD since November 2026.",
       "logo": "https://worldlabs.ai/favicon.ico",
-      "timeline_org": null
+      "timeline_org": "World Labs"
     },
     {
       "name": "Google DeepMind",
@@ -593,7 +593,7 @@
       "url": "https://www.horizon.auto/",
       "summary": "Makes AI chips and software for driver assistance and self-driving.",
       "logo": "https://www.horizon.auto/favicon.png",
-      "timeline_org": null
+      "timeline_org": "Horizon Robotics"
     },
     {
       "name": "Oxa",
@@ -638,7 +638,7 @@
       "url": "https://gatik.ai/",
       "summary": "Runs autonomous box trucks for short-haul delivery.",
       "logo": "https://www.gatik.ai/assets/images/apple-touch-icon.png",
-      "timeline_org": null
+      "timeline_org": "Gatik"
     },
     {
       "name": "Torc Robotics",
@@ -719,7 +719,7 @@
       "url": "https://www.symbotic.com/",
       "summary": "Builds AI-driven robotic warehouse systems for large retailers.",
       "logo": "https://www.symbotic.com/wp-content/uploads/2026/03/favicon@3x.webp",
-      "timeline_org": null
+      "timeline_org": "Symbotic"
     },
     {
       "name": "Locus Robotics",
@@ -1295,7 +1295,7 @@
       "url": "https://www.robco.de/",
       "summary": "Makes modular robot arms for small and medium manufacturers.",
       "logo": "https://cdn.prod.website-files.com/68f2341d705f07db40d6f962/68f2341d705f07db40d6ffef_Rmark%20dark.png",
-      "timeline_org": null
+      "timeline_org": "RobCo"
     },
     {
       "name": "Shadow Robot",
@@ -1358,7 +1358,7 @@
       "url": "https://www.anybotics.com/",
       "summary": "Makes the ANYmal quadruped for industrial inspection.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "ANYbotics"
     },
     {
       "name": "Ghost Robotics",
@@ -1376,7 +1376,7 @@
       "url": "https://www.deeprobotics.cn/en",
       "summary": "Makes industrial quadrupeds and humanoids.",
       "logo": "https://www.deeprobotics.cn/favicon.ico",
-      "timeline_org": null
+      "timeline_org": "DEEP Robotics"
     },
     {
       "name": "Clearpath Robotics",
@@ -1520,7 +1520,7 @@
       "url": "https://www.anduril.com/",
       "summary": "Defence company building autonomous drones and the Lattice autonomy software.",
       "logo": "https://www.anduril.com/assets/favicon/apple-touch-icon.xxx1TpF2gg.png",
-      "timeline_org": null
+      "timeline_org": "Anduril"
     },
     {
       "name": "Wing",
@@ -1682,7 +1682,7 @@
       "url": "https://burro.ai/",
       "summary": "Makes autonomous carts that follow farm workers and move crops.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "Burro"
     },
     {
       "name": "Scythe Robotics",
@@ -1707,7 +1707,7 @@
       "segment": "home",
       "country": "USA",
       "url": "https://www.irobot.com/",
-      "summary": "Maker of the Roomba robot vacuum.",
+      "summary": "Maker of the Roomba robot vacuum. Owned by Picea Robotics since January 2026.",
       "logo": "https://www.irobot.com/on/demandware.static/Sites-iRobotUS-Site/-/default/dwcd023831/images/favicons/favicon-196x196.png",
       "timeline_org": "iRobot"
     },
@@ -2060,7 +2060,7 @@
       "url": "https://tutorintelligence.com/",
       "summary": "Rents out remotely supervised robot workers for packing and palletizing, paid by the hour, and uses that work to train its models.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "Tutor Intelligence"
     },
     {
       "name": "Robot Era",
@@ -2114,7 +2114,7 @@
       "url": "https://www.sunday.ai/",
       "summary": "Makes Memo, a home robot for household chores.",
       "logo": "https://www.sunday.ai/apple-touch-icon.png",
-      "timeline_org": null
+      "timeline_org": "Sunday"
     },
     {
       "name": "Rhoda AI",
@@ -2123,7 +2123,7 @@
       "url": "https://www.rhoda.ai/",
       "summary": "Trains robot foundation models on internet video and builds its own robots for factory and logistics work.",
       "logo": "https://www.rhoda.ai/assets/images/logo/favicon.svg",
-      "timeline_org": null
+      "timeline_org": "Rhoda AI"
     },
     {
       "name": "MagicLab",
@@ -2249,7 +2249,7 @@
       "url": "https://sunriserobotics.co/",
       "summary": "Builds autonomous two-armed robot cells that slot into existing factory lines to take over manual production steps.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "Sunrise Robotics"
     },
     {
       "name": "THEKER",
@@ -2393,7 +2393,7 @@
       "url": "https://www.dmrobot.com/about.html",
       "summary": "Develops optical tactile sensors and teleoperation systems for robot manipulation.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "Daimon Robotics"
     },
     {
       "name": "LionsBot",
@@ -2402,7 +2402,7 @@
       "url": "https://www.lionsbot.com/",
       "summary": "Builds autonomous floor-cleaning robots for hospitals, airports and logistics centres.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "LionsBot"
     },
     {
       "name": "Hakuou Robotics",
@@ -2411,7 +2411,7 @@
       "url": "https://hakuou.co.jp/",
       "summary": "Makes AutoFork autonomous forklifts that recognise pallets with onboard cameras.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "Hakuou Robotics"
     },
     {
       "name": "Artly",
@@ -2420,7 +2420,7 @@
       "url": "https://artly.coffee/pages/about-artly",
       "summary": "Uses machine vision and deep learning to teach robotic baristas to make coffee.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "Artly"
     },
     {
       "name": "Noah Medical",
@@ -2447,7 +2447,7 @@
       "url": "https://developer.d-robotics.cc/en/rdkx5",
       "summary": "Provides robot development tools and the RDK X5 kit based on the Sunrise 5 chip.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "D-Robotics"
     },
     {
       "name": "Orboh",
@@ -2582,7 +2582,7 @@
       "url": "https://asylonrobotics.com/",
       "summary": "Builds robot dogs and drones for security patrols and inspection.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "Asylon Robotics"
     },
     {
       "name": "Humyn Labs",

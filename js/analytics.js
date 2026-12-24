@@ -10,7 +10,7 @@
   // one view per tab: filters and search text in the # part are never sent
   window.pageView = () => {
     const tab = location.hash.match(/^#\/([a-z]+)/)?.[1];
-    const path = tab && tab !== 'story' ? `/${tab}` : location.pathname;
+    const path = tab ? `/${tab}` : location.pathname;
     if (choice !== 'yes' || path === last) return;
     last = path;
     gtag('set', { page_location: location.origin + path + location.search, page_title: document.title });

@@ -32,6 +32,7 @@ class InsightsTest(unittest.TestCase):
         self.assertEqual(counts["robots"],len(insights.load("robots")["robots"]))
         self.assertEqual(counts["models"],len(insights.load("models")["models"]))
         self.assertEqual(counts["funding"],sum(t["category"]=="funding" for t in insights.load("timeline")))
+        self.assertEqual(counts["jobs"],sum(c["open"] for c in insights.load("jobs")["companies"]))
         self.assertTrue(all(r.get("title") and r.get("url") for group in highlights.values() for r in group))
         self.assertEqual(len(highlights["today"]),3)
         self.assertTrue(highlights["robot"][0]["credit"])
@@ -45,6 +46,12 @@ class InsightsTest(unittest.TestCase):
                                    entry("c","2026-12-18","event"),entry("d","2026-12-20","robot")])
         self.assertEqual([r["title"] for r in rows],["a","d","c"])
         self.assertEqual(len({r["scene"] for r in rows}),3)
+
+    def test_home_jobs_are_robot_roles_from_different_companies(self):
+        job=lambda title,company,posted: dict(title=title,company=company,posted=posted)
+        jobs=[job("Senior General Ledger Accountant","A","2026-12-05"),job("Talent Partner","B","2026-12-04"),job("Controls Engineer","A","2026-12-03"),
+              job("ML Engineer","A","2026-12-02"),job("Robot Technician","B","2026-12-01"),job("Undated Engineer","C","")]
+        self.assertEqual([j["title"] for j in insights.home_jobs(jobs)],["Controls Engineer","Robot Technician"])
 
     def test_spotlight_needs_a_licensed_photo(self):
         robot=dict(name="X",maker="M",summary="s",image="https://example.org/press.jpg",timeline=None)

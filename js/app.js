@@ -141,11 +141,15 @@ function matches(e, ignoreCat = false) {
   const y = yr(e);
   if (y < state.from || y > state.to) return false;
   if (state.key && e.significance !== 3) return false;
+  const org = /^"(.+)"$/.exec(state.q)?.[1].toLowerCase(); // a quoted name is a whole organization: "Embo" is not "embodied"
+  if (org) return e.organizations.some((o) => o.toLowerCase() === org);
   if (state.q) return e._text.includes(state.q.toLowerCase());
   return true;
 }
 
 // ---------- controls ----------
+// Runs fn once the reader pauses, so slow phones do not redraw a long list for every letter.
+const afterTyping = (fn) => { let timer; return () => { clearTimeout(timer); timer = setTimeout(fn, 150); }; };
 function buildControls() {
   $('#cats').innerHTML = Object.entries(CATS).map(([k, label]) =>
     `<button type="button" class="chip cat-${k}" data-cat="${k}" aria-pressed="true">${icon(k)}${label}</button>`).join('');
@@ -163,7 +167,8 @@ function buildControls() {
     .map((t) => `<option value="${esc(t)}">${esc(t)} (${counts[t]})</option>`).join(''));
 
   for (const id of ['from', 'to']) { $('#' + id).min = YEARS[0]; $('#' + id).max = YEARS[1]; }
-  $('#q').addEventListener('input', (ev) => { state.q = ev.target.value.trim(); commit(); });
+  const commitSoon = afterTyping(() => commit());
+  $('#q').addEventListener('input', (ev) => { state.q = ev.target.value.trim(); commitSoon(); });
   $('#tag').addEventListener('change', (ev) => { state.tag = ev.target.value; commit(); });
   $('#from').addEventListener('change', (ev) => { setYears(state, clampYear(ev.target.value, YEARS[0]), state.to); commit(); });
   $('#to').addEventListener('change', (ev) => { setYears(state, state.from, clampYear(ev.target.value, YEARS[1])); commit(); });
@@ -670,10 +675,11 @@ const loadFeed = (name) => (FEEDS[name] ??= fetch(`data/${name}.json`).then((r) 
   .catch((err) => { delete FEEDS[name]; throw err; })); // a failed load is tried again when the tab is reopened
 const showCount = (tab, n, total, what) => { $(`#${tab}-count`).textContent = `Showing ${n.toLocaleString('en')} of ${total.toLocaleString('en')} ${what}`; };
 // whole days between today and a date, by the reader's calendar; a date without a time is already a calendar day
-const daysAgo = (iso) => Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso.length === 10 ? `${iso}T00:00` : iso).setHours(0, 0, 0, 0)) / 864e5);
+const localDate = (iso) => new Date(iso.length === 10 ? `${iso}T00:00` : iso);
+const daysAgo = (iso) => Math.round((new Date().setHours(0, 0, 0, 0) - localDate(iso).setHours(0, 0, 0, 0)) / 864e5);
 const ago = (iso) => {
   const d = daysAgo(iso);
-  return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : new Date(iso).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
+  return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : localDate(iso).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
 };
 const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 const mainLink = (url, label) => ext(url, label).replace('<a ', '<a class="card-main" ');
@@ -751,9 +757,10 @@ let jobsReady = false, jobsShown = JOBS_PAGE;
 const REGIONS = {
   india: /\b(india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|gurugram|gurgaon|noida|ahmedabad|kochi|coimbatore)\b/i,
   // State codes are case-sensitive (", CA"), names are not; no code clashes with a Canadian province.
-  us: { test: (s) => /\b(united states|usa|u\.s\.|us|california|texas|massachusetts|pennsylvania|michigan|colorado|illinois|new york|arizona|ohio|virginia|oregon|florida|utah|nevada|tennessee|north carolina|minnesota|new jersey|maryland|wisconsin|indiana|missouri|san francisco|sf|nyc|bay area|silicon valley|santa clara|mountain view|palo alto|sunnyvale|san jose|san mateo|redwood city|menlo park|los angeles|san diego|chicago|phoenix|miami|boston|pittsburgh|seattle|austin|houston|dallas|detroit|denver|atlanta)\b/i.test(s)
-    || /[,(]\s*(A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[DLNA]|K[SY]|LA|M[EDAINSOT]|N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY])\b/.test(s) },
-  europe: /\b(europe|emea|eu|uk|united kingdom|england|scotland|london|oxford|edinburgh|bristol|ireland|dublin|germany|deutschland|munich|münchen|berlin|hamburg|stuttgart|france|paris|lyon|toulouse|switzerland|zurich|zürich|lausanne|netherlands|amsterdam|eindhoven|delft|denmark|copenhagen|odense|sweden|stockholm|gothenburg|norway|oslo|finland|helsinki|poland|warsaw|krakow|spain|madrid|barcelona|italy|milan|turin|portugal|lisbon|austria|vienna|belgium|brussels|czechia|czech republic|prague|estonia|tallinn|slovenia|ljubljana|bulgaria|sofia|romania|bucharest|greece|athens|hungary|budapest|croatia|zagreb|lithuania|vilnius|latvia|riga|ukraine|kyiv)\b/i,
+  // A code is ignored beside a European or Indian place: "Munich, DE" is Germany, not Delaware.
+  us: { test: (s) => /\bu\.s\.|\bd\.c\.|^dc$|\b(united states|usa|us|kentucky|connecticut|california|texas|massachusetts|pennsylvania|michigan|colorado|illinois|new york|arizona|ohio|virginia|oregon|florida|utah|nevada|tennessee|north carolina|minnesota|new jersey|maryland|wisconsin|indiana|missouri|san francisco|sf|nyc|bay area|silicon valley|santa clara|mountain view|palo alto|sunnyvale|san jose|san mateo|redwood city|menlo park|los angeles|san diego|chicago|phoenix|miami|boston|pittsburgh|seattle|austin|houston|dallas|detroit|denver|atlanta|fremont|ann arbor|san antonio)\b/i.test(s)
+    || !['europe', 'india'].some((r) => REGIONS[r].test(s)) && /[,(]\s*(A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[DLNA]|K[SY]|LA|M[EDAINSOT]|N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY])\b/.test(s) },
+  europe: /\b(europe|emea|eu|uk|united kingdom|england|scotland|london|oxford|wallingford|edinburgh|bristol|ireland|dublin|germany|deutschland|munich|münchen|berlin|hamburg|stuttgart|france|paris|cambrai|lyon|toulouse|switzerland|zurich|zürich|lausanne|netherlands|amsterdam|eindhoven|delft|denmark|copenhagen|odense|sweden|stockholm|gothenburg|norway|oslo|finland|helsinki|tampere|poland|warsaw|krakow|spain|madrid|barcelona|italy|milan|turin|portugal|lisbon|austria|vienna|belgium|brussels|czechia|czech republic|european union|prague|estonia|tallinn|slovenia|ljubljana|bulgaria|sofia|romania|bucharest|greece|athens|hungary|budapest|croatia|zagreb|lithuania|vilnius|latvia|riga|ukraine|kyiv)\b/i,
   // CJK place names sit outside \b, which only knows ASCII word characters.
   japan: /\b(japan|tokyo|osaka|yokohama|kyoto|nagoya|fukuoka|aichi|okazaki|shizuoka|susono|kanagawa)\b|日本|東京|大阪|横浜|京都|名古屋|愛知|静岡|神奈川/i,
   china: /\b(china|shanghai|beijing|shenzhen|hangzhou|guangzhou|suzhou|hong kong|wuhan|chengdu|nanjing)\b|中国|上海|北京|深圳|杭州|广州|苏州/i,
@@ -930,7 +937,7 @@ async function renderCompanies() {
       <p class="meta"><span>${esc(SEGMENTS[c.segment] || c.segment)}</span> · ${esc(c.country)}</p>
       <h3>${brandMark(c.name, c.logo)}<a href="company-${c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.html">${esc(c.name)}</a></h3>
       <p>${esc(c.summary)}</p>
-      <p class="robot-actions">${ext(c.url, 'Website ↗')}${c.timeline_org ? ` <a href="#/list?q=${encodeURIComponent(c.timeline_org)}">On the timeline</a>` : ''}`
+      <p class="robot-actions">${ext(c.url, 'Website ↗')}${c.timeline_org ? ` <a href="#/list?q=${encodeURIComponent(`"${c.timeline_org}"`)}">On the timeline</a>` : ''}`
       + `${board ? ` ${ext(board.board, `${board.open} open roles ↗`)}` : ''}${report('Company', c.name)}</p>
     </li>`;
   }).join('') || '<li class="hint">No companies match.</li>';
@@ -1083,7 +1090,8 @@ async function renderPapers() {
     feed.papers.forEach((p) => (n[p.topic] = (n[p.topic] || 0) + 1));
     $('#papers-topic').insertAdjacentHTML('beforeend', Object.entries(feed.topics).filter(([k]) => n[k])
       .map(([k, v]) => `<option value="${k}">${esc(v)} (${n[k]})</option>`).join(''));
-    for (const id of ['#papers-q', '#papers-topic', '#papers-code']) $(id).addEventListener('input', renderPapers);
+    $('#papers-q').addEventListener('input', afterTyping(renderPapers));
+    for (const id of ['#papers-topic', '#papers-code']) $(id).addEventListener('input', renderPapers);
     $('#papers-sort').addEventListener('input', (ev) => { state.paperOrder = ev.target.value; commit(); });
     $('#paper-eras').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-era]');

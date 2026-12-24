@@ -258,7 +258,7 @@
   dialog.append(line, filters, status, list);
   updateButtons();
   document.body.append(dialog);
-  let loading, jobLoading, jobsReady = false, missing = 0;
+  let loading, jobLoading, ready = false, jobsReady = false, missing = 0;
   const records = [];
   const normalize = s => s.toLowerCase().replace(/[-_]/g, ' ');
   function add(label, title, href, more = '') {
@@ -323,9 +323,11 @@
     const matches = pool.filter(r => (!scope.value || r.label.split(' · ')[0] === scope.value) &&
       (q ? words.every(w => r.terms.includes(w)) : onlySaved || scope.value || r.label === 'Section'));
     if (q) matches.sort((a,b) => rank(a)-rank(b));
+    const jobsPending = jobLoading && !jobsReady && !onlySaved && (!scope.value || scope.value === 'Jobs');
+    const pending = !onlySaved && (!ready || jobsPending);
     status.textContent = (onlySaved && !saved.size ? 'Use Save beside a result to keep it in this browser.' :
-      (q || onlySaved || scope.value) ? (matches.length ? 'Showing ' + Math.min(limit,matches.length) + ' of ' + matches.length + ' matches' : 'No matches. Try a different term.') : 'Browse sections')
-      + (jobLoading && !jobsReady && !onlySaved && (!scope.value || scope.value === 'Jobs') ? ' · Loading job matches…' : '') + (missing ? ' · Some sources unavailable' : '') + (temporary ? ' · Session only' : '');
+      (q || onlySaved || scope.value) ? (matches.length ? 'Showing ' + Math.min(limit,matches.length) + ' of ' + matches.length + ' matches' : pending ? 'Loading search…' : 'No matches. Try a different term.') : 'Browse sections')
+      + (jobsPending && matches.length ? ' · Loading job matches…' : '') + (missing ? ' · Some sources unavailable' : '') + (temporary ? ' · Session only' : '');
     list.replaceChildren();
     for (const r of matches.slice(0,limit)) {
       const a = make('a');
@@ -363,7 +365,7 @@
     render();
     if (!loading) {
       if (!savedMode) status.textContent = 'Loading search…';
-      loading = loadIndex().then(() => render());
+      loading = loadIndex().then(() => { ready = true; render(); });
     }
   };
   input.oninput = () => render();

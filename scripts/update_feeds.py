@@ -57,7 +57,7 @@ COMPANIES = [
     ("Viam", "greenhouse", "viamrobotics"),
     ("Locus Robotics", "greenhouse", "locusrobotics"),
     ("Diligent Robotics", "greenhouse", "diligentrobotics"),
-    ("XPeng", "greenhouse", "xpengmotors"),
+    ("XPENG", "greenhouse", "xpengmotors"),
     ("Dexory", "greenhouse", "dexory"),
     ("Auterion", "greenhouse", "auterion"),
     ("NavVis", "greenhouse", "navvis"),
@@ -189,7 +189,7 @@ LOGOS = {
     "Mujin": "https://framerusercontent.com/images/GaWdMmVtiRxsghsJbNs6ggSBfU.png",
     "Woven by Toyota": "https://woven.toyota/common/favicons/favicon-96x96.png",
     "WeRide": "https://www.weride.ai/favicon.ico",
-    "XPeng": "https://a-cdn.xpeng.com/mall/public/favicon.svg",
+    "XPENG": "https://a-cdn.xpeng.com/mall/public/favicon.svg",
     "RobCo": "https://cdn.prod.website-files.com/68f2341d705f07db40d6f962/68f2341d705f07db40d6ffee_mark%20dark.png",
     "Oxa": "https://oxa.tech/images/favicons/favicon.svg",
     "Monumental": "https://www.monumental.co/favicon.svg",
@@ -377,7 +377,8 @@ def jobs_for(name, kind, board):
     jobs = [j for j in jobs if j["url"].startswith("https://")]  # the address becomes a link on the site
     jobs.sort(key=lambda j: j["posted"], reverse=True)
     jobs = unique_jobs(jobs)
-    jobs = [j for j in jobs if not NOT_A_JOB.search(j["title"])]
+    # Waymo's "PERM" rows are legal notices for visa applications, not vacancies
+    jobs = [j for j in jobs if not NOT_A_JOB.search(j["title"]) and not (j["location"] or "").startswith("PERM")]
     return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs), "logo": LOGOS.get(name)}, jobs[:JOBS_PER_COMPANY]
 
 

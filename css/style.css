@@ -939,6 +939,10 @@ body:is([data-view="story"],[data-view="list"]) .toolbar > * {max-width:1520px;m
 #story .track {row-gap:1rem;}
 #story .year-mark {margin:.65rem 0 .15rem;}
 #story .entry.right {margin-top:0;}
+@media (min-width:761px) { /* cards in a row now start level, so the right-hand icon sits below the left one */
+  #story .entry.right .node {top:4.6rem;}
+  #story .entry.right::after {top:calc(4.6rem + 18px);}
+}
 #view-list {padding-top:.7rem;}
 #era-jump {max-width:10rem;}
 @media (max-width:760px) {

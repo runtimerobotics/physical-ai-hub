@@ -52,6 +52,19 @@ def aliases(company):
     return {norm(company["name"]), norm(company.get("timeline_org"))} - {""}
 
 
+# Roles any company has; Home shows the ones that are about robots.
+OFFICE_ROLE = re.compile(r"recruit|talent|payroll|legal|counsel|paralegal|account|ledger|financ|tax\b|human resources|\bhr\b|people|office|assistant|sales|marketing|procurement|buyer", re.I)
+
+
+def home_jobs(jobs):
+    """The three newest dated jobs that are not office roles, one per company."""
+    newest = {}
+    for j in sorted(jobs, key=lambda j: j.get("posted") or "", reverse=True):
+        if j.get("posted") and not OFFICE_ROLE.search(j["title"]):
+            newest.setdefault(j["company"], j)
+    return list(newest.values())[:3]
+
+
 def exact_org(name, company):
     # No substring or guessed parent/subsidiary matches.
     return norm(name) in aliases(company)
@@ -331,19 +344,20 @@ def home_content(recent):
     models=load("models")["models"]
     papers=load("papers")["papers"]
     companies=load("companies")["companies"]
-    jobs=load("jobs")["jobs"]
+    job_feed=load("jobs")
+    jobs=job_feed["jobs"]
     events=load("events")["events"]
     news=load("news")["items"]
     blogs=load("blogs")
     timeline=load("timeline")
     learn=load("learn")["items"]
-    counts=dict(robots=len(robots),models=len(models),papers=len(papers),companies=len(companies),jobs=len(jobs),events=sum(x["end"]>=today.isoformat() for x in events),learn=len(learn),funding=sum(x["category"]=="funding" for x in timeline))
+    counts=dict(robots=len(robots),models=len(models),papers=len(papers),companies=len(companies),jobs=sum(c.get("open",0) for c in job_feed["companies"]),events=sum(x["end"]>=today.isoformat() for x in events),learn=len(learn),funding=sum(x["category"]=="funding" for x in timeline))
     row=lambda title,url,meta:dict(title=title,url=url,meta=meta)
     news_rows=[row(x["title"],x["url"],(x.get("date") or "Undated")+" · "+x["source"]) for x in sorted(news,key=lambda x:x.get("date") or "",reverse=True)[:3]]
     latest_models=[row(x["title"],"compare-models.html?item="+quote(x["title"]),x["added"][:10]+" · Added to Hub") for x in sorted(recent,key=lambda x:x["added"],reverse=True) if x["category"]=="AI model"][:3]
     funding=[row(x["title"],"e/"+x["id"]+".html",x["date"]+" · "+deal_amount(x["funding"])) for x in sorted(timeline,key=lambda x:x["date"],reverse=True) if x["category"]=="funding" and x.get("funding")][:3]
     recent_papers=[row(x["title"],x["link"],x["added"][:10]+" · Added to Hub") for x in sorted(recent,key=lambda x:x["added"],reverse=True) if x["category"]=="Paper"][:3]
     upcoming=[row(x["name"],x["url"],x["start"]+" · "+x["place"]) for x in sorted(events,key=lambda x:x["start"]) if x["end"]>=today.isoformat()][:3]
-    job_rows=[row(x["title"],x["url"],x["company"]+" · "+x["location"]+" · "+x["posted"]) for x in sorted(jobs,key=lambda x:x.get("posted") or "",reverse=True) if x.get("posted")][:3]
+    job_rows=[row(x["title"],x["url"],x["company"]+" · "+x["location"]+" · "+x["posted"]) for x in home_jobs(jobs)]
     blog_rows=[row(x["title"],"blog-"+x["slug"]+".html",x["date"]+" · "+x["category"]) for x in sorted(blogs,key=lambda x:x["date"],reverse=True)[:1]]
     return counts,dict(news=news_rows,models=latest_models,papers=recent_papers,funding=funding,events=upcoming,jobs=job_rows,blog=blog_rows,today=top_stories(timeline),robot=robot_spotlight(robots,timeline,today))

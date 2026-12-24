@@ -56,7 +56,10 @@ const BASE = 'http://127.0.0.1:8765/';
       await page.selectOption('#component-slot-0','dynamixel-xm430-w350');
       assert.match(await page.locator('#component-output').innerText(),/Stall torque/);
       await page.goto(BASE+'sensors.html');await page.waitForSelector('.directory-controls:not([hidden])');
-      await page.fill('#directory-query','RealSense');assert.match(await page.locator('#directory-count').innerText(),/1 of /);
+      await page.fill('#directory-query','RealSense');
+      const {products}=await (await page.request.get(BASE+'data/sensors.json')).json();
+      const realSense=products.filter(p=>JSON.stringify(p).includes('RealSense')).length;assert(realSense>1);
+      assert.match(await page.locator('#directory-count').innerText(),new RegExp(`${realSense} of `));
       // A link to another tab is drawn without waiting for the timeline, and never shows Home.
       let release;const held=new Promise(r=>{release=r;});
       const slow=await browser.newPage({viewport,reducedMotion:'reduce'});
@@ -92,6 +95,32 @@ const BASE = 'http://127.0.0.1:8765/';
       await page.selectOption('#jobs-region','india');await page.selectOption('#jobs-age','7');await page.fill('#jobs-q','controls');
       const linkedIn=new URL(await page.locator('#jobs-linkedin').getAttribute('href')).searchParams;
       assert.deepEqual(['keywords','location','f_TPR'].map(k=>linkedIn.get(k)),['robotics controls','India','r604800']);
+      // Dates and regions, read from the west coast of America.
+      const west=await (await browser.newContext({viewport,timezoneId:'America/Los_Angeles'})).newPage();
+      const places=['Fremont Office','Washington, D.C.','Austin, TX','Munich, DE','Wallingford','Toronto, ON'];
+      await west.route('**/*',route=>{const u=route.request().url();if(!u.startsWith(BASE))return route.abort();
+        if(u.endsWith('/jobs.json'))return route.fulfill({json:{updated:'2026-01-15T00:00:00Z',companies:[{name:'A',board:'https://a.co',open:6}],jobs:places.map((location,i)=>({title:'Engineer '+i,company:'A',location,url:'https://a.co/'+i,posted:'2026-01-15'}))}});
+        route.continue();});
+      await west.goto(BASE+'#/jobs');await west.waitForSelector('#jobs-body a');
+      assert.match(await west.locator('#jobs-body .date').first().innerText(),/Jan 15, 2026/);
+      for(const [region,count] of [['us',3],['europe',2]]){await west.selectOption('#jobs-region',region);assert.equal(await west.locator('#jobs-body a').count(),count,region);}
+      await west.context().close();
+      // Timeline: a company link lists that organization only, typing filters after a pause, and icons do not overlap.
+      await page.goto(BASE+'#/list?q=%22Embo%22');await page.waitForFunction(()=>document.querySelectorAll('#view-list tbody tr').length===1);
+      await page.goto(BASE+'#/story');await page.waitForSelector('#story .entry');
+      assert.equal(await page.evaluate(()=>{const n=[...document.querySelectorAll('#story .node')].map(e=>e.getBoundingClientRect());return n.filter((a,i)=>n.slice(i+1,i+4).some(b=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)).length;}),0);
+      const all=await page.locator('#story .entry').count();
+      await page.locator('#q').pressSequentially('waymo');await page.waitForFunction(n=>{const c=document.querySelectorAll('#story .entry').length;return c>0&&c<n;},all);
+      assert.equal(await page.locator('#q').inputValue(),'waymo');
+      // Site search does not claim "no matches" while it is still loading.
+      const searching=await browser.newPage({viewport});let answer;const wait=new Promise(r=>{answer=r;});
+      await searching.route('**/*',async route=>{const u=route.request().url();if(!u.startsWith(BASE))return route.abort();if(/data\/search/.test(u))await wait;await route.continue();});
+      await searching.goto(BASE+'sensors.html');await searching.keyboard.press('Control+k');
+      if(!await searching.locator('dialog[open] input').count())await searching.locator('button[aria-label*="Search"]').first().click();
+      await searching.locator('dialog[open] input').first().fill('waymo');
+      assert.match(await searching.locator('dialog[open]').innerText(),/Loading search/);assert.doesNotMatch(await searching.locator('dialog[open]').innerText(),/No matches/);
+      answer();await searching.waitForFunction(()=>/Showing \d+ of/.test(document.querySelector('dialog[open]').innerText));
+      await searching.close();
       // Short screens: the toolbar scrolls away. Narrow ones: the Latest switch fits.
       await page.setViewportSize({width:844,height:390});await page.goto(BASE+'#/story');await page.waitForSelector('#story .entry');
       await page.evaluate(()=>scrollTo(0,3000));
