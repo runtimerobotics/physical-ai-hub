@@ -3689,6 +3689,182 @@
    "url": "https://arxiv.org/abs/1707.02286",
    "code": null,
    "timeline": null
+  },
+  {
+   "title": "World Representation Policy: Predictive World Modeling for Scalable Robot Learning Beyond Visual Reconstruction",
+   "authors": "Sun, Suo, Yang, Yang, Song, Xie, Gao, Zeng, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "Predicts the future in semantic, motion and geometry representations instead of reconstructing video. The authors study pretraining on egocentric video and robot data.",
+   "url": "https://arxiv.org/abs/2612.36783",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MemSeek: Learning Whole-Body Search and Spatial-Memory Recall for Humanoid VLAs",
+   "authors": "Cho, Kim, Baek, Park, Park, Iyer, Park, Lieu, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "MemSeek combines active visual search with a memory of objects out of view, so one humanoid policy can find items and return to them. It is tested on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.36166",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "CoMeBench: A Contract-Structured Benchmark for Memory-Dependent Humanoid Loco-Manipulation",
+   "authors": "Liang, Huang, Zhang, Sun, Dong, Zhang, Cui, Qi, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "CoMeBench provides 2.8k humanoid loco-manipulation trajectories over 20 tasks and compares 13 policies on a Unitree G1, including tasks that depend on memory.",
+   "url": "https://arxiv.org/abs/2612.36576",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Body-of-Thought: Benchmarking Agentic Programming with Whole-body Physical Reasoning",
+   "authors": "Li, Ma, Lin, Li, Wang, Cort, Shaheer, Chew, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "Benchmarks coding agents on 20 humanoid task domains that need whole-body physical reasoning, with a ROS 2 system for refining solutions on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.37604",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "EnJade: Simulating Coupled Multi-Joint and Deformable Contact Dynamics",
+   "authors": "Zhao, Yu, Righetti, Khadiv",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "EnJade is a simulator for coupled joint and deformable-object contact that jointly picks motions allowed by the constraints.",
+   "url": "https://arxiv.org/abs/2612.36140",
+   "code": "https://github.com/HaizhouZ/enjade",
+   "timeline": null
+  },
+  {
+   "title": "Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs",
+   "authors": "TRI Raiden Team, Liang, Huang, Iwase, Irshad, Tangri, Xu, Yan, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "An open toolkit for data collection and evaluation on bimanual YAM arms, with digital twins. The authors compare five policy systems in real and simulated trials.",
+   "url": "https://arxiv.org/abs/2612.36361",
+   "code": "https://github.com/TRI-ML/raiden",
+   "timeline": null
+  },
+  {
+   "title": "Successful, but Lucky: Policy-Free Physical Health Checks and Repair for Robot Demonstrations",
+   "authors": "Zhang",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "Stress-tests successful demonstrations under changed mass and friction, then repairs or replaces fragile ones before imitation learning.",
+   "url": "https://arxiv.org/abs/2612.36489",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Scaling by Structure: The Champion Solution to the 2026 BEHAVIOR Challenge",
+   "authors": "Huawei Noah EAI Team",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "Describes the 2026 BEHAVIOR Challenge winning system, where an agent writes and revises robot pipelines and routes between them and vision-language-action policies.",
+   "url": "https://arxiv.org/abs/2612.35965",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Generalizable Hip Exoskeleton Control for Community Ambulation via Sim-to-real Reinforcement Learning and Online Optimization",
+   "authors": "Liang, Hou, Li, Zhang, Fu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "rl",
+   "summary": "Trains hip exoskeleton walking policies in musculoskeletal simulation, refines them on real walking data and tests energy cost with five participants.",
+   "url": "https://arxiv.org/abs/2612.36710",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+   "authors": "Zhang, Zhang, Wei, Feng, Du, Wei, Zheng, Cheng, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "RUA-Arena compares software harnesses for robot-use agents and tests whether skills gained in practice transfer to changed scenes, objects and robots.",
+   "url": "https://arxiv.org/abs/2612.37516",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+   "authors": "He, Liu, Sun, Huang, Wang, Cao, Jiang, Qi",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "Represents robot motion as pixel-aligned coordinate maps that a video model can use both as conditioning and as a prediction target.",
+   "url": "https://arxiv.org/abs/2612.36781",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ForceSteer: Force-Guided Noise and Compliance Steering for Real-World VLA Reinforcement Learning",
+   "authors": "Xiao, Chen, Li, Shao, Shi, Zhao, Wang, Pang, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "rl",
+   "summary": "ForceSteer uses force and torque history to guide real-world reinforcement learning on top of a pretrained vision-language-action model in contact-rich tasks.",
+   "url": "https://arxiv.org/abs/2612.37085",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation",
+   "authors": "Li, Yang, Shaheen, Zhang, Zhang, Amor, Zhang, Xie",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "4DTac renders touch-like signals from camera geometry and robot motion, so a world action model can reason about contact without a tactile sensor.",
+   "url": "https://arxiv.org/abs/2612.36281",
+   "code": "https://github.com/Haoming99/4DTac",
+   "timeline": null
+  },
+  {
+   "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
+   "authors": "Wu, Hong, Zhuang, Yue, Zhu, Ding, Wu, Li, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "planning-control",
+   "summary": "A survey of how wheeled, legged and hybrid robots divide planning, acting and control when coordinating the body and arms.",
+   "url": "https://arxiv.org/abs/2612.37522",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "PlanSpan: Learning Adaptive Execution Horizons for Vision-Language-Action Models",
+   "authors": "Krnjaic, Long, Le, Liu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "PlanSpan learns with reinforcement learning how many predicted actions a frozen robot policy should execute before observing again.",
+   "url": "https://arxiv.org/abs/2612.36206",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RoamBench: What's Next for VLMs in General Mobility Beyond Arrival?",
+   "authors": "Li, Liu, Gao, Huang, Ning, Zhao, Deng, Wang, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "RoamBench tests vision-language models on long-range route finding and revisiting places in 90 reconstructed real-world scenes.",
+   "url": "https://arxiv.org/abs/2612.36406",
+   "code": null,
+   "timeline": null
   }
  ]
 }

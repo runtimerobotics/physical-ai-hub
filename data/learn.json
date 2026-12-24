@@ -1806,6 +1806,76 @@
       "level": "advanced",
       "summary": "An open, mostly 3D-printed pair of bipedal legs with a parts list, wiring and motor setup instructions for robot learning experiments. It is experimental and covers the lower body only.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "cuRobo documentation",
+      "by": "NVIDIA",
+      "url": "https://nvlabs.github.io/curobo/latest/",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Guides for CUDA-accelerated kinematics, collision checking and motion planning. The current docs cover version 0.9.0.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Newton Physics documentation",
+      "by": "The Newton Developers",
+      "url": "https://newton-physics.github.io/newton/latest/",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Guides, solver notes, tutorials and API reference for the Newton GPU physics engine.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Genesis World documentation",
+      "by": "Genesis AI",
+      "url": "https://genesis-world.readthedocs.io/en/latest/",
+      "topic": "simulation",
+      "level": "beginner",
+      "summary": "Install and use the Genesis World simulation platform for physical AI development.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "MuJoCo Warp (MJWarp) guide",
+      "by": "Google DeepMind and NVIDIA",
+      "url": "https://mujoco.readthedocs.io/en/stable/mjwarp/index.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Explains how to run many MuJoCo simulations in parallel on NVIDIA GPUs with the Warp implementation.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "mink inverse kinematics library",
+      "by": "Kevin Zakka",
+      "url": "https://kevinzakka.github.io/mink/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "A differential inverse kinematics library built on MuJoCo, with tasks, limits and a tutorial.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Agentic control of Microduck in Isaac Sim and Jetson",
+      "by": "NVIDIA",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "topic": "simulation",
+      "level": "advanced",
+      "summary": "Walks through driving a simulated Microduck robot in Isaac Sim with an agent running on a Jetson Orin Nano.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Raiden bimanual data collection toolkit",
+      "by": "Toyota Research Institute",
+      "url": "https://raiden.tri.global/",
+      "topic": "learning",
+      "level": "advanced",
+      "summary": "A toolkit for teleoperated data collection, digital twins and policy evaluation on bimanual YAM arms.",
+      "added": "2026-12"
     }
   ]
 }
