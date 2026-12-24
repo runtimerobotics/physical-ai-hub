@@ -33,9 +33,22 @@ class InsightsTest(unittest.TestCase):
         self.assertEqual(counts["models"],len(insights.load("models")["models"]))
         self.assertEqual(counts["funding"],sum(t["category"]=="funding" for t in insights.load("timeline")))
         self.assertTrue(all(r.get("title") and r.get("url") for group in highlights.values() for r in group))
+        self.assertEqual(len(highlights["today"]),3)
+        self.assertTrue(highlights["robot"][0]["credit"])
         # Missing Git history is not interpreted as a recent model/paper release.
         self.assertEqual(highlights["models"],[])
         self.assertEqual(highlights["papers"],[])
+
+    def test_top_stories(self):
+        entry=lambda i,date,category,significance=1:dict(id=i,date=date,date_precision="day",title=i,summary=i,category=category,significance=significance,tags=["humanoid"])
+        rows=insights.top_stories([entry("old","2026-01-01","robot",3),entry("a","2026-12-20","funding",2),entry("b","2026-12-19","funding",2),
+                                   entry("c","2026-12-18","event"),entry("d","2026-12-20","robot")])
+        self.assertEqual([r["title"] for r in rows],["a","d","c"])
+        self.assertEqual(len({r["scene"] for r in rows}),3)
+
+    def test_spotlight_needs_a_licensed_photo(self):
+        robot=dict(name="X",maker="M",summary="s",image="https://example.org/press.jpg",timeline=None)
+        self.assertEqual(insights.robot_spotlight([robot],[],insights.datetime(2026,1,1)),[])
 
 if __name__=="__main__":
     unittest.main()

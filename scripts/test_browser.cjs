@@ -9,6 +9,26 @@ const BASE = 'http://127.0.0.1:8765/';
       const page=await browser.newPage({viewport,reducedMotion:'reduce'});
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await page.route('**/*',route=>route.request().url().startsWith(BASE)?route.continue():route.abort());
+      await page.goto(BASE);await page.waitForSelector('.home-story .home-pic');
+      assert.equal(await page.locator('.home-story').count(),3);
+      assert.equal(await page.locator('#home-latest .home-live:visible').count(),1);
+      await page.click('[data-latest="funding"]');
+      assert(await page.locator('[data-highlight="funding"]').isVisible());
+      assert(!await page.locator('[data-highlight="news"]').isVisible());
+      assert(await page.locator('.home-robot img').isVisible());
+      assert.equal(await page.locator('.home-story .home-go').count(),3);
+      assert.match(await page.locator('.home-robot h3 a').getAttribute('href'),/^compare-robots/);
+      assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+      await page.click('.home-metrics a[data-home-view="robots"]');await page.waitForSelector('#robots-list .card-main');
+      for(const view of ['robots','models']){
+        await page.goto(BASE+'#/'+view);await page.waitForSelector(`#${view}-list .card-main`);
+        const cards=page.locator(`#${view}-list .news-item`),n=await cards.count();
+        assert.equal(await page.locator(`#${view}-list .card-main`).count(),n);
+        assert.equal(await page.locator(`#${view}-list h3 a[target="_blank"]`).count(),n);
+        await cards.first().locator('input[type=checkbox]').check();
+        assert(await page.locator(`#${view}-compare`).isVisible());
+        assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+      }
       await page.goto(BASE+'#/story');await page.waitForSelector('#story .entry');
       assert(await page.locator('#timeline-title').isVisible());
       assert.equal(await page.locator('.hero-art').count(),0);

@@ -42,7 +42,7 @@ const eraOf = (y) => ERAS.find((er) => y >= er.from && y <= er.to);
 const REPO = 'https://github.com/runtimerobotics/physical-ai-hub';
 // opens a pre-filled GitHub issue, so readers can send corrections with a source
 const report = (kind, name) => `<a class="report" href="${esc(`${REPO}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${name}`)}&page=${
-  encodeURIComponent(`${kind}: ${name} (${location.href})`)}`)}" target="_blank" rel="noopener noreferrer">Report a mistake</a>`;
+  encodeURIComponent(`${kind}: ${name} (${location.href})`)}`)}" target="_blank" rel="noopener noreferrer">Report a mistake ↗</a>`;
 // static copy of an entry built at deploy by scripts/build_pages.py: shares with a proper preview and is what search engines index
 const entryPage = (id) => `${location.origin}${location.pathname.replace(/[^/]*$/, '')}e/${id}.html`;
 
@@ -188,6 +188,12 @@ function buildControls() {
     focusHeading();
   });
 
+  $('#home-latest-switch').hidden = false;
+  showLatest('news');
+  $('#home-latest-switch').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-latest]');
+    if (b) showLatest(b.dataset.latest);
+  });
   $('#view-home').addEventListener('click', (ev) => {
     const a = ev.target.closest('a[data-home-view]');
     if (!a || newTab(ev)) return;
@@ -361,6 +367,13 @@ function render() {
   renderDetail();
 }
 
+const homePicture = (x) => `<div class="home-pic${x.image ? '' : ' home-scene'}"${x.scene ? ` data-scene="${esc(x.scene)}"` : ''}>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : '<i></i>'}<small>${esc(x.image ? `Photo: ${x.credit}` : 'AI illustration')}</small></div>`;
+
+function showLatest(name) {
+  document.querySelectorAll('[data-latest]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.latest === name));
+  document.querySelectorAll('#home-latest .home-live').forEach((s) => { s.hidden = !s.querySelector(`[data-highlight="${name}"]`); });
+}
+
 let homeLoaded = false;
 async function renderHome() {
   if (homeLoaded) return;
@@ -375,12 +388,15 @@ async function renderHome() {
     if (data.digest && /^https:\/\/physicalaihub\.in\/digest\/\d{4}-\d{2}-\d{2}\/$/.test(data.digest.url)) {
       const path = new URL(data.digest.url).pathname.slice(1);
       $('#home-digest').href = path;
-      $('#home-digest-title').textContent = data.digest.title;
-      $('#home-digest-summary').textContent = data.digest.summary;
-      const image = $('#home-digest-image');
-      image.src = path + 'cover.png';
-      image.addEventListener('error', () => { image.hidden = true; }, { once: true });
-      image.hidden = false;
+    }
+    const { today, robot } = data.highlights || {};
+    if (today?.length) {
+      $('#home-today').innerHTML = today.map((x) => `<a class="home-story" href="${esc(x.url)}">${homePicture(x)}<div><p class="home-kicker">${esc(x.meta)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><span class="home-go">Read more →</span></div></a>`).join('');
+    }
+    if (robot?.length) {
+      const [r] = robot;
+      $('#home-robot .home-robot').innerHTML = `<a class="home-robot-pic" href="${esc(r.url)}" tabindex="-1" aria-hidden="true">${homePicture(r)}</a><div><p class="home-kicker">${esc(r.meta)}</p><h3><a href="${esc(r.url)}">${esc(r.title)}</a></h3><p>${esc(r.text)}</p><a class="cta" href="${esc(r.url)}">Compare this robot →</a></div>`;
+      $('#home-robot').hidden = false;
     }
     for (const list of document.querySelectorAll('[data-highlight]')) {
       const items = data.highlights?.[list.dataset.highlight];
@@ -392,7 +408,7 @@ async function renderHome() {
         if (url.protocol !== 'https:' && url.origin !== location.origin) continue;
         const li = document.createElement('li');
         const a = document.createElement('a'); a.href = url.href; a.textContent = item.title;
-        if (url.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        if (url.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent += ' ↗'; }
         const small = document.createElement('small'); small.textContent = item.meta || '';
         li.append(a, small); children.push(li);
       }
@@ -660,6 +676,7 @@ const ago = (iso) => {
   return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : new Date(iso).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
 };
 const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+const mainLink = (url, label) => ext(url, label).replace('<a ', '<a class="card-main" ');
 const NEWS_PAGE = 60;
 let newsShown = NEWS_PAGE, newsPage = null, newsReady = false;
 
@@ -826,10 +843,10 @@ async function renderRobots() {
     <li class="news-item robot">
       <a class="robot-img news-thumb-ph" style="--t: var(--c-robot)" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.parentNode.classList.remove('news-thumb-ph'); if (this.naturalWidth < this.naturalHeight * 1.4) this.classList.add('fit')" onerror="this.remove()">` : ''}<span>${esc(r.name)}</span></a>
       <p class="meta"><span>${esc(ROBOT_TYPES[r.type] || r.type)}</span> · ${esc(r.use.map((u) => u[0].toUpperCase() + u.slice(1)).join(' & '))}<b class="price">${esc(r.price || 'Price on request')}</b></p>
-      <h3>${esc(r.name)}</h3><p class="maker">${esc(r.maker)}</p>
+      <h3>${ext(r.url, `${esc(r.name)} ↗`)}</h3><p class="maker">${esc(r.maker)}</p>
       <p>${esc(r.summary)}</p>
       <p class="tags">${r.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
-      <p class="robot-actions">${ext(r.url, 'Buy / official page ↗')}${r.timeline ? ` <a href="#/item/${esc(r.timeline)}">On the timeline</a>` : ''}</p>
+      <p class="robot-actions">${mainLink(r.url, 'Official page ↗')}${r.timeline ? ` <a href="#/item/${esc(r.timeline)}">On the timeline</a>` : ''}</p>
       <p class="card-foot2"><label class="check"><input type="checkbox" data-compare="${esc(r.name)}"${compare.has(r.name) ? ' checked' : ''}> Compare</label>${saveItem('Robots', r.name, r.url)}${report('Robot', r.name)}</p>
     </li>`).join('') || '<li class="hint">No robots match.</li>';
   renderCompare(feed);
@@ -972,15 +989,21 @@ async function renderModels() {
     && (!q || `${m.name} ${m.org} ${m.summary} ${access(m)} ${m.licence || ''}`.toLowerCase().includes(q)));
   $('#models-meta').textContent = `${feed.models.length} AI models used to give robots perception, reasoning and control: vision-language-action models, `
     + `imitation-learning policies, vision-language models, world models, perception and navigation models. Newest first; a code licence covers the repository and may differ from the terms for weights. Last checked ${feed.checked}.`;
-  const card = (m) => `
-    <li class="news-item model">
+  const card = (m) => {
+    const links = [];
+    if (m.paper) links.push(m.paper.includes('arxiv.org') ? [m.paper, 'Read paper ↗'] : [m.paper, 'Read announcement ↗']);
+    if (m.code) links.push(m.code.includes('huggingface.co') ? [m.code, 'Weights on Hugging Face ↗'] : [m.code, 'Code / weights ↗']);
+    const [main, other] = links;
+    return `
+    <li class="news-item robot model">
       <p class="meta"><span>${esc(MODEL_TYPES[m.type] || m.type)}</span> · ${m.year} <b class="open-badge">${esc(access(m))}</b></p>
-      <h3>${esc(m.name)}</h3><p class="maker">${esc(m.org)}</p>
+      <h3>${ext(main[0], `${esc(m.name)} ↗`)}</h3><p class="maker">${esc(m.org)}</p>
       <p>${esc(m.summary)}</p>
       ${m.licence ? `<p class="hint">${esc(m.licence)} · ${ext(m.licence_url, m.access === 'Limited access' ? 'Access details ↗' : 'Terms ↗')}${m.base_terms ? ' · ' + ext(m.base_terms, 'Base terms ↗') : ''}</p>` : ''}
-      <label class="check"><input type="checkbox" data-model-compare="${esc(m.name)}"${modelChoices.has(m.name) ? ' checked' : ''}> Compare</label>
-      <p class="robot-actions">${m.paper ? ext(m.paper, m.paper.includes('arxiv.org') ? 'Paper ↗' : 'Announcement ↗') : ''}${m.code ? ` ${ext(m.code, m.code.includes('huggingface.co') ? 'Weights on Hugging Face ↗' : 'Code / weights ↗')}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}${saveItem('Models', m.name, m.paper || m.code)}${report('Model', m.name)}</p>
+      <p class="robot-actions">${mainLink(...main)}${other ? ` ${ext(...other)}` : ''}${m.timeline ? ` <a href="#/item/${esc(m.timeline)}">On the timeline</a>` : ''}</p>
+      <p class="card-foot2"><label class="check"><input type="checkbox" data-model-compare="${esc(m.name)}"${modelChoices.has(m.name) ? ' checked' : ''}> Compare</label>${saveItem('Models', m.name, m.paper || m.code)}${report('Model', m.name)}</p>
     </li>`;
+  };
   showModelComparison(feed);
   showCount('models', list.length, feed.models.length, 'models');
   const years = [...new Set(list.map((m) => m.year))].sort((a, b) => b - a);

@@ -266,6 +266,63 @@ def build(head,footer,timeline,segments):
     return urls
 
 
+# Scenes on assets/digest-scenes.jpg as "column row", with the timeline tags each one suits.
+SCENES=[("1 2",{"drones","aerial","defense","field","agriculture","robotaxi","self-driving","autonomous-driving","autonomous-vehicles","autonomy"}),
+        ("1 1",{"logistics","warehouse","autonomous-mobile-robots","navigation"}),
+        ("0 1",{"humanoid","humanoids","dexterous-hands","tactile"}),
+        ("1 0",{"quadruped","legged","locomotion","inspection"}),
+        ("0 0",{"industrial","manufacturing"}),
+        ("0 2",{"manipulation","robot-learning","foundation-model","vla","simulation","perception"})]
+# Photos from the robots' own openly licensed repositories; other robots need a licensed timeline photo to be featured.
+REPO_PHOTOS={"SO-101":"TheRobotStudio, Apache-2.0","LeKiwi":"SIGRobotics-UIUC, Apache-2.0"}
+
+
+def photo_credit(image):
+    return image["credit"]+", "+image["license"]
+
+
+def top_stories(timeline):
+    """Three most significant milestones from the newest few days, from different categories where possible."""
+    dated=sorted((x for x in timeline if x["date_precision"]=="day"),key=lambda x:x["date"],reverse=True)
+    if not dated:
+        return []
+    since=(datetime.fromisoformat(dated[0]["date"])-timedelta(days=3)).date().isoformat()
+    pool=[x for x in dated if x["date"]>=since]
+    if len(pool)<3:
+        pool=dated[:3]
+    pool.sort(key=lambda x:-x["significance"])  # stable, so newest first within a level
+    first,rest,seen=[],[],set()
+    for x in pool:
+        (rest if x["category"] in seen else first).append(x)
+        seen.add(x["category"])
+    rows,free=[],list(SCENES)
+    for x in (first+rest)[:3]:
+        story=dict(title=x["title"],url="e/"+x["id"]+".html",meta=x["category"].capitalize()+" · "+x["date"],text=x["summary"])
+        if x.get("image"):
+            story.update(image=x["image"]["src"],credit=photo_credit(x["image"]))
+        else:
+            scene=next((s for s in free if s[1]&set(x["tags"])),free[-1])
+            free.remove(scene)
+            story["scene"]=scene[0]
+        rows.append(story)
+    return rows
+
+
+def robot_spotlight(robots,timeline,day):
+    """A different robot each day, only ones whose photo licence allows reuse."""
+    photos={x["id"]:x["image"] for x in timeline if x.get("image")}
+    ready=[]
+    for r in sorted(robots,key=lambda x:x["name"].casefold()):
+        if r["name"] in REPO_PHOTOS:
+            ready.append((r,r["image"],REPO_PHOTOS[r["name"]]))
+        elif r.get("timeline") in photos and r["image"]==photos[r["timeline"]]["src"]:
+            ready.append((r,r["image"],photo_credit(photos[r["timeline"]])))
+    if not ready:
+        return []
+    r,image,credit=ready[day.toordinal()%len(ready)]
+    return [dict(title=r["name"],url="compare-robots.html?item="+quote(r["name"]),meta=r["maker"]+" · "+(r.get("price") or "Price not recorded"),text=r["summary"],image=image,credit=credit)]
+
+
 def home_content(recent):
     """Only titles/links from current data; feature labels never imply a release date."""
     today=datetime.now(IST).date()
@@ -281,15 +338,11 @@ def home_content(recent):
     learn=load("learn")["items"]
     counts=dict(robots=len(robots),models=len(models),papers=len(papers),companies=len(companies),jobs=len(jobs),events=sum(x["end"]>=today.isoformat() for x in events),learn=len(learn),funding=sum(x["category"]=="funding" for x in timeline))
     row=lambda title,url,meta:dict(title=title,url=url,meta=meta)
-    news_rows=[row(x["title"],x["url"],(x.get("date") or "Undated")+" · "+x["source"]) for x in sorted(news,key=lambda x:x.get("date") or "",reverse=True)[:5]]
+    news_rows=[row(x["title"],x["url"],(x.get("date") or "Undated")+" · "+x["source"]) for x in sorted(news,key=lambda x:x.get("date") or "",reverse=True)[:3]]
     latest_models=[row(x["title"],"compare-models.html?item="+quote(x["title"]),x["added"][:10]+" · Added to Hub") for x in sorted(recent,key=lambda x:x["added"],reverse=True) if x["category"]=="AI model"][:3]
     funding=[row(x["title"],"e/"+x["id"]+".html",x["date"]+" · "+deal_amount(x["funding"])) for x in sorted(timeline,key=lambda x:x["date"],reverse=True) if x["category"]=="funding" and x.get("funding")][:3]
     recent_papers=[row(x["title"],x["link"],x["added"][:10]+" · Added to Hub") for x in sorted(recent,key=lambda x:x["added"],reverse=True) if x["category"]=="Paper"][:3]
     upcoming=[row(x["name"],x["url"],x["start"]+" · "+x["place"]) for x in sorted(events,key=lambda x:x["start"]) if x["end"]>=today.isoformat()][:3]
     job_rows=[row(x["title"],x["url"],x["company"]+" · "+x["location"]+" · "+x["posted"]) for x in sorted(jobs,key=lambda x:x.get("posted") or "",reverse=True) if x.get("posted")][:3]
     blog_rows=[row(x["title"],"blog-"+x["slug"]+".html",x["date"]+" · "+x["category"]) for x in sorted(blogs,key=lambda x:x["date"],reverse=True)[:1]]
-    spotlight=[]
-    if robots:
-        r=sorted(robots,key=lambda x:x["name"].casefold())[today.toordinal()//7 % len(robots)]
-        spotlight=[row(r["name"],"compare-robots.html?item="+quote(r["name"]),r["maker"]+" · "+(r.get("price") or "Price not recorded"))]
-    return counts,dict(news=news_rows,models=latest_models,papers=recent_papers,funding=funding,events=upcoming,jobs=job_rows,blog=blog_rows,robot=spotlight)
+    return counts,dict(news=news_rows,models=latest_models,papers=recent_papers,funding=funding,events=upcoming,jobs=job_rows,blog=blog_rows,today=top_stories(timeline),robot=robot_spotlight(robots,timeline,today))
