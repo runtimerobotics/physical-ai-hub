@@ -87,6 +87,11 @@ const BASE = 'http://127.0.0.1:8765/';
       await first.locator('#robots-list .hub-save').nth(1).click();
       assert.equal(await first.evaluate(()=>JSON.parse(localStorage.getItem('physical-ai-hub-saved-v1')).length),3);
       await visitor.close();
+      // The LinkedIn button carries the visitor's filters.
+      await page.goto(BASE+'#/jobs');await page.waitForSelector('#jobs-body a');
+      await page.selectOption('#jobs-region','india');await page.selectOption('#jobs-age','7');await page.fill('#jobs-q','controls');
+      const linkedIn=new URL(await page.locator('#jobs-linkedin').getAttribute('href')).searchParams;
+      assert.deepEqual(['keywords','location','f_TPR'].map(k=>linkedIn.get(k)),['robotics controls','India','r604800']);
       // Short screens: the toolbar scrolls away. Narrow ones: the Latest switch fits.
       await page.setViewportSize({width:844,height:390});await page.goto(BASE+'#/story');await page.waitForSelector('#story .entry');
       await page.evaluate(()=>scrollTo(0,3000));

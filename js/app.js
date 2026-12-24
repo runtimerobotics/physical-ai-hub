@@ -768,6 +768,16 @@ const JOB_TYPES = [
 ];
 const jobType = (title) => (JOB_TYPES.find(([, , re]) => re.test(title)) || ['other'])[0];
 
+// LinkedIn does not allow its listings to be copied, so its search opens there with the same filters.
+function linkedInJobs({ q, co, remote, days, place }) {
+  const url = new URL('https://www.linkedin.com/jobs/search/');
+  url.searchParams.set('keywords', [co || (/robot/.test(q) ? '' : 'robotics'), q].filter(Boolean).join(' '));
+  if (place) url.searchParams.set('location', place);
+  if (days) url.searchParams.set('f_TPR', `r${days * 86400}`);
+  if (remote) url.searchParams.set('f_WT', '2');
+  return url.href;
+}
+
 async function renderJobs() {
   let feed;
   try { feed = await loadFeed('jobs'); } catch (err) { $('#jobs-meta').textContent = `Could not load jobs (${err.message}).`; return; }
@@ -799,6 +809,7 @@ async function renderJobs() {
     + `Updated ${esc(ago(feed.updated))}; refreshed automatically several times a day.${board ? ` See all ${board.open} roles on ${ext(board.board, `${esc(board.name)}'s job board ↗`)}.` : ''}`;
   showCount('jobs', Math.min(jobsShown, jobs.length), jobs.length, jobs.length === feed.jobs.length ? 'roles' : 'matching roles');
   $('#jobs-more').hidden = jobsShown >= jobs.length;
+  $('#jobs-linkedin').href = linkedInJobs({ q, co, remote, days, place: $('#jobs-region').value && $('#jobs-region').selectedOptions[0].text });
   $('#jobs-body').innerHTML = jobs.slice(0, jobsShown).map((j) => `
     <tr><td>${ext(j.url, esc(j.title))}${j.team ? `<br><small class="muted">${esc(j.team)}</small>` : ''}</td>
       <td class="co">${brandMark(j.company, logo[j.company])}${esc(j.company)}</td><td>${esc(j.location)}</td><td class="date">${esc(j.posted ? ago(j.posted) : '')}</td></tr>`).join('')

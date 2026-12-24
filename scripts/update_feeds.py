@@ -5,6 +5,7 @@ and data/tutorials.json from public job boards, news feeds and vendors' YouTube 
 Run daily by .github/workflows/pages.yml. Standard library only. If a source fails,
 its items from the previous run are kept, so one bad source never empties the page.
 """
+import collections
 import concurrent.futures as cf
 import functools
 import html
@@ -376,18 +377,65 @@ def jobs_for(name, kind, board):
     jobs = [j for j in jobs if j["url"].startswith("https://")]  # the address becomes a link on the site
     jobs.sort(key=lambda j: j["posted"], reverse=True)
     jobs = unique_jobs(jobs)
+    jobs = [j for j in jobs if not NOT_A_JOB.search(j["title"])]
     return {"name": name, "board": BOARD_URL[kind].format(board), "open": len(jobs), "logo": LOGOS.get(name)}, jobs[:JOBS_PER_COMPANY]
 
 
+# Adverts that collect names for later instead of filling a vacancy.
+NOT_A_JOB = re.compile(r"job posting template|talent (pool|community)|(general|speculative|spontaneous|open) application"
+                       r"|future (opening|opportunit)|(expression of|general) interest|see your role", re.I)
+
+
+def landing(url):
+    """The address a page ends up at after redirects."""
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15) as r:
+        return r.url
+
+
 def gone(url):
-    """True only when the page says it does not exist; a blocked or slow page counts as open."""
+    """True when the page says it does not exist, False when it opens, None when it is blocked or gives no answer."""
     try:
-        get(url)
+        end = landing(url)
     except urllib.error.HTTPError as err:
-        return err.code in (404, 410)
+        return True if err.code in (404, 410) else None
     except Exception:
-        return False
-    return False
+        return None
+    return end.endswith("/oops") or "error=true" in end  # how Workable and Greenhouse answer for a closed job
+
+
+def check_adverts(jobs, tried, dead, now, per_site=80, pause=0.3, seconds=150):
+    """Open adverts to find closed ones: (jobs without them, the closed URLs). Sets each job's "tried" time.
+    Job services block fast or bulk checking, so every site gets one slow queue, starting with the closed ones
+    (they may be back) and the adverts not opened for longest; the large services take several runs to get through."""
+    sites = collections.defaultdict(list)
+    for j in jobs:
+        if j["url"] in tried:
+            j["tried"] = tried[j["url"]]
+        sites[urllib.parse.urlparse(j["url"]).netloc].append(j)
+
+    def visit(rows):
+        answers, silent, end = {}, 0, time.time() + seconds
+        for j in sorted(rows, key=lambda j: (j["url"] not in dead, j.get("tried", "")))[:per_site]:
+            if silent == 3 or time.time() > end:  # blocked: leave the site alone until the next run
+                break
+            answers[j["url"]] = gone(j["url"])
+            j["tried"] = now
+            silent = silent + 1 if answers[j["url"]] is None else 0
+            time.sleep(pause)
+        # One company's own site that answers 404 for every advert (Wing's does, above a working form) tells us nothing.
+        if len(answers) > 1 and all(answers.values()) and len({j["company"] for j in rows}) == 1:
+            print(f"adverts: {rows[0]['company']}'s site answers 'not found' for all of them, so they are kept")
+            return dict.fromkeys(answers, False)
+        return answers
+
+    answers = {}
+    with cf.ThreadPoolExecutor(20) as ex:
+        for found in ex.map(visit, sites.values()):
+            answers |= found
+    closed = {j["url"] for j in jobs if answers.get(j["url"]) or (answers.get(j["url"]) is None and j["url"] in dead)}
+    print(f"adverts: {len(answers)} of {len(jobs)} opened, {len(closed)} closed and left out, "
+          f"{sum(a is None for a in answers.values())} gave no answer and are kept")
+    return [j for j in jobs if j["url"] not in closed], sorted(closed)
 
 
 def open_board(name, kind, board):
@@ -558,8 +606,9 @@ def run():
             companies.append(co)
             jobs += js
     jobs.sort(key=lambda j: j["posted"], reverse=True)
-    jobs = unique_jobs(jobs)
-    jobs_path.write_text(json.dumps({"updated": now, "companies": companies, "jobs": jobs}, ensure_ascii=False, indent=0) + "\n")
+    jobs, closed = check_adverts(unique_jobs(jobs), {j["url"]: j["tried"] for j in old_jobs if "tried" in j},
+                                 set(previous("jobs.json", "closed")), now)
+    jobs_path.write_text(json.dumps({"updated": now, "companies": companies, "jobs": jobs, "closed": closed}, ensure_ascii=False, indent=0) + "\n")
 
     write = lambda name, items: (ROOT / "data" / name).write_text(json.dumps({"updated": now, "items": items}, ensure_ascii=False, indent=0) + "\n")
     saved, news = saved_news(), []
@@ -645,7 +694,8 @@ def self_check():
     assert "thumb" not in parse_feed("S", media.replace(b"<media:content", b'<media:content type="video/mp4"'))[0]
     assert merge_news([item("f", "2027-11-01")], [], "2026-12-15")[0][0]["date"] == "2026-12-15"
     assert "thumb" not in parse_feed("S", media.replace(b"<media:content", b'<media:content width="90"'))[0]
-    global get
+    global get, landing
+    real_landing = landing
     real_get, fake = get, {
         "https://apply.workable.com/api/v1/widget/accounts/w": {"jobs": [{"title": "Robot  Engineer", "city": "Chennai", "state": "Tamil Nadu", "country": "India",
             "url": "https://apply.workable.com/j/AB12", "published_on": "2026-12-01", "department": "R&D", "telecommuting": False}]},
@@ -659,22 +709,33 @@ def self_check():
         info, jobs = jobs_for("S", "smartrecruiters", "S")
         assert info["board"] == "https://careers.smartrecruiters.com/S" and jobs[0]["url"] == "https://jobs.smartrecruiters.com/S/7"
         assert jobs[0]["posted"] == "2026-12-02" and jobs[0]["team"] == "Engineering" and jobs[0]["remote"] is True
-        def missing(*urls):
+        def missing(*urls, code=404):
             def fetch(url):
                 if any(u in url for u in urls):
-                    raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
-                return json.dumps(fake.get(url, {})).encode()
+                    raise urllib.error.HTTPError(url, code, "Not Found", None, None)
+                return url
             return fetch
-        get = missing("apply.workable.com/w/", "/j/AB12")
+        landing = missing("apply.workable.com/w/", "/j/AB12")
         assert open_board("W", "workable", "w") == (None, [])
-        get = missing("/j/AB12")  # the board opens: keep it
+        landing = missing("/j/AB12")  # the board opens: keep it
         assert open_board("W", "workable", "w")[0]["open"] == 1
+        row = lambda url, company: {"url": url, "company": company}
+        rows = lambda: [row("https://a.co/1", "A"), row("https://a.co/2", "B"), row("https://own.co/1", "C"), row("https://own.co/2", "C")]
+        check = lambda dead=(): check_adverts(rows(), {}, set(dead), "now", pause=0)
+        landing = missing("a.co/2", "own.co")  # a closed advert goes; a company site that denies all of its adverts is ignored
+        kept, closed = check()
+        assert closed == ["https://a.co/2"] and len(kept) == 3 and kept[0]["tried"] == "now"
+        landing = missing("a.co", code=403)  # blocked: adverts stay as they were
+        assert check()[1] == [] and check(["https://a.co/2"])[1] == ["https://a.co/2"]
+        landing = missing()
+        assert check(["https://a.co/2"])[1] == []  # it opens again
+        assert NOT_A_JOB.search("Join our Talent Pool - Cloud") and not NOT_A_JOB.search("Talent Acquisition Partner")
         get = lambda url: b'<head><meta content="https://x.org/a.jpg?w=1&amp;h=2" property="og:image"></head>'
         assert page_image("https://x.org/post") == "https://x.org/a.jpg?w=1&h=2"
         get = lambda url: b'<meta property="og:image" content="https://stage1.wpenginepowered.com/wp-content/uploads/p.jpg" />'
         assert page_image("https://www.site.com/post") == "https://www.site.com/wp-content/uploads/p.jpg"
     finally:
-        get = real_get
+        get, landing = real_get, real_landing
 
 
 if __name__ == "__main__":
