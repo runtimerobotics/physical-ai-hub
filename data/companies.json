@@ -2564,7 +2564,7 @@
       "url": "https://cmesrobotics.ai/en/",
       "summary": "Combines 3D vision, AI and robots to automate logistics and manufacturing work.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "CMES Robotics"
     },
     {
       "name": "Aktoria",
@@ -2727,6 +2727,24 @@
       "summary": "Develops a robotic system that assists sonographers with ultrasound scans.",
       "logo": null,
       "timeline_org": "Apricity Robotics"
+    },
+    {
+      "name": "Minerva Humanoids",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://www.minervahumanoids.com/",
+      "summary": "Builds Roger, a human-operated, semi-autonomous humanoid for hazardous energy and public-safety work.",
+      "logo": null,
+      "timeline_org": "Minerva Humanoids"
+    },
+    {
+      "name": "WUJI Tech",
+      "segment": "arms",
+      "country": "China",
+      "url": "https://www.wuji.tech/en/hand2",
+      "summary": "Makes the WUJI Hand 2 direct-drive dexterous hand and the WUJI Glove for hand teleoperation.",
+      "logo": null,
+      "timeline_org": null
     }
   ]
 }

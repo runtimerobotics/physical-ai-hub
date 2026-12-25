@@ -2026,6 +2026,26 @@
       "level": "intermediate",
       "summary": "A project page with a hardware guide, still incomplete, for a low-cost magnetic tactile fingertip built from a 3D-printed flexure, magnets and a magnetometer board. Magnet specifications and board firmware are listed as pending.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "WUJI Hand 2 quick start",
+      "by": "WUJI Tech",
+      "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/first-run",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Wiring, network setup, firmware upgrade, SDK installation and a first position-control example for the 2.3 Beta dexterous hand.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "OAK4 getting started",
+      "by": "Luxonis",
+      "url": "https://docs.luxonis.com/hardware/platform/deploy/oak4-deployment-guide/oak4-getting-started",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Official setup guide for Luxonis OAK4 standalone cameras, which run vision models on the device.",
+      "added": "2026-12"
     }
   ]
 }

@@ -1373,6 +1373,80 @@
         }
       ],
       "checked": "2026-12-25"
+    },
+    {
+      "id": "wuji-hand-2",
+      "name": "WUJI Hand 2",
+      "maker": "WUJI Tech",
+      "category": "Dexterous hand",
+      "summary": "Five-finger, 20 degree-of-freedom direct-drive hand. The current 2.3 manual covers a beta, non-tactile prototype, and the maker's ROS 2 driver does not yet support that version.",
+      "specs": [
+        {
+          "label": "Degrees of freedom",
+          "value": "20 active (4 per finger)",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/specs"
+        },
+        {
+          "label": "Actuation",
+          "value": "Back-drivable direct-drive rotary joints",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/specs"
+        },
+        {
+          "label": "Fingertip peak force",
+          "value": "≥12 N (maker notes specifications may change)",
+          "url": "https://www.wuji.tech/en/hand2"
+        },
+        {
+          "label": "Mass",
+          "value": "855 g ±5% including soft pad, skin, wrist harness, cable and adapter",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/specs"
+        },
+        {
+          "label": "Control rate",
+          "value": "1000 Hz across 20 axes",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/specs"
+        },
+        {
+          "label": "Input",
+          "value": "11–13 V DC (do not apply 24 V)",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/specs"
+        },
+        {
+          "label": "Data interface",
+          "value": "Ethernet, 100BASE-TX",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/specs"
+        },
+        {
+          "label": "Version status",
+          "value": "2.3 Beta, non-tactile prototype",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/about"
+        },
+        {
+          "label": "ROS 2",
+          "value": "Not yet controllable through wuji-ros2 with its default vendored SDK on 2.3; use the WUJI SDK or CLI",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/ros2-integration"
+        },
+        {
+          "label": "Availability",
+          "value": "Contact sales; no price listed",
+          "url": "https://www.wuji.tech/en/hand2"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.wuji.tech/en/hand2"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/specs"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.wuji.tech/en/wuji-hand2/v2.3/first-run"
+        }
+      ],
+      "checked": "2026-12-25"
     }
   ]
 }

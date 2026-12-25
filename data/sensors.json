@@ -1508,6 +1508,84 @@
         }
       ],
       "checked": "2026-12-25"
+    },
+    {
+      "id": "luxonis-oak-4-lite",
+      "name": "OAK 4 Lite",
+      "maker": "Luxonis",
+      "category": "Stereo camera",
+      "summary": "Standalone stereo camera that runs neural depth and AI models on the device, in a compact IP67 body. A separate variant adds a time-of-flight sensor.",
+      "specs": [
+        {
+          "label": "Colour camera",
+          "value": "48 MP (IMX586, rolling shutter)",
+          "url": "https://docs.luxonis.com/hardware/products/oak-4-lite"
+        },
+        {
+          "label": "Stereo sensors",
+          "value": "Two OV9282 monochrome, global shutter",
+          "url": "https://docs.luxonis.com/hardware/products/oak-4-lite"
+        },
+        {
+          "label": "Stereo depth range",
+          "value": "Up to 30 m (maker claim)",
+          "url": "https://shop.luxonis.com/products/oak-4-lite"
+        },
+        {
+          "label": "On-device compute",
+          "value": "32 TOPS sustained at about 25 °C, 52 TOPS peak; 6-core CPU",
+          "url": "https://shop.luxonis.com/products/oak-4-lite"
+        },
+        {
+          "label": "Memory and storage",
+          "value": "8 GB RAM, 128 GB",
+          "url": "https://shop.luxonis.com/products/oak-4-lite"
+        },
+        {
+          "label": "IMU",
+          "value": "9-axis",
+          "url": "https://shop.luxonis.com/products/oak-4-lite"
+        },
+        {
+          "label": "Connectivity and power",
+          "value": "PoE+ or USB-C",
+          "url": "https://shop.luxonis.com/products/oak-4-lite"
+        },
+        {
+          "label": "Ingress rating",
+          "value": "IP67",
+          "url": "https://shop.luxonis.com/products/oak-4-lite"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 899 without ToF, pre-order (wide-FOV option +USD 100)",
+          "url": "https://shop.luxonis.com/products/oak-4-lite"
+        },
+        {
+          "label": "Price note",
+          "value": "Luxonis also lists a temporary +USD 200 surcharge on OAK 4 Lite SKUs; confirm the total at checkout",
+          "url": "https://shop.luxonis.com/pages/temporary-surcharge-oak-4-line"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.luxonis.com/products/oak-4-lite"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.luxonis.com/hardware/products/oak-4-lite"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.luxonis.com/hardware/platform/deploy/oak4-deployment-guide/oak4-getting-started"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://docs.luxonis.com/software-v3/depthai/"
+        }
+      ],
+      "checked": "2026-12-25"
     }
   ]
 }
