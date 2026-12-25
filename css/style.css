@@ -556,6 +556,13 @@ body[data-view="funding"] #cats, body[data-view="funding"] .era-to { display: no
 
 /* Shared site navigation. Keep the original flat links as a no-script fallback. */
 .hub-header { position: sticky; top: 0; z-index: 35; height: 68px; padding-block: 0; background: var(--bg); border-bottom: 1px solid var(--border); flex-wrap: nowrap; gap: .6rem; }
+/* Until navigation.js groups the menu, hide the flat list so it does not flash. The animation ends by itself, so the links return if the script never runs. */
+@media (scripting: enabled) {
+  .topbar:not(.hub-header) { min-height: 68px; padding-block: 0; }
+  .topbar:not(.hub-header) .views { animation: nav-wait 3s step-end; }
+}
+@media (scripting: enabled) and (max-width: 68rem) { .topbar:not(.hub-header) { min-height: 58px; } }
+@keyframes nav-wait { from { visibility: hidden; width: 0; height: 0; overflow: hidden; } }
 .hub-header .logo { white-space: nowrap; margin-right: auto; }
 .hub-header .views { flex-wrap: nowrap; align-items: center; }
 .hub-header .views > a, .hub-group summary { display: flex; align-items: center; padding: .6rem .72rem; border-radius: .7rem; font-size: .92rem; font-weight: 500; color: var(--muted); cursor: pointer; list-style: none; }
