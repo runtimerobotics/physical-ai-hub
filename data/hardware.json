@@ -608,6 +608,69 @@
         }
       ],
       "checked": "2026-12-24"
+    },
+    {
+      "id": "amd-kria-ai-robotics-developer-platform",
+      "name": "Kria AI Robotics Developer Platform",
+      "maker": "AMD",
+      "category": "Edge AI computer",
+      "summary": "AMD robotics development kit combining a Kria AI system-on-module, an FPGA carrier card and a thermal enclosure. AMD had not published a board-specific tutorial when checked.",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "Ryzen AI Embedded X199 (16-core CPU, GPU up to 40 compute units)",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html"
+        },
+        {
+          "label": "NPU performance",
+          "value": "Up to 50 TOPS",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html"
+        },
+        {
+          "label": "Memory",
+          "value": "128 GB LPDDR5X",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html"
+        },
+        {
+          "label": "Device TDP",
+          "value": "85 W",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html"
+        },
+        {
+          "label": "Carrier card",
+          "value": "Spartan UltraScale+ FPGA; EtherCAT/TSN, CAN-FD, RS485, GMSL cameras",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html"
+        },
+        {
+          "label": "Software",
+          "value": "AMD Robotics Software Suite (ROCm, ROS 2)",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html"
+        },
+        {
+          "label": "Listed price (manufacturer)",
+          "value": "USD 5,499 MSRP",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/ai/robotics-developer-platform.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/products/som/kria/ai/kria-ai-robotics-developer-platform-product-overview.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://rocm.docs.amd.com/en/latest/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://www.amd.com/en/products/software/rocm.html"
+        }
+      ],
+      "checked": "2026-12-25"
     }
   ]
 }
