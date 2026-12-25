@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "models": [
     {
       "name": "HWM-0",
@@ -1871,6 +1871,104 @@
       "access": "Open-source code",
       "licence": "Apache-2.0 for repository code. Check weight and third-party terms separately.",
       "licence_url": "https://github.com/X-Square-Robot/wall-wm-2.0"
+    },
+    {
+      "name": "DIG",
+      "org": "Shao et al.",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Follows one human demonstration video by predicting which moment matches the robot's next view. The released checkpoint is for the HIT-Bench simulation with a Franka Panda arm and two cameras.",
+      "paper": "https://arxiv.org/abs/2612.39232",
+      "code": "https://huggingface.co/Duck2151/DIG-Model",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the model repository. Check the UniVLA base model terms separately.",
+      "licence_url": "https://huggingface.co/Duck2151/DIG-Model/blob/main/LICENSE"
+    },
+    {
+      "name": "DreamTamer",
+      "org": "Shanghai Jiao Tong University / Ant Group et al.",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Adapter weights that make action-conditioned video world models follow robot actions more consistently. Separate files fit Genie Envisioner, DreamDojo and Ctrl-World, whose base weights must be downloaded separately.",
+      "paper": "https://arxiv.org/abs/2612.39173",
+      "code": "https://huggingface.co/Robbyant-Research/DreamTamer",
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "Terms follow each base model: NVIDIA Open Model License, CC BY-NC-SA 4.0 and Apache-2.0 components, MIT and Stability AI Community License.",
+      "licence_url": "https://huggingface.co/Robbyant-Research/DreamTamer/blob/main/README.md"
+    },
+    {
+      "name": "SlotWorld",
+      "org": "New York University / Tsinghua University",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "An object-centric world model that describes each frame with a few slots. Checkpoints cover air hockey, T pushing, rope and grasping.",
+      "paper": "https://arxiv.org/abs/2612.32619",
+      "code": "https://huggingface.co/SlotWorld/checkpoints",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "MIT (Hugging Face model card).",
+      "licence_url": "https://huggingface.co/SlotWorld/checkpoints/blob/main/README.md"
+    },
+    {
+      "name": "INTACT",
+      "org": "Sun et al.",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "A latent world model that also learns to turn a visual goal into actions without online search. Checkpoints cover the PushT, Cube, Reacher and TwoRoom control tasks.",
+      "paper": "https://arxiv.org/abs/2607.26056",
+      "code": "https://huggingface.co/INTACT-JEPA/INTACT",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "MIT (Hugging Face model card).",
+      "licence_url": "https://huggingface.co/INTACT-JEPA/INTACT/blob/main/README.md"
+    },
+    {
+      "name": "Ego4WAM",
+      "org": "Horizon Robotics et al.",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "A world-action model used to study how egocentric human video helps robot learning. Releases include a video-pretrained base and a policy post-trained on the RoboDojo benchmark.",
+      "paper": "https://arxiv.org/abs/2609.40341",
+      "code": "https://huggingface.co/HorizonRobotics/Ego4WAM",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 (Hugging Face model card and LICENSE). Check base model terms separately.",
+      "licence_url": "https://huggingface.co/HorizonRobotics/Ego4WAM/blob/main/README.md"
+    },
+    {
+      "name": "CogWAM",
+      "org": "Horizon Robotics et al.",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "A world-action model that keeps a record of completed steps and the current subtask. The released RoboDojo checkpoint needs two separately downloaded backbones, including gated DINOv3 weights.",
+      "paper": "https://arxiv.org/abs/2609.37721",
+      "code": "https://huggingface.co/HorizonRobotics/CogWAM",
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "MIT model card. RynnBrain backbone is Apache-2.0 and DINOv3 uses Meta's gated licence.",
+      "licence_url": "https://huggingface.co/HorizonRobotics/CogWAM/blob/main/README.md"
+    },
+    {
+      "name": "Yuheng",
+      "org": "Primotion",
+      "type": "vlm",
+      "year": 2026,
+      "summary": "Estimates how far a robot task has progressed from an instruction, a few keyframes of one demonstration and a new image. Weights include a 27B model. The model card states no licence.",
+      "paper": "https://arxiv.org/abs/2611.38542",
+      "code": "https://huggingface.co/primotion-ai/Yuheng",
+      "timeline": null
+    },
+    {
+      "name": "JevBot",
+      "org": "Zhang et al.",
+      "type": "policy",
+      "year": 2026,
+      "summary": "A robot-use agent that picks the arm's next keyframe in one forward pass instead of writing out its reasoning. LoRA adapters for RLBench are on Hugging Face. The model card states no licence.",
+      "paper": "https://arxiv.org/abs/2612.38446",
+      "code": "https://huggingface.co/AIGeeksGroup/JevBot",
+      "timeline": null
     }
   ]
 }

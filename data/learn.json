@@ -1966,6 +1966,66 @@
       "level": "advanced",
       "summary": "Hardware list, assembly and software setup for the robot platform used to collect the DROID dataset.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "RoboCasa documentation",
+      "by": "RoboCasa team",
+      "url": "https://robocasa.ai/docs/build/html/introduction/overview.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Install and use the RoboCasa365 kitchen simulation, access its demonstration datasets and train policies.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "BEHAVIOR and OmniGibson quickstart",
+      "by": "Stanford Vision and Learning Lab",
+      "url": "https://behavior.stanford.edu/getting_started/quickstart.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Create a first OmniGibson environment in Python by defining a scene, objects, a robot and a task.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "RoboTwin 2.0 documentation",
+      "by": "RoboTwin team",
+      "url": "https://robotwin-platform.github.io/doc/",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Installation and usage guide for a two-arm manipulation benchmark with 50 tasks.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Assemble the SO-101 arm with LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/so101",
+      "topic": "manipulation",
+      "level": "beginner",
+      "summary": "Source, print, assemble and configure the SO-101 robot arm before collecting data.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Isaac Lab imitation learning guide",
+      "by": "Isaac Lab Project Developers",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/source/features/imitation-learning/index.html",
+      "topic": "learning",
+      "level": "advanced",
+      "summary": "Collect demonstrations, generate more data and train imitation policies in simulation. The page notes that Mimic is deprecated in favour of AutoData.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "PrintTac tactile fingertip",
+      "by": "PrintTac authors",
+      "url": "https://peppasaur.github.io/PrintTac/",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "A project page with a hardware guide, still incomplete, for a low-cost magnetic tactile fingertip built from a 3D-printed flexure, magnets and a magnetometer board. Magnet specifications and board firmware are listed as pending.",
+      "added": "2026-12"
     }
   ]
 }

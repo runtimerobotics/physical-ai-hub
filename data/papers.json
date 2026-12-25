@@ -4041,6 +4041,171 @@
    "url": "https://arxiv.org/abs/2412.13877",
    "code": null,
    "timeline": null
+  },
+  {
+   "title": "Learning to Dynamically Ground Human Demonstrations for In-Context Robot Learning",
+   "authors": "Shao, Chen, Shen, Zhou, Li, Zhang, Yang, Yue",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "imitation",
+   "summary": "DIG teaches a robot to follow a single human video by tracking which part of the demonstration matches the current step. It adds HIT-Bench to test this in simulation and on real robots.",
+   "url": "https://arxiv.org/abs/2612.39232",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Ego2Dex: Learning Dexterous Manipulation through Shared Human-Robot Hand Latents",
+   "authors": "Fan, Wang, Zhou, Hao, Wang, Zeng, Zheng, Zhu, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "imitation",
+   "summary": "Ego2Dex learns a shared hand representation so that hand motion in first-person human video can help train policies for several multi-finger robot hands.",
+   "url": "https://arxiv.org/abs/2612.39252",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Exo-UMI: An In-the-Wild Robot Teaching System with Exoskeleton Tracking and the Action-Conditioned Tactile Expert",
+   "authors": "An, Wei, Zhang, Liu, Dong, Liu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "Exo-UMI is a portable demonstration recorder that tracks motion with an exoskeleton and senses touch. A tactile module then corrects the actions a policy has planned.",
+   "url": "https://arxiv.org/abs/2612.38187",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "PrintTac: Reproducible Tactile Fingertips for Scalable Robot Learning",
+   "authors": "Qin, Wu, Lin, Wang, Chen",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "PrintTac is a 3D-printed magnetic tactile fingertip the authors price under USD 35. Force models trained on one unit transfer to separately built copies.",
+   "url": "https://arxiv.org/abs/2612.39576",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MARPLE: Large Language Models Are Scalable Robot Policy Learners",
+   "authors": "Lian, Gui, Yu, Shen, Lin, Chang, He, Wu, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "MARPLE trains multimodal language models to predict the next waypoint as text, so one model can learn from several robot types and from vision-language data.",
+   "url": "https://arxiv.org/abs/2612.39169",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ReCycle: Training Visuomotor Diffusion Policies on Unlabeled Data with Cycle-Consistency",
+   "authors": "Roy, Zhang, Le, Narayanan, Gupta, Jiang, Huang, Tasneem, et al.",
+   "year": 2026,
+   "venue": "ICLR 2027",
+   "topic": "imitation",
+   "summary": "ReCycle lets diffusion policies also learn from video without action labels, by checking that inferred actions reproduce the observed change.",
+   "url": "https://arxiv.org/abs/2612.38769",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success",
+   "authors": "Shi, Wang, Zhang, Pi, Zhao, Hou, Gao, Li, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "DexGauge is a simulated dexterous manipulation benchmark that measures contact forces and object motion, not only task success, and tests what changes when touch is removed.",
+   "url": "https://arxiv.org/abs/2612.38303",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "IFRoboEval: Compositional Evaluation of Fine-Grained Instruction Following in Robotic Manipulation",
+   "authors": "Dong, Zhou, Shi, Li, Gong, Jin, Wei, Liu, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "IFRoboEval tests whether manipulation policies obey detailed requests such as which object to pick or the order of events. Full instruction success was far below plain task success.",
+   "url": "https://arxiv.org/abs/2612.38776",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "NUDGE: Efficient Structured Action Correction for Vision-Language-Action Models under Latency",
+   "authors": "Hong, Xie, Li, Ye, Worobel, Yu, Zhao, Choi",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "NUDGE is a small module that corrects actions from a slow vision-language-action model using the robot's current state and camera view.",
+   "url": "https://arxiv.org/abs/2612.38437",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DreamTamer: From Lucky Samples to Reliable Futures in Action Conditioned World Models",
+   "authors": "Li, Zeng, Lou, Lin, Qian, Zhao, Xie, Shen, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "DreamTamer uses reinforcement learning to make action-conditioned world models give more consistent outcomes when only the random seed changes.",
+   "url": "https://arxiv.org/abs/2612.39173",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "SlotWorld: A Fast Object-Centric World Model for Robot Learning",
+   "authors": "Zhou, Ji, Zhou, Pinto, Hansen, Guzey",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "SlotWorld describes each video frame with a few object slots, which makes long action-conditioned predictions fast enough for training policies.",
+   "url": "https://arxiv.org/abs/2612.32619",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Fine-Tuning World Models Without Losing Their Sense of External Forces",
+   "authors": "Pudasaini, Correll",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "Shows that fine-tuning a robot world model on logs with unrecorded pushes or pulls can stop it detecting external forces, even while prediction error improves.",
+   "url": "https://arxiv.org/abs/2612.38820",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+   "authors": "Wang, Deng, Jiang, Sastry, Qi, Abbeel",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "MimicNow uses a world model to choose which motions to practise and reports training a humanoid motion tracker in 15 minutes on one consumer GPU.",
+   "url": "https://arxiv.org/abs/2612.39768",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control",
+   "authors": "Zhao, Li, Liang, Jiang, Li, Ding, Zhu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "LatentBFM is one humanoid whole-body controller that accepts pose goals, motion to track or reward descriptions. It was tested on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.39159",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+   "authors": "Röstel, Pitz, Sievers, Bäuml",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "A robot hand reorients objects using only joint position and torque readings, without vision or a known starting pose.",
+   "url": "https://arxiv.org/abs/2612.39744",
+   "code": null,
+   "timeline": null
   }
  ]
 }
