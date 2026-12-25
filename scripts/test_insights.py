@@ -47,6 +47,17 @@ class InsightsTest(unittest.TestCase):
         self.assertEqual([r["title"] for r in rows],["a","d","c"])
         self.assertEqual(len({r["scene"] for r in rows}),3)
 
+    def test_news_stories(self):
+        item=lambda title,source,date="2026-12-25": dict(title=title,source=source,date=date,summary="s",url="https://example.org/"+title.replace(" ","-"))
+        news=[item("Old robot story","D","2026-12-20"),item("Unitree deploys humanoid robots at car parts factory","A"),
+              item("Unitree humanoid robots join car parts factory","B"),item("Surgical robot cleared","A"),item("Quarterly phone sales","C"),
+              item("New drone robot maps mines","B","2026-12-24"),item("Warehouse robot fleet expands","C","2026-12-23")]
+        day=insights.datetime(2026,12,25).date()
+        rows=insights.news_stories(news,day)
+        self.assertEqual([r["title"] for r in rows],[news[1]["title"],news[5]["title"],news[6]["title"]])
+        self.assertEqual(len({r["scene"] for r in rows}),3)
+        self.assertEqual(insights.news_stories(news[:3],day),[])
+
     def test_home_jobs_are_robot_roles_from_different_companies(self):
         job=lambda title,company,posted: dict(title=title,company=company,posted=posted)
         jobs=[job("Senior General Ledger Accountant","A","2026-12-05"),job("Talent Partner","B","2026-12-04"),job("Controls Engineer","A","2026-12-03"),

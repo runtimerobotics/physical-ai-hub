@@ -7,6 +7,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+from update_feeds import ROBOTICS
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://physicalaihub.in/"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -321,6 +323,25 @@ def top_stories(timeline):
     return rows
 
 
+def news_stories(news,day):
+    """Three robotics headlines from the last three days of the news feeds, one per source and event; [] if there are fewer."""
+    since=(day-timedelta(days=2)).isoformat()
+    rows,sources,seen,free=[],set(),[],list(SCENES)
+    for x in sorted(news,key=lambda x:x.get("date") or "",reverse=True):  # stable, so feed order holds within a day
+        words=set(re.findall(r"[a-z0-9-]{4,}",x["title"].lower()))
+        if (not since<=(x.get("date") or "")<=day.isoformat() or x["source"] in sources or not ROBOTICS.search(x["title"])
+                or any(len(words&other)>=3 for other in seen)):  # the same event told by another outlet
+            continue
+        scene=next((s for s in free if s[1]&words),free[-1])
+        free.remove(scene)
+        sources.add(x["source"])
+        seen.append(words)
+        rows.append(dict(title=x["title"],url=x["url"],meta="News · "+x["date"]+" · "+x["source"],text=x.get("summary") or "",scene=scene[0]))
+        if len(rows)==3:
+            return rows
+    return []
+
+
 def robot_spotlight(robots,timeline,day):
     """A different robot each day, only ones whose photo licence allows reuse."""
     photos={x["id"]:x["image"] for x in timeline if x.get("image")}
@@ -353,11 +374,13 @@ def home_content(recent):
     learn=load("learn")["items"]
     counts=dict(robots=len(robots),models=len(models),papers=len(papers),companies=len(companies),jobs=sum(c.get("open",0) for c in job_feed["companies"]),events=sum(x["end"]>=today.isoformat() for x in events),learn=len(learn),funding=sum(x["category"]=="funding" for x in timeline))
     row=lambda title,url,meta:dict(title=title,url=url,meta=meta)
-    news_rows=[row(x["title"],x["url"],(x.get("date") or "Undated")+" · "+x["source"]) for x in sorted(news,key=lambda x:x.get("date") or "",reverse=True)[:3]]
+    stories=news_stories(news,today) or top_stories(timeline)  # milestones when the feeds have nothing fresh
+    shown={x["url"] for x in stories}
+    news_rows=[row(x["title"],x["url"],(x.get("date") or "Undated")+" · "+x["source"]) for x in sorted(news,key=lambda x:x.get("date") or "",reverse=True) if x["url"] not in shown][:3]
     latest_models=[row(x["title"],"compare-models.html?item="+quote(x["title"]),x["added"][:10]+" · Added to Hub") for x in sorted(recent,key=lambda x:x["added"],reverse=True) if x["category"]=="AI model"][:3]
     funding=[row(x["title"],"e/"+x["id"]+".html",x["date"]+" · "+deal_amount(x["funding"])) for x in sorted(timeline,key=lambda x:x["date"],reverse=True) if x["category"]=="funding" and x.get("funding")][:3]
     recent_papers=[row(x["title"],x["link"],x["added"][:10]+" · Added to Hub") for x in sorted(recent,key=lambda x:x["added"],reverse=True) if x["category"]=="Paper"][:3]
     upcoming=[row(x["name"],x["url"],x["start"]+" · "+x["place"]) for x in sorted(events,key=lambda x:x["start"]) if x["end"]>=today.isoformat()][:3]
     job_rows=[row(x["title"],x["url"],x["company"]+" · "+x["location"]+" · "+x["posted"]) for x in home_jobs(jobs)]
     blog_rows=[row(x["title"],"blog-"+x["slug"]+".html",x["date"]+" · "+x["category"]) for x in sorted(blogs,key=lambda x:x["date"],reverse=True)[:1]]
-    return counts,dict(news=news_rows,models=latest_models,papers=recent_papers,funding=funding,events=upcoming,jobs=job_rows,blog=blog_rows,today=top_stories(timeline),robot=robot_spotlight(robots,timeline,today))
+    return counts,dict(news=news_rows,models=latest_models,papers=recent_papers,funding=funding,events=upcoming,jobs=job_rows,blog=blog_rows,today=stories,robot=robot_spotlight(robots,timeline,today))

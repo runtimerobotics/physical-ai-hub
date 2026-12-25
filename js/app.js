@@ -419,7 +419,7 @@ async function renderHome() {
     }
     const { today, robot } = data.highlights || {};
     if (today?.length) {
-      $('#home-today').innerHTML = today.map((x) => `<a class="home-story" href="${esc(x.url)}">${homePicture(x)}<div><p class="home-kicker">${esc(x.meta)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><span class="home-go">Read more →</span></div></a>`).join('');
+      $('#home-today').innerHTML = today.map((x) => `<a class="home-story" href="${esc(x.url)}"${x.url.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${homePicture(x)}<div><p class="home-kicker">${esc(x.meta)}</p><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><span class="home-go">Read more →</span></div></a>`).join('');
     }
     if (robot?.length) {
       const [r] = robot;
