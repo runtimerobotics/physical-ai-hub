@@ -31,10 +31,11 @@ class CatalogueTest(unittest.TestCase):
                 else:
                     self.assertNotIn("official product photo", c.illustration(group, row))
         self.assertEqual(c.illustration("sensors", {"id": "future-model"}), "")
-        for pid, maker in c.PHOTOS.items():
+        self.assertEqual(c.illustration("compute", {"id": "nxp-frdm-imx95", "category": "Single-board computer"}), "")
+        for pid in c.PHOTOS:
             self.assertTrue((c.ROOT / "assets/catalogue/photos" / (pid + ".webp")).is_file())
-            photo = c.illustration("compute", {"id": pid, "name": pid})
-            self.assertIn("Product photo: " + maker, photo)
+            photo = c.illustration("compute", {"id": pid, "name": pid, "maker": "Maker"})
+            self.assertIn("Product photo: Maker", photo)
             self.assertNotIn("AI-generated", photo)
         self.assertIn("not this exact product", c.illustration("sensors", {"id": "future-lidar", "category": "3D LiDAR"}))
 

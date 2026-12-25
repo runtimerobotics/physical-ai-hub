@@ -111,16 +111,23 @@ CATEGORY_ART = {
 }
 
 
-# Manufacturer photos used in place of generated art, keyed by product ID and credited in the caption.
-PHOTOS = {"amd-kria-ai-robotics-developer-platform": "AMD"}
+# Manufacturer photos used in place of generated art, by product ID, credited to the product's maker.
+PHOTOS = frozenset((
+    "amd-kria-ai-robotics-developer-platform", "amd-kria-kr260", "arduino-uno-q", "arduino-ventuno-q",
+    "beagley-ai", "d-robotics-rdk-x5", "qualcomm-iq-8275-evk", "qualcomm-iq-9075-evk", "qualcomm-rb3-gen-2",
+    "radxa-dragon-q6a", "renesas-rzv2h-rdk", "sima-modalix-devkit", "teensy-4-1", "thundercomm-rubik-pi-3",
+    "zed-box-2-orin-nx"))
+# No clean photo available, and the category art would show a different board.
+NO_ART = frozenset(("nxp-frdm-imx95",))
 
 
 def illustration(group, product):
-    maker = PHOTOS.get(product["id"])
-    if maker:
+    if product["id"] in NO_ART:
+        return ""
+    if product["id"] in PHOTOS:
         return (f'<figure class="catalog-art"><img class="catalog-art-image" src="assets/catalogue/photos/{product["id"]}.webp" '
                 f'alt="{esc(product["name"], quote=True)}" width="600" height="600" loading="lazy">'
-                f'<figcaption>Product photo: {esc(maker)}</figcaption></figure>')
+                f'<figcaption>Product photo: {esc(product["maker"])}</figcaption></figure>')
     rows, ids = ART[group]
     exact = product["id"] in ids
     category = product.get("category", "")
