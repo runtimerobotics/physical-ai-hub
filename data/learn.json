@@ -2099,16 +2099,6 @@
     },
     {
       "category": "project",
-      "title": "Build a UMI gripper and train a diffusion policy",
-      "by": "Stanford, Columbia and TRI authors",
-      "url": "https://github.com/real-stanford/universal_manipulation_interface",
-      "topic": "manipulation",
-      "level": "advanced",
-      "summary": "Build a hand-held gripper with a GoPro, collect demonstrations and train a diffusion policy. MIT-licensed code, tested on Ubuntu 22.04; the main instructions use a UR5 or Franka arm with a WSG50 gripper.",
-      "added": "2026-12"
-    },
-    {
-      "category": "project",
       "title": "TidyBot++ mobile manipulator",
       "by": "TidyBot++ authors",
       "url": "https://tidybot2.github.io/",
