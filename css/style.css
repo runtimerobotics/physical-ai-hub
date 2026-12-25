@@ -11,8 +11,9 @@
   --era: var(--accent);
   color-scheme: dark;
 }
+/* Light colours: from the device setting unless the header button chose dark, or because it chose light. Keep the two blocks the same. */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     --bg: #f6f5f1; --bg-2: #eeece6; --card: #ffffff; --card-2: #fbfaf7; --border: #e2dfd6; --border-2: #cfcbbf; --control: #807c70;
     --fg: #15171c; --muted: #5a606b; --accent: #2852c9;
     --c-publication: #2e5bd6; --c-software: #8a3fd1; --c-robot: #087a51;
@@ -21,6 +22,15 @@
     --shadow: 0 8px 24px rgba(40, 36, 20, .08);
     color-scheme: light;
   }
+}
+:root[data-theme="light"] {
+  --bg: #f6f5f1; --bg-2: #eeece6; --card: #ffffff; --card-2: #fbfaf7; --border: #e2dfd6; --border-2: #cfcbbf; --control: #807c70;
+  --fg: #15171c; --muted: #5a606b; --accent: #2852c9;
+  --c-publication: #2e5bd6; --c-software: #8a3fd1; --c-robot: #087a51;
+  --c-company: #9a5408; --c-funding: #c42a42; --c-event: #08718a;
+  --e-foundations: #9a5408; --e-behaviour: #c42a42; --e-probabilistic: #8a3fd1; --e-deep: #2e5bd6; --e-foundation: #087a51;
+  --shadow: 0 8px 24px rgba(40, 36, 20, .08);
+  color-scheme: light;
 }
 .cat-publication { --cat: var(--c-publication); } .cat-software { --cat: var(--c-software); }
 .cat-robot { --cat: var(--c-robot); } .cat-company { --cat: var(--c-company); }
@@ -566,6 +576,8 @@ body[data-view="funding"] #cats, body[data-view="funding"] .era-to { display: no
 .hub-header .logo { white-space: nowrap; margin-right: auto; }
 .hub-header .views { flex-wrap: nowrap; align-items: center; }
 .hub-header .views > a, .hub-group summary { display: flex; align-items: center; padding: .6rem .72rem; border-radius: .7rem; font-size: .92rem; font-weight: 500; color: var(--muted); cursor: pointer; list-style: none; }
+/* Room for the header buttons on smaller laptops; the compact menu below 74rem sets its own padding. */
+@media (min-width: 74.01rem) and (max-width: 82rem) { .hub-header .views > a, .hub-group summary { padding-inline: .5rem; } }
 .hub-group summary::-webkit-details-marker { display: none; }
 .hub-group summary::after { content: ""; width: .4rem; height: .4rem; margin: -.15rem 0 0 .55rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .hub-group[open] summary::after { transform: rotate(225deg); margin-top: .2rem; }
@@ -793,6 +805,9 @@ body[data-view="home"] .toolbar { display:none; }
 .home-hero h1 em { color:#80d9ed; font-style:normal; }
 .home-hero p { color:#d4e3ee; font-size:clamp(1rem,1.7vw,1.15rem); max-width:43ch; }
 .home-hero-actions { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.7rem; }
+.home-quick { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.9rem; }
+.home-quick a { padding:.45rem .85rem; min-height:36px; border-radius:999px; border:1px solid #ffffff59; background:#0b1521a6; color:#f4f7fb; font-size:.88rem; text-decoration:none; }
+.home-quick a:hover { background:#ffffff2e; border-color:#fff; }
 .home-art-credit { position:absolute; bottom:.7rem; right:.9rem; color:#e1e8ed; background:#0b1421c9; border-radius:5px; padding:.15rem .4rem; font-size:.7rem; }
 .home-topline { display:flex; align-items:baseline; justify-content:space-between; gap:.6rem; flex-wrap:wrap; margin:2.2rem 0 .8rem; }
 .home-topline h2 { font:700 clamp(1.35rem,3vw,1.8rem) var(--display); margin:0; }

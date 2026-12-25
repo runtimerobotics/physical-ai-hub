@@ -175,6 +175,7 @@ def head(title, desc, url, current="", og_type="website", img=SITE + "assets/og-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/style.css">
   {ld}
   <script defer src="../js/navigation.js?v=7"></script>

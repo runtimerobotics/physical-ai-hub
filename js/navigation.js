@@ -13,6 +13,7 @@
   };
   const paths = {
     saved: 'M6 3h12v18l-6-4-6 4Z', menu: 'M3 6h18M3 12h18M3 18h18', search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+    sun: 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z',
     close: 'M5 5l14 14M19 5L5 19', timeline: 'M3 12a9 9 0 1 0 3-6L3 9M3 4v5h5M12 7v5l3 2',
     news: 'M3 5h15v14H5a2 2 0 0 1-2-2ZM18 9h3v8q0 2-3 2M7 9h7M7 13h7',
     paper: 'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h5',
@@ -147,7 +148,31 @@
   menu.setAttribute('aria-expanded', 'false');
   header.insertBefore(menu, nav);
   const savedButton = control('saved', 'Saved items');
-  header.append(savedButton, search);
+  // Theme: follows the device until this button picks the other one.
+  const device = matchMedia('(prefers-color-scheme: light)');
+  const isLight = () => (document.documentElement.dataset.theme || (device.matches ? 'light' : 'dark')) === 'light';
+  const themeButton = control('moon', 'Switch theme');
+  const showTheme = () => {
+    const label = 'Switch to ' + (isLight() ? 'dark' : 'light') + ' theme';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+    themeButton.replaceChildren(icon(isLight() ? 'moon' : 'sun'));
+  };
+  themeButton.onclick = () => {
+    const next = isLight() ? 'dark' : 'light';
+    // Choosing what the device already uses goes back to following the device.
+    const follow = next === (device.matches ? 'light' : 'dark');
+    if (follow) delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = next;
+    try {
+      if (follow) localStorage.removeItem('physical-ai-hub-theme');
+      else localStorage.setItem('physical-ai-hub-theme', next);
+    } catch { /* storage blocked: the choice lasts until reload */ }
+    showTheme();
+  };
+  device.addEventListener('change', showTheme);
+  showTheme();
+  header.append(themeButton, savedButton, search);
   header.classList.add('hub-header');
   const dock = make('nav', 'hub-dock');
   dock.setAttribute('aria-label', 'Shortcuts');
