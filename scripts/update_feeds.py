@@ -160,6 +160,9 @@ COMPANIES = [
     ("Remedy Robotics", "ashby", "remedyrobotics"),
     ("Enact Intelligence", "ashby", "enactintelligence"),
     ("Reflection Robotics", "ashby", "reflectionrobotics"),
+    ("Stereolabs", "ashby", "Stereolabs"),
+    ("Axelera AI", "ashby", "axelera"),
+    ("Parallel Domain", "lever", "paralleldomain"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.

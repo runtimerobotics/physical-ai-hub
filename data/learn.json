@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -2045,6 +2045,76 @@
       "topic": "perception",
       "level": "beginner",
       "summary": "Official setup guide for Luxonis OAK4 standalone cameras, which run vision models on the device.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Fine-tune SmolVLA on your own robot data",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/smolvla",
+      "topic": "foundation",
+      "level": "intermediate",
+      "summary": "Collect demonstrations, fine-tune the 450M-parameter SmolVLA base model on a CUDA GPU or in Colab, and run it on an SO-101 arm with two cameras.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Train a Go2 walking policy in Genesis World",
+      "by": "Genesis AI",
+      "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/policy_training/examples/locomotion.html",
+      "topic": "locomotion",
+      "level": "intermediate",
+      "summary": "Three scripts train and replay a PPO walking policy for a simulated Unitree Go2; training runs on a GPU. The rewards are simplified, so treat it as a starting point.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "OpenCV camera calibration in Python",
+      "by": "OpenCV",
+      "url": "https://docs.opencv.org/5.0/py_tutorials/py_calib3d/py_calibration/py_calibration.html",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Use chessboard images to estimate a camera matrix and distortion coefficients, undistort images and check the reprojection error.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Connect an ESP32 to ROS 2 with the micro-ROS component",
+      "by": "Espressif",
+      "url": "https://developer.espressif.com/blog/2026/11/introducing-micro-ros-component/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Build an ESP-IDF example that publishes and receives ROS 2 Jazzy messages over Wi-Fi from a board such as the ESP32-C3. The upstream software is not ready for production use.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Train reinforcement learning in simulation with gym-hil",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/hilserl_sim",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Teleoperate and train a simulated Franka arm to pick up a cube in MuJoCo, with a gamepad or keyboard for human corrections. No robot is needed; the page asks for an NVIDIA GPU.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build a UMI gripper and train a diffusion policy",
+      "by": "Stanford, Columbia and TRI authors",
+      "url": "https://github.com/real-stanford/universal_manipulation_interface",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Build a hand-held gripper with a GoPro, collect demonstrations and train a diffusion policy. MIT-licensed code, tested on Ubuntu 22.04; the main instructions use a UR5 or Franka arm with a WSG50 gripper.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "TidyBot++ mobile manipulator",
+      "by": "TidyBot++ authors",
+      "url": "https://tidybot2.github.io/",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Assemble a holonomic mobile base for an arm, about 10 hours of work, then teleoperate it with a phone. Policy learning is tested only with the Kinova arm; the code also has a MuJoCo simulation mode.",
       "added": "2026-12"
     }
   ]

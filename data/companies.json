@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "companies": [
     {
       "name": "Figure AI",
@@ -2744,6 +2744,51 @@
       "url": "https://www.wuji.tech/en/hand2",
       "summary": "Makes the WUJI Hand 2 direct-drive dexterous hand and the WUJI Glove for hand teleoperation.",
       "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Rerun",
+      "segment": "software",
+      "country": "Sweden",
+      "url": "https://rerun.com/",
+      "summary": "Builds an SDK and database for logging, viewing and querying multimodal robotics data.",
+      "logo": "https://rerun.com/favicon-32.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Luxonis",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://www.luxonis.com/",
+      "summary": "Makes OAK depth cameras that run vision models on the device.",
+      "logo": "https://www.luxonis.com/apple-touch-icon.webp",
+      "timeline_org": null
+    },
+    {
+      "name": "Orbbec",
+      "segment": "software",
+      "country": "China",
+      "url": "https://www.orbbec.com/",
+      "summary": "Makes 3D depth cameras, lidar and developer tools for robotics and automation.",
+      "logo": "https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2023/06/30053428/favicon-1.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Zivid",
+      "segment": "software",
+      "country": "Norway",
+      "url": "https://www.zivid.com/",
+      "summary": "Makes industrial 3D cameras for robot bin picking, depalletising and assembly.",
+      "logo": "https://www.zivid.com/hubfs/favicon-96x96.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Axelera AI",
+      "segment": "software",
+      "country": "Netherlands",
+      "url": "https://axelera.ai/",
+      "summary": "Designs AI inference chips for running models on edge devices.",
+      "logo": "https://axelera.ai/hubfs/Axelera_February2025/images/cropped-favicon-axelera-270x270_@180.png",
       "timeline_org": null
     }
   ]

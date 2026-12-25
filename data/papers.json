@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -2016,7 +2016,7 @@
    "summary": "CARLA, an open-source urban driving simulator, the standard testbed for self-driving research.",
    "url": "https://arxiv.org/abs/1711.03938",
    "code": "https://github.com/carla-simulator/carla",
-   "timeline": null
+   "timeline": "carla-2017"
   },
   {
    "title": "Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics",
@@ -4206,6 +4206,61 @@
    "url": "https://arxiv.org/abs/2612.39744",
    "code": null,
    "timeline": null
+  },
+  {
+    "title": "AirSim: High-Fidelity Visual and Physical Simulation for Autonomous Vehicles",
+    "authors": "Shah, Dey, Lovett, Kapoor",
+    "year": 2017,
+    "venue": "FSR 2017",
+    "topic": "simulation",
+    "summary": "A simulator built on Unreal Engine with a fast physics engine for hardware-in-the-loop testing, shown first with a quadrotor compared against real flights.",
+    "url": "https://arxiv.org/abs/1705.05065",
+    "code": null,
+    "timeline": "airsim-2017"
+  },
+  {
+    "title": "SAPIEN: A SimulAted Part-based Interactive ENvironment",
+    "authors": "Xiang, Qin, Mo, Xia, Zhu, Liu, Liu, Jiang, et al.",
+    "year": 2020,
+    "venue": "arXiv",
+    "topic": "simulation",
+    "summary": "A physics-rich simulator with a large set of articulated objects for part-level perception and household interaction tasks.",
+    "url": "https://arxiv.org/abs/2003.08515",
+    "code": null,
+    "timeline": null
+  },
+  {
+    "title": "DeepMind Control Suite",
+    "authors": "Tassa, Doron, Muldal, Erez, Li, Casas, Budden, Abdolmaleki, et al.",
+    "year": 2018,
+    "venue": "arXiv",
+    "topic": "simulation",
+    "summary": "A standard set of MuJoCo continuous control tasks written in Python, used to benchmark reinforcement learning agents.",
+    "url": "https://arxiv.org/abs/1801.00690",
+    "code": null,
+    "timeline": null
+  },
+  {
+    "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+    "authors": "Tao, Xiang, Shukla, Qin, Hinrichsen, Yuan, Bao, Lin, et al.",
+    "year": 2024,
+    "venue": "RSS 2025",
+    "topic": "simulation",
+    "summary": "An open-source simulator that runs contact-rich physics and rendering in parallel on a GPU for manipulation research.",
+    "url": "https://arxiv.org/abs/2410.00425",
+    "code": null,
+    "timeline": null
+  },
+  {
+    "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+    "authors": "Li, Hsu, Gu, Pertsch, Mees, Walke, Fu, Lunawat, et al.",
+    "year": 2024,
+    "venue": "CoRL 2024",
+    "topic": "simulation",
+    "summary": "Introduces SIMPLER, simulated environments whose policy scores correlate strongly with real-robot results for common setups.",
+    "url": "https://arxiv.org/abs/2405.05941",
+    "code": null,
+    "timeline": null
   }
  ]
 }

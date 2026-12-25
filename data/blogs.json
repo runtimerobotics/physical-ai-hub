@@ -1,4 +1,79 @@
 [
+  {
+    "slug": "simulation-time-real-time-factor",
+    "date": "2026-12-26",
+    "category": "Simulation, software, ROS, sensors and compute",
+    "title": "Simulation time is not wall-clock time: budget your timestep and real-time factor",
+    "summary": "How physics timestep, control rate and real-time factor set the cost of a simulated test, and how a fast simulator can multiply your controller's delay. With a worked example and a short exercise.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: a simulator has its own clock. It advances by a fixed timestep each time you step the physics, and that clock can run faster or slower than the one on your wall. The ratio is the real-time factor.",
+          "Takeaways: count physics steps before you estimate run time; halving the timestep doubles that count; and if the simulator runs freely while your controller runs in real time, the controller's delay in simulated time is its wall-clock delay multiplied by the real-time factor. Testing in simulation has been in the news, with CARLA 1.0 on 17 November and AMD's purchase of the simulation company Robotec.ai on 7 December."
+        ]
+      },
+      {
+        "heading": "Three numbers to write down",
+        "paragraphs": [
+          "The physics timestep is how far simulated time moves in one step. MuJoCo's default is 0.002 s, and its documentation calls the timestep the single most important parameter in the trade-off between speed and accuracy: smaller values give better accuracy and stability.",
+          "The control period is how often your policy or controller sends a new command. The real-time factor is simulated seconds divided by wall-clock seconds. A factor of 10 means ten seconds of robot experience for each second you wait."
+        ]
+      },
+      {
+        "heading": "Worked example",
+        "paragraphs": [
+          "The following numbers are assumptions chosen for easy arithmetic, not measurements. Take a 0.002 s timestep, a 50 Hz controller, 20 s episodes and a machine that computes 5,000 physics steps per wall-clock second for one environment.",
+          "Each control period is 0.02 s, so it holds 10 physics steps. One episode is 1,000 control actions and 10,000 physics steps, which takes 2 s to compute. The real-time factor is 5,000 multiplied by 0.002, or 10. An evaluation of 200 episodes run one after another covers 4,000 simulated seconds and needs 400 s of physics.",
+          "Now halve the timestep to 0.001 s and assume the steps per second stay the same. Each action needs 20 steps, the real-time factor falls to 5 and the same evaluation needs 800 s. Rendering, policy inference and resets come on top of these figures."
+        ]
+      },
+      {
+        "heading": "Where delay sneaks in",
+        "paragraphs": [
+          "Suppose your policy takes 60 ms of wall-clock time to return an action. If the simulator waits for each action, often called lockstep, no simulated time passes while the policy thinks, so the test does not include the delay at all unless you add it.",
+          "If the simulator instead keeps running, the delay seen inside the simulation is the wall-clock delay times the real-time factor. At a factor of 1, 60 ms is three 20 ms control periods. At 0.5 it is 30 ms, or one and a half periods. At 10 it is 600 ms, or thirty periods. The same code can therefore pass on a slow machine and fail on a fast one. Decide which behaviour you want, and record it with your results."
+        ]
+      },
+      {
+        "heading": "Clocks in ROS 2",
+        "paragraphs": [
+          "ROS 2 has a design for this. When a node has the use_sim_time parameter set, ROS time comes from the /clock topic, which a simulator or a log player can publish faster, slower or paused. The design article notes that time can jump backwards, that a value of zero means the clock is not yet initialised, and that code talking to hardware with real timeouts should use steady or system time.",
+          "It also warns that timing error from network delay grows with the real-time factor. If you need very accurate timestamps, slow the simulation down."
+        ]
+      },
+      {
+        "heading": "Exercise",
+        "paragraphs": [
+          "Install the mujoco Python package and time a simple falling box. The model is this XML string: <mujoco><worldbody><geom type='plane' size='1 1 .1'/><body pos='0 0 1'><freejoint/><geom type='box' size='.1 .1 .1'/></body></worldbody></mujoco>",
+          "Load it with mujoco.MjModel.from_xml_string, create mujoco.MjData, then call time.perf_counter() before and after mujoco.mj_step(model, data, nstep=100000). Compute steps per second as 100000 divided by the elapsed time, and the real-time factor as data.time divided by the elapsed time.",
+          "Repeat with model.opt.timestep set to 0.001 on a fresh MjData, keeping the number of simulated seconds the same by doubling nstep. Then swap in your own robot model. Contacts and more joints usually cost more per step, so measure your own case instead of reusing a figure from a box."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "MuJoCo documentation · XML reference, option timestep",
+        "url": "https://mujoco.readthedocs.io/en/stable/XMLreference.html"
+      },
+      {
+        "label": "MuJoCo documentation · Simulation and mj_step",
+        "url": "https://mujoco.readthedocs.io/en/stable/programming/simulation.html"
+      },
+      {
+        "label": "ROS 2 design · Clock and Time",
+        "url": "https://design.ros2.org/articles/clock_and_time.html"
+      },
+      {
+        "label": "CARLA blog · CARLA 1.0 release",
+        "url": "https://carla.org/2026/11/17/release-1.0/"
+      },
+      {
+        "label": "AMD newsroom · AMD acquires Robotec.ai",
+        "url": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/"
+      }
+    ]
+  },
 {
   "slug": "humanoid-dataset-metadata-before-download",
   "date": "2026-12-25",
