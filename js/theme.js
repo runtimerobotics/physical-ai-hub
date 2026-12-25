@@ -2,4 +2,4 @@
 try {
   const theme = localStorage.getItem('physical-ai-hub-theme');
   if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-} catch { /* storage blocked: follow the device setting */ }
+} catch { /* storage blocked: use the light default */ }

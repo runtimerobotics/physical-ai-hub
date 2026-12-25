@@ -75,7 +75,7 @@ Keep all content in one file, `data/timeline.json`, separate from the code, so t
 
 - **Static only. No backend and no build step required.** Plain HTML, CSS and vanilla JS (ES modules). If you need a timeline library, use one well-maintained library loaded from a pinned CDN version (for example `vis-timeline`) or vendored into `/vendor`. Do not use frameworks or bundlers unless they clearly pay off.
 - Use relative paths everywhere so the site works under `https://<user>.github.io/<repo>/`.
-- Dark and light themes that follow `prefers-color-scheme`, a responsive layout and a fast first load (lazy-load images).
+- A light theme by default, with a header button that switches to dark, a responsive layout and a fast first load (lazy-load images).
 - **Accessibility:** keyboard navigation through entries, visible focus, ARIA labels, colour plus a shape or icon for each category (never colour alone), and WCAG AA contrast.
 - Add SEO and social meta tags (Open Graph image) and a `404.html`.
 

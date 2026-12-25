@@ -148,9 +148,8 @@
   menu.setAttribute('aria-expanded', 'false');
   header.insertBefore(menu, nav);
   const savedButton = control('saved', 'Saved items');
-  // Theme: follows the device until this button picks the other one.
-  const device = matchMedia('(prefers-color-scheme: light)');
-  const isLight = () => (document.documentElement.dataset.theme || (device.matches ? 'light' : 'dark')) === 'light';
+  // Theme: light unless this button picked dark.
+  const isLight = () => document.documentElement.dataset.theme !== 'dark';
   const themeButton = control('moon', 'Switch theme');
   const showTheme = () => {
     const label = 'Switch to ' + (isLight() ? 'dark' : 'light') + ' theme';
@@ -160,17 +159,12 @@
   };
   themeButton.onclick = () => {
     const next = isLight() ? 'dark' : 'light';
-    // Choosing what the device already uses goes back to following the device.
-    const follow = next === (device.matches ? 'light' : 'dark');
-    if (follow) delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = next;
+    document.documentElement.dataset.theme = next;
     try {
-      if (follow) localStorage.removeItem('physical-ai-hub-theme');
-      else localStorage.setItem('physical-ai-hub-theme', next);
+      localStorage.setItem('physical-ai-hub-theme', next);
     } catch { /* storage blocked: the choice lasts until reload */ }
     showTheme();
   };
-  device.addEventListener('change', showTheme);
   showTheme();
   header.append(themeButton, savedButton, search);
   header.classList.add('hub-header');

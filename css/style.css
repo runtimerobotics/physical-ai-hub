@@ -1,36 +1,25 @@
 /* ---------- tokens ---------- */
+/* Light is the default for everyone; the header button switches to dark. */
 :root {
-  --bg: #0a0c11; --bg-2: #10131a; --card: #141821; --card-2: #191e29; --border: #252b37; --border-2: #323a49; --control: #667085;
-  --fg: #eef1f6; --muted: #9aa3b2; --accent: #8fb4ff;
-  --c-publication: #7aa7ff; --c-software: #c79bff; --c-robot: #4fd1a1;
-  --c-company: #ffb454; --c-funding: #ff7a8a; --c-event: #48d0e8;
-  --e-foundations: #ffb454; --e-behaviour: #ff7a8a; --e-probabilistic: #c79bff; --e-deep: #7aa7ff; --e-foundation: #4fd1a1;
-  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
-  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: "Space Grotesk", var(--font);
-  --era: var(--accent);
-  color-scheme: dark;
-}
-/* Light colours: from the device setting unless the header button chose dark, or because it chose light. Keep the two blocks the same. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f6f5f1; --bg-2: #eeece6; --card: #ffffff; --card-2: #fbfaf7; --border: #e2dfd6; --border-2: #cfcbbf; --control: #807c70;
-    --fg: #15171c; --muted: #5a606b; --accent: #2852c9;
-    --c-publication: #2e5bd6; --c-software: #8a3fd1; --c-robot: #087a51;
-    --c-company: #9a5408; --c-funding: #c42a42; --c-event: #08718a;
-    --e-foundations: #9a5408; --e-behaviour: #c42a42; --e-probabilistic: #8a3fd1; --e-deep: #2e5bd6; --e-foundation: #087a51;
-    --shadow: 0 8px 24px rgba(40, 36, 20, .08);
-    color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
   --bg: #f6f5f1; --bg-2: #eeece6; --card: #ffffff; --card-2: #fbfaf7; --border: #e2dfd6; --border-2: #cfcbbf; --control: #807c70;
   --fg: #15171c; --muted: #5a606b; --accent: #2852c9;
   --c-publication: #2e5bd6; --c-software: #8a3fd1; --c-robot: #087a51;
   --c-company: #9a5408; --c-funding: #c42a42; --c-event: #08718a;
   --e-foundations: #9a5408; --e-behaviour: #c42a42; --e-probabilistic: #8a3fd1; --e-deep: #2e5bd6; --e-foundation: #087a51;
   --shadow: 0 8px 24px rgba(40, 36, 20, .08);
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Space Grotesk", var(--font);
+  --era: var(--accent);
   color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0a0c11; --bg-2: #10131a; --card: #141821; --card-2: #191e29; --border: #252b37; --border-2: #323a49; --control: #667085;
+  --fg: #eef1f6; --muted: #9aa3b2; --accent: #8fb4ff;
+  --c-publication: #7aa7ff; --c-software: #c79bff; --c-robot: #4fd1a1;
+  --c-company: #ffb454; --c-funding: #ff7a8a; --c-event: #48d0e8;
+  --e-foundations: #ffb454; --e-behaviour: #ff7a8a; --e-probabilistic: #c79bff; --e-deep: #7aa7ff; --e-foundation: #4fd1a1;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  color-scheme: dark;
 }
 .cat-publication { --cat: var(--c-publication); } .cat-software { --cat: var(--c-software); }
 .cat-robot { --cat: var(--c-robot); } .cat-company { --cat: var(--c-company); }
