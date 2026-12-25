@@ -41,23 +41,17 @@
     Research: [
       ['Papers', 'paper', 'Publications and preprints'],
       ['Models', 'model', 'Robot policies and foundation models'],
-      ['Compare models', 'chart', 'Side-by-side model access and capabilities', 'compare-models.html'],
       ['Datasets', 'paper', 'Robot data and collection resources', 'datasets.html'],
       ['Benchmarks', 'chart', 'Evaluation and test environments', 'benchmarks.html'],
       ['Research labs', 'office', 'Research organizations and institutions', 'labs.html']
     ],
     Technology: [
       ['Robots', 'robot', 'Hardware, specifications and pricing'],
-      ['Compare robots', 'chart', 'Compare price bands and compatibility', 'compare-robots.html'],
-      ['Simulation', 'model', 'Sim-to-real and synthetic data', 'simulation.html'],
-      ['Software frameworks', 'code', 'Tools for building robots', 'frameworks.html'],
       ['Hardware & compute', 'model', 'Edge platforms and controllers', 'compute.html'],
       ['Sensors', 'model', 'Vision, touch and sensing', 'sensors.html'],
       ['Actuators', 'robot', 'Drives, motors and control', 'actuators.html'],
-      ['Compare compute', 'chart', 'Compare edge platforms and controllers', 'compare-compute.html'],
-      ['Compare sensors', 'chart', 'Compare sensor specifications and SDKs', 'compare-sensors.html'],
-      ['Compare actuators', 'chart', 'Compare motors and drives', 'compare-actuators.html'],
-      ['Robot Stack Builder', 'code', 'Plan a source-linked architecture and parts list', 'stack-builder.html']
+      ['Simulation', 'model', 'Sim-to-real and synthetic data', 'simulation.html'],
+      ['Software frameworks', 'code', 'Tools for building robots', 'frameworks.html']
     ],
     Industry: [
       ['Companies', 'office', 'Robotics companies worldwide'],
@@ -101,6 +95,41 @@
     group.addEventListener('toggle', () => {
       if (group.open) for (const other of menus) if (other !== group) other.open = false;
     });
+  }
+  // One "Compare" link; the comparison pages carry the list of what to compare.
+  const compares = [
+    ['Compare models', 'compare-models.html', 'Models', 'Side-by-side model access and capabilities'],
+    ['Compare robots', 'compare-robots.html', 'Robots', 'Compare price bands and compatibility'],
+    ['Compare compute', 'compare-compute.html', 'Compute', 'Compare edge platforms and controllers'],
+    ['Compare sensors', 'compare-sensors.html', 'Sensors', 'Compare sensor specifications and SDKs'],
+    ['Compare actuators', 'compare-actuators.html', 'Actuators', 'Compare motors and drives'],
+    ['Robot Stack Builder', 'stack-builder.html', '', 'Plan a source-linked architecture and parts list']
+  ];
+  for (const [name, path, , desc] of compares) {
+    const a = links.get(name) || make('a', '', name);
+    a.href = url(path);
+    a.dataset.hint = desc;
+    a.remove(); // kept in `links` so search still finds it
+    links.set(name, a);
+  }
+  const compare = make('a', '', 'Compare');
+  compare.href = url('compare-models.html');
+  nav.insertBefore(compare, menus[2]); // before Industry
+  const here = compares.find(c => c[2] && location.pathname.endsWith('/' + c[1]));
+  const title = document.querySelector('main h1');
+  if (here) compare.setAttribute('aria-current', 'page');
+  if (here && title) {
+    const bar = make('form', 'stack-actions compare-pick');
+    const label = make('label', '', 'What do you want to compare? ');
+    const select = make('select');
+    for (const c of compares) if (c[2]) select.add(new Option(c[2], url(c[1]), c === here, c === here));
+    label.append(select);
+    // A button, not onchange: arrow keys on a closed list must not leave the page.
+    const builder = make('a', '', 'Robot Stack Builder →');
+    builder.href = url('stack-builder.html');
+    bar.append(label, make('button', 'ghost', 'Show'), builder);
+    bar.onsubmit = e => { e.preventDefault(); location.href = select.value; };
+    title.after(bar);
   }
   const control = (glyph, label) => {
     const button = make('button', 'hub-control');
@@ -174,7 +203,7 @@
     else if (nav.classList.contains('expanded')) { collapse(); menu.focus(); }
   });
   window.addEventListener('hashchange', () => { collapse(); updateCurrent(); });
-  matchMedia('(max-width: 68rem)').addEventListener('change', collapse);
+  matchMedia('(max-width: 74rem)').addEventListener('change', collapse);
 
   // Load the site's public records only on first search. Never interpolate feed HTML.
   const dialog = make('dialog', 'hub-search');
