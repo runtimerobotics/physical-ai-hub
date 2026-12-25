@@ -1088,8 +1088,8 @@
         },
         {
           "label": "Listed price",
-          "value": "USD 1,099",
-          "url": "https://www.robosense.ai/en/rslidar/Airy"
+          "value": "USD 999 (96-beam, device only); USD 1,158 (192-beam, sold out)",
+          "url": "https://store.robosense.ai/products/airy"
         }
       ],
       "links": [
@@ -1151,7 +1151,7 @@
         },
         {
           "label": "Tutorial",
-          "url": "https://www.xsens.com/tutorials"
+          "url": "https://base.xsens.com/"
         },
         {
           "label": "SDK / integration",
@@ -1190,7 +1190,7 @@
         },
         {
           "label": "Documentation",
-          "url": "https://digit.ml/"
+          "url": "https://digit.ml/digit.html"
         },
         {
           "label": "Tutorial",
@@ -1217,8 +1217,8 @@
         },
         {
           "label": "Frequency",
-          "value": "1000 Hz",
-          "url": "https://robotiq.com/tactile-sensor-fingertips"
+          "value": "60 Hz pressure; 1000 Hz dynamic signal and IMU",
+          "url": "https://robotiq.com/hubfs/Tactile%20Sensor%20Fingertips/Tactile%20Sensors%20TSF-85%20-%20User%20Guide.pdf"
         },
         {
           "label": "Force range",
@@ -1430,8 +1430,8 @@
         },
         {
           "label": "Frame rate",
-          "value": "Up to 60 Hz",
-          "url": "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html"
+          "value": "Up to 60 Hz at 4 x 4; 15 Hz at 8 x 8",
+          "url": "https://learn.sparkfun.com/tutorials/qwiic-tof-imager---vl53l5cx-hookup-guide"
         },
         {
           "label": "Field of view",
