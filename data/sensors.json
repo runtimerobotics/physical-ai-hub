@@ -894,6 +894,620 @@
         }
       ],
       "checked": "2026-12-24"
+    },
+    {
+      "id": "orbbec-femto-bolt",
+      "name": "Femto Bolt",
+      "maker": "Orbbec",
+      "category": "RGB-D camera",
+      "summary": "Indirect time-of-flight RGB-D camera for close and mid-range depth sensing.",
+      "specs": [
+        {
+          "label": "Depth range",
+          "value": "0.25-5.46 m, depending on depth mode",
+          "url": "https://www.orbbec.com/products/tof-camera/femto-bolt/"
+        },
+        {
+          "label": "Depth mode",
+          "value": "Up to 1024 x 1024 at 15 fps; 640 x 576 at 30 fps",
+          "url": "https://www.orbbec.com/products/tof-camera/femto-bolt/"
+        },
+        {
+          "label": "RGB",
+          "value": "Up to 3840 x 2160 at 30 fps",
+          "url": "https://www.orbbec.com/products/tof-camera/femto-bolt/"
+        },
+        {
+          "label": "Connection",
+          "value": "USB 3.2 Gen 1 Type-C",
+          "url": "https://www.orbbec.com/products/tof-camera/femto-bolt/"
+        },
+        {
+          "label": "Power",
+          "value": "4.3 W over Type-C; 4.7 W on DC",
+          "url": "https://www.orbbec.com/products/tof-camera/femto-bolt/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.orbbec.com/products/tof-camera/femto-bolt/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Femto%20Bolt%20Hardware%20Specifications"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://orbbec.github.io/OrbbecSDK_ROS2/en/source/camera_devices/3_quickstarts/quickstart.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/orbbec/OrbbecSDK_ROS2"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "zed-2i",
+      "name": "ZED 2i",
+      "maker": "Stereolabs",
+      "category": "Stereo camera",
+      "summary": "IP66 USB stereo camera with built-in IMU, barometer and magnetometer for indoor and outdoor robots.",
+      "specs": [
+        {
+          "label": "Baseline",
+          "value": "120 mm",
+          "url": "https://www.stereolabs.com/store/products/zed-2i"
+        },
+        {
+          "label": "Video modes",
+          "value": "2K at 15 fps; 1080p at 30 fps; 720p at 60 fps",
+          "url": "https://www.stereolabs.com/store/products/zed-2i"
+        },
+        {
+          "label": "Field of view",
+          "value": "Up to 120 degrees diagonal (wide lens)",
+          "url": "https://www.stereolabs.com/store/products/zed-2i"
+        },
+        {
+          "label": "Connection",
+          "value": "USB 3.1",
+          "url": "https://www.stereolabs.com/store/products/zed-2i"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 499",
+          "url": "https://www.stereolabs.com/store/products/zed-2i"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.stereolabs.com/store/products/zed-2i"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.stereolabs.com/docs/products/cameras/zed"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.stereolabs.com/docs/integrations/ros-2"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/stereolabs/zed-ros2-wrapper"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "slamtec-rplidar-s3",
+      "name": "RPLIDAR S3",
+      "maker": "SLAMTEC",
+      "category": "2D LiDAR",
+      "summary": "Compact 360-degree time-of-flight laser scanner with 40 m maximum range for mapping and navigation.",
+      "specs": [
+        {
+          "label": "Range",
+          "value": "0.05-40 m at 70% reflectivity; 0.05-15 m at 10%",
+          "url": "https://www.slamtec.com/en/s3/spec"
+        },
+        {
+          "label": "Sample rate",
+          "value": "32 kHz",
+          "url": "https://www.slamtec.com/en/s3/spec"
+        },
+        {
+          "label": "Scan frequency",
+          "value": "10 Hz typical (10-20 Hz)",
+          "url": "https://www.slamtec.com/en/s3/spec"
+        },
+        {
+          "label": "Angular resolution",
+          "value": "0.1125 degrees typical",
+          "url": "https://www.slamtec.com/en/s3/spec"
+        },
+        {
+          "label": "Interface",
+          "value": "TTL UART, 1 Mbaud",
+          "url": "https://www.slamtec.com/en/s3/spec"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 549 (DFRobot)",
+          "url": "https://www.dfrobot.com/product-2732.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.slamtec.com/en/s3"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.slamtec.com/en/s3/spec"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/Slamtec/sllidar_ros2"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/Slamtec/rplidar_sdk"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "robosense-airy",
+      "name": "Airy",
+      "maker": "RoboSense",
+      "category": "3D LiDAR",
+      "summary": "Small hemispherical digital LiDAR with integrated IMU for robot navigation and obstacle avoidance.",
+      "specs": [
+        {
+          "label": "Field of view",
+          "value": "360 x 90 degrees",
+          "url": "https://www.robosense.ai/en/rslidar/Airy"
+        },
+        {
+          "label": "Range",
+          "value": "Up to 60 m; 30 m at 10% reflectivity",
+          "url": "https://www.robosense.ai/en/rslidar/Airy"
+        },
+        {
+          "label": "Point rate",
+          "value": "Up to 1.72 million points/s (192 beams)",
+          "url": "https://www.robosense.ai/en/rslidar/Airy"
+        },
+        {
+          "label": "Power",
+          "value": "Below 8 W",
+          "url": "https://www.robosense.ai/en/rslidar/Airy"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 1,099",
+          "url": "https://www.robosense.ai/en/rslidar/Airy"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.robosense.ai/en/rslidar/Airy"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://github.com/RoboSense-LiDAR/rslidar_sdk"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/main/doc/howto/06_how_to_decode_online_lidar.md"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/RoboSense-LiDAR/rslidar_sdk"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "xsens-mti-630",
+      "name": "MTi-630 AHRS",
+      "maker": "Xsens",
+      "category": "IMU",
+      "summary": "Industrial attitude and heading reference system with gyroscope, accelerometer, magnetometer and barometer.",
+      "specs": [
+        {
+          "label": "Output rate",
+          "value": "Up to 2 kHz; 400 Hz SDI",
+          "url": "https://www.xsens.com/sensor-modules/xsens-mti-630-ahrs"
+        },
+        {
+          "label": "Gyroscope in-run bias stability",
+          "value": "8 deg/h",
+          "url": "https://www.xsens.com/sensor-modules/xsens-mti-630-ahrs"
+        },
+        {
+          "label": "Interface",
+          "value": "UART, CAN, RS232",
+          "url": "https://www.xsens.com/sensor-modules/xsens-mti-630-ahrs"
+        },
+        {
+          "label": "Power",
+          "value": "4.5-24 V input; below 0.5 W typical",
+          "url": "https://www.xsens.com/sensor-modules/xsens-mti-630-ahrs"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.xsens.com/sensor-modules/xsens-mti-630-ahrs"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://mtidocs.xsens.com/home"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.xsens.com/tutorials"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/xsenssupport/Xsens_MTi_ROS_Driver_and_Ntrip_Client/tree/ros2"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "digit-tactile",
+      "name": "DIGIT Tactile Sensor",
+      "maker": "GelSight",
+      "category": "Tactile sensor",
+      "summary": "Compact vision-based fingertip tactile sensor used in manipulation research. Its code repository is archived.",
+      "specs": [
+        {
+          "label": "Stream modes",
+          "value": "640 x 480 at up to 30 fps; 320 x 240 at up to 60 fps",
+          "url": "https://github.com/facebookresearch/digit-interface"
+        },
+        {
+          "label": "Lead time",
+          "value": "4-6 weeks",
+          "url": "https://www.gelsight.com/product/digit-tactile-sensor/"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 355",
+          "url": "https://www.gelsight.com/product/digit-tactile-sensor/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.gelsight.com/product/digit-tactile-sensor/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://digit.ml/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/facebookresearch/digit-interface"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/facebookresearch/digit-interface"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "robotiq-tsf-85",
+      "name": "TSF-85 Tactile Sensor Fingertips",
+      "maker": "Robotiq",
+      "category": "Tactile sensor",
+      "summary": "Capacitive fingertips with an internal IMU for Robotiq 2F-85 and 2F-140 grippers, introduced in 2026.",
+      "specs": [
+        {
+          "label": "Taxels",
+          "value": "28 (4 x 7 grid)",
+          "url": "https://robotiq.com/tactile-sensor-fingertips"
+        },
+        {
+          "label": "Frequency",
+          "value": "1000 Hz",
+          "url": "https://robotiq.com/tactile-sensor-fingertips"
+        },
+        {
+          "label": "Force range",
+          "value": "0-225 N",
+          "url": "https://robotiq.com/tactile-sensor-fingertips"
+        },
+        {
+          "label": "Interface",
+          "value": "USB 2 (USB-A)",
+          "url": "https://robotiq.com/hubfs/Tactile%20Sensor%20Fingertips/Tactile%20Sensors%20TSF-85%20-%20User%20Guide.pdf"
+        },
+        {
+          "label": "Current",
+          "value": "Below 500 mA, USB powered",
+          "url": "https://robotiq.com/hubfs/Tactile%20Sensor%20Fingertips/Tactile%20Sensors%20TSF-85%20-%20User%20Guide.pdf"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://robotiq.com/tactile-sensor-fingertips"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://robotiq.com/hubfs/Tactile%20Sensor%20Fingertips/Tactile%20Sensors%20TSF-85%20-%20User%20Guide.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/robotiq/robotiq-ros"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/robotiq/robotiq-ros"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "bota-sensone",
+      "name": "SensONE",
+      "maker": "Bota Systems",
+      "category": "Force/torque sensor",
+      "summary": "Six-axis force/torque sensor with IMU, offered in EtherCAT and industrial interface variants.",
+      "specs": [
+        {
+          "label": "Range (T5)",
+          "value": "Fx/Fy 400 N, Fz 500 N, Mx/My 5 Nm, Mz 8 Nm",
+          "url": "https://shop.botasys.com/shop/force-torque-sensors-4/sensone-gen-a-2322"
+        },
+        {
+          "label": "Range (T15)",
+          "value": "Fx/Fy 500 N, Fz 1200 N, Mx/My 15 Nm, Mz 12 Nm",
+          "url": "https://shop.botasys.com/shop/force-torque-sensors-4/sensone-gen-a-2322"
+        },
+        {
+          "label": "Sampling rate",
+          "value": "Up to 3800 Hz",
+          "url": "https://shop.botasys.com/shop/force-torque-sensors-4/sensone-gen-a-2322"
+        },
+        {
+          "label": "Weight",
+          "value": "240 g",
+          "url": "https://shop.botasys.com/shop/force-torque-sensors-4/sensone-gen-a-2322"
+        },
+        {
+          "label": "Listed price",
+          "value": "CHF 5,617.50",
+          "url": "https://shop.botasys.com/shop/force-torque-sensors-4/sensone-gen-a-2322"
+        },
+        {
+          "label": "Power",
+          "value": "5-75 V input",
+          "url": "https://botasys.com/force-torque-sensors/sensone/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://botasys.com/force-torque-sensors/sensone/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://code.botasys.com/en/gen_a/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://code.botasys.com/en/gen_a/layer1/driver/driver_ros2.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://code.botasys.com/en/gen_a/layer1/driver/driver_ros2.html"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ti-iwr6843aopevm",
+      "name": "IWR6843AOPEVM",
+      "maker": "Texas Instruments",
+      "category": "Radar",
+      "summary": "60 GHz mmWave radar evaluation board with antenna-on-package, giving point clouds over USB.",
+      "specs": [
+        {
+          "label": "Frequency",
+          "value": "60-64 GHz",
+          "url": "https://www.ti.com/tool/IWR6843AOPEVM"
+        },
+        {
+          "label": "Field of view",
+          "value": "120 degrees azimuth x 120 degrees elevation",
+          "url": "https://www.ti.com/tool/IWR6843AOPEVM"
+        },
+        {
+          "label": "Channels",
+          "value": "4 receive, 3 transmit",
+          "url": "https://www.ti.com/tool/IWR6843AOPEVM"
+        },
+        {
+          "label": "Connection",
+          "value": "USB (point cloud data and power)",
+          "url": "https://www.ti.com/tool/IWR6843AOPEVM"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.ti.com/tool/IWR6843AOPEVM"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.ti.com/lit/pdf/SWRU546"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://software-dl.ti.com/jacinto7/esd/robotics-sdk/latest/docs/source/docs/radar_driver_node_ros2.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://www.ti.com/tool/MMWAVE-SDK"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "flir-lepton-dev-kit-v2",
+      "name": "FLIR Radiometric Lepton Dev Kit V2",
+      "maker": "SparkFun",
+      "category": "Thermal camera",
+      "summary": "Breakout and FLIR Lepton radiometric module for adding low-resolution thermal imaging to a robot.",
+      "specs": [
+        {
+          "label": "Resolution",
+          "value": "80 x 60 pixels",
+          "url": "https://www.sparkfun.com/flir-radiometric-lepton-dev-kit-v2.html"
+        },
+        {
+          "label": "Frame rate",
+          "value": "9 Hz",
+          "url": "https://www.sparkfun.com/flir-radiometric-lepton-dev-kit-v2.html"
+        },
+        {
+          "label": "Interface",
+          "value": "SPI video, I2C control",
+          "url": "https://www.sparkfun.com/flir-radiometric-lepton-dev-kit-v2.html"
+        },
+        {
+          "label": "Power",
+          "value": "150 mW nominal (module)",
+          "url": "https://www.sparkfun.com/flir-radiometric-lepton-dev-kit-v2.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 199.95",
+          "url": "https://www.sparkfun.com/flir-radiometric-lepton-dev-kit-v2.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.sparkfun.com/flir-radiometric-lepton-dev-kit-v2.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://learn.sparkfun.com/tutorials/flir-lepton-hookup-guide"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://learn.sparkfun.com/tutorials/flir-lepton-hookup-guide"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sparkfun-vl53l5cx",
+      "name": "Qwiic ToF Imager - VL53L5CX",
+      "maker": "SparkFun",
+      "category": "Time-of-flight range sensor",
+      "summary": "Multizone time-of-flight breakout that returns a small grid of distances for obstacle sensing.",
+      "specs": [
+        {
+          "label": "Zones",
+          "value": "4 x 4 or 8 x 8",
+          "url": "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html"
+        },
+        {
+          "label": "Range",
+          "value": "Up to 4 m",
+          "url": "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html"
+        },
+        {
+          "label": "Frame rate",
+          "value": "Up to 60 Hz",
+          "url": "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html"
+        },
+        {
+          "label": "Field of view",
+          "value": "63 degrees diagonal",
+          "url": "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 32.50",
+          "url": "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://learn.sparkfun.com/tutorials/qwiic-tof-imager---vl53l5cx-hookup-guide"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://learn.sparkfun.com/tutorials/qwiic-tof-imager---vl53l5cx-hookup-guide"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "benewake-tf-luna",
+      "name": "TF-Luna",
+      "maker": "Benewake",
+      "category": "Time-of-flight range sensor",
+      "summary": "Small single-point time-of-flight ranging module for height holding and obstacle detection.",
+      "specs": [
+        {
+          "label": "Range",
+          "value": "0.2-8 m",
+          "url": "https://www.waveshare.com/tf-luna-lidar-range-sensor.htm"
+        },
+        {
+          "label": "Frame rate",
+          "value": "1-250 Hz over UART (default 100 Hz)",
+          "url": "https://www.waveshare.com/tf-luna-lidar-range-sensor.htm"
+        },
+        {
+          "label": "Interface",
+          "value": "UART, I2C",
+          "url": "https://www.waveshare.com/tf-luna-lidar-range-sensor.htm"
+        },
+        {
+          "label": "Power",
+          "value": "0.35 W or less",
+          "url": "https://www.waveshare.com/tf-luna-lidar-range-sensor.htm"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 30.99",
+          "url": "https://www.waveshare.com/tf-luna-lidar-range-sensor.htm"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.waveshare.com/tf-luna-lidar-range-sensor.htm"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://files.waveshare.com/upload/a/ac/SJ-PM-TF-Luna_A05_Product_Manual.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.waveshare.com/wiki/TF-Luna_LiDAR_Range_Sensor"
+        }
+      ],
+      "checked": "2026-12-25"
     }
   ]
 }

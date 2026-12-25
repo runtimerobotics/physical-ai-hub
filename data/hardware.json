@@ -671,6 +671,588 @@
         }
       ],
       "checked": "2026-12-25"
+    },
+    {
+      "id": "qualcomm-iq-9075-evk",
+      "name": "Dragonwing IQ-9075 Evaluation Kit",
+      "maker": "Qualcomm",
+      "category": "Edge AI computer",
+      "summary": "Qualcomm evaluation kit for industrial and robotics edge AI with an on-board NPU and ROS 2 robotics SDK support. Supplied as an engineering sample, not for use in commercial products as shipped.",
+      "specs": [
+        {
+          "label": "AI throughput",
+          "value": "Up to 100 INT8 TOPS",
+          "url": "https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq9075-evk/device-overview"
+        },
+        {
+          "label": "CPU",
+          "value": "Octa-core Kryo Gen 6 up to 2.36 GHz",
+          "url": "https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq9075-evk/device-overview"
+        },
+        {
+          "label": "Memory",
+          "value": "36 GB LPDDR5",
+          "url": "https://www.qualcomm.com/developer/hardware/qualcomm-iq-9075-evaluation-kit-evk"
+        },
+        {
+          "label": "Camera",
+          "value": "4x CSI ports",
+          "url": "https://www.qualcomm.com/developer/hardware/qualcomm-iq-9075-evaluation-kit-evk"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.qualcomm.com/developer/hardware/qualcomm-iq-9075-evaluation-kit-evk"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq9075-evk/device-overview"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq9075-evk/update-software/overview"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://dragonwingdocs.qualcomm.com/SDKs/QIR-SDK-2.0/get-started-with-qir-sdk"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "qualcomm-iq-8275-evk",
+      "name": "Dragonwing IQ-8275 Evaluation Kit",
+      "maker": "Qualcomm",
+      "category": "Edge AI computer",
+      "summary": "Qualcomm evaluation kit for multi-camera edge AI and robotics with real-time cores.",
+      "specs": [
+        {
+          "label": "AI throughput",
+          "value": "Up to 40 INT8 TOPS",
+          "url": "https://dragonwingdocs.qualcomm.com/Linux/devices/iq8275-evk/device-overview"
+        },
+        {
+          "label": "CPU",
+          "value": "Octa-core Kryo Gen 6 up to 2.35 GHz",
+          "url": "https://dragonwingdocs.qualcomm.com/Linux/devices/iq8275-evk/device-overview"
+        },
+        {
+          "label": "Memory",
+          "value": "12 GB LPDDR5",
+          "url": "https://www.qualcomm.com/developer/hardware/qualcomm-iq-8275-evaluation-kit-evk"
+        },
+        {
+          "label": "Camera",
+          "value": "3x CSI ports",
+          "url": "https://www.qualcomm.com/developer/hardware/qualcomm-iq-8275-evaluation-kit-evk"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.qualcomm.com/developer/hardware/qualcomm-iq-8275-evaluation-kit-evk"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://dragonwingdocs.qualcomm.com/Linux/devices/iq8275-evk/device-overview"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://dragonwingdocs.qualcomm.com/Ubuntu/devices/iq8275-evk/device-overview"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://dragonwingdocs.qualcomm.com/SDKs/QIR-SDK-2.0/get-started-with-qir-sdk"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "qualcomm-rb3-gen-2",
+      "name": "Dragonwing RB3 Gen 2 Development Kit",
+      "maker": "Qualcomm",
+      "category": "Edge AI computer",
+      "summary": "Qualcomm QCS6490-based development kit for robotics and vision AI, sold in Core and Vision variants.",
+      "specs": [
+        {
+          "label": "AI throughput",
+          "value": "Up to 12 dense TOPS",
+          "url": "https://www.qualcomm.com/developer/hardware/rb3-gen-2-development-kit"
+        },
+        {
+          "label": "Operating systems",
+          "value": "Linux, Android, Ubuntu and Windows",
+          "url": "https://www.qualcomm.com/developer/hardware/rb3-gen-2-development-kit"
+        },
+        {
+          "label": "Wireless",
+          "value": "Wi-Fi 6E and Bluetooth 5.2",
+          "url": "https://www.qualcomm.com/developer/hardware/rb3-gen-2-development-kit"
+        },
+        {
+          "label": "Vision Kit cameras",
+          "value": "12 MP IMX577 and 1 MP OV9282",
+          "url": "https://www.qualcomm.com/developer/hardware/rb3-gen-2-development-kit"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.qualcomm.com/developer/hardware/rb3-gen-2-development-kit"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.qualcomm.com/bundle/publicresource/80-80022-251/topics/landing-page.md"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.qualcomm.com/doc/80-80022-251/topic/set_up_the_device.html"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "arduino-uno-q",
+      "name": "Arduino UNO Q",
+      "maker": "Arduino",
+      "category": "Single-board computer",
+      "summary": "UNO-format board pairing a Qualcomm Linux processor with an STM32 microcontroller for real-time control.",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "Qualcomm Dragonwing QRB2210, quad-core Cortex-A53 at 2.0 GHz",
+          "url": "https://www.arduino.cc/product-uno-q"
+        },
+        {
+          "label": "Microcontroller",
+          "value": "STM32U585",
+          "url": "https://www.arduino.cc/product-uno-q"
+        },
+        {
+          "label": "RAM variants",
+          "value": "2 or 4 GB",
+          "url": "https://www.arduino.cc/product-uno-q"
+        },
+        {
+          "label": "Software",
+          "value": "Debian with Arduino App Lab",
+          "url": "https://docs.arduino.cc/hardware/uno-q/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.arduino.cc/product-uno-q"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.arduino.cc/hardware/uno-q/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.arduino.cc/tutorials/uno-q/user-manual/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://docs.arduino.cc/software/app-lab/getting-started/quickstart/"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "thundercomm-rubik-pi-3",
+      "name": "RUBIK Pi 3",
+      "maker": "Thundercomm",
+      "category": "Single-board computer",
+      "summary": "QCS6490-based single-board computer for on-device AI prototyping.",
+      "specs": [
+        {
+          "label": "AI throughput",
+          "value": "12 TOPS",
+          "url": "https://www.thundercomm.com/product/rubik-pi/"
+        },
+        {
+          "label": "Memory / storage",
+          "value": "8 GB LPDDR4x and 128 GB UFS 2.2",
+          "url": "https://www.thundercomm.com/product/rubik-pi/"
+        },
+        {
+          "label": "Camera",
+          "value": "Two MIPI CSI connectors",
+          "url": "https://www.thundercomm.com/rubik-pi-3/en/docs/about-rubikpi/"
+        },
+        {
+          "label": "Listed price",
+          "value": "$299 (restocking), excluding freight",
+          "url": "https://www.thundercomm.com/product/rubik-pi/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.thundercomm.com/product/rubik-pi/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.thundercomm.com/rubik-pi-3/en/docs/about-rubikpi/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.thundercomm.com/rubik-pi-3/en/docs/rubik-pi-3-user-manual/1.0.0-u/set-up-your-device"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "radxa-dragon-q6a",
+      "name": "Radxa Dragon Q6A",
+      "maker": "Radxa",
+      "category": "Single-board computer",
+      "summary": "Credit-card-size QCS6490 single-board computer with three camera interfaces.",
+      "specs": [
+        {
+          "label": "AI throughput",
+          "value": "Up to 12 TOPS",
+          "url": "https://radxa.com/products/dragon/q6a/"
+        },
+        {
+          "label": "CPU",
+          "value": "8-core Kryo up to 2.7 GHz",
+          "url": "https://radxa.com/products/dragon/q6a/"
+        },
+        {
+          "label": "Memory",
+          "value": "Up to 16 GB LPDDR5",
+          "url": "https://radxa.com/products/dragon/q6a/"
+        },
+        {
+          "label": "Camera",
+          "value": "Three MIPI CSI interfaces",
+          "url": "https://radxa.com/products/dragon/q6a/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://radxa.com/products/dragon/q6a/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.radxa.com/en/dragon/q6a"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.radxa.com/en/dragon/q6a/getting-started"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "amd-kria-kr260",
+      "name": "Kria KR260 Robotics Starter Kit",
+      "maker": "AMD",
+      "category": "Edge AI computer",
+      "summary": "AMD FPGA-based starter kit for hardware-accelerated ROS 2 robotics and industrial applications.",
+      "specs": [
+        {
+          "label": "Device",
+          "value": "Zynq UltraScale+ MPSoC",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html"
+        },
+        {
+          "label": "Memory",
+          "value": "4 GB DDR4",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html"
+        },
+        {
+          "label": "Networking",
+          "value": "4 x Gigabit Ethernet and 1 x SFP+",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html"
+        },
+        {
+          "label": "ROS 2",
+          "value": "Native support; Humble with Ubuntu",
+          "url": "https://xilinx.github.io/kria-apps-docs/kr260/build/html/index.html"
+        },
+        {
+          "label": "Listed price (manufacturer)",
+          "value": "USD 349 MSRP",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://xilinx.github.io/kria-apps-docs/kr260/build/html/index.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://xilinx.github.io/kria-apps-docs/kr260/build/html/docs/ros2_perception_node/ros2_perception_node_landing.html"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "d-robotics-rdk-x5",
+      "name": "RDK X5",
+      "maker": "D-Robotics",
+      "category": "Single-board computer",
+      "summary": "Robot development kit with an on-chip neural accelerator, CAN FD and dual camera inputs.",
+      "specs": [
+        {
+          "label": "AI performance",
+          "value": "10 TOPS BPU",
+          "url": "https://en.d-robotics.cc/rdkx5"
+        },
+        {
+          "label": "CPU",
+          "value": "8 x Arm Cortex-A55 at 1.5 GHz",
+          "url": "https://en.d-robotics.cc/rdkx5"
+        },
+        {
+          "label": "RAM variants",
+          "value": "4 or 8 GB LPDDR4",
+          "url": "https://en.d-robotics.cc/rdkx5"
+        },
+        {
+          "label": "I/O",
+          "value": "1 x CAN FD, 28 GPIOs, Gigabit Ethernet with PoE",
+          "url": "https://en.d-robotics.cc/rdkx5"
+        },
+        {
+          "label": "System",
+          "value": "Ubuntu 22.04",
+          "url": "https://en.d-robotics.cc/rdkx5"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://en.d-robotics.cc/rdkx5"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://d-robotics.github.io/rdk_x_doc/en/RDK?v=3.5.0&p=RDK+X5"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://developer.d-robotics.cc/tros_doc/en/quick_start/preparation"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://d-robotics.github.io/tros_doc/en/tros?v=3.5.0&p=RDK+X5"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "renesas-rzv2h-rdk",
+      "name": "RZ/V2H Robotic Development Kit (WS125)",
+      "maker": "Renesas",
+      "category": "Single-board computer",
+      "summary": "Renesas robotics board with a vision AI processor, real-time cores, CAN FD and ROS 2 software.",
+      "specs": [
+        {
+          "label": "AI performance",
+          "value": "Up to 8 dense / 80 sparse TOPS",
+          "url": "https://renesas-rdk.github.io/rzv2h_rdk_documentation/latest/chapter-1/rdk_overview.html"
+        },
+        {
+          "label": "CPU",
+          "value": "4 x Cortex-A55, 2 x Cortex-R8, 1 x Cortex-M33",
+          "url": "https://renesas-rdk.github.io/rzv2h_rdk_documentation/latest/chapter-1/rdk_overview.html"
+        },
+        {
+          "label": "Memory",
+          "value": "8 or 16 GB LPDDR4X (board version)",
+          "url": "https://renesas-rdk.github.io/rzv2h_rdk_documentation/latest/chapter-1/rdk_overview.html"
+        },
+        {
+          "label": "I/O",
+          "value": "2 x CAN-FD, 2 x MIPI CSI-2, PCIe 3.0, GbE",
+          "url": "https://renesas-rdk.github.io/rzv2h_rdk_documentation/latest/chapter-1/rdk_overview.html"
+        },
+        {
+          "label": "ROS 2",
+          "value": "Tested with Jazzy on Ubuntu 24.04",
+          "url": "https://renesas-rdk.github.io/rzv2h_rdk_documentation/latest/chapter-1/rdk_overview.html"
+        },
+        {
+          "label": "Listed price (manufacturer)",
+          "value": "USD 485 budgetary",
+          "url": "https://www.renesas.com/en/design-resources/boards-kits/ws125-v2hrdkrefz"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.renesas.com/en/design-resources/boards-kits/ws125-v2hrdkrefz"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://renesas-rdk.github.io/rzv2h_rdk_documentation/latest/chapter-1/rdk_overview.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://renesas-rdk.github.io/rzv2h_rdk_documentation/latest/chapter-1/quick_setup_guide.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://renesas-rdk.github.io/rzv2h_rdk_documentation/latest/chapter-4/index.html"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "beagley-ai",
+      "name": "BeagleY-AI",
+      "maker": "BeagleBoard.org",
+      "category": "Single-board computer",
+      "summary": "Open-source single-board computer built on a TI AM67A vision processor.",
+      "specs": [
+        {
+          "label": "AI performance",
+          "value": "4 TOPS",
+          "url": "https://www.beagleboard.org/boards/beagley-ai"
+        },
+        {
+          "label": "CPU",
+          "value": "Quad-core Arm Cortex-A53 at 1.4 GHz",
+          "url": "https://docs.beagleboard.org/boards/beagley/ai/01-introduction.html"
+        },
+        {
+          "label": "Memory",
+          "value": "4 GB LPDDR4",
+          "url": "https://docs.beagleboard.org/boards/beagley/ai/01-introduction.html"
+        },
+        {
+          "label": "I/O",
+          "value": "2 x MIPI camera, 40-pin header, PCIe Gen3 x1, GbE",
+          "url": "https://docs.beagleboard.org/boards/beagley/ai/01-introduction.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.beagleboard.org/boards/beagley-ai"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.beagleboard.org/boards/beagley/ai/index.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.beagleboard.org/boards/beagley/ai/02-quick-start.html"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nxp-frdm-imx95",
+      "name": "FRDM i.MX 95",
+      "maker": "NXP",
+      "category": "Single-board computer",
+      "summary": "NXP development board combining application cores, real-time cores, an NPU and CAN.",
+      "specs": [
+        {
+          "label": "CPU",
+          "value": "6 x Cortex-A55, 1 x Cortex-M7, 1 x Cortex-M33",
+          "url": "https://www.nxp.com/FRDM-IMX95"
+        },
+        {
+          "label": "Memory",
+          "value": "8 GB LPDDR4X and 32 GB eMMC",
+          "url": "https://www.nxp.com/FRDM-IMX95"
+        },
+        {
+          "label": "I/O",
+          "value": "2 x GbE, CAN headers, MIPI camera",
+          "url": "https://www.nxp.com/FRDM-IMX95"
+        },
+        {
+          "label": "Listed price (manufacturer)",
+          "value": "USD 654",
+          "url": "https://www.nxp.com/FRDM-IMX95"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.nxp.com/FRDM-IMX95"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.zephyrproject.org/latest/boards/nxp/frdm_imx95/doc/index.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.nxp.com/document/guide/getting-started-with-frdm-imx95:GS-FRDM-IMX95"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sima-modalix-devkit",
+      "name": "Modalix DevKit",
+      "maker": "SiMa.ai",
+      "category": "Edge AI computer",
+      "summary": "Low-power edge AI development kit for running vision and generative models.",
+      "specs": [
+        {
+          "label": "AI performance",
+          "value": "50 TOPS INT8",
+          "url": "https://docs.sima.ai/pages/overview/devkit/modalix-devkit.html"
+        },
+        {
+          "label": "CPU",
+          "value": "8 x Arm Cortex-A65",
+          "url": "https://docs.sima.ai/pages/overview/devkit/modalix-devkit.html"
+        },
+        {
+          "label": "Memory",
+          "value": "32 GB LPDDR5",
+          "url": "https://docs.sima.ai/pages/overview/devkit/modalix-devkit.html"
+        },
+        {
+          "label": "I/O",
+          "value": "2 x MIPI camera, 4 x USB 3.0, GbE and 10 GbE",
+          "url": "https://docs.sima.ai/pages/overview/devkit/modalix-devkit.html"
+        },
+        {
+          "label": "Power",
+          "value": "8-12 W depending on workload",
+          "url": "https://docs.sima.ai/pages/overview/devkit/modalix-devkit.html"
+        },
+        {
+          "label": "ROS 2",
+          "value": "Install guide for platform 2.1.x and later",
+          "url": "https://developer.sima.ai/hardware/reference/tech-notes/ros2"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://devkit.sima.ai/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://developer.sima.ai/hardware/getting-started"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://developer.sima.ai/hardware/reference/tech-notes/ros2"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://developer.sima.ai"
+        }
+      ],
+      "checked": "2026-12-25"
     }
   ]
 }

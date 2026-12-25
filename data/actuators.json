@@ -787,6 +787,592 @@
         }
       ],
       "checked": "2026-12-24"
+    },
+    {
+      "id": "robstride-05",
+      "name": "RobStride 05",
+      "maker": "RobStride",
+      "category": "Integrated joint actuator",
+      "summary": "Small quasi-direct-drive CAN joint actuator for wrists and light arms.",
+      "specs": [
+        {
+          "label": "Rated / peak torque",
+          "value": "1.6 / 5.5 Nm",
+          "url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html"
+        },
+        {
+          "label": "Maximum speed",
+          "value": "480 rpm ±10%",
+          "url": "https://wiki.seeedstudio.com/robstride_control/"
+        },
+        {
+          "label": "Input",
+          "value": "15–60 V (48 V rated)",
+          "url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html"
+        },
+        {
+          "label": "Mass",
+          "value": "191 g",
+          "url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "7.75:1",
+          "url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html"
+        },
+        {
+          "label": "Control",
+          "value": "CAN at 1 Mbps",
+          "url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 110 at Seeed (stock not confirmed)",
+          "url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://wiki.seeedstudio.com/robstride_control/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://wiki.seeedstudio.com/robstride_control/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/Seeed-Projects/RobStride_Control"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "robstride-06",
+      "name": "RobStride 06",
+      "maker": "RobStride",
+      "category": "Integrated joint actuator",
+      "summary": "Mid-size quasi-direct-drive CAN joint actuator for legs and arms.",
+      "specs": [
+        {
+          "label": "Rated / peak torque",
+          "value": "11 / 36 Nm",
+          "url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html"
+        },
+        {
+          "label": "Maximum speed",
+          "value": "480 rpm ±10%",
+          "url": "https://wiki.seeedstudio.com/robstride_control/"
+        },
+        {
+          "label": "Input",
+          "value": "15–60 V (48 V rated)",
+          "url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html"
+        },
+        {
+          "label": "Mass",
+          "value": "621 g",
+          "url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "9:1",
+          "url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html"
+        },
+        {
+          "label": "Control",
+          "value": "CAN at 1 Mbps",
+          "url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 210 at Seeed (stock not confirmed)",
+          "url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://wiki.seeedstudio.com/robstride_control/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://wiki.seeedstudio.com/robstride_control/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/Seeed-Projects/RobStride_Control"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "damiao-dm4310",
+      "name": "Damiao DM-J4310-2EC",
+      "maker": "Damiao",
+      "category": "Integrated joint actuator",
+      "summary": "Compact dual-encoder CAN joint motor for light robot arms.",
+      "specs": [
+        {
+          "label": "Rated / peak torque",
+          "value": "3 / 7 Nm",
+          "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"
+        },
+        {
+          "label": "Speed (24 V)",
+          "value": "120 rpm rated, 200 rpm no-load",
+          "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"
+        },
+        {
+          "label": "Rated voltage",
+          "value": "24 V",
+          "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"
+        },
+        {
+          "label": "Mass",
+          "value": "about 300 g",
+          "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "10:1",
+          "url": "https://wiki.seeedstudio.com/damiao_series/"
+        },
+        {
+          "label": "Control",
+          "value": "CAN at 1 Mbps",
+          "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 120 at Seeed (stock not confirmed)",
+          "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://wiki.seeedstudio.com/damiao_series/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://wiki.seeedstudio.com/damiao_series/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/cmjang/DM_Control_Python"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "damiao-dm4340p",
+      "name": "Damiao DM4340P",
+      "maker": "Damiao",
+      "category": "Integrated joint actuator",
+      "summary": "Higher-reduction Damiao CAN joint motor for arm joints that need more torque.",
+      "specs": [
+        {
+          "label": "Rated / peak torque",
+          "value": "9 / 27 Nm",
+          "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html"
+        },
+        {
+          "label": "Speed (24 V)",
+          "value": "36 rpm rated, 52 rpm no-load",
+          "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html"
+        },
+        {
+          "label": "Rated voltage",
+          "value": "24 V",
+          "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html"
+        },
+        {
+          "label": "Mass",
+          "value": "about 375 g",
+          "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "40:1",
+          "url": "https://wiki.seeedstudio.com/damiao_series/"
+        },
+        {
+          "label": "Control",
+          "value": "CAN at 1 Mbps",
+          "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 175 at Seeed (stock not confirmed)",
+          "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://wiki.seeedstudio.com/damiao_series/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://wiki.seeedstudio.com/damiao_series/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/cmjang/DM_Control_Python"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "unitree-go-m8010-6",
+      "name": "Unitree GO-M8010-6",
+      "maker": "Unitree",
+      "category": "Integrated joint actuator",
+      "summary": "Geared FOC joint motor from the Go1 generation with torque, position and velocity commands over RS-485.",
+      "specs": [
+        {
+          "label": "Maximum torque",
+          "value": "23.7 Nm",
+          "url": "https://www.unitree.com/go1/motor"
+        },
+        {
+          "label": "Maximum speed",
+          "value": "30 rad/s at 24 V",
+          "url": "https://www.unitree.com/go1/motor"
+        },
+        {
+          "label": "Input",
+          "value": "12–30 V (24 V recommended)",
+          "url": "https://www.unitree.com/go1/motor"
+        },
+        {
+          "label": "Mass",
+          "value": "about 530 g",
+          "url": "https://www.unitree.com/go1/motor"
+        },
+        {
+          "label": "Gear ratio",
+          "value": "6.33:1",
+          "url": "https://www.unitree.com/go1/motor"
+        },
+        {
+          "label": "Control",
+          "value": "RS-485 at 4 Mbps",
+          "url": "https://www.unitree.com/go1/motor"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 369",
+          "url": "https://shop.unitree.com/products/go1-motor"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.unitree.com/products/go1-motor"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.unitree.com/go1/motor"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://github.com/unitreerobotics/unitree_actuator_sdk#readme"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/unitreerobotics/unitree_actuator_sdk"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "mjbots-moteus-n1",
+      "name": "mjbots moteus-n1",
+      "maker": "mjbots",
+      "category": "Motor drive",
+      "summary": "Open-firmware FOC brushless controller with onboard magnetic encoder and CAN-FD.",
+      "specs": [
+        {
+          "label": "Input",
+          "value": "10–54 V",
+          "url": "https://mjbots.com/products/moteus-n1"
+        },
+        {
+          "label": "Phase current",
+          "value": "100 A peak; 9 A continuous, 26 A with thermal management",
+          "url": "https://mjbots.com/products/moteus-n1"
+        },
+        {
+          "label": "Mass",
+          "value": "14.6 g",
+          "url": "https://mjbots.com/products/moteus-n1"
+        },
+        {
+          "label": "Control",
+          "value": "5 Mbps CAN-FD",
+          "url": "https://mjbots.com/products/moteus-n1"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 149 (sold out; more expected 2027-01-04)",
+          "url": "https://mjbots.com/products/moteus-n1"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://mjbots.com/products/moteus-n1"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://mjbots.github.io/moteus/reference/hardware/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://mjbots.github.io/moteus/quick-start/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/mjbots/moteus"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "pololu-tic-36v4",
+      "name": "Pololu Tic 36v4",
+      "maker": "Pololu",
+      "category": "Stepper motor controller",
+      "summary": "Higher-power Tic stepper controller with USB, serial, I2C, RC, analog, encoder and STEP/DIR control.",
+      "specs": [
+        {
+          "label": "Input",
+          "value": "8–50 V",
+          "url": "https://www.pololu.com/product/3140"
+        },
+        {
+          "label": "Current",
+          "value": "about 4 A per phase, up to 6 A with cooling",
+          "url": "https://www.pololu.com/product/3140"
+        },
+        {
+          "label": "Microstepping",
+          "value": "Full step to 1/256",
+          "url": "https://www.pololu.com/product/3140"
+        },
+        {
+          "label": "Control",
+          "value": "USB, TTL serial, I2C, RC, analog, encoder, STEP/DIR",
+          "url": "https://www.pololu.com/product/3140"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 64.95 (rationed; backorders allowed)",
+          "url": "https://www.pololu.com/product/3140"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.pololu.com/product/3140"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.pololu.com/docs/0J71"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.pololu.com/docs/0J71/4"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/pololu/tic-arduino"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "waveshare-st3025",
+      "name": "Waveshare ST3025",
+      "maker": "Waveshare",
+      "category": "Smart servo",
+      "summary": "Larger serial bus servo with brushless motor, magnetic encoder and position, load and current feedback.",
+      "specs": [
+        {
+          "label": "Locked-rotor torque",
+          "value": "40 kg·cm at 12 V (not continuous)",
+          "url": "https://www.waveshare.com/wiki/ST3025_Servo"
+        },
+        {
+          "label": "Speed",
+          "value": "85 rpm idle at 12 V",
+          "url": "https://www.waveshare.com/wiki/ST3025_Servo"
+        },
+        {
+          "label": "Input",
+          "value": "6–12.6 V",
+          "url": "https://www.waveshare.com/wiki/ST3025_Servo"
+        },
+        {
+          "label": "Mass",
+          "value": "124 g (shop-listed weight)",
+          "url": "https://www.waveshare.com/st3025-servo.htm"
+        },
+        {
+          "label": "Control",
+          "value": "TTL serial bus, up to 1 Mbps",
+          "url": "https://www.waveshare.com/wiki/ST3025_Servo"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 76.99",
+          "url": "https://www.waveshare.com/st3025-servo.htm"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.waveshare.com/st3025-servo.htm"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.waveshare.com/wiki/ST3025_Servo"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.waveshare.com/wiki/ST3025_Servo"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "dynamixel-ym070-210-m001",
+      "name": "DYNAMIXEL YM070-210-M001-RH",
+      "maker": "ROBOTIS",
+      "category": "Smart servo",
+      "summary": "Y-series actuator without a reducer, for high-speed joints and custom reductions.",
+      "specs": [
+        {
+          "label": "Continuous / peak torque",
+          "value": "0.32 / 0.64 Nm",
+          "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-m001-rh/"
+        },
+        {
+          "label": "No-load speed",
+          "value": "5675 rpm",
+          "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-m001-rh/"
+        },
+        {
+          "label": "Input",
+          "value": "24 V",
+          "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-m001-rh/"
+        },
+        {
+          "label": "Mass",
+          "value": "340 g",
+          "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-m001-rh/"
+        },
+        {
+          "label": "Control",
+          "value": "RS-485, DYNAMIXEL Protocol 2.0",
+          "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-m001-rh/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-m001-rh/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-m001-rh/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/sample_code/python_read_write_protocol_2_0/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/ROBOTIS-GIT/DynamixelSDK"
+        }
+      ],
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "robotis-hx5-d20",
+      "name": "ROBOTIS HX5-D20",
+      "maker": "ROBOTIS",
+      "category": "Dexterous hand",
+      "summary": "Five-finger, 20 degree-of-freedom hand with direct-drive finger actuators, fingertip tactile sensors and ROS 2 packages.",
+      "specs": [
+        {
+          "label": "Degrees of freedom",
+          "value": "20 (4 per finger)",
+          "url": "https://docs.robotis.com/docs/systems/hx/specifications/hardware"
+        },
+        {
+          "label": "Max fingertip force",
+          "value": "14 N",
+          "url": "https://docs.robotis.com/docs/systems/hx/specifications/hardware"
+        },
+        {
+          "label": "Input",
+          "value": "24 V",
+          "url": "https://docs.robotis.com/docs/systems/hx/specifications/hardware"
+        },
+        {
+          "label": "Mass",
+          "value": "1000 g ±2% (shop page lists 970 g)",
+          "url": "https://docs.robotis.com/docs/systems/hx/specifications/hardware"
+        },
+        {
+          "label": "Control",
+          "value": "RS-485, 4 Mbps default",
+          "url": "https://docs.robotis.com/docs/systems/hx/specifications/hardware"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 7,703.85 right hand (backordered, about 3 months)",
+          "url": "https://robotis.us/hx5-d20-mrt-right-hand/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://robotis.us/hx5-d20-mrt-right-hand/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.robotis.com/docs/systems/hx/specifications/hardware"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.robotis.com/docs/systems/hx/quick_start_guide/setup_guide"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/ROBOTIS-GIT/robotis_hand"
+        }
+      ],
+      "checked": "2026-12-25"
     }
   ]
 }
