@@ -111,7 +111,16 @@ CATEGORY_ART = {
 }
 
 
+# Manufacturer photos used in place of generated art, keyed by product ID and credited in the caption.
+PHOTOS = {"amd-kria-ai-robotics-developer-platform": "AMD"}
+
+
 def illustration(group, product):
+    maker = PHOTOS.get(product["id"])
+    if maker:
+        return (f'<figure class="catalog-art"><img class="catalog-art-image" src="assets/catalogue/photos/{product["id"]}.webp" '
+                f'alt="{esc(product["name"], quote=True)}" width="600" height="600" loading="lazy">'
+                f'<figcaption>Product photo: {esc(maker)}</figcaption></figure>')
     rows, ids = ART[group]
     exact = product["id"] in ids
     category = product.get("category", "")

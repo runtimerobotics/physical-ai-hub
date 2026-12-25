@@ -925,7 +925,7 @@ body[data-view="home"] .toolbar { display:none; }
 .catalog-links a {display:inline-block;border:1px solid var(--border-2);padding:.7rem .9rem;border-radius:8px;}
 
 .catalog-art {margin:0 0 .9rem;overflow:hidden;border-radius:10px;}
-.catalog-art-image {aspect-ratio:1;background-repeat:no-repeat;background-color:#e3edf6;}
+.catalog-art-image {display:block;width:100%;height:auto;aspect-ratio:1;background-repeat:no-repeat;background-color:#e3edf6;}
 .catalog-art figcaption {color:var(--muted);font-size:.72rem;line-height:1.4;padding:.35rem .15rem;}
 .catalog-detail .catalog-art {max-width:400px;margin:1rem 0;}
 

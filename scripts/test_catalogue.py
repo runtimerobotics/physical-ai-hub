@@ -31,6 +31,11 @@ class CatalogueTest(unittest.TestCase):
                 else:
                     self.assertNotIn("official product photo", c.illustration(group, row))
         self.assertEqual(c.illustration("sensors", {"id": "future-model"}), "")
+        for pid, maker in c.PHOTOS.items():
+            self.assertTrue((c.ROOT / "assets/catalogue/photos" / (pid + ".webp")).is_file())
+            photo = c.illustration("compute", {"id": pid, "name": pid})
+            self.assertIn("Product photo: " + maker, photo)
+            self.assertNotIn("AI-generated", photo)
         self.assertIn("not this exact product", c.illustration("sensors", {"id": "future-lidar", "category": "3D LiDAR"}))
 
     def test_invalid_record(self):
