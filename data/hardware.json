@@ -1253,6 +1253,60 @@
         }
       ],
       "checked": "2026-12-25"
+    },
+    {
+      "id": "avermedia-senseedge-gmsl",
+      "name": "SenseEdge Development Kit (GMSL Series)",
+      "maker": "AVerMedia",
+      "category": "Edge AI computer",
+      "summary": "Kit that pairs the AVerMedia D317 Jetson AGX Orin carrier with a GMSL deserializer board and a RealSense D457 depth camera for robot vision.",
+      "specs": [
+        {
+          "label": "Compute module",
+          "value": "NVIDIA Jetson AGX Orin 32GB (standard); 64GB or Industrial optional",
+          "url": "https://s3.us-west-2.amazonaws.com/storage.avermedia.com/web_release_www/D457/%5BFINAL%5D+SenseEdge+Development+Kit-GMSL+Series_D457.pdf"
+        },
+        {
+          "label": "Included camera",
+          "value": "RealSense D457 GMSL stereo depth camera with IMU, IP65",
+          "url": "https://s3.us-west-2.amazonaws.com/storage.avermedia.com/web_release_www/D457/%5BFINAL%5D+SenseEdge+Development+Kit-GMSL+Series_D457.pdf"
+        },
+        {
+          "label": "Camera inputs",
+          "value": "2 x Mini FAKRA for up to 8 GMSL cameras",
+          "url": "https://s3.us-west-2.amazonaws.com/storage.avermedia.com/web_release_www/D457/%5BFINAL%5D+SenseEdge+Development+Kit-GMSL+Series_D457.pdf"
+        },
+        {
+          "label": "Networking and expansion",
+          "value": "1 x GbE; M.2 Key E for Wi-Fi 6; 2 x CAN",
+          "url": "https://s3.us-west-2.amazonaws.com/storage.avermedia.com/web_release_www/D457/%5BFINAL%5D+SenseEdge+Development+Kit-GMSL+Series_D457.pdf"
+        },
+        {
+          "label": "Power",
+          "value": "12 V +/- 5% DC through ATX 4-pin (adapter included)",
+          "url": "https://s3.us-west-2.amazonaws.com/storage.avermedia.com/web_release_www/D457/%5BFINAL%5D+SenseEdge+Development+Kit-GMSL+Series_D457.pdf"
+        },
+        {
+          "label": "Software",
+          "value": "Ubuntu 22.04, JetPack 6.2.0, RealSense SDK pre-installed",
+          "url": "https://s3.us-west-2.amazonaws.com/storage.avermedia.com/web_release_www/D457/%5BFINAL%5D+SenseEdge+Development+Kit-GMSL+Series_D457.pdf"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://professional.avermedia.com/product-detail/D457-GMSLCam-SenseEdge-Dev-Kit"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://s3.us-west-2.amazonaws.com/storage.avermedia.com/web_release_www/D457/%5BFINAL%5D+SenseEdge+Development+Kit-GMSL+Series_D457.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://developer.avermedia.com/sense-edge/1.0/"
+        }
+      ],
+      "checked": "2026-12-26"
     }
   ]
 }

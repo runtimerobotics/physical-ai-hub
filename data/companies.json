@@ -1898,7 +1898,7 @@
       "url": "https://www.robosense.ai/en",
       "summary": "Makes lidar sensors for cars and robots.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "RoboSense"
     },
     {
       "name": "Livox",
@@ -2555,7 +2555,7 @@
       "url": "https://bionitlabs.com/",
       "summary": "Makes Adam's Hand, an adaptive bionic prosthetic hand, and is adapting it for robots.",
       "logo": null,
-      "timeline_org": null
+      "timeline_org": "BionIT Labs"
     },
     {
       "name": "CMES Robotics",
@@ -2789,6 +2789,69 @@
       "url": "https://axelera.ai/",
       "summary": "Designs AI inference chips for running models on edge devices.",
       "logo": "https://axelera.ai/hubfs/Axelera_February2025/images/cropped-favicon-axelera-270x270_@180.png",
+      "timeline_org": null
+    },
+    {
+      "name": "Elroy Air",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://elroyair.com/",
+      "summary": "Develops the Chaparral, an autonomous hybrid-electric VTOL drone for heavy cargo.",
+      "logo": null,
+      "timeline_org": "Elroy Air"
+    },
+    {
+      "name": "UFORCE",
+      "segment": "drones",
+      "country": "UK",
+      "url": "https://www.uforce.com/",
+      "summary": "Ukrainian-founded maker of uncrewed air, land and sea systems for defence.",
+      "logo": null,
+      "timeline_org": "UFORCE"
+    },
+    {
+      "name": "Arcanus Aerial Systems",
+      "segment": "drones",
+      "country": "Canada",
+      "url": "https://arcanus.ca/",
+      "summary": "Develops and integrates autonomous drone and counter-drone systems for defence and public safety.",
+      "logo": null,
+      "timeline_org": "Arcanus Aerial Systems"
+    },
+    {
+      "name": "Promise Robotics",
+      "segment": "industrial",
+      "country": "Canada",
+      "url": "https://promiserobotics.com/",
+      "summary": "Uses AI and robotics in factories that prefabricate parts for homes.",
+      "logo": null,
+      "timeline_org": "Promise Robotics"
+    },
+    {
+      "name": "Peppermint Robotics",
+      "segment": "industrial",
+      "country": "India",
+      "url": "https://www.peppermintrobotics.com/",
+      "summary": "Makes autonomous floor-scrubbing robots for warehouses, airports and hospitals.",
+      "logo": null,
+      "timeline_org": "Peppermint Robotics"
+    },
+    {
+      "name": "MegaRobo",
+      "segment": "industrial",
+      "country": "China",
+      "url": "https://www.megarobo.com/",
+      "summary": "Builds robotic automation and AI agents for laboratories and manufacturing.",
+      "logo": null,
+      "timeline_org": "MegaRobo"
+    },
+    {
+      "name": "UMA",
+      "segment": "humanoids",
+      "country": "France",
+      "url": "https://uma.bot/",
+      "summary": "Paris company building humanoid robots and tendon-driven hands.",
+      "logo": null,
       "timeline_org": null
     }
   ]
