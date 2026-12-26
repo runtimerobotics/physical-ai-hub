@@ -2106,6 +2106,86 @@
       "level": "advanced",
       "summary": "Assemble a holonomic mobile base for an arm, about 10 hours of work, then teleoperate it with a phone. Policy learning is tested only with the Kinova arm; the code also has a MuJoCo simulation mode.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "LeRobot Real-Time Chunking (RTC)",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/rtc",
+      "topic": "foundation",
+      "level": "advanced",
+      "summary": "How to keep flow-matching policies such as Pi0, Pi0.5 and SmolVLA reactive despite inference latency.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "LeRobot compute hardware guide for training",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/hardware_guide",
+      "topic": "learning",
+      "level": "beginner",
+      "summary": "Indicative GPU memory by policy group, reference training times, and where to train when local hardware is not enough.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "NVIDIA Warp documentation",
+      "by": "NVIDIA",
+      "url": "https://nvidia.github.io/warp/stable/",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Python framework that compiles differentiable kernels for CPU or GPU, with primitives for physics simulation, robotics and geometry processing.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "MuJoCo XLA (MJX) documentation",
+      "by": "Google DeepMind",
+      "url": "https://mujoco.readthedocs.io/en/stable/mjx.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "JAX API for running MuJoCo on accelerators, with JAX and Warp implementations.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Factor Graphs and GTSAM: a hands-on introduction",
+      "by": "Frank Dellaert",
+      "url": "https://gtsam.org/tutorials/intro.html",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Introduces factor graphs for localisation, SLAM and structure from motion using the GTSAM library.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "OMPL motion planning tutorials",
+      "by": "Kavraki Lab, Rice University",
+      "url": "https://ompl.kavrakilab.org/tutorials.html",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Graded tutorials on sampling-based motion planning with the Open Motion Planning Library, from rigid bodies to robot arms.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Viser 3D visualisation library",
+      "by": "Viser authors",
+      "url": "https://viser.studio/main/",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "Web-based 3D visualisation and GUI library in Python for computer vision and robotics, usable over SSH and in notebooks.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Rerun quickstart",
+      "by": "Rerun",
+      "url": "https://rerun.com/docs/getting-started/quickstart",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "Install Rerun, log, view and query multimodal robot data.",
+      "added": "2026-12"
     }
   ]
 }

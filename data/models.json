@@ -1,15 +1,18 @@
 {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "models": [
     {
       "name": "HWM-0",
       "org": "Horizon Robotics",
       "type": "world-model",
       "year": 2026,
-      "summary": "Unified world model that combines embodied understanding, future-video prediction and action generation, trained on over 100,000 hours of mostly egocentric human video plus robot and simulation data; benchmark checkpoints are on Hugging Face.",
+      "summary": "Unified world model that combines embodied understanding, future-video prediction and action generation, trained on over 100,000 hours of mostly egocentric human video plus robot and simulation data; a mid-training checkpoint and benchmark checkpoints are on Hugging Face.",
       "paper": "https://arxiv.org/abs/2612.24933",
       "code": "https://huggingface.co/collections/HorizonRobotics/hwm-6abd232fac57efd5e0b9b348",
-      "timeline": null
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the model weights (HorizonRobotics/HWM-0); benchmark code and assets have separate terms.",
+      "licence_url": "https://huggingface.co/HorizonRobotics/HWM-0/blob/main/LICENSE"
     },
     {
       "name": "UniDex-VLA",
@@ -1968,6 +1971,117 @@
       "summary": "A robot-use agent that picks the arm's next keyframe in one forward pass instead of writing out its reasoning. LoRA adapters for RLBench are on Hugging Face. The model card states no licence.",
       "paper": "https://arxiv.org/abs/2612.38446",
       "code": "https://huggingface.co/AIGeeksGroup/JevBot",
+      "timeline": null
+    },
+    {
+      "name": "Spirit v1.8",
+      "org": "Spirit AI",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Vision-language-action model for manipulation and mobile manipulation, built on Qwen3-VL-4B with a flow-matching action expert. Released checkpoints are a Moz1 base model and a Franka model fine-tuned on DROID data.",
+      "paper": "https://www.roboticstomorrow.com/news/2026/12/07/spirit-ai-launches-spirit-v18-to-make-every-hour-of-robot-training-data-count/27484/",
+      "code": "https://huggingface.co/Spirit-AI-robotics/Spirit-v1.8-Moz1",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the published checkpoints (model cards). Code repository licence not checked.",
+      "licence_url": "https://huggingface.co/Spirit-AI-robotics/Spirit-v1.8-Moz1"
+    },
+    {
+      "name": "RUA-R1",
+      "org": "RLinf team",
+      "type": "vlm",
+      "year": 2026,
+      "summary": "Robot-use agent post-trained from Qwen3.8-27B with online reinforcement learning across seven simulators, without robot demonstrations. Stage-1 and final checkpoints are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2612.41437",
+      "code": "https://huggingface.co/RLinf/RUA-R1",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the model weights. Code repository licence not checked.",
+      "licence_url": "https://huggingface.co/RLinf/RUA-R1/blob/main/LICENSE",
+      "parameters": "27B"
+    },
+    {
+      "name": "η0 (ETA0-27B)",
+      "org": "OpenETA Team",
+      "type": "vlm",
+      "year": 2026,
+      "summary": "Agentic model for robot use, fine-tuned from Qwen3.8-27B. It reads camera views and robot state and drives simulated or physical arms through tool calls in the OpenETA interface.",
+      "paper": "https://arxiv.org/abs/2612.40976",
+      "code": "https://huggingface.co/OpenMOSS-Team/ETA0-27B",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the model weights. Code repository licence not checked.",
+      "licence_url": "https://huggingface.co/OpenMOSS-Team/ETA0-27B/blob/main/LICENSE",
+      "parameters": "27B"
+    },
+    {
+      "name": "Motion World Models (MWMs)",
+      "org": "Stony Brook University",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Language-conditioned robot control that jointly predicts future RGB frames, pixel motion and relative depth; an action expert maps the world model's internal features to action chunks. CALVIN checkpoints are on Hugging Face and need the Wan2.2-TI2V-5B base model.",
+      "paper": "https://arxiv.org/abs/2612.41448",
+      "code": "https://huggingface.co/variante/MWMs-CALVIN",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "MIT for the CALVIN checkpoints; the Wan2.2 base model has separate terms. Code repository licence not checked.",
+      "licence_url": "https://huggingface.co/variante/MWMs-CALVIN/blob/main/LICENSE"
+    },
+    {
+      "name": "VoxWAM",
+      "org": "University of Macau, Meituan and Northwestern University",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "World-action model that represents the workspace as a metric 3D semantic occupancy field built from multi-view RGB, without depth sensors. LIBERO inference weights are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2612.40194",
+      "code": "https://huggingface.co/yanty123/voxwam",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 as declared on the weights model card. Code repository licence not checked.",
+      "licence_url": "https://huggingface.co/yanty123/voxwam"
+    },
+    {
+      "name": "TwinTrial world models",
+      "org": "Robbyant",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Action-conditioned video world models on the Wan2.2-TI2V-5B backbone, built to test policy evaluation against real Franka trials. Checkpoints are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2612.26425",
+      "code": "https://huggingface.co/Robbyant-Research/TwinTrial-WM",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 as declared on the weights model card. Code repository licence not checked.",
+      "licence_url": "https://huggingface.co/Robbyant-Research/TwinTrial-WM"
+    },
+    {
+      "name": "Serve Shared-Space Foundation Model",
+      "org": "Serve Robotics",
+      "type": "navigation",
+      "year": 2026,
+      "summary": "End-to-end navigation model for sidewalk delivery robots using LiDAR and cameras. Serve says it will run across its fleet; the announcement offers no weights, code or API.",
+      "paper": "https://finviz.com/news/429048/serve-robotics-launches-shared-space-foundation-model-bringing-end-to-end-autonomy-to-sidewalks",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "ORIGIN-0",
+      "org": "ZYT AI Team",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "A 1B-parameter action-centric foundation model that predicts the next latent state and decodes actions without generating pixels, pretrained on 28,000 hours of driving, manipulation, navigation and egocentric data. No weights or code were linked from the paper page.",
+      "paper": "https://arxiv.org/abs/2612.40796",
+      "code": null,
+      "timeline": null,
+      "parameters": "1B"
+    },
+    {
+      "name": "GRAM",
+      "org": "HKUST and XPENG Robotics",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Geometric Relational Action Model that separates geometry perception, relations between objects and action proposals to improve spatial generalisation; tested on a real IRON humanoid. No weights were linked from the paper or project page.",
+      "paper": "https://arxiv.org/abs/2612.40603",
+      "code": null,
       "timeline": null
     }
   ]
