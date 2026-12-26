@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "companies": [
     {
       "name": "Figure AI",
@@ -2851,6 +2851,87 @@
       "country": "France",
       "url": "https://uma.bot/",
       "summary": "Paris company building humanoid robots and tendon-driven hands.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "MDA Space",
+      "segment": "arms",
+      "country": "Canada",
+      "url": "https://mda.space/",
+      "summary": "Space technology company that builds space robotics, including the Canadarm family, and satellite systems.",
+      "logo": null,
+      "timeline_org": "MDA Space"
+    },
+    {
+      "name": "Astrobotic",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://www.astrobotic.com/",
+      "summary": "Pittsburgh company building lunar landers, rovers and space robotics.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Astroscale",
+      "segment": "autonomy",
+      "country": "Japan",
+      "url": "https://www.astroscale.com/en",
+      "summary": "Builds spacecraft for on-orbit servicing, inspection, life extension and debris removal.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Distalmotion",
+      "segment": "medical",
+      "country": "Switzerland",
+      "url": "https://www.distalmotion.com/",
+      "summary": "Lausanne company making the DEXTER surgical robot.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Medicaroid",
+      "segment": "medical",
+      "country": "Japan",
+      "url": "https://www.medicaroid.com/en/",
+      "summary": "Kobe company making the hinotori surgical robot system.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "AeroVironment",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://www.avinc.com/",
+      "summary": "Makes unmanned aircraft, ground robots and other defence systems.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Manna",
+      "segment": "drones",
+      "country": "Ireland",
+      "url": "https://www.manna.aero/",
+      "summary": "Dublin-founded drone delivery company building its own aircraft, software and network.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Exyn",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://www.exyn.com/",
+      "summary": "Builds autonomous mapping and navigation systems for drones and ground robots in places without GPS.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Neros",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://www.neros.tech/",
+      "summary": "Los Angeles maker of defence drones and ground control equipment.",
       "logo": null,
       "timeline_org": null
     }

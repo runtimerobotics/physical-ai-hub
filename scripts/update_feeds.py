@@ -163,6 +163,10 @@ COMPANIES = [
     ("Stereolabs", "ashby", "Stereolabs"),
     ("Axelera AI", "ashby", "axelera"),
     ("Parallel Domain", "lever", "paralleldomain"),
+    ("Helsing", "greenhouse", "helsing"),
+    ("Neros", "greenhouse", "nerostechnologies"),
+    ("ISEE", "lever", "isee"),
+    ("Elroy Air", "lever", "elroyair"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.

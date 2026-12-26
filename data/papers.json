@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -4457,6 +4457,94 @@
    "topic": "rl",
    "summary": "Trains a robot-use agent by online reinforcement learning across several simulators and reports that simulator diversity improves transfer.",
    "url": "https://arxiv.org/abs/2612.41437",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning to Fly -- a Gym Environment with PyBullet Physics for Reinforcement Learning of Multi-agent Quadcopter Control",
+   "authors": "Panerati, Zheng, Zhou, Xu, et al.",
+   "year": 2021,
+   "venue": "IROS 2021",
+   "topic": "simulation",
+   "summary": "Presents an open PyBullet environment for single and multi-drone control and reinforcement learning research.",
+   "url": "https://arxiv.org/abs/2103.02142",
+   "code": "https://github.com/learnsyslab/gym-pybullet-drones",
+   "timeline": null
+  },
+  {
+   "title": "Champion-level drone racing using deep reinforcement learning",
+   "authors": "Kaufmann, Bauersfeld, Loquercio, Müller, Koltun, Scaramuzza",
+   "year": 2023,
+   "venue": "Nature",
+   "topic": "rl",
+   "summary": "Presents an autonomous racing drone, using onboard sensing, that competed against human world champions.",
+   "url": "https://doi.org/10.1038/s41586-023-06419-4",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning High-Speed Flight in the Wild",
+   "authors": "Loquercio, Kaufmann, Ranftl, Müller, et al.",
+   "year": 2021,
+   "venue": "Science Robotics",
+   "topic": "imitation",
+   "summary": "Trains a policy that flies a quadrotor at high speed through cluttered environments using onboard sensing, without separate mapping and planning stages.",
+   "url": "https://arxiv.org/abs/2110.05113",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Surgical Robot Transformer (SRT): Imitation Learning for Surgical Tasks",
+   "authors": "Kim, Zhao, Schmidgall, Deguet, et al.",
+   "year": 2024,
+   "venue": "CoRL 2024",
+   "topic": "imitation",
+   "summary": "Learns surgical manipulation on a da Vinci robot by imitation, using relative actions to cope with imprecise joint measurements.",
+   "url": "https://arxiv.org/abs/2407.12998",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "SRT-H: A Hierarchical Framework for Autonomous Surgery via Language Conditioned Imitation Learning",
+   "authors": "Kim, Chen, Hansen, Shi, et al.",
+   "year": 2025,
+   "venue": "arXiv preprint",
+   "topic": "imitation",
+   "summary": "Combines a language-space task planner with a low-level policy to perform long surgical steps.",
+   "url": "https://arxiv.org/abs/2505.10251",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "PointPillars: Fast Encoders for Object Detection from Point Clouds",
+   "authors": "Lang, Vora, Caesar, Zhou, et al.",
+   "year": 2019,
+   "venue": "CVPR 2019",
+   "topic": "driving",
+   "summary": "Encodes lidar point clouds as vertical columns so that fast 2D convolutional detectors can find 3D objects.",
+   "url": "https://arxiv.org/abs/1812.05784",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Large Scale Interactive Motion Forecasting for Autonomous Driving: The Waymo Open Motion Dataset",
+   "authors": "Ettinger, Cheng, Caine, Liu, et al.",
+   "year": 2021,
+   "venue": "ICCV 2021",
+   "topic": "datasets",
+   "summary": "Introduces a large motion forecasting dataset focused on interactions such as merges and unprotected turns.",
+   "url": "https://arxiv.org/abs/2104.10133",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "NAVSIM: Data-Driven Non-Reactive Autonomous Vehicle Simulation and Benchmarking",
+   "authors": "Dauner, Hallgarten, Li, Weng, et al.",
+   "year": 2024,
+   "venue": "NeurIPS 2024 Datasets and Benchmarks",
+   "topic": "driving",
+   "summary": "Benchmarks vision-based driving policies on large real datasets with a non-reactive simulator, between open-loop and closed-loop testing.",
+   "url": "https://arxiv.org/abs/2406.15349",
    "code": null,
    "timeline": null
   }

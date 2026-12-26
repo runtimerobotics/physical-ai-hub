@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -2185,6 +2185,66 @@
       "topic": "software",
       "level": "beginner",
       "summary": "Install Rerun, log, view and query multimodal robot data.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Fine-tune and run π0.5 in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/pi05",
+      "topic": "foundation",
+      "level": "advanced",
+      "summary": "Fine-tune the π0.5 vision-language-action model on the LIBERO dataset, evaluate it and run it on a robot. The example training run is sized for one 80 GB GPU.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Open3D ICP registration tutorial",
+      "by": "Open3D",
+      "url": "https://www.open3d.org/html/tutorial/pipelines/icp_registration.html",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Align two point clouds in Python with point-to-point and point-to-plane ICP, using Open3D's demo scans.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "ROS 2 navigation in Isaac Sim",
+      "by": "NVIDIA",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/ros2_tutorials/robot_control/tutorial_ros2_navigation.html",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Map a simulated warehouse and send a wheeled robot to goals with Nav2 and Isaac Sim, using ROS 2 Jazzy or Lyrical.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Train quadcopters in gym-pybullet-drones",
+      "by": "UTIAS Learning Systems and Robotics Lab",
+      "url": "https://github.com/learnsyslab/gym-pybullet-drones",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Simulation-only quadcopter control and reinforcement learning with PyBullet and Stable-Baselines3, from PID examples to multi-drone tasks. MIT licence; tested on Ubuntu 24.04 and macOS.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "eFlesh 3D-printed magnetic touch sensor",
+      "by": "eFlesh authors (NYU)",
+      "url": "https://github.com/notvenky/eFlesh",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Design, print and read a soft tactile sensor made from TPU, neodymium magnets and a magnetometer board with a QT Py microcontroller. Needs a 3D printer; MIT licence.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build a linorobot2 ROS 2 mobile robot",
+      "by": "linorobot project",
+      "url": "https://linorobot.github.io/linorobot2/installation/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Build a two-wheel, four-wheel or mecanum robot with ROS 2 Jazzy, SLAM Toolbox and Nav2, or try it first in Gazebo. The real build needs a microcontroller and a lidar or depth camera; Ackermann steering is not supported.",
       "added": "2026-12"
     }
   ]

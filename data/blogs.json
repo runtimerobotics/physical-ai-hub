@@ -1,5 +1,68 @@
 [
   {
+    "slug": "robotaxi-fleet-arithmetic",
+    "date": "2026-12-27",
+    "category": "Companies, self-driving, drones, space, medical and policy",
+    "title": "Robotaxi fleet arithmetic: what 7,000 vehicles and 925,000 rides a week can tell you",
+    "summary": "Turn three published fleet numbers into per-vehicle figures, estimate how busy a fleet is with one labelled assumption, and see where the arithmetic stops.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: a fleet's headline totals become more useful when you divide them into per-vehicle figures and state what each figure assumes. This matters for any robot fleet, from delivery drones to warehouse robots, because cost and reliability depend on how much each machine actually works.",
+          "Takeaways: rides per vehicle and miles per vehicle are quick to compute; utilisation needs an extra number that you must assume or measure; and ratios of rounded lower bounds are estimates, not limits. The example uses Waymo's year review of 22 December 2026."
+        ]
+      },
+      {
+        "heading": "The published numbers",
+        "paragraphs": [
+          "Waymo wrote that it grew its fleet to over 7,000 vehicles, provided more than 925,000 rides in the previous week, and that the Waymo Driver travels more than 7 million miles every week. Commercial service grew from five US cities to 15 during 2026.",
+          "The post does not define a ride, say whether the figure counts only paid rides, or give a date for the fleet count. Treat what follows as an estimate built from rounded company figures."
+        ]
+      },
+      {
+        "heading": "Worked example",
+        "paragraphs": [
+          "Rides per vehicle: 925,000 divided by 7,000 is about 132 a week, or about 19 a day. Miles per vehicle: 7,000,000 divided by 7,000 is 1,000 a week, or about 143 a day. Miles per ride: 7,000,000 divided by 925,000 is about 7.6. That last figure is all driving shared out over rides, including any driving with nobody on board, so it is not the average trip length.",
+          "Each input is a lower bound, but a ratio of two lower bounds can be too high or too low. A fleet of 7,500 would give 123 rides per vehicle from the same ride count.",
+          "Now an assumption, chosen only to show the method: 90 per cent of the fleet is in service, which is 6,300 vehicles. The same ride count then means about 147 rides per working vehicle a week. The review does not publish an in-service share."
+        ]
+      },
+      {
+        "heading": "How busy is the fleet?",
+        "paragraphs": [
+          "Little's law in this form says that the average number of vehicles carrying a rider equals the rate of rides multiplied by the average ride duration. The duration is not published. Assume 20 minutes.",
+          "925,000 rides of 20 minutes is about 308,000 vehicle-hours. A fleet of 7,000 has 7,000 times 168, or 1,176,000, vehicle-hours in a week. The share spent carrying a rider is about 26 per cent, or about 1,800 vehicles on average.",
+          "This is a weekly average. It says nothing about the peak hour, when the share could be much higher, or about time spent driving to a pickup, charging or being cleaned."
+        ]
+      },
+      {
+        "heading": "Exercise",
+        "paragraphs": [
+          "Repeat the calculation with rides of 15 and 30 minutes. You should get about 20 per cent and 39 per cent. Then list which single measurement would narrow your answer most.",
+          "For your own robot fleet, log four things before quoting utilisation: machines deployed, machines in service, tasks completed and time per task, all for the same period."
+        ]
+      },
+      {
+        "heading": "Safety figures need the same care",
+        "paragraphs": [
+          "The review also reports 84 per cent fewer injury-causing crashes and 95 per cent fewer serious-injury-or-worse crashes than human drivers over the same distance, based on miles through September 2026 in eleven of the 15 cities. The post itself does not explain the human benchmark, so read the method before comparing these figures with another company's.",
+          "Note that the safety data and the fleet numbers cover different periods and places. Do not combine them in one calculation."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Waymo: From 5 cities to 15, how Waymo scaled in 2026",
+        "url": "https://waymo.com/blog/2026/12/2026-year-in-review/"
+      },
+      {
+        "label": "The Next Web: Waymo now runs more than 7,000 robotaxis across 15 US cities",
+        "url": "https://thenextweb.com/news/waymo-7000-robotaxis-15-us-cities-2026-review"
+      }
+    ]
+  },
+  {
     "slug": "simulation-time-real-time-factor",
     "date": "2026-12-26",
     "category": "Simulation, software, ROS, sensors and compute",

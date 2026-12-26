@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "models": [
     {
       "name": "HWM-0",
@@ -2081,6 +2081,16 @@
       "year": 2026,
       "summary": "Geometric Relational Action Model that separates geometry perception, relations between objects and action proposals to improve spatial generalisation; tested on a real IRON humanoid. No weights were linked from the paper or project page.",
       "paper": "https://arxiv.org/abs/2612.40603",
+      "code": null,
+      "timeline": null
+    },
+    {
+      "name": "LightManip-0",
+      "org": "Light Origins",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Manipulation model that turns language instructions and live camera frames into multi-step, including two-arm, actions. A public beta API takes applications; no weights, parameter count or licence terms were published in the announcement.",
+      "paper": "https://en.prnasia.com/story/archive/5126481_CN26481_0",
       "code": null,
       "timeline": null
     }
