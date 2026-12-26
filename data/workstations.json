@@ -87,6 +87,30 @@
    ]
   },
   {
+   "id": "lenovo-thinkstation-pgx",
+   "name": "Lenovo ThinkStation PGX",
+   "maker": "Lenovo",
+   "tier": "developer",
+   "gpu": "GB10 superchip, 128 GB unified memory shared with the CPU",
+   "cpu": "20-core Arm",
+   "memory": "128 GB LPDDR5X unified",
+   "storage": "1 TB or 4 TB SSD",
+   "os": "NVIDIA DGX OS",
+   "price": "Under $5k",
+   "best_for": "A companion for fine-tuning and inference next to a simulation machine",
+   "note": "Arm-based. Isaac Sim's documentation names DGX Spark, not partner versions of it. Price band is for the 1 TB model.",
+   "links": [
+    {
+     "label": "Buy at CDW (1 TB)",
+     "url": "https://www.cdw.com/product/lvo-ts-pgx-gb10-1-128-nvidia-dgx/8521647"
+    },
+    {
+     "label": "Lenovo specifications",
+     "url": "https://psref.lenovo.com/Product/ThinkStation/ThinkStation_PGX"
+    }
+   ]
+  },
+  {
    "id": "dell-pro-max-tower-t2",
    "name": "Dell Pro Max Tower T2",
    "maker": "Dell",
@@ -167,6 +191,26 @@
    ]
   },
   {
+   "id": "lenovo-thinkstation-p8",
+   "name": "Lenovo ThinkStation P8",
+   "maker": "Lenovo",
+   "tier": "professional",
+   "gpu": "One RTX PRO 6000 Blackwell (96 GB), or up to three Max-Q",
+   "cpu": "AMD Threadripper PRO 9000WX, up to 96 cores",
+   "memory": "Up to 1 TB DDR5",
+   "storage": "Up to 52 TB",
+   "os": "See Lenovo's specifications",
+   "price": "$10k–25k",
+   "best_for": "Single-GPU development with room to add GPUs",
+   "note": "Price band assumes one GPU.",
+   "links": [
+    {
+     "label": "Lenovo specifications",
+     "url": "https://psref.lenovo.com/Product/ThinkStation/ThinkStation_P8"
+    }
+   ]
+  },
+  {
    "id": "hp-z8-fury-g6i",
    "name": "HP Z8 Fury G6i",
    "maker": "HP",
@@ -183,6 +227,26 @@
     {
      "label": "Configure / buy",
      "url": "https://www.hp.com/us-en/workstations/z8-fury.html"
+    }
+   ]
+  },
+  {
+   "id": "lenovo-thinkstation-px",
+   "name": "Lenovo ThinkStation PX",
+   "maker": "Lenovo",
+   "tier": "lab",
+   "gpu": "Up to four RTX PRO 6000 Blackwell Max-Q (96 GB each)",
+   "cpu": "Two Intel Xeon Scalable processors",
+   "memory": "Up to 2 TB DDR5 ECC",
+   "storage": "NVMe; see Lenovo's specifications",
+   "os": "See Lenovo's specifications",
+   "price": "$50k+",
+   "best_for": "Multi-GPU training in one tower",
+   "note": "Price band assumes four GPUs.",
+   "links": [
+    {
+     "label": "Lenovo specifications",
+     "url": "https://psref.lenovo.com/Product/ThinkStation/ThinkStation_PX"
     }
    ]
   },
