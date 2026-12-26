@@ -827,7 +827,7 @@
         },
         {
           "label": "Listed price",
-          "value": "USD 110 at Seeed (stock not confirmed)",
+          "value": "USD 110 at Seeed (listed in stock)",
           "url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html"
         }
       ],
@@ -849,7 +849,7 @@
           "url": "https://github.com/Seeed-Projects/RobStride_Control"
         }
       ],
-      "checked": "2026-12-25"
+      "checked": "2026-12-26"
     },
     {
       "id": "robstride-06",
@@ -890,7 +890,7 @@
         },
         {
           "label": "Listed price",
-          "value": "USD 210 at Seeed (stock not confirmed)",
+          "value": "USD 210 at Seeed (listed in stock)",
           "url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html"
         }
       ],
@@ -912,7 +912,7 @@
           "url": "https://github.com/Seeed-Projects/RobStride_Control"
         }
       ],
-      "checked": "2026-12-25"
+      "checked": "2026-12-26"
     },
     {
       "id": "damiao-dm4310",
@@ -953,7 +953,7 @@
         },
         {
           "label": "Listed price",
-          "value": "USD 120 at Seeed (stock not confirmed)",
+          "value": "USD 120 at Seeed (listed in stock)",
           "url": "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"
         }
       ],
@@ -975,7 +975,7 @@
           "url": "https://github.com/cmjang/DM_Control_Python"
         }
       ],
-      "checked": "2026-12-25"
+      "checked": "2026-12-26"
     },
     {
       "id": "damiao-dm4340p",
@@ -1016,7 +1016,7 @@
         },
         {
           "label": "Listed price",
-          "value": "USD 175 at Seeed (stock not confirmed)",
+          "value": "USD 175 at Seeed (listed in stock)",
           "url": "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html"
         }
       ],
@@ -1038,7 +1038,7 @@
           "url": "https://github.com/cmjang/DM_Control_Python"
         }
       ],
-      "checked": "2026-12-25"
+      "checked": "2026-12-26"
     },
     {
       "id": "unitree-go-m8010-6",
