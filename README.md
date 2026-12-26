@@ -102,6 +102,10 @@ The generated search index separates jobs so section-specific searches need not 
 
 Pages CI runs offline Python tests and, on non-scheduled runs, a local Chromium smoke test for desktop and 390px mobile Timeline, comparison, parts planner and catalogue filters. These tests do not post to social networks. CSS and JavaScript asset references are versioned by the deploy SHA.
 
+### Workstations
+
+`workstations.html` lists desktop machines for Physical AI development (not robot-mounted compute): a tier guide, vendor systems, custom parts lists and buying checks, all from `data/workstations.json`. Prices are rough USD bands, never exact figures. Link only to official maker or system-builder pages, record only specifications those pages state, and update `checked` after rechecking.
+
 ## Blog images
 
 A post in `data/blogs.json` may have a `cover`, and each section may have a `figure`: `{"src": "assets/blog/<slug>/name.png", "alt": "...", "caption": "...", "width": 1200, "height": 627}`. Use only images made for the Hub or with a licence that permits reuse, and credit them in the caption. The cover is also the link preview on LinkedIn and X.

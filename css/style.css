@@ -1076,3 +1076,10 @@ body[data-view] main{min-height:100vh}
 :is(.cta, .home-path div a, .home-latest-switch button):active { transform: translateY(1px); filter: brightness(.95); }
 @media (prefers-reduced-motion: reduce) { :is(.cta, .home-path div a):is(:hover, :active) { transform: none; } }
 html.held body .consent { bottom: .5rem; } /* the open entry covers the dock */
+
+/* Workstations: the tier guide scrolls sideways on narrow screens. */
+.workstations-page .directory-card h3 { font:600 1.06rem var(--display); margin:.35rem 0; }
+.ws-scroll { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--card); }
+.ws-table { width:100%; min-width:760px; border-collapse:collapse; font-size:.85rem; }
+.ws-table th,.ws-table td { text-align:left; vertical-align:top; padding:.7rem .8rem; border-top:1px solid var(--border); }
+.ws-table thead th { border-top:0; color:var(--muted); font-weight:500; }

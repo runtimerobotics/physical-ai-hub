@@ -269,6 +269,8 @@ if __name__ == "__main__":
     if len(sys.argv) == 1:
         import build_catalogue
         errs += build_catalogue.verify()
+        import build_workstations
+        errs += build_workstations.verify()
     assert len(validate_events([{"name": "x", "type": "party", "start": "2027-05-02", "end": "2027-05-01", "url": "http://x", "logo": "nope.png", "deadline": "soon"}])) >= 8
     assert len(validate_learn({"topics": {"a": "A"}, "items": [{"category": "x", "title": "t", "topic": "b", "level": "pro", "url": "http://x"}] * 2})) >= 6
     assert len(validate_papers({"topics": {"a": "A"}, "papers": [{"title": "t", "topic": "b", "year": "1", "url": "http://x"}] * 2}, set())) >= 5

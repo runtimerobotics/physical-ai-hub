@@ -88,6 +88,8 @@ def collect_links():
     links += [("blogs", post["title"], src["url"]) for post in data("blogs.json") for src in post["sources"]]
     for name in ("hardware", "sensors", "actuators"):
         links += [(name, row["name"], item["url"]) for row in data(name+".json")["products"] for item in row["links"] + row["specs"]]
+    import build_workstations
+    links += [("workstations", "Workstations", url) for url in build_workstations.urls(build_workstations.load())]
     return links
 
 

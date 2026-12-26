@@ -1,0 +1,444 @@
+{
+ "checked": "2026-12-26",
+ "tiers": [
+  {
+   "id": "starter",
+   "name": "Starter",
+   "gpu": "16 GB",
+   "ram": "64 GB",
+   "for": "Learning Isaac Sim, small Isaac Lab tasks, running (not fine-tuning) robot policies",
+   "evidence": "Isaac Sim lists 16 GB as its minimum GPU memory. GR00T asks for 16 GB or more for inference.",
+   "sources": [
+    {
+     "label": "Isaac Sim requirements",
+     "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html"
+    },
+    {
+     "label": "Isaac GR00T",
+     "url": "https://github.com/NVIDIA/Isaac-GR00T"
+    }
+   ]
+  },
+  {
+   "id": "developer",
+   "name": "Developer",
+   "gpu": "32 GB",
+   "ram": "64–128 GB",
+   "for": "Camera-based training, synthetic data, LoRA fine-tuning of π0-class policies",
+   "evidence": "openpi asks for more than 22.5 GB for LoRA fine-tuning. This is below the 40 GB GR00T recommends for fine-tuning.",
+   "sources": [
+    {
+     "label": "openpi",
+     "url": "https://github.com/Physical-Intelligence/openpi"
+    },
+    {
+     "label": "Isaac GR00T",
+     "url": "https://github.com/NVIDIA/Isaac-GR00T"
+    }
+   ]
+  },
+  {
+   "id": "professional",
+   "name": "Professional",
+   "gpu": "96 GB",
+   "ram": "128 GB or more",
+   "for": "Large scenes, many parallel environments, full VLA fine-tuning",
+   "evidence": "GR00T recommends 40 GB or more for fine-tuning; openpi asks for more than 70 GB for full fine-tuning.",
+   "sources": [
+    {
+     "label": "Isaac GR00T",
+     "url": "https://github.com/NVIDIA/Isaac-GR00T"
+    },
+    {
+     "label": "openpi",
+     "url": "https://github.com/Physical-Intelligence/openpi"
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "name": "Lab / team",
+   "gpu": "Several GPUs or DGX Station",
+   "ram": "256 GB or more",
+   "for": "Shared use, larger training runs, world models",
+   "evidence": "Our guidance. Size it from the memory needs of the models you plan to train.",
+   "sources": []
+  }
+ ],
+ "systems": [
+  {
+   "id": "nvidia-dgx-spark",
+   "name": "DGX Spark",
+   "maker": "NVIDIA",
+   "tier": "developer",
+   "gpu": "GB10 superchip, 128 GB unified memory shared with the CPU",
+   "cpu": "20-core Arm",
+   "memory": "128 GB unified",
+   "storage": "Up to 4 TB NVMe",
+   "os": "DGX OS (Ubuntu-based)",
+   "price": "Under $5k",
+   "best_for": "A companion for fine-tuning and inference next to a simulation machine",
+   "note": "Arm-based. Isaac Lab does not support some features on it, including XR teleoperation and SkillGen.",
+   "links": [
+    {
+     "label": "Product and partners",
+     "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+    }
+   ]
+  },
+  {
+   "id": "dell-pro-max-tower-t2",
+   "name": "Dell Pro Max Tower T2",
+   "maker": "Dell",
+   "tier": "professional",
+   "gpu": "Up to RTX PRO 6000 Blackwell (96 GB)",
+   "cpu": "Up to Intel Core Ultra 9 (24 cores)",
+   "memory": "Up to 128 GB DDR5",
+   "storage": "M.2 SSDs up to 4 TB each, plus HDD options",
+   "os": "Windows 11 Pro or Ubuntu 24.04",
+   "price": "$10k–25k",
+   "best_for": "Single-GPU simulation and fine-tuning",
+   "note": "Lower GPU options cost much less; choose the GPU for your tier.",
+   "links": [
+    {
+     "label": "Configure / buy",
+     "url": "https://www.dell.com/en-us/shop/workstation/spd/dellpromaxtowert2fct2250"
+    }
+   ]
+  },
+  {
+   "id": "hp-z2-tower-g1i",
+   "name": "HP Z2 Tower G1i",
+   "maker": "HP",
+   "tier": "professional",
+   "gpu": "Up to one RTX PRO 6000 Blackwell (96 GB)",
+   "cpu": "Up to Intel Core Ultra 9 (24 cores)",
+   "memory": "Up to 256 GB DDR5",
+   "storage": "Up to 36 TB",
+   "os": "Windows 11 Pro, WSL2 or Linux",
+   "price": "$10k–25k",
+   "best_for": "Compact single-GPU development",
+   "note": "Lower GPU options cost much less; choose the GPU for your tier.",
+   "links": [
+    {
+     "label": "Configure / buy",
+     "url": "https://www.hp.com/us-en/workstations/desktop-workstation-pc.html"
+    }
+   ]
+  },
+  {
+   "id": "boxx-flexx-s1g",
+   "name": "BOXX FLEXX S1G",
+   "maker": "BOXX",
+   "tier": "professional",
+   "gpu": "Up to RTX PRO 6000 Blackwell Max-Q (96 GB)",
+   "cpu": "Intel Core Ultra, up to 24 cores",
+   "memory": "Up to 192 GB DDR5",
+   "storage": "NVMe M.2 drives",
+   "os": "Linux available",
+   "price": "$10k–25k",
+   "best_for": "Single-GPU development from a system builder",
+   "note": "",
+   "links": [
+    {
+     "label": "Configure / buy",
+     "url": "https://boxx.com/solutions/ai-workstations"
+    }
+   ]
+  },
+  {
+   "id": "dell-precision-7875",
+   "name": "Dell Precision 7875 Tower",
+   "maker": "Dell",
+   "tier": "professional",
+   "gpu": "Up to RTX PRO 6000 Blackwell (96 GB); dual-GPU options",
+   "cpu": "AMD Threadripper PRO, up to 96 cores",
+   "memory": "Up to 2 TB DDR5 ECC",
+   "storage": "M.2 SSDs and SATA/SAS drives",
+   "os": "Windows 11 Pro, Ubuntu 24.04 or RHEL",
+   "price": "$10k–25k",
+   "best_for": "CPU-heavy simulation with room to grow",
+   "note": "",
+   "links": [
+    {
+     "label": "Configure / buy",
+     "url": "https://www.dell.com/en-us/shop/workstation/spd/precisiontower7875"
+    }
+   ]
+  },
+  {
+   "id": "hp-z8-fury-g6i",
+   "name": "HP Z8 Fury G6i",
+   "maker": "HP",
+   "tier": "lab",
+   "gpu": "Up to four RTX PRO 6000 Blackwell Max-Q (96 GB each)",
+   "cpu": "Intel Xeon 600, up to 86 cores",
+   "memory": "Up to 2 TB DDR5 ECC",
+   "storage": "Up to 104 TB",
+   "os": "Windows 11 Pro, WSL2 or Linux",
+   "price": "$25k–50k",
+   "best_for": "Multi-GPU training in one tower",
+   "note": "",
+   "links": [
+    {
+     "label": "Configure / buy",
+     "url": "https://www.hp.com/us-en/workstations/z8-fury.html"
+    }
+   ]
+  },
+  {
+   "id": "boxx-apexx-t4-pro-x",
+   "name": "BOXX APEXX T4 PRO-X",
+   "maker": "BOXX",
+   "tier": "lab",
+   "gpu": "Two RTX PRO 6000 Blackwell or four Max-Q (96 GB each)",
+   "cpu": "AMD Threadripper PRO 9000, up to 96 cores",
+   "memory": "Up to 2 TB DDR5",
+   "storage": "NVMe drives",
+   "os": "Linux available",
+   "price": "$25k–50k",
+   "best_for": "Multi-GPU training from a system builder",
+   "note": "",
+   "links": [
+    {
+     "label": "Configure / buy",
+     "url": "https://boxx.com/solutions/ai-workstations"
+    }
+   ]
+  },
+  {
+   "id": "hp-zgx-fury",
+   "name": "HP ZGX Fury AI Station",
+   "maker": "HP",
+   "tier": "lab",
+   "gpu": "DGX Station GB300, 252 GB GPU memory",
+   "cpu": "NVIDIA Grace, 72-core Arm",
+   "memory": "496 GB, 748 GB coherent in total",
+   "storage": "2 or 4 TB NVMe options",
+   "os": "Ubuntu 24.04 with NVIDIA AI Developer Tools",
+   "price": "$50k+",
+   "best_for": "Large model training for a team",
+   "note": "DGX Station is Arm-based. Isaac Sim lists DGX Spark as its only supported Arm system, so keep an x86 machine for Isaac Sim.",
+   "links": [
+    {
+     "label": "Configure / buy",
+     "url": "https://www.hp.com/us-en/workstations/ai-stations/zgx-fury-ai-station.html"
+    }
+   ]
+  },
+  {
+   "id": "dell-pro-precision-gb300",
+   "name": "Dell Pro Precision with GB300",
+   "maker": "Dell",
+   "tier": "lab",
+   "gpu": "DGX Station GB300, 252 GB GPU memory; optional RTX PRO 6000",
+   "cpu": "NVIDIA Grace, 72-core Arm",
+   "memory": "Up to 496 GB CPU memory",
+   "storage": "Up to 16 TB SSD",
+   "os": "Ubuntu with NVIDIA AI Developer Tools",
+   "price": "$50k+",
+   "best_for": "Large model training for a team",
+   "note": "DGX Station is Arm-based. Isaac Sim lists DGX Spark as its only supported Arm system, so keep an x86 machine for Isaac Sim.",
+   "links": [
+    {
+     "label": "Configure / buy",
+     "url": "https://www.dell.com/en-us/shop/cty/spd/dellpromaxwithgb300fct6263"
+    }
+   ]
+  },
+  {
+   "id": "supermicro-super-ai-station",
+   "name": "Supermicro Super AI Station",
+   "maker": "Supermicro",
+   "tier": "lab",
+   "gpu": "DGX Station GB300, 252 GB GPU memory",
+   "cpu": "NVIDIA Grace, 72-core Arm",
+   "memory": "496 GB, 748 GB coherent in total",
+   "storage": "Four M.2 NVMe slots",
+   "os": "Ubuntu 24.04 with NVIDIA AI Developer Tools",
+   "price": "$50k+",
+   "best_for": "Deskside or rack-mounted team system",
+   "note": "DGX Station is Arm-based. Isaac Sim lists DGX Spark as its only supported Arm system, so keep an x86 machine for Isaac Sim.",
+   "links": [
+    {
+     "label": "Product and pricing request",
+     "url": "https://www.supermicro.com/en/accelerators/nvidia/super-ai-station"
+    }
+   ]
+  },
+  {
+   "id": "puget-n120-xl",
+   "name": "Puget Workstation N120-XL",
+   "maker": "Puget Systems",
+   "tier": "lab",
+   "gpu": "DGX Station GB300, 252 GB GPU memory; optional RTX PRO GPU",
+   "cpu": "NVIDIA Grace, 72-core Arm",
+   "memory": "748 GB coherent in total",
+   "storage": "2x 2 TB NVMe, more optional",
+   "os": "NVIDIA DGX OS (limited support)",
+   "price": "$50k+",
+   "best_for": "DGX Station from a system builder",
+   "note": "DGX Station is Arm-based. Isaac Sim lists DGX Spark as its only supported Arm system, so keep an x86 machine for Isaac Sim.",
+   "links": [
+    {
+     "label": "Product and quote",
+     "url": "https://www.pugetsystems.com/products/workstations/nvidia/n120-xl/"
+    }
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "id": "starter-build",
+   "name": "Starter build",
+   "tier": "starter",
+   "price": "Under $5k",
+   "parts": [
+    {
+     "part": "GPU",
+     "value": "GeForce RTX 5080, 16 GB",
+     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/"
+    },
+    {
+     "part": "CPU",
+     "value": "AMD Ryzen 9 9950X, 16 cores",
+     "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"
+    },
+    {
+     "part": "RAM",
+     "value": "64 GB DDR5"
+    },
+    {
+     "part": "Storage",
+     "value": "2 TB NVMe SSD"
+    },
+    {
+     "part": "Power supply",
+     "value": "850 W or more"
+    },
+    {
+     "part": "OS",
+     "value": "Ubuntu 24.04"
+    }
+   ]
+  },
+  {
+   "id": "developer-build",
+   "name": "Developer build",
+   "tier": "developer",
+   "price": "$5k–10k",
+   "parts": [
+    {
+     "part": "GPU",
+     "value": "GeForce RTX 5090, 32 GB",
+     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"
+    },
+    {
+     "part": "CPU",
+     "value": "AMD Ryzen 9 9950X, 16 cores",
+     "url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"
+    },
+    {
+     "part": "RAM",
+     "value": "128 GB DDR5"
+    },
+    {
+     "part": "Storage",
+     "value": "4 TB NVMe SSD"
+    },
+    {
+     "part": "Power supply",
+     "value": "1200 W"
+    },
+    {
+     "part": "OS",
+     "value": "Ubuntu 24.04"
+    }
+   ]
+  },
+  {
+   "id": "professional-build",
+   "name": "Professional build",
+   "tier": "professional",
+   "price": "$10k–25k",
+   "parts": [
+    {
+     "part": "GPU",
+     "value": "RTX PRO 6000 Blackwell Workstation Edition, 96 GB",
+     "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+    },
+    {
+     "part": "CPU",
+     "value": "AMD Ryzen Threadripper 9960X, 24 cores",
+     "url": "https://www.amd.com/en/products/processors/ryzen-threadripper/9000-series/amd-ryzen-threadripper-9960x.html"
+    },
+    {
+     "part": "RAM",
+     "value": "128 GB DDR5 ECC"
+    },
+    {
+     "part": "Storage",
+     "value": "4 TB NVMe SSD"
+    },
+    {
+     "part": "Power supply",
+     "value": "1600 W"
+    },
+    {
+     "part": "OS",
+     "value": "Ubuntu 24.04"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "title": "The GPU needs RT cores for Isaac Sim",
+   "text": "Data-centre GPUs such as A100 and H100 are not supported. The listed minimum is an RTX 4080 with 16 GB, with 32 GB of system RAM.",
+   "sources": [
+    {
+     "label": "Isaac Sim requirements",
+     "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html"
+    }
+   ]
+  },
+  {
+   "title": "Arm machines have limits",
+   "text": "Isaac Sim lists DGX Spark as its only supported Arm system, and Isaac Lab does not support some features on it.",
+   "sources": [
+    {
+     "label": "Isaac Sim requirements",
+     "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html"
+    },
+    {
+     "label": "Isaac Lab installation",
+     "url": "https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html"
+    }
+   ]
+  },
+  {
+   "title": "Check power and cooling",
+   "text": "NVIDIA lists 1000 W of system power for an RTX 5090, and a 20 A circuit for DGX Station.",
+   "sources": [
+    {
+     "label": "RTX 5090",
+     "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"
+    },
+    {
+     "label": "DGX Station",
+     "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+    }
+   ]
+  },
+  {
+   "title": "Newton training is different",
+   "text": "Isaac Lab can train headless with Newton without RTX hardware. Isaac Sim's memory requirements do not apply to that setup.",
+   "sources": [
+    {
+     "label": "Isaac Lab installation",
+     "url": "https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html"
+    }
+   ]
+  }
+ ]
+}
