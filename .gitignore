@@ -35,6 +35,7 @@ __pycache__/
 /sensors.html
 /actuators.html
 /labs.html
+/workstations.html
 /data/home.json
 
 # Generated research and industry tools

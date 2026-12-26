@@ -57,6 +57,7 @@ def build(head, footer):
     counts, urls = {}, []
     e = html.escape
     hub_links = "".join(f'<a href="{key}.html">{e(label)}</a>' for key,label,_,_ in SPECS)
+    hub_links = hub_links.replace('<a href="sensors.html">', '<a href="workstations.html">Workstations</a><a href="sensors.html">')
     for key,label,title,desc in SPECS:
         rows = []
         seen = set()

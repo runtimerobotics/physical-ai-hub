@@ -16,6 +16,7 @@ import build_digest
 import build_directories
 import build_catalogue
 import build_insights
+import build_workstations
 import json
 import pathlib
 import re
@@ -137,6 +138,8 @@ def nav(current=""):
     for key, label, _, _ in build_directories.SPECS:
         active = ' aria-current="page"' if current == key else ""
         links.append(f'<a href="../{key}.html"{active}>{esc(label)}</a>')
+    active = ' aria-current="page"' if current == "workstations" else ""
+    links.append(f'<a href="../workstations.html"{active}>Workstations</a>')
     for key, label in build_insights.NAV:
         active = ' aria-current="page"' if current == key else ""
         links.append(f'<a href="../{key}.html"{active}>{esc(label)}</a>')
@@ -493,18 +496,19 @@ def main():
     rows.extend(digests)
     directory_urls, directory_counts = build_directories.build(head, footer)
     catalog_urls, catalog_search = build_catalogue.build_details(head, footer)
+    workstation_urls, workstation_search, workstation_count = build_workstations.build(head, footer)
     insight_urls = build_insights.build(head, footer, data, SEGMENTS)
     recent_tabs = tab_items()
     home_counts, highlights = build_insights.home_content(recent_tabs)
     # A tiny generated summary keeps the homepage current without downloading all directories.
-    home = {"counts": {**directory_counts, **home_counts}, "digest": None, "highlights": highlights}
+    home = {"counts": {**directory_counts, **home_counts, "workstations": workstation_count}, "digest": None, "highlights": highlights}
     if digest_search:
         latest = digest_search[0]
         home["digest"] = {"title": latest[1], "url": latest[2], "summary": latest[3]}
     (ROOT / "data/home.json").write_text(json.dumps(home, ensure_ascii=False))
 
     search_path = ROOT / "data/search.json"
-    search_path.write_text(json.dumps(json.loads(search_path.read_text()) + digest_search + catalog_search, ensure_ascii=False, separators=(",", ":")))
+    search_path.write_text(json.dumps(json.loads(search_path.read_text()) + digest_search + catalog_search + workstation_search, ensure_ascii=False, separators=(",", ":")))
     since = (datetime.now(timezone.utc) - timedelta(days=NEW_DAYS)).isoformat()
     newest, arxiv = [], set()
     for row in sorted(rows + recent_tabs, key=lambda r: (r["added"], r["date"]), reverse=True):
@@ -522,7 +526,7 @@ def main():
     learn_checked = json.loads((ROOT / "data" / "learn.json").read_text()).get("checked")
     urls = [(SITE, max(e["_added"][:10] for e in data)), (SITE + "learn.html", learn_checked), (SITE + "about.html", None),
             (SITE + "new/", newest[0]["added"][:10])]
-    urls += blog_urls + digest_urls + directory_urls + insight_urls + catalog_urls
+    urls += blog_urls + digest_urls + directory_urls + insight_urls + catalog_urls + workstation_urls
     urls += [(SITE + path, d) for path, _, d in tabs]
     urls += [(f"{SITE}e/{e['id']}.html", e["_added"][:10]) for e in data]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

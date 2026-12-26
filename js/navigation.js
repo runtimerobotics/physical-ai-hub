@@ -49,6 +49,7 @@
     Technology: [
       ['Robots', 'robot', 'Hardware, specifications and pricing'],
       ['Hardware & compute', 'model', 'Edge platforms and controllers', 'compute.html'],
+      ['Workstations', 'model', 'Desktops for simulation and training', 'workstations.html'],
       ['Sensors', 'model', 'Vision, touch and sensing', 'sensors.html'],
       ['Actuators', 'robot', 'Drives, motors and control', 'actuators.html'],
       ['Simulation', 'model', 'Sim-to-real and synthetic data', 'simulation.html'],
@@ -241,7 +242,7 @@
   const scope = make('select');
   scope.setAttribute('aria-label', 'Search in');
   scope.add(new Option('All sections', ''));
-  for (const label of ['Section','Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs','Daily Digest','Hardware & compute','Sensors','Actuators'])
+  for (const label of ['Section','Timeline','Funding','News','Models','Papers','Robots','Companies','Jobs','Events','Learn','Videos','Blogs','Daily Digest','Hardware & compute','Workstations','Sensors','Actuators'])
     scope.add(new Option(label, label));
   const savedOnly = make('button', 'ghost', 'Saved');
   savedOnly.type = 'button';
