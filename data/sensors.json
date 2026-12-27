@@ -1586,6 +1586,152 @@
         }
       ],
       "checked": "2026-12-25"
+    },
+    {
+      "id": "realsense-d555",
+      "name": "RealSense D555",
+      "maker": "RealSense",
+      "category": "RGB-D camera",
+      "summary": "Active stereo depth camera that connects over Ethernet with Power over Ethernet, in an IP65 body with a global-shutter colour camera and IMU.",
+      "specs": [
+        {
+          "label": "Depth technology",
+          "value": "Active stereo, global shutter",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/08/D555-Datasheet-v1.1.pdf"
+        },
+        {
+          "label": "Depth output",
+          "value": "Up to 1280 × 720; datasheet lists up to 60 fps (product page: up to 90 fps)",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/08/D555-Datasheet-v1.1.pdf"
+        },
+        {
+          "label": "Depth field of view",
+          "value": "87° × 58°",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/08/D555-Datasheet-v1.1.pdf"
+        },
+        {
+          "label": "Ideal range",
+          "value": "0.6 m to 6 m",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/08/D555-Datasheet-v1.1.pdf"
+        },
+        {
+          "label": "RGB camera",
+          "value": "Up to 1280 × 800 at up to 60 fps, global shutter, 90° × 65°",
+          "url": "https://realsenseai.com/products/d555-poe/"
+        },
+        {
+          "label": "IMU",
+          "value": "Integrated",
+          "url": "https://www.realsenseai.com/product-family/555-series/"
+        },
+        {
+          "label": "Interface and power",
+          "value": "Gigabit Ethernet (RJ45) with PoE, IEEE 802.3at 15 W or higher",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/08/D555-Datasheet-v1.1.pdf"
+        },
+        {
+          "label": "Ingress rating",
+          "value": "IP65",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/08/D555-Datasheet-v1.1.pdf"
+        },
+        {
+          "label": "Host requirements",
+          "value": "librealsense 2.56.4 or later; Windows 10/11 or Ubuntu 22.04/24.04; Gigabit PoE switch or injector with jumbo frames",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/12/D555_PoESetupGuide-Rev001.pdf"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.realsenseai.com/product-family/555-series/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/08/D555-Datasheet-v1.1.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.realsenseai.com/wp-content/uploads/2025/12/D555_PoESetupGuide-Rev001.pdf"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://www.realsenseai.com/developers/"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "prophesee-genx320-starter-kit-rpi5",
+      "name": "GenX320 Starter Kit for Raspberry Pi 5",
+      "maker": "Prophesee",
+      "category": "Event camera",
+      "summary": "Small event-based camera module for Raspberry Pi 5 that reports per-pixel brightness changes instead of frames. The Raspberry Pi 5 is sold separately.",
+      "specs": [
+        {
+          "label": "Sensor",
+          "value": "GenX320, 320 × 320 pixels, 6.3 µm",
+          "url": "https://www.prophesee.ai/wp-content/uploads/2026/11/Raspberry-Pi5-GENX320-Product-Brief-2027-M6-OK.pdf"
+        },
+        {
+          "label": "Latency",
+          "value": "Under 150 µs at 1,000 lux (maker figure)",
+          "url": "https://www.prophesee.ai/wp-content/uploads/2026/11/Raspberry-Pi5-GENX320-Product-Brief-2027-M6-OK.pdf"
+        },
+        {
+          "label": "Dynamic range",
+          "value": "Over 140 dB",
+          "url": "https://www.prophesee.ai/wp-content/uploads/2026/11/Raspberry-Pi5-GENX320-Product-Brief-2027-M6-OK.pdf"
+        },
+        {
+          "label": "Sensor power",
+          "value": "Under 50 mW (sensor only)",
+          "url": "https://www.prophesee.ai/wp-content/uploads/2026/11/Raspberry-Pi5-GENX320-Product-Brief-2027-M6-OK.pdf"
+        },
+        {
+          "label": "Interface",
+          "value": "MIPI CSI-2 (D-PHY) to the Raspberry Pi 5 camera connector",
+          "url": "https://www.prophesee.ai/wp-content/uploads/2026/11/Raspberry-Pi5-GENX320-Product-Brief-2027-M6-OK.pdf"
+        },
+        {
+          "label": "Lens (M6 version)",
+          "value": "M6 mount; 104° diagonal field of view",
+          "url": "https://www.prophesee.ai/wp-content/uploads/2026/11/Raspberry-Pi5-GENX320-Product-Brief-2027-M6-OK.pdf"
+        },
+        {
+          "label": "Software note",
+          "value": "OpenEB provides Python and C++ APIs; the maker says active maintenance of OpenEB has concluded",
+          "url": "https://www.prophesee.ai/event-based-starter-kit-genx320-raspberry-pi-5/"
+        },
+        {
+          "label": "Kernel support",
+          "value": "Driver supports Linux kernels up to 6.12; the maker says 6.18 (Raspberry Pi OS Trixie default) is not compatible",
+          "url": "https://support.prophesee.ai/portal/en/kb/articles/starter-kit-rpi-5"
+        },
+        {
+          "label": "Ordering",
+          "value": "Quote request on the maker's page; no price listed",
+          "url": "https://www.prophesee.ai/event-based-starter-kit-genx320-raspberry-pi-5/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.prophesee.ai/event-based-starter-kit-genx320-raspberry-pi-5/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.prophesee.ai/wp-content/uploads/2026/11/Raspberry-Pi5-GENX320-Product-Brief-2027-M6-OK.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://support.prophesee.ai/portal/en/kb/articles/starter-kit-rpi-5"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://github.com/prophesee-ai/openeb"
+        }
+      ],
+      "checked": "2026-12-27"
     }
   ]
 }

@@ -2934,6 +2934,60 @@
       "summary": "Los Angeles maker of defence drones and ground control equipment.",
       "logo": null,
       "timeline_org": null
+    },
+    {
+      "name": "SiMa.ai",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://sima.ai/",
+      "summary": "San Jose maker of chips and software for running AI on robots, vehicles and drones.",
+      "logo": null,
+      "timeline_org": "SiMa.ai"
+    },
+    {
+      "name": "Multiply Labs",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.multiplylabs.com/",
+      "summary": "San Francisco maker of robotic systems that automate biologics and cell therapy manufacturing.",
+      "logo": null,
+      "timeline_org": "Multiply Labs"
+    },
+    {
+      "name": "Inbolt",
+      "segment": "industrial",
+      "country": "France",
+      "url": "https://www.inbolt.com/",
+      "summary": "Paris company making 3D vision and AI software that guides industrial robots in real time.",
+      "logo": null,
+      "timeline_org": "Inbolt"
+    },
+    {
+      "name": "LatentWorlds",
+      "segment": "software",
+      "country": "Switzerland",
+      "url": "https://latentworlds.ai/",
+      "summary": "Data platform for robotics teams covering data collection, dataset creation, model training and evaluation.",
+      "logo": null,
+      "timeline_org": "LatentWorlds"
+    },
+    {
+      "name": "Persim Labs",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://persimlabs.ai/",
+      "summary": "Builds robot dexterity models trained on human video and simulation.",
+      "logo": null,
+      "timeline_org": "Persim Labs"
+    },
+    {
+      "name": "Prophesee",
+      "segment": "software",
+      "country": "France",
+      "url": "https://www.prophesee.ai/",
+      "summary": "Maker of event-based vision sensors and software.",
+      "logo": null,
+      "timeline_org": null
     }
   ]
 }
