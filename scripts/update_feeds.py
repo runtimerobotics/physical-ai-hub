@@ -165,7 +165,6 @@ COMPANIES = [
     ("Parallel Domain", "lever", "paralleldomain"),
     ("Helsing", "greenhouse", "helsing"),
     ("Neros", "greenhouse", "nerostechnologies"),
-    ("ISEE", "lever", "isee"),
     ("Elroy Air", "lever", "elroyair"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
@@ -263,7 +262,7 @@ FEEDS = [
     ("Gizmodo", "https://gizmodo.com/tag/robots/feed", False),
     ("Digital Trends", "https://www.digitaltrends.com/tag/robotics/feed/", False),
     ("GeekWire", "https://www.geekwire.com/tag/robotics/feed/", False),
-    ("Popular Science", "https://www.popsci.com/category/robots/feed/", False),
+    ("Popular Science", "https://www.popsci.com/category/technology/robots/feed/", False),
     ("Hackaday", "https://hackaday.com/category/robots-hacks/feed/", False),
     ("The Decoder", "https://the-decoder.com/tag/robotics/feed/", False),
     ("TechNode", "https://technode.com/tag/robotics/feed/", False),
