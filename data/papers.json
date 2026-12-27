@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -4688,6 +4688,105 @@
    "topic": "planning-control",
    "summary": "Learns a shared representation of wind effects from 12 minutes of flight data and adapts it online to keep a drone on track in strong, changing winds.",
    "url": "https://arxiv.org/abs/2205.06908",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Grounding Image Matching in 3D with MASt3R",
+   "authors": "Leroy, Cabon, Revaud",
+   "year": 2024,
+   "venue": "ECCV",
+   "topic": "perception",
+   "summary": "Treats image matching as a 3D problem, extending DUSt3R with local features for accurate correspondences across large viewpoint changes.",
+   "url": "https://arxiv.org/abs/2406.09756",
+   "code": "https://github.com/naver/mast3r",
+   "timeline": null
+  },
+  {
+   "title": "Depth Anything V2",
+   "authors": "Yang, Kang, Huang, Zhao, et al.",
+   "year": 2024,
+   "venue": "NeurIPS",
+   "topic": "perception",
+   "summary": "Trains teacher and student depth models on synthetic labels and pseudo-labelled real images to get sharper, more robust monocular depth.",
+   "url": "https://arxiv.org/abs/2406.09414",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Depth Anything 3: Recovering the Visual Space from Any Views",
+   "authors": "Lin, Chen, Liew, Chen, et al.",
+   "year": 2025,
+   "venue": "ICLR",
+   "topic": "perception",
+   "summary": "A single plain transformer predicts consistent geometry from any number of views, with or without known camera poses.",
+   "url": "https://arxiv.org/abs/2511.10647",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MapAnything: Universal Feed-Forward Metric 3D Reconstruction",
+   "authors": "Keetha, Müller, Schönberger, Porzi, et al.",
+   "year": 2025,
+   "venue": "3DV",
+   "topic": "perception",
+   "summary": "One model regresses metric scene geometry and cameras from images plus optional calibration, poses or depth.",
+   "url": "https://arxiv.org/abs/2509.13414",
+   "code": "https://github.com/facebookresearch/map-anything",
+   "timeline": null
+  },
+  {
+   "title": "SAM 3: Segment Anything with Concepts",
+   "authors": "Carion, Gustafson, Hu, Debnath, et al.",
+   "year": 2025,
+   "venue": "ICLR",
+   "topic": "perception",
+   "summary": "Detects, segments and tracks all objects matching a short noun phrase or image exemplar in images and video.",
+   "url": "https://arxiv.org/abs/2511.16719",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "CoTracker: It is Better to Track Together",
+   "authors": "Karaev, Rocco, Graham, Neverova, et al.",
+   "year": 2023,
+   "venue": "ECCV",
+   "topic": "perception",
+   "summary": "Tracks many points in a video jointly rather than one by one, which helps through occlusion and out-of-view motion.",
+   "url": "https://arxiv.org/abs/2307.07635",
+   "code": "https://github.com/facebookresearch/co-tracker",
+   "timeline": null
+  },
+  {
+   "title": "Masked-attention Mask Transformer for Universal Image Segmentation",
+   "authors": "Cheng, Misra, Schwing, Kirillov, et al.",
+   "year": 2022,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "Mask2Former handles panoptic, instance and semantic segmentation with one architecture that restricts attention to predicted mask regions.",
+   "url": "https://arxiv.org/abs/2112.01527",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+   "authors": "Liu, Lin, Cao, Hu, et al.",
+   "year": 2021,
+   "venue": "ICCV",
+   "topic": "perception",
+   "summary": "A hierarchical vision transformer with shifted-window attention that became a common backbone for detection and segmentation.",
+   "url": "https://arxiv.org/abs/2103.14030",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Repurposing Diffusion-Based Image Generators for Monocular Depth Estimation",
+   "authors": "Ke, Obukhov, Huang, Metzger, et al.",
+   "year": 2024,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "Marigold fine-tunes a latent diffusion image generator on synthetic data to produce detailed depth that transfers to unseen scenes.",
+   "url": "https://arxiv.org/abs/2312.02145",
    "code": null,
    "timeline": null
   }

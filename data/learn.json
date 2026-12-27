@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -2365,6 +2365,96 @@
       "topic": "software",
       "level": "intermediate",
       "summary": "How the open-source driver assistance system works, which functions it performs and its vehicle integration and limitations.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Fine-tune and evaluate X-VLA in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/xvla",
+      "topic": "foundation",
+      "level": "intermediate",
+      "summary": "Install LeRobot with the X-VLA extra, evaluate the released checkpoint in the LIBERO simulator, then fine-tune the base model on your own LeRobot dataset. Needs a CUDA GPU.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Fine-tune and run GR00T N1.7 in LeRobot",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/groot",
+      "topic": "foundation",
+      "level": "intermediate",
+      "summary": "Fine-tune GR00T N1.7 on a LeRobot dataset, evaluate it on LIBERO in simulation or run it on an SO-101 arm with two cameras. Needs an NVIDIA GPU; the weights use the NVIDIA Open Model License.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Training a MicroDuck walking policy with reinforcement learning",
+      "by": "AMD ROCm AI Developer Hub",
+      "url": "https://rocm.docs.amd.com/projects/ai-developer-hub/en/latest/notebooks/fine_tune/microduck_lab_standalone.html",
+      "topic": "locomotion",
+      "level": "beginner",
+      "summary": "Train a walking policy for the small MicroDuck biped in MuJoCo, then replay it and compare it with a reference checkpoint. No robot is needed; it needs a ROCm-capable AMD GPU, and Docker images are provided.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Deep Learning for Computer Vision (NPTEL, IIT Hyderabad)",
+      "by": "Prof. Vineeth N Balasubramanian, IIT Hyderabad",
+      "url": "https://nptel.ac.in/courses/106106224",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Twelve-week course with PyTorch programming assignments, from filtering and features to detection, segmentation and vision-language models. Free to learn; the certificate exam is paid. Assumes basic machine learning, Python and maths.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "COLMAP tutorial: 3D reconstruction from photos",
+      "by": "COLMAP",
+      "url": "https://colmap.github.io/tutorial.html",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Turn a folder of overlapping photos into camera poses and a sparse, then dense, 3D model with the open-source COLMAP tool, through its graphical or command-line interface.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "FoundationStereo depth with Isaac Sim (Isaac ROS)",
+      "by": "NVIDIA",
+      "url": "https://nvidia-isaac-ros.github.io/concepts/stereo_depth/foundationstereo/tutorial_isaac_sim.html",
+      "topic": "perception",
+      "level": "advanced",
+      "summary": "Run the FoundationStereo model on simulated stereo images from Isaac Sim and view the resulting point cloud in RViz. No physical camera; needs an Isaac ROS workspace.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "AprilTag detection with a USB camera (Isaac ROS)",
+      "by": "NVIDIA",
+      "url": "https://nvidia-isaac-ros.github.io/concepts/fiducials/apriltag/tutorial_usb_cam.html",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Calibrate a USB camera, then estimate the 6-DoF pose of AprilTag markers from its live stream and view the result in RViz. Needs an Isaac ROS environment.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build a 9DTact vision-based tactile sensor",
+      "by": "Changyi Lin and co-authors",
+      "url": "https://github.com/linchangyi1/9DTact",
+      "topic": "perception",
+      "level": "advanced",
+      "summary": "Fabricate a camera-based fingertip sensor from the parts list and fabrication files, calibrate it and reconstruct contact shapes. MIT licence; collecting force data also needs a Bota MiniONE Pro force sensor and ROS.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build a FlexiTac tactile sensor pad",
+      "by": "FlexiTac (Columbia University)",
+      "url": "https://flexitac.github.io/doc/get-started/",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Order the flexible circuit boards, laminate a 32 × 12 pressure-sensing pad, flash an Arduino Nano and view a live contact heatmap on Linux or macOS. Hardware design files are non-commercial (CC BY-NC 4.0).",
       "added": "2026-12"
     }
   ]

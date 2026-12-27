@@ -1732,6 +1732,90 @@
         }
       ],
       "checked": "2026-12-27"
+    },
+    {
+      "id": "e-con-netravis-usb",
+      "name": "NetraVis_USB",
+      "maker": "e-con Systems",
+      "category": "RGB-D camera",
+      "summary": "Active stereo depth camera from an Indian maker for indoor robot perception, with a global-shutter RGB sensor, an IMU and on-board AI processing.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "Depth",
+          "value": "Active stereo, two monochrome global-shutter sensors, 100 mm baseline",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Depth range",
+          "value": "0.38 to 6 m at full resolution; from 0.19 m with binning",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Depth accuracy",
+          "value": "0.5% at 1 m (maker figure)",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Depth field of view",
+          "value": "88° × 68° (horizontal × vertical)",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Depth output",
+          "value": "1080 × 720 at 30 fps; 544 × 360 at 60 fps",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "RGB",
+          "value": "1 MP global shutter, 1280 × 720 at 30 fps",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "IMU",
+          "value": "6-axis",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Interface",
+          "value": "USB 3.0, Type-C",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Size and weight",
+          "value": "124 × 27 × 25.5 mm; 109 g",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Operating temperature",
+          "value": "-10°C to 50°C",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Software",
+          "value": "Python and C++ samples, OpenCV demos and ROS 2 packages",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 349 for one unit on the maker's order page on 28 December 2026; stock not confirmed",
+          "url": "https://www.e-consystems.com/order-now/netravis_usb.asp"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.e-consystems.com/blog/camera/applications/introducing-netravis-e-con-systems-1mp-active-stereo-depth-camera-for-accurate-robotic-perception/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.e-consystems.com/blog/camera/products/simulating-warehouse-robotics-vision-with-e-con-systems-netravis-and-nvidia-isaac-sim/"
+        }
+      ]
     }
   ]
 }

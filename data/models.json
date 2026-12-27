@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "models": [
     {
       "name": "HWM-0",
@@ -2283,6 +2283,107 @@
       "licence": "Apache-2.0, as declared on the 4B model card.",
       "licence_url": "https://huggingface.co/BAAI/RoboBrain2.5-4B",
       "parameters": "4B and 8B"
+    },
+    {
+      "name": "MoGe-3",
+      "org": "Microsoft Research with Tsinghua University and USTC",
+      "type": "perception",
+      "year": 2026,
+      "summary": "Monocular geometry model that adds a sparse 3D refinement step to recover thin structures and small objects from a single image.",
+      "paper": "https://arxiv.org/abs/2607.17967",
+      "code": "https://huggingface.co/microsoft/moge-3-vitg",
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "Weights CC BY-NC-SA 4.0; source code MIT, with DINOv2 modules under Apache-2.0.",
+      "licence_url": "https://huggingface.co/microsoft/moge-3-vitg"
+    },
+    {
+      "name": "Marigold V2",
+      "org": "EPFL, HUAWEI Bayer Lab and University of Bologna",
+      "type": "perception",
+      "year": 2026,
+      "summary": "Single-step depth estimation built on an image-editing diffusion transformer; the released card also covers surface normals and albedo.",
+      "paper": "https://arxiv.org/abs/2609.08084",
+      "code": "https://huggingface.co/huawei-bayerlab/marigold-v2-0",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0, as declared on the model card.",
+      "licence_url": "https://huggingface.co/huawei-bayerlab/marigold-v2-0"
+    },
+    {
+      "name": "MapAnything",
+      "org": "Meta and Carnegie Mellon University",
+      "type": "perception",
+      "year": 2025,
+      "summary": "Feed-forward transformer that regresses metric 3D geometry and cameras from images, with optional intrinsics, poses or depth as input.",
+      "paper": "https://arxiv.org/abs/2509.13414",
+      "code": "https://huggingface.co/facebook/map-anything-apache",
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "Two weight variants: Apache-2.0 (map-anything-apache) and CC BY-NC 4.0 (map-anything).",
+      "licence_url": "https://huggingface.co/facebook/map-anything"
+    },
+    {
+      "name": "MASt3R",
+      "org": "Naver Labs Europe",
+      "type": "perception",
+      "year": 2024,
+      "summary": "Builds on DUSt3R to match images in 3D, giving correspondences and pointmaps for pose estimation and reconstruction.",
+      "paper": "https://arxiv.org/abs/2406.09756",
+      "code": "https://huggingface.co/naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric",
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC-SA 4.0 for code; checkpoints also carry the terms of their training datasets.",
+      "licence_url": "https://huggingface.co/naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric"
+    },
+    {
+      "name": "Depth Anything V2",
+      "org": "HKU and TikTok",
+      "type": "perception",
+      "year": 2024,
+      "summary": "Monocular depth model trained on synthetic labels and pseudo-labelled real images, released in several sizes.",
+      "paper": "https://arxiv.org/abs/2406.09414",
+      "code": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "Small weights Apache-2.0; Base and Large weights CC BY-NC 4.0.",
+      "licence_url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Large"
+    },
+    {
+      "name": "CoTracker3",
+      "org": "Meta AI and University of Oxford",
+      "type": "perception",
+      "year": 2024,
+      "summary": "Point tracker that follows many pixels jointly through video, trained partly on pseudo-labelled real footage.",
+      "paper": "https://arxiv.org/abs/2410.11831",
+      "code": "https://huggingface.co/facebook/cotracker3",
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC 4.0, as declared on the model card.",
+      "licence_url": "https://huggingface.co/facebook/cotracker3"
+    },
+    {
+      "name": "DMap",
+      "org": "ETH Zurich and collaborators",
+      "type": "perception",
+      "year": 2026,
+      "summary": "Dense matching heads that read the features of frozen 3D foundation models, paired with a GPU bundle adjustment solver for accurate reconstruction.",
+      "paper": "https://arxiv.org/abs/2612.35478",
+      "code": "https://huggingface.co/ETH-CVG/dmap",
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "Per-file non-commercial licences (FAIR Noncommercial Research License or CC BY-NC 4.0).",
+      "licence_url": "https://huggingface.co/ETH-CVG/dmap"
+    },
+    {
+      "name": "Robust3R",
+      "org": "Hong Kong Polytechnic University and Eastern Institute of Technology, Ningbo",
+      "type": "perception",
+      "year": 2026,
+      "summary": "Feed-forward 3D reconstruction made more robust to degraded, low-quality video using video restoration priors.",
+      "paper": "https://arxiv.org/abs/2612.37177",
+      "code": "https://huggingface.co/VCLab-PolyU/Robust3R",
+      "timeline": null
     }
   ]
 }

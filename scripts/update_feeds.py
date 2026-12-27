@@ -138,6 +138,9 @@ COMPANIES = [
     ("Eka Robotics", "ashby", "ekarobotics"),
     ("Embo", "ashby", "embo"),
     ("Flyability", "workable", "flyability"),
+    ("Multiply Labs", "lever", "multiplylabs"),
+    ("Seyond", "greenhouse", "seyond"),
+    ("Anduril", "greenhouse", "andurilindustries"),
     ("Contoro", "ashby", "contoro"),
     ("XDOF", "ashby", "xdof"),
     ("General Robotics", "ashby", "generalrobotics"),
@@ -283,6 +286,7 @@ FEEDS = [
     ("Live Science", "https://www.livescience.com/feeds/tag/robots", True),
     ("Unite.AI", "https://www.unite.ai/feed/", True),
     ("Interesting Engineering", "https://interestingengineering.com/feed", True),
+    ("RoboDK", "https://robodk.com/blog/feed/", False),
 ]
 ROBOTICS = re.compile(r"robot|humanoid|\bcobots?\b|physical ai|embodied|exoskeleton|quadruped|dexterous|self-driving|driverless|"
                       r"autonomous (vehicle|driving|truck|car|mobile)|\boptimus\b|boston dynamics|unitree", re.I)

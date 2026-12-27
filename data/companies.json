@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "companies": [
     {
       "name": "Figure AI",
@@ -1889,7 +1889,7 @@
       "url": "https://www.mech-mind.com/",
       "summary": "Makes 3D vision cameras and AI software that guide robot picking.",
       "logo": "https://www.mech-mind.com/favicon.ico?favicon.152sohzsz6ki8.ico",
-      "timeline_org": null
+      "timeline_org": "Mech-Mind Robotics"
     },
     {
       "name": "RoboSense",
@@ -2986,6 +2986,33 @@
       "country": "France",
       "url": "https://www.prophesee.ai/",
       "summary": "Maker of event-based vision sensors and software.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "e-con Systems",
+      "segment": "software",
+      "country": "India",
+      "url": "https://www.e-consystems.com/",
+      "summary": "Chennai-headquartered designer and maker of embedded cameras, including depth cameras, for machine vision and robots.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "SICK",
+      "segment": "industrial",
+      "country": "Germany",
+      "url": "https://www.sick.com/",
+      "summary": "Maker of sensors and safety systems used in factory automation and logistics.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Seyond",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://www.seyond.com/",
+      "summary": "LiDAR maker whose sensors and perception software are used in vehicles, robotics and road infrastructure.",
       "logo": null,
       "timeline_org": null
     }

@@ -1,5 +1,88 @@
 [
   {
+    "slug": "stereo-depth-error-grows-with-distance",
+    "date": "2026-12-28",
+    "category": "Perception and 3D vision",
+    "title": "Stereo depth error grows with distance squared: a worked check on a 100 mm camera",
+    "summary": "One formula turns a stereo camera's baseline and field of view into a rough depth error at any range. Work it through on a published 100 mm active stereo camera and see what to measure before trusting it.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: a stereo camera measures disparity, the shift of a point between its left and right images, and converts it to depth. A fixed error in disparity becomes a depth error that grows with the square of the distance. This matters because a figure quoted at 1 m says little on its own about 4 m, where a mobile robot may need to plan.",
+          "Takeaways: depth is focal length times baseline divided by disparity; doubling the range roughly quadruples the error from the same matching mistake; halving the image resolution roughly doubles it if matching precision in pixels stays the same. All three are checks to run before testing hardware, not replacements for testing."
+        ]
+      },
+      {
+        "heading": "Why now",
+        "paragraphs": [
+          "Stereo depth keeps coming up in robotics. A December 2026 preprint, StereoViT, proposes a stereo vision transformer whose features can be reused for robot manipulation, and NVIDIA's Isaac ROS documentation has a tutorial for running the FoundationStereo model on simulated images. e-con Systems also lists NetraVis_USB, an active stereo camera with a 100 mm baseline.",
+          "Better matching can reduce the disparity error. It does not change the geometry that turns that error into metres."
+        ]
+      },
+      {
+        "heading": "The formula",
+        "paragraphs": [
+          "OpenCV's tutorial gives disparity d = B f / Z, where B is the baseline, f the focal length and Z the depth. Here we apply it to a rectified pair with f and d in pixels, so Z = f B / d.",
+          "Differentiating gives the sensitivity: a small disparity error e changes depth by about Z squared times e divided by f B. The baseline and focal length sit in the denominator, so a wider baseline or a longer focal length in pixels lowers the error, at the cost of a longer minimum range for the same disparity search, or a narrower view."
+        ]
+      },
+      {
+        "heading": "Worked example with labelled assumptions",
+        "paragraphs": [
+          "Published figures: the NetraVis_USB page states a 100 mm baseline, a depth image of 1080 x 720 pixels, a horizontal depth field of view of 88 degrees, a range of 0.38 to 6 m at full resolution (from 0.19 m with binning) and a depth accuracy of 0.5% at 1 m.",
+          "Assumption 1: the depth image behaves like an ideal pinhole camera whose 1080 pixels span exactly 88 degrees. Then f = 540 / tan(44 degrees), about 559 pixels, and f B is about 55.9 pixel metres. A real calibration will differ.",
+          "Assumption 2: the matching error is 0.25 pixel. This is a round number chosen for the exercise, not a measured or published value for this camera.",
+          "Results: at 1 m the disparity is about 56 pixels and the depth error about 4.5 mm. At 2 m it is about 28 pixels and 18 mm. At 4 m, about 14 pixels and 72 mm. At 6 m, about 9 pixels and 161 mm.",
+          "Compare with the maker's figure: 0.5% at 1 m is 5 mm, which in this model corresponds to about 0.28 pixel. The two are consistent at 1 m. e-con's launch article also says depth deviation stays within 1% at 2 m, which is 20 mm; the model's 18 mm falls inside that. The same error carried to 6 m would be about 18 cm, but the page does not state accuracy at 6 m, so treat that only as an estimate from this model."
+        ]
+      },
+      {
+        "heading": "Binning and near range",
+        "paragraphs": [
+          "In binned mode the page lists 544 x 360 pixels. Under the same pinhole assumption f is about 282 pixels, roughly half. If the matching error stays at 0.25 binned pixel, the error at 2 m rises from about 18 mm to about 36 mm.",
+          "The near limit is informative too. At full resolution, 0.38 m gives a disparity of about 147 pixels. In binned mode, 0.19 m gives about 148 pixels. That is what a fixed disparity search of roughly 148 pixels would produce. This is our inference from the listed ranges; the page does not state a search range."
+        ]
+      },
+      {
+        "heading": "Exercise: check your own camera",
+        "paragraphs": [
+          "Point a stereo camera squarely at a flat, textured wall at 1 m and 2 m, measured with a tape or a laser distance meter from the camera's stated depth origin. Record 100 frames at each distance and take a small patch at the image centre.",
+          "For each distance, compute the mean offset from your reference (bias) and the frame-to-frame standard deviation (noise). Convert the noise to pixels with e = noise x f x B / Z squared, using f from the camera's own calibration.",
+          "If e is similar at both distances, the square law is a fair planning model for that setup, and you can predict 4 m before measuring it. If it is not, look at surface texture, exposure, filtering and projector range. Note that temporal noise does not capture fixed spatial errors, and filters can hide noise while blurring edges."
+        ]
+      },
+      {
+        "heading": "Limits",
+        "paragraphs": [
+          "The formula covers one error source. Calibration drift, lens distortion left after rectification, occlusion at object edges, reflective or transparent surfaces and timing between the two sensors can each dominate. The numbers here are calculations from published specifications; no camera was tested for this article."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "e-con Systems · NetraVis_USB product page and specifications",
+        "url": "https://www.e-consystems.com/stereo-cameras/1mp-global-shutter-stereo-depth-camera.asp"
+      },
+      {
+        "label": "e-con Systems · Introducing NetraVis (1% at 2 m figure)",
+        "url": "https://www.e-consystems.com/blog/camera/applications/introducing-netravis-e-con-systems-1mp-active-stereo-depth-camera-for-accurate-robotic-perception/"
+      },
+      {
+        "label": "OpenCV · Depth map from stereo images",
+        "url": "https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html"
+      },
+      {
+        "label": "arXiv · StereoViT: Stereo Vision Transformer for Robust Robot Manipulation",
+        "url": "https://arxiv.org/abs/2612.07985"
+      },
+      {
+        "label": "NVIDIA Isaac ROS · FoundationStereo with Isaac Sim",
+        "url": "https://nvidia-isaac-ros.github.io/concepts/stereo_depth/foundationstereo/tutorial_isaac_sim.html"
+      }
+    ]
+  },
+  {
     "slug": "robotaxi-fleet-arithmetic",
     "date": "2026-12-27",
     "category": "Companies, self-driving, drones, space, medical and policy",
