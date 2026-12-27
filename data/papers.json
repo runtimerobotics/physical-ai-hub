@@ -4547,6 +4547,149 @@
    "url": "https://arxiv.org/abs/2406.15349",
    "code": null,
    "timeline": null
+  },
+  {
+   "title": "Fully autonomous long-horizon robotic in vivo surgery enabled by structural priors and embodied foundation model",
+   "authors": "Wei, Qiao, Zhang, Liu, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Presents SharpSurg, which combines task planning, confidence-based anomaly handling and a vision-language-action model to perform 25-subtask gallbladder removals in three live pigs, asking a surgeon to take over when needed.",
+   "url": "https://arxiv.org/abs/2612.09684",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Foundation4D: Towards a unified perception and reconstruction model for autonomous vehicles",
+   "authors": "NVIDIA, Agostinho, Apodaca, Attia, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "driving",
+   "summary": "One feed-forward model estimates geometry, 3D detections, semantic occupancy and Gaussian reconstruction from multi-camera driving video, with a benchmark of 1,253 labelled clips.",
+   "url": "https://arxiv.org/abs/2610.30340",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "OpenFlyV2: An onboard vision-language-action model for aerial perception and navigation",
+   "authors": "Liu, You, Li, Li, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "A drone vision-language-action model running entirely on a Jetson Orin NX at 10 Hz; trained in simulation, it reports 48% navigation success in four real environments.",
+   "url": "https://arxiv.org/abs/2610.39287",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Foundation Models for Autonomous Space Robotics: Architectures, Physical Adaptation, and Validation",
+   "authors": "Wang, Deng, Lu, Jia, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "Critical review of what foundation models offer space robots, from perception to action, and what physical testing is needed before autonomous orbital manipulation.",
+   "url": "https://arxiv.org/abs/2610.23068",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Compass 1: Towards Open-World and Persistent Embodied Navigation from Monocular RGB Videos",
+   "authors": "Zhang, Liang, Guo, Zhang, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "An embodied navigation model that keeps about two minutes of visual history using keyframes and a history map, trained from monocular real-world and web video.",
+   "url": "https://arxiv.org/abs/2611.12087",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "VectorNet: Encoding HD Maps and Agent Dynamics from Vectorized Representation",
+   "authors": "Gao, Sun, Zhao, Shen, et al.",
+   "year": 2020,
+   "venue": "CVPR 2020",
+   "topic": "driving",
+   "summary": "Predicts road-user behaviour with a graph network that reads maps and trajectories as vectors instead of rendered bird's-eye images.",
+   "url": "https://arxiv.org/abs/2005.04259",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Lift, Splat, Shoot: Encoding Images From Arbitrary Camera Rigs by Implicitly Unprojecting to 3D",
+   "authors": "Philion, Fidler",
+   "year": 2020,
+   "venue": "ECCV 2020",
+   "topic": "driving",
+   "summary": "Turns images from any number of cameras into one bird's-eye-view grid and uses it for segmentation and motion planning.",
+   "url": "https://arxiv.org/abs/2008.05711",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "End-to-end Driving via Conditional Imitation Learning",
+   "authors": "Codevilla, Müller, López, Koltun, et al.",
+   "year": 2017,
+   "venue": "ICRA 2018",
+   "topic": "driving",
+   "summary": "Conditions an imitation-learned driving policy on high-level commands such as which way to turn; tested in simulation and on a 1/5-scale truck.",
+   "url": "https://arxiv.org/abs/1710.02410",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "VAD: Vectorized Scene Representation for Efficient Autonomous Driving",
+   "authors": "Jiang, Chen, Xu, Liao, et al.",
+   "year": 2023,
+   "venue": "ICCV 2023",
+   "topic": "driving",
+   "summary": "End-to-end driving that plans over a vectorised description of agents and map elements, which improves planning safety and speed over rasterised methods.",
+   "url": "https://arxiv.org/abs/2303.12077",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DriveLM: Driving with Graph Visual Question Answering",
+   "authors": "Sima, Renz, Chitta, Chen, et al.",
+   "year": 2023,
+   "venue": "ECCV 2024",
+   "topic": "driving",
+   "summary": "Frames driving as a graph of perception, prediction and planning questions for a vision-language model, with data built on nuScenes and CARLA.",
+   "url": "https://arxiv.org/abs/2312.14150",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Deep Drone Acrobatics",
+   "authors": "Kaufmann, Loquercio, Ranftl, Müller, et al.",
+   "year": 2020,
+   "venue": "RSS 2020",
+   "topic": "imitation",
+   "summary": "A policy trained entirely in simulation from a privileged expert flies acrobatic manoeuvres on a real quadrotor using only onboard sensing and computing.",
+   "url": "https://arxiv.org/abs/2006.05768",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Neural Lander: Stable Drone Landing Control using Learned Dynamics",
+   "authors": "Shi, Shi, O'Connell, Yu, et al.",
+   "year": 2018,
+   "venue": "ICRA 2019",
+   "topic": "planning-control",
+   "summary": "Adds a spectrally normalised neural network for ground-effect forces to a feedback controller, with a stability proof, for smoother quadrotor landing.",
+   "url": "https://arxiv.org/abs/1811.08027",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Neural-Fly Enables Rapid Learning for Agile Flight in Strong Winds",
+   "authors": "O'Connell, Shi, Shi, Azizzadenesheli, et al.",
+   "year": 2022,
+   "venue": "Science Robotics",
+   "topic": "planning-control",
+   "summary": "Learns a shared representation of wind effects from 12 minutes of flight data and adapts it online to keep a drone on track in strong, changing winds.",
+   "url": "https://arxiv.org/abs/2205.06908",
+   "code": null,
+   "timeline": null
   }
  ]
 }

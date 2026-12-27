@@ -2246,6 +2246,126 @@
       "level": "intermediate",
       "summary": "Build a two-wheel, four-wheel or mecanum robot with ROS 2 Jazzy, SLAM Toolbox and Nav2, or try it first in Gazebo. The real build needs a microcontroller and a lidar or depth camera; Ackermann steering is not supported.",
       "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Autoware planning simulation",
+      "by": "Autoware Foundation",
+      "url": "https://docs.autoware.org/main/simulation/planning-simulation/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Download a sample map, launch the Autoware planning simulator and drive a simulated car from a start pose to a goal. Needs a working Autoware install.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "PX4 SIH (Simulation-In-Hardware)",
+      "by": "PX4 / Dronecode",
+      "url": "https://docs.px4.io/main/en/sim_sih/",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "A headless physics simulator that runs inside PX4, for quick, repeatable flight-code tests of quadrotors, with experimental support for other multicopters, VTOL, fixed-wing and rovers.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "PX4 ROS 2 User Guide",
+      "by": "PX4 / Dronecode",
+      "url": "https://docs.px4.io/main/en/ros2/user_guide",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Set up ROS 2 to talk to PX4 topics and run example nodes against a Gazebo-simulated drone.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "ArduPilot SITL simulator",
+      "by": "ArduPilot",
+      "url": "https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html",
+      "topic": "simulation",
+      "level": "beginner",
+      "summary": "Run ArduPilot's Copter, Plane or Rover code on a PC with simulated sensors, without any flight hardware.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Getting started with the Crazyflie 2.x",
+      "by": "Bitcraze",
+      "url": "https://www.bitcraze.io/documentation/tutorials/getting-started-with-crazyflie-2-x/",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "Assemble a Crazyflie nano quadcopter, set up the radio and fly it. Needs the Crazyflie and, for computer control, a Crazyradio.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Aerial Gym Simulator",
+      "by": "NTNU Autonomous Robots Lab",
+      "url": "https://ntnu-arl.github.io/aerial_gym_simulator/",
+      "topic": "simulation",
+      "level": "advanced",
+      "summary": "GPU-parallel multirotor simulator for training flight and navigation policies, built on NVIDIA Isaac Gym, with depth and segmentation rendering. BSD-3-Clause.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "ORBIT-Surgical",
+      "by": "University of Toronto, UC Berkeley, ETH Zurich, Georgia Tech and NVIDIA",
+      "url": "https://orbit-surgical.github.io/",
+      "topic": "simulation",
+      "level": "advanced",
+      "summary": "Omniverse-based surgical robot simulator with 14 benchmark tasks for the da Vinci Research Kit and STAR, for reinforcement and imitation learning.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "da Vinci Research Kit (dVRK) documentation",
+      "by": "dVRK community",
+      "url": "https://dvrk.readthedocs.io/main/",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Hardware, controller and software reference for the research kit built from da Vinci surgical robot components.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "Pegasus Simulator",
+      "by": "Pegasus Simulator authors",
+      "url": "https://pegasussimulator.github.io/PegasusSimulator/",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Multirotor simulation framework on NVIDIA Isaac Sim with PX4 integration and custom Python control.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "MAVSDK guide",
+      "by": "MAVLink / Dronecode",
+      "url": "https://mavsdk.mavlink.io/main/en/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Libraries in C++, Python and other languages to control MAVLink drones: telemetry, missions and movement, from a companion computer or ground station.",
+      "added": "2026-12"
+    },
+    {
+      "category": "framework",
+      "title": "F Prime (F´) flight software",
+      "by": "NASA Jet Propulsion Laboratory",
+      "url": "https://fprime.jpl.nasa.gov/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Component-based framework for spaceflight and embedded software, with tutorials from Hello World to deployment on hardware.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "openpilot documentation",
+      "by": "comma.ai",
+      "url": "https://docs.comma.ai/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "How the open-source driver assistance system works, which functions it performs and its vehicle integration and limitations.",
+      "added": "2026-12"
     }
   ]
 }
