@@ -2526,6 +2526,66 @@
       "level": "advanced",
       "summary": "Run 6D object pose estimation in ROS 2 with downloaded sample data and models. NVIDIA recommends a GPU with at least 8 GB of memory.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "LeLab: a graphical interface for LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/lelab",
+      "topic": "manipulation",
+      "level": "beginner",
+      "summary": "Calibrate, teleoperate, record, train and deploy from one app instead of the command line. Currently works only with the SO-ARM101.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Human-in-the-loop data collection in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/hil_data_collection",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Run a trained policy on a real robot, take over when it is about to fail, and record the corrections for fine-tuning. Needs a teleoperator with active motors.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Bring your own hardware to LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/integrate_hardware",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Implement the Robot interface so your own design can use LeRobot data collection, training and inference.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Teleoperate a robot with your phone in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/phone_teleop",
+      "topic": "manipulation",
+      "level": "beginner",
+      "summary": "Use an iOS or Android phone's pose to drive a robot arm's end effector, with safety limits and gripper control.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Isaac Teleop with LeRobot and an SO-101",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/isaac_teleop",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Drive an SO-101 arm with an XR controller through NVIDIA Isaac Teleop.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Porting large datasets to LeRobot Dataset v3.0",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/porting_datasets_v3",
+      "topic": "learning",
+      "level": "advanced",
+      "summary": "Convert multi-terabyte robot datasets to the v3.0 format, using DROID on a SLURM cluster as the worked example.",
+      "added": "2026-12"
     }
   ]
 }

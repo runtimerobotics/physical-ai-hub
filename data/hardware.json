@@ -1307,6 +1307,225 @@
         }
       ],
       "checked": "2026-12-26"
+    },
+    {
+      "id": "deepx-dx-m1-m2",
+      "name": "DX-M1 M.2 Module",
+      "maker": "DEEPX",
+      "category": "AI accelerator",
+      "summary": "M.2 edge AI accelerator from a Korean maker that adds vision and small language model inference to x86 and Arm hosts, including Raspberry Pi 5.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "AI throughput",
+          "value": "25 TOPS (INT8)",
+          "url": "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+        },
+        {
+          "label": "Power",
+          "value": "5 W typical",
+          "url": "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+        },
+        {
+          "label": "Memory",
+          "value": "4 GB LPDDR5 on the module",
+          "url": "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+        },
+        {
+          "label": "Host interface",
+          "value": "PCIe Gen3 x4; supports Gen 1/2/3 and x1/x2/x4",
+          "url": "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+        },
+        {
+          "label": "Form factor",
+          "value": "M.2 2280 M key",
+          "url": "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+        },
+        {
+          "label": "Operating temperature",
+          "value": "0 to 70°C commercial; extended and industrial grades listed",
+          "url": "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+        },
+        {
+          "label": "Operating systems",
+          "value": "Windows 10/11, Debian-based Linux, Yocto Linux, Android",
+          "url": "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+        },
+        {
+          "label": "Software",
+          "value": "DXNN SDK: compile ONNX models with DX-COM, run with DX-RT (C++ and Python)",
+          "url": "https://deepx.ai/products/dxnn-sdk/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://deepx.ai/products/dx-m1/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://developer.deepx.ai/tech-docs/Quick-Manual/Quick_Manual_Ubuntu_Linux/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://deepx.ai/products/dxnn-sdk/"
+        }
+      ]
+    },
+    {
+      "id": "memryx-cascade-100m",
+      "name": "Cascade 100M M.2 AI Accelerator Module",
+      "maker": "MemryX",
+      "category": "AI accelerator",
+      "summary": "M.2 module with four MemryX MX3 chips that offloads neural-network inference from an x86, Arm or RISC-V host.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "AI performance",
+          "value": "25 TFLOPS (maker figure)",
+          "url": "https://memryx.ai/cascade-100m-m-2-ai-accelerator-module/"
+        },
+        {
+          "label": "Chips",
+          "value": "4 x MX3",
+          "url": "https://memryx.ai/cascade-100m-m-2-ai-accelerator-module/"
+        },
+        {
+          "label": "Model weight storage",
+          "value": "42 MB on-chip",
+          "url": "https://memryx.ai/cascade-100m-m-2-ai-accelerator-module/"
+        },
+        {
+          "label": "Power",
+          "value": "1 to 12 W",
+          "url": "https://memryx.ai/cascade-100m-m-2-ai-accelerator-module/"
+        },
+        {
+          "label": "Host interface",
+          "value": "PCIe Gen 3, 2 lanes",
+          "url": "https://developer.memryx.com/specs/M.2_datasheet.html"
+        },
+        {
+          "label": "Form factor",
+          "value": "M.2 2280 M key, 22 x 80 mm",
+          "url": "https://developer.memryx.com/specs/M.2_datasheet.html"
+        },
+        {
+          "label": "Input voltage",
+          "value": "3.3 V ± 5%",
+          "url": "https://developer.memryx.com/specs/M.2_datasheet.html"
+        },
+        {
+          "label": "Operating temperature",
+          "value": "-40°C to +85°C",
+          "url": "https://developer.memryx.com/specs/M.2_datasheet.html"
+        },
+        {
+          "label": "Host processors",
+          "value": "x86, Arm and RISC-V",
+          "url": "https://developer.memryx.com/specs/M.2_datasheet.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://memryx.ai/cascade-100m-m-2-ai-accelerator-module/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://developer.memryx.com/specs/M.2_datasheet.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://developer.memryx.com/get_started/install_hardware.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://developer.memryx.com/get_started/install_runtime.html"
+        }
+      ]
+    },
+    {
+      "id": "vicharak-axon",
+      "name": "Axon",
+      "maker": "Vicharak",
+      "category": "Single-board computer",
+      "summary": "RK3588 single-board computer from an Indian maker with an on-chip NPU, multiple camera inputs and a ROS 2 setup guide.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "Rockchip RK3588: 4 x Cortex-A76 and 4 x Cortex-A55",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-getting-started/"
+        },
+        {
+          "label": "NPU",
+          "value": "Up to 6 TOPS",
+          "url": "https://vicharak.in/axon/"
+        },
+        {
+          "label": "Memory",
+          "value": "8, 16 or 32 GB LPDDR4x",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-getting-started/"
+        },
+        {
+          "label": "Camera inputs",
+          "value": "MIPI CSI: D-PHY and D/C-PHY receivers",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-overview/"
+        },
+        {
+          "label": "Expansion",
+          "value": "M.2 M-key PCIe 3.0 x4 (NVMe), SATA 3.0, 30-pin GPIO header",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-overview/"
+        },
+        {
+          "label": "Network",
+          "value": "1 GbE, Wi-Fi 6, Bluetooth 5.2",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-overview/"
+        },
+        {
+          "label": "Power",
+          "value": "12 V USB-C PD adapter (20 to 60 W), not included",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-getting-started/"
+        },
+        {
+          "label": "Operating ambient",
+          "value": "0 to 50°C (up to 60°C with active cooling)",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-overview/"
+        },
+        {
+          "label": "Preinstalled OS",
+          "value": "Ubuntu 22.04",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-getting-started/"
+        },
+        {
+          "label": "Size and weight",
+          "value": "101.5 x 75 x 21.1 mm; 69 g",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-overview/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://vicharak.in/axon/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-overview/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-getting-started/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-os-configuration/ros2/"
+        }
+      ]
     }
   ]
 }

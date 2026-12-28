@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25",
+  "checked": "2026-12-28",
   "robots": [
     {
       "name": "SO-101",
@@ -1092,6 +1092,24 @@
       "url": "https://www.dobot-robots.com/products/education/x-trainer.html",
       "timeline": null,
       "image": "https://www.dobot-robots.com/media/upload/2024/x-trainer/tab.png"
+    },
+    {
+      "name": "myArm M&C teleoperation kit",
+      "maker": "Elephant Robotics",
+      "type": "bimanual",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "Python",
+        "ROS"
+      ],
+      "summary": "Two myArm C650 controller arms and two M750 follower arms for two-handed teleoperation and demonstration recording.",
+      "url": "https://shop.elephantrobotics.com/products/myarm-mc-two-arm-teleoperated-kit",
+      "image": "https://cdn.shopify.com/s/files/1/0055/1826/2358/files/myArm-mc-teleoperation-robotic-arm-kit.jpg?v=1788246966",
+      "timeline": null
     }
   ]
 }

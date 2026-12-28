@@ -1816,6 +1816,247 @@
           "url": "https://www.e-consystems.com/blog/camera/products/simulating-warehouse-robotics-vision-with-e-con-systems-netravis-and-nvidia-isaac-sim/"
         }
       ]
+    },
+    {
+      "id": "orbbec-gemini-345lg",
+      "name": "Gemini 345Lg",
+      "maker": "Orbbec",
+      "category": "RGB-D camera",
+      "summary": "Rugged wide-field stereo depth camera with IMU and GMSL2 or USB output for outdoor mobile robots.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "Depth",
+          "value": "Active and passive stereo, global shutter, 88 mm baseline",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "Depth range",
+          "value": "0.19 to 10 m (Wide preset); 0.22 to 10 m (Standard); ideal 0.3 to 6 m",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "Depth field of view",
+          "value": "Up to 104° x 87° (H x V, Wide preset)",
+          "url": "https://www.orbbec.com/gemini-345lg/"
+        },
+        {
+          "label": "Depth output",
+          "value": "Up to 1280 x 960 at 30 fps",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "RGB",
+          "value": "Up to 1920 x 1080 at 30 fps, rolling shutter",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "IMU",
+          "value": "6 DoF",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "Interfaces",
+          "value": "GMSL2 (FAKRA) or USB 3.0 Type-C",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "Protection",
+          "value": "IP67",
+          "url": "https://www.orbbec.com/gemini-345lg/"
+        },
+        {
+          "label": "Operating temperature",
+          "value": "-20°C to 65°C ambient",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "Size",
+          "value": "124 x 29 x 43.95 mm",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "Software",
+          "value": "Orbbec SDK",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 519 on the maker's store on 28 December 2026; stock not confirmed",
+          "url": "https://store.orbbec.com/products/gemini-345lg"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.orbbec.com/gemini-345lg/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://doc.orbbec.com/documentation/GMSL%20Camera%20Platform%20Compatibility%20&%20Multi-Camera%20Sync/Multi-Device%20Synchronization%20Guide"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://doc.orbbec.com/documentation/GMSL%20Camera%20Platform%20Compatibility%20&%20Multi-Camera%20Sync/Orbbec%20GMSL%20Cameras%20Supported%20Hosts%20and%20System%20Requirements"
+        }
+      ]
+    },
+    {
+      "id": "sbg-pulse-40-oem",
+      "name": "Pulse-40 OEM",
+      "maker": "SBG Systems",
+      "category": "IMU",
+      "summary": "Small 9-axis tactical-grade IMU designed and made in France, streaming over a UART serial link.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "Sensors",
+          "value": "3-axis accelerometer, gyroscope and magnetometer (9 DoF)",
+          "url": "https://www.sbg-systems.com/imu/pulse-40-oem/"
+        },
+        {
+          "label": "Gyroscope",
+          "value": "±4000°/s; 0.5°/h bias in-run instability",
+          "url": "https://www.sbg-systems.com/imu/pulse-40-oem/"
+        },
+        {
+          "label": "Accelerometer",
+          "value": "±40 g; 6 µg bias in-run instability",
+          "url": "https://www.sbg-systems.com/imu/pulse-40-oem/"
+        },
+        {
+          "label": "Output rate",
+          "value": "Up to 2 kHz",
+          "url": "https://support.sbg-systems.com/sc/imu/latest/pulse-40-oem-user-manual/digital-interfaces"
+        },
+        {
+          "label": "Interface",
+          "value": "Full-duplex UART, 921600 bps default, up to 4 Mbit/s; sbgECom protocol",
+          "url": "https://support.sbg-systems.com/sc/imu/latest/pulse-40-oem-user-manual/digital-interfaces"
+        },
+        {
+          "label": "Supply",
+          "value": "3.3 V recommended; hardware v2 accepts 3.3 to 5.0 V",
+          "url": "https://support.sbg-systems.com/sc/imu/latest/pulse-40-oem-user-manual/electrical-specifications"
+        },
+        {
+          "label": "Power",
+          "value": "0.30 W",
+          "url": "https://support.sbg-systems.com/sc/imu/latest/pulse-40-oem-user-manual/electrical-specifications"
+        },
+        {
+          "label": "Size and weight",
+          "value": "30 x 28 x 13.3 mm; 19 g",
+          "url": "https://support.sbg-systems.com/sc/imu/latest/pulse-40-oem-user-manual/mechanical-specifications"
+        },
+        {
+          "label": "Protection",
+          "value": "Not for outdoor use as supplied; the integrator provides ingress protection",
+          "url": "https://support.sbg-systems.com/sc/imu/latest/pulse-40-oem-user-manual/mechanical-specifications"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.sbg-systems.com/imu/pulse-40-oem/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://support.sbg-systems.com/sc/imu/latest/pulse-40-oem-user-manual"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://support.sbg-systems.com/sc/imu/latest/getting-started"
+        }
+      ]
+    },
+    {
+      "id": "robosense-ac1",
+      "name": "AC1 Active Camera",
+      "maker": "RoboSense",
+      "category": "RGB-D camera",
+      "summary": "Fused solid-state LiDAR depth, RGB camera and IMU in one USB sensor with vendor drivers and robotics algorithms.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "Depth sensing",
+          "value": "Solid-state time-of-flight LiDAR, 940 nm, Class 1",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Range",
+          "value": "Up to 70 m; 40 m at 10% reflectivity",
+          "url": "https://www.robosense.ai/en/rslidar/AC1"
+        },
+        {
+          "label": "Accuracy (typical)",
+          "value": "±1 cm from 0 to 5 m; ±3 cm beyond 5 m",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Horizontal field of view",
+          "value": "120° depth; 144° RGB",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Frame rate",
+          "value": "LiDAR 10 Hz; RGB 30 Hz",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "RGB",
+          "value": "1920 x 1080, rolling shutter",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "IMU",
+          "value": "6-axis, 200 Hz adjustable",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Interface",
+          "value": "USB 3.2 Gen1, separate DC power",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Power",
+          "value": "12.6 W typical",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Protection",
+          "value": "IP54",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Size and weight",
+          "value": "95 x 80 x 40 mm; 400 g ± 10%",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Software",
+          "value": "C/C++ driver, ROS and ROS 2 drivers",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/driver.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.robosense.ai/en/rslidar/AC1"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/product/sensor.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/ac_viewer.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/driver.html"
+        }
+      ]
     }
   ]
 }

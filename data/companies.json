@@ -3015,6 +3015,42 @@
       "summary": "LiDAR maker whose sensors and perception software are used in vehicles, robotics and road infrastructure.",
       "logo": null,
       "timeline_org": null
+    },
+    {
+      "name": "Watney",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://watney.com/",
+      "summary": "Builds and deploys autonomous robots for physical work in data centers.",
+      "logo": null,
+      "timeline_org": "Watney"
+    },
+    {
+      "name": "Destro AI",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://www.destroai.com/",
+      "summary": "Software that coordinates mixed warehouse robot fleets and runs mobile manipulation.",
+      "logo": null,
+      "timeline_org": "Destro AI"
+    },
+    {
+      "name": "Tractian",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://tractian.com/en",
+      "summary": "Combines industrial sensors with AI to monitor machine health and plan maintenance.",
+      "logo": null,
+      "timeline_org": "Tractian"
+    },
+    {
+      "name": "Odd.Bot",
+      "segment": "field",
+      "country": "Netherlands",
+      "url": "https://odd.bot/",
+      "summary": "Makes autonomous weeding robots for arable farms.",
+      "logo": null,
+      "timeline_org": "Odd.Bot"
     }
   ]
 }

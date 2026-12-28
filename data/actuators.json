@@ -1447,6 +1447,202 @@
         }
       ],
       "checked": "2026-12-25"
+    },
+    {
+      "id": "cubemars-ak45-36-v3",
+      "name": "AK45-36 V3.0 KV80",
+      "maker": "CubeMars",
+      "category": "Integrated joint actuator",
+      "summary": "Compact 36:1 planetary joint actuator with integrated driver and dual encoders, offered with a CAN or CAN FD driver board.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "Peak torque",
+          "value": "24 N·m (rated 8 N·m)",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        },
+        {
+          "label": "Rated voltage",
+          "value": "24 V",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        },
+        {
+          "label": "Speed",
+          "value": "40 rpm rated; 52 rpm no-load",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        },
+        {
+          "label": "Reduction",
+          "value": "36:1 planetary",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        },
+        {
+          "label": "Encoders",
+          "value": "Two 16-bit magnetic encoders; single-turn absolute position kept after power loss",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        },
+        {
+          "label": "Communication",
+          "value": "CAN or CAN FD driver board; servo and MIT control modes",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        },
+        {
+          "label": "Size and weight",
+          "value": "Ø55 x 56.5 mm; 349 g",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 185.90 on the maker's store on 28 December 2026; stock not confirmed",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.cubemars.com/data/cms/202612/ak-akh-series-robotic-actuator-v4-driver-software-user-manual-new-en.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.cubemars.com/data/cms/202612/ak-akh-series-robotic-actuator-v3-driver-software-user-manual-en.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nanotec-clc",
+      "name": "CLC Servo Drives",
+      "maker": "Nanotec",
+      "category": "Motor drive",
+      "summary": "Compact open-frame servo drive series from a German maker for BLDC motors, with stepper support on the two smaller sizes.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "Rated current",
+          "value": "3, 6 or 15 A rms by size (at 40°C)",
+          "url": "https://www.nanotec.com/fileadmin/files/Handbuecher/Kurzanleitungen/clc/clc6-canopen-quick-guide.pdf"
+        },
+        {
+          "label": "Operating voltage",
+          "value": "12 to 57.6 V DC",
+          "url": "https://www.nanotec.com/fileadmin/files/Handbuecher/Kurzanleitungen/clc/clc6-canopen-quick-guide.pdf"
+        },
+        {
+          "label": "Motor types",
+          "value": "BLDC and stepper; CLC15 BLDC only",
+          "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives"
+        },
+        {
+          "label": "Fieldbus",
+          "value": "CANopen, EtherCAT or Modbus RTU variants; USB",
+          "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives"
+        },
+        {
+          "label": "Feedback",
+          "value": "Hall, incremental or SSI encoder; dual-loop control",
+          "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives"
+        },
+        {
+          "label": "I/O",
+          "value": "6 digital inputs, 2 analog inputs, 2 digital outputs, brake output",
+          "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives"
+        },
+        {
+          "label": "Ambient temperature",
+          "value": "-10 to +40°C in operation; no IP protection",
+          "url": "https://www.nanotec.com/fileadmin/files/Handbuecher/Motorsteuerungen/clc/CLC_EtherCAT_Technical-Manual_V1.0.1.pdf"
+        },
+        {
+          "label": "Configuration",
+          "value": "Free Plug & Drive Studio software; NanoJ programs",
+          "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.nanotec.com/fileadmin/files/Handbuecher/Motorsteuerungen/clc/CLC_CANopen_Technical-Manual_V1.0.1.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.nanotec.com/fileadmin/files/Handbuecher/Kurzanleitungen/clc/clc6-canopen-quick-guide.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mab-ma-d-gl60-v2",
+      "name": "MA-D-gl60 v2.0",
+      "maker": "MAB Robotics",
+      "category": "Integrated joint actuator",
+      "summary": "Small direct-drive actuator from a Polish maker with a built-in MD20 controller and motor-side absolute encoder.",
+      "checked": "2026-12-28",
+      "specs": [
+        {
+          "label": "Torque",
+          "value": "0.6 N·m rated; 1.75 N·m peak",
+          "url": "https://www.mabrobotics.pl/product-page/ma-d-gl60"
+        },
+        {
+          "label": "Voltage",
+          "value": "12 to 48 V DC",
+          "url": "https://www.mabrobotics.pl/product-page/ma-d-gl60"
+        },
+        {
+          "label": "Options",
+          "value": "KV25 (970 rpm max at 48 V) or KV55 (2100 rpm max at 48 V)",
+          "url": "https://www.mabrobotics.pl/product-page/ma-d-gl60"
+        },
+        {
+          "label": "Encoder",
+          "value": "14-bit absolute, motor side",
+          "url": "https://www.mabrobotics.pl/product-page/ma-d-gl60"
+        },
+        {
+          "label": "Controller",
+          "value": "MD20 with CAN FD or CANopen",
+          "url": "https://www.mabrobotics.pl/product-page/ma-d-gl60"
+        },
+        {
+          "label": "Size and mass",
+          "value": "Ø69 x 30 mm; 0.25 kg",
+          "url": "https://www.mabrobotics.pl/product-page/ma-d-gl60"
+        },
+        {
+          "label": "Software",
+          "value": "CANdle SDK: CANdletool, C++ and Python; ROS 2 nodes",
+          "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/CANdle-SDK/intro.html"
+        },
+        {
+          "label": "Listed price",
+          "value": "EUR 309.71 on the maker's shop on 28 December 2026 for the listed example configuration; tax, shipping and stock not confirmed",
+          "url": "https://www.mabrobotics.pl/product-page/ma-d-gl60"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.mabrobotics.pl/product-page/ma-d-gl60"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/MD20.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/GettingStarted/GettingStarted.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/CANdle-SDK/intro.html"
+        }
+      ]
     }
   ]
 }
