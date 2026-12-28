@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -2585,6 +2585,96 @@
       "topic": "learning",
       "level": "advanced",
       "summary": "Convert multi-terabyte robot datasets to the v3.0 format, using DROID on a SLURM cluster as the worked example.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Navigating while mapping (SLAM) with Nav2",
+      "by": "Nav2",
+      "url": "https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/",
+      "topic": "navigation",
+      "level": "beginner",
+      "summary": "Build an occupancy grid map with SLAM Toolbox while Nav2 drives a TurtleBot3. Written for a physical robot and also applies to simulation; the Nav2 Quickstart is recommended first.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Text-prompted semantic costmaps for Nav2 with SAM3",
+      "by": "Nav2",
+      "url": "https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_sam3_semantic_segmentation/navigation2_with_sam3_semantic_segmentation/",
+      "topic": "navigation",
+      "level": "advanced",
+      "summary": "Run Meta's SAM3 segmentation model on an AMD Strix Halo computer and feed its class masks into a Nav2 costmap for planning around named terrain and obstacles.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Deploying locomotion policies in Isaac Sim",
+      "by": "NVIDIA",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/isaac_lab_tutorials/tutorial_policy_deployment.html",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Try the Unitree H1 and Boston Dynamics Spot walking demos, then see how a policy trained in Isaac Lab is exported and matched to the simulator's joints, gains and timestep.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Fine-tune MolmoAct2 in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/molmoact2",
+      "topic": "foundation",
+      "level": "advanced",
+      "summary": "Install the MolmoAct2 policy in LeRobot, fine-tune it on a LeRobot dataset from released or saved checkpoints, and evaluate it. Needs an NVIDIA GPU.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build the AmazingHand robot hand",
+      "by": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/AmazingHand",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "A 3D-printed four-finger, 8-degree-of-freedom hand driven by eight small serial servos, with a parts list, assembly guide and demo code. Code is Apache 2.0 and the design CC BY 4.0; the authors say long, complex grasping is not yet tested.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build lidarbot, a ROS 2 mapping and navigation robot",
+      "by": "TheNoobInventor",
+      "url": "https://github.com/TheNoobInventor/lidarbot",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "A two-wheel robot on ROS 2 Jazzy with a Raspberry Pi 4, RPLIDAR A1, camera and IMU for SLAM and Nav2, with a parts list and a Gazebo route. Code is BSD 3-Clause; no hardware licence is stated.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Predictive control experiments with MuJoCo MPC",
+      "by": "Google DeepMind",
+      "url": "https://github.com/google-deepmind/mujoco_mpc",
+      "topic": "simulation",
+      "level": "advanced",
+      "summary": "Build an interactive app that controls simulated robots with real-time predictive control, using only a computer. Apache 2.0 research prototype; the authors say it is not production quality.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build an OpenMower robot lawn mower",
+      "by": "ClemensElflein",
+      "url": "https://github.com/ClemensElflein/OpenMower",
+      "topic": "navigation",
+      "level": "advanced",
+      "summary": "Replace the electronics of a supported robot mower with a custom board and ROS software for RTK GPS mowing. Needs a donor mower and RTK base station; licences differ by part and limit commercial use.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Build an OpenBot smartphone robot",
+      "by": "OpenBot",
+      "url": "https://github.com/ob-f/OpenBot",
+      "topic": "navigation",
+      "level": "beginner",
+      "summary": "A small wheeled body that uses an Android phone as its computer for person following and autonomous navigation; the authors put the 3D-printed body at about 50 US dollars in parts. MIT-licensed code.",
       "added": "2026-12"
     }
   ]

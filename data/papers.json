@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -5008,6 +5008,105 @@
    "summary": "A GPU library that builds surface reconstructions and distance fields onboard robots for navigation and path planning.",
    "url": "https://arxiv.org/abs/2311.00626",
    "code": null,
+   "timeline": null
+  },
+  {
+   "title": "AdaFF-SLAM: Dense Monocular SLAM with Adaptive Feed-forward Mapping",
+   "authors": "Zhou, Kang, Sun, Pang",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "Adapts a feed-forward 3D reconstruction model online, using poses and sparse points from visual SLAM, to build more consistent dense maps.",
+   "url": "https://arxiv.org/abs/2612.41073",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "HyViGS-SLAM: Hybrid Gaussian Splatting SLAM with Classical Visual-Inertial Estimation and Geometric Foundation Model",
+   "authors": "Pang, Zhou",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "slam-nav",
+   "summary": "Pairs a classical visual-inertial estimator with a geometric foundation model to build Gaussian splatting maps with lower memory use.",
+   "url": "https://arxiv.org/abs/2612.41122",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Past, Present, and Future of Simultaneous Localization And Mapping: Towards the Robust-Perception Age",
+   "authors": "Cadena, Carlone, Carrillo, Latif, et al.",
+   "year": 2016,
+   "venue": "IEEE Transactions on Robotics",
+   "topic": "slam-nav",
+   "summary": "A survey of SLAM that sets out the standard formulation, reviews progress and lists open problems such as robustness and scale.",
+   "url": "https://arxiv.org/abs/1606.05830",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Kimera: an Open-Source Library for Real-Time Metric-Semantic Localization and Mapping",
+   "authors": "Rosinol, Abate, Chang, Carlone",
+   "year": 2020,
+   "venue": "ICRA",
+   "topic": "slam-nav",
+   "summary": "An open C++ library combining visual-inertial odometry, pose graph optimization and semantically labelled 3D meshing.",
+   "url": "https://arxiv.org/abs/1910.02490",
+   "code": "https://github.com/MIT-SPARK/Kimera",
+   "timeline": null
+  },
+  {
+   "title": "DynaSLAM: Tracking, Mapping and Inpainting in Dynamic Scenes",
+   "authors": "Bescos, Fácil, Civera, Neira",
+   "year": 2018,
+   "venue": "IEEE Robotics and Automation Letters",
+   "topic": "slam-nav",
+   "summary": "Extends ORB-SLAM2 to detect moving objects and fill in the background they hide, for mapping in populated places.",
+   "url": "https://arxiv.org/abs/1806.05620",
+   "code": "https://github.com/BertaBescos/DynaSLAM",
+   "timeline": null
+  },
+  {
+   "title": "iMAP: Implicit Mapping and Positioning in Real-Time",
+   "authors": "Sucar, Liu, Ortiz, Davison",
+   "year": 2021,
+   "venue": "ICCV",
+   "topic": "slam-nav",
+   "summary": "Uses a single neural network, trained live, as the only scene representation in a real-time RGB-D SLAM system.",
+   "url": "https://arxiv.org/abs/2103.12352",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "NICE-SLAM: Neural Implicit Scalable Encoding for SLAM",
+   "authors": "Zhu, Peng, Larsson, Xu, et al.",
+   "year": 2022,
+   "venue": "CVPR",
+   "topic": "slam-nav",
+   "summary": "A hierarchical neural scene representation that lets implicit dense SLAM keep more detail and cover larger scenes.",
+   "url": "https://arxiv.org/abs/2112.12130",
+   "code": "https://github.com/cvg/nice-slam",
+   "timeline": null
+  },
+  {
+   "title": "MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors",
+   "authors": "Murai, Dexheimer, Davison",
+   "year": 2025,
+   "venue": "CVPR",
+   "topic": "slam-nav",
+   "summary": "A real-time monocular dense SLAM system built around a learned two-view 3D reconstruction prior.",
+   "url": "https://arxiv.org/abs/2412.12392",
+   "code": "https://github.com/rmurai0610/MASt3R-SLAM",
+   "timeline": null
+  },
+  {
+   "title": "VGGT-SLAM: Dense RGB SLAM Optimized on the SL(4) Manifold",
+   "authors": "Maggio, Lim, Carlone",
+   "year": 2025,
+   "venue": "NeurIPS",
+   "topic": "slam-nav",
+   "summary": "Aligns submaps from the VGGT reconstruction model on the SL(4) manifold to handle uncalibrated monocular video.",
+   "url": "https://arxiv.org/abs/2505.12549",
+   "code": "https://github.com/MIT-SPARK/VGGT-SLAM",
    "timeline": null
   }
  ]

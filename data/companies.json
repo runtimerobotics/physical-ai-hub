@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "companies": [
     {
       "name": "Figure AI",
@@ -3051,6 +3051,56 @@
       "summary": "Makes autonomous weeding robots for arable farms.",
       "logo": null,
       "timeline_org": "Odd.Bot"
+    },
+    {
+      "name": "Poseidon Aerospace",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://www.poseidonaero.com/",
+      "summary": "Builds uncrewed fixed-wing cargo aircraft, including a seaplane variant.",
+      "logo": null,
+      "timeline_org": "Poseidon Aerospace"
+    },
+    {
+      "name": "Dexmal",
+      "segment": "foundation",
+      "country": "China",
+      "url": "https://www.dexmal.com/",
+      "summary": "Develops the DM family of vision-language-action models for robots.",
+      "logo": null,
+      "timeline_org": "Dexmal"
+    },
+    {
+      "name": "DEEPX",
+      "segment": "software",
+      "country": "South Korea",
+      "url": "https://deepx.ai/",
+      "summary": "Designs low-power AI chips for on-device inference.",
+      "logo": null
+    },
+    {
+      "name": "Vicharak",
+      "segment": "software",
+      "country": "India",
+      "url": "https://vicharak.in/",
+      "summary": "Surat company making single-board and FPGA computers, including the Axon board.",
+      "logo": null
+    },
+    {
+      "name": "MAB Robotics",
+      "segment": "legged",
+      "country": "Poland",
+      "url": "https://www.mabrobotics.pl/",
+      "summary": "Poznań company making motor drives and actuators for legged and other robots.",
+      "logo": null
+    },
+    {
+      "name": "Lumotive",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://lumotive.com/",
+      "summary": "Makes programmable optical chips that steer light for 3D sensing on robots and vehicles.",
+      "logo": null
     }
   ]
 }

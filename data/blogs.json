@@ -1,5 +1,78 @@
 [
   {
+    "slug": "loop-closure-pose-graph-worked-example",
+    "date": "2026-12-29",
+    "category": "SLAM and navigation",
+    "title": "What a loop closure fixes: a five-edge pose graph worked by hand",
+    "summary": "A robot drives a square and its odometry says it ended about 25 cm from where it started. Solve the pose graph by hand, then see why a wrong loop closure is dangerous.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: in SLAM, odometry links each robot pose to the next, and small errors add up. A loop closure is an extra measurement saying two poses that are far apart in time are close in space. A pose graph holds all these measurements and finds the poses that disagree with them least.",
+          "Takeaways: the correction is spread over the loop according to how much each measurement is trusted; a confident loop closure pulls the end of the path almost all the way back; a false one bends the whole map just as confidently."
+        ]
+      },
+      {
+        "heading": "Why it is worth revisiting",
+        "paragraphs": [
+          "Two December 2026 preprints, AdaFF-SLAM and HyViGS-SLAM, combine visual SLAM with learned feed-forward 3D reconstruction models. Both still rely on estimating where the camera is. The back-end idea below is much older and is a useful way to check what any front-end is feeding it."
+        ]
+      },
+      {
+        "heading": "The setup, with labelled assumptions",
+        "paragraphs": [
+          "All numbers here are invented for the exercise; none is a measurement. A robot drives a 10 m square and stops at its start. Assumption 1: heading is known exactly, so each pose is only an x and y position and the problem is linear. Assumption 2: odometry reports the four moves, in metres, as (10.20, 0.10), (-0.05, 10.15), (-10.10, 0.05) and (0.00, -10.05).",
+          "Assumption 3: each odometry move has a standard deviation of 0.10 m on each axis. Assumption 4: place recognition says the last pose equals the first, with a standard deviation of 0.02 m. Errors are independent, zero-mean and Gaussian."
+        ]
+      },
+      {
+        "heading": "Solving it",
+        "paragraphs": [
+          "Add the four moves. The path ends at (0.05, 0.25), so the robot believes it is 25.5 cm from the start. Least squares minimises the sum of each squared disagreement divided by its variance.",
+          "Because every odometry edge has the same variance, each gets the same correction. It is minus the gap multiplied by 0.10² / (4 × 0.10² + 0.02²), which is about 0.2475. Each move therefore shifts by about (-0.012, -0.062) m.",
+          "The corrected corners are about (10.188, 0.038), (10.125, 10.126), (0.013, 10.114) and (0.000, 0.002). The remaining end gap is about 2.5 mm: the loop closure was trusted five times more than one odometry step in standard deviation, so it wins most of the argument."
+        ]
+      },
+      {
+        "heading": "When the loop closure is wrong",
+        "paragraphs": [
+          "Suppose the robot really stopped 2 m from its start, but two places looked alike and it declared a match. If odometry had correctly reported that 2 m gap, the same formula would move every odometry edge by about 0.50 m to hide it. Nothing in the arithmetic warns you.",
+          "The 2016 SLAM survey by Cadena and co-authors calls this perceptual aliasing and describes false matches as outliers that produce wrong estimates from the back-end. It notes that robust loss functions such as Huber or Tukey are commonly used in place of the squared error. In our view, with only one loop edge, checking the match itself before adding it matters most."
+        ]
+      },
+      {
+        "heading": "Try it on your own robot",
+        "paragraphs": [
+          "First, change the loop standard deviation to 0.10 m, the same as odometry. The multiplier becomes 0.2 and about 5 cm of the gap remains. Second, make one odometry edge less certain and solve again: it should absorb more of the correction.",
+          "Real robots also estimate heading, which makes the problem nonlinear and needs an iterative solver. The GTSAM tutorial builds a pose graph with a loop closure constraint in code, and the Nav2 tutorial shows SLAM Toolbox mapping while a robot drives. Plot the path before and after each accepted closure and look for sudden large jumps."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "GTSAM tutorial: factor graphs and PoseSLAM",
+        "url": "https://gtsam.org/tutorials/intro.html"
+      },
+      {
+        "label": "Cadena et al., Past, Present, and Future of SLAM",
+        "url": "https://arxiv.org/abs/1606.05830"
+      },
+      {
+        "label": "AdaFF-SLAM preprint",
+        "url": "https://arxiv.org/abs/2612.41073"
+      },
+      {
+        "label": "HyViGS-SLAM preprint",
+        "url": "https://arxiv.org/abs/2612.41122"
+      },
+      {
+        "label": "Nav2: Navigating while mapping (SLAM)",
+        "url": "https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/"
+      }
+    ]
+  },
+  {
     "slug": "stereo-depth-error-grows-with-distance",
     "date": "2026-12-28",
     "category": "Perception and 3D vision",
