@@ -2456,6 +2456,76 @@
       "level": "intermediate",
       "summary": "Order the flexible circuit boards, laminate a 32 × 12 pressure-sensing pad, flash an Arduino Nano and view a live contact heatmap on Linux or macOS. Hardware design files are non-commercial (CC BY-NC 4.0).",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "gsplat documentation",
+      "by": "Nerfstudio project",
+      "url": "https://docs.gsplat.studio/main/",
+      "topic": "perception",
+      "level": "advanced",
+      "summary": "CUDA library for 3D Gaussian splatting: install with pip, then follow examples such as fitting a COLMAP capture or rendering a large scene.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Nerfstudio documentation",
+      "by": "Nerfstudio",
+      "url": "https://docs.nerf.studio/",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Install Nerfstudio, train a first NeRF or Gaussian splat from your own captures, use the viewer and export geometry.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "PCL tutorials",
+      "by": "Point Cloud Library",
+      "url": "https://pcl.readthedocs.io/projects/tutorials/en/master/",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "C++ tutorials for processing point clouds with PCL, from basic structures and building the library to its individual modules.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Kornia tutorials",
+      "by": "Kornia",
+      "url": "https://www.kornia.org/tutorials/",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Short differentiable computer vision tutorials in PyTorch, including image matching with LoFTR and LightGlue, homography and geometry.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Community Computer Vision Course",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Free community-written course from computer vision basics to recent methods.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Machine Learning for 3D Course",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/learn/ml-for-3d-course/unit0/introduction",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Free introduction to machine learning for 3D in video, text and code, including building a generative 3D demo.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "FoundationPose object pose estimation quickstart (Isaac ROS)",
+      "by": "NVIDIA",
+      "url": "https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_pose_estimation/isaac_ros_foundationpose/index.html",
+      "topic": "perception",
+      "level": "advanced",
+      "summary": "Run 6D object pose estimation in ROS 2 with downloaded sample data and models. NVIDIA recommends a GPU with at least 8 GB of memory.",
+      "added": "2026-12"
     }
   ]
 }

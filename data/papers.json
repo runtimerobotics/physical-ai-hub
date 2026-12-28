@@ -4789,6 +4789,226 @@
    "url": "https://arxiv.org/abs/2312.02145",
    "code": null,
    "timeline": null
+  },
+  {
+   "title": "SceneFields: Fast Scene Representation for Robotic Manipulation",
+   "authors": "Sundaralingam, Murali, Birchfield",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "perception",
+   "summary": "One small network estimates stereo depth and segments objects and the robot, fusing them into a shared distance-field map for grasp generation and motion planning.",
+   "url": "https://arxiv.org/abs/2612.23382",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "CoWTracker2: Motion-Aware Sparse Point Tracking by Warping",
+   "authors": "Lai, Monnier, Vedaldi",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "perception",
+   "summary": "Brings feature warping to sparse point tracking by co-tracking support points around each query, and predicts whether each point moves in the world.",
+   "url": "https://arxiv.org/abs/2612.37752",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "PosePlaner: Denoising Any Feed-Forward Pose Predictor from Pairwise Planar Geometry",
+   "authors": "Chen, Tan, Shen, Xu, et al.",
+   "year": 2026,
+   "venue": "NeurIPS 2026",
+   "topic": "perception",
+   "summary": "Treats camera pose refinement as conditional generation from matched planes, correcting failures of feed-forward 3D predictors.",
+   "url": "https://arxiv.org/abs/2610.34845",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation",
+   "authors": "Park, Florence, Straub, Newcombe, et al.",
+   "year": 2019,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "A network represents a whole class of shapes as continuous signed distance functions, supporting completion from partial, noisy 3D data.",
+   "url": "https://arxiv.org/abs/1901.05103",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Occupancy Networks: Learning 3D Reconstruction in Function Space",
+   "authors": "Mescheder, Oechsle, Niemeyer, Nowozin, et al.",
+   "year": 2019,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "Represents a 3D surface as the decision boundary of a neural classifier, so resolution is not tied to a voxel grid.",
+   "url": "https://arxiv.org/abs/1812.03828",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "SuperPoint: Self-Supervised Interest Point Detection and Description",
+   "authors": "DeTone, Malisiewicz, Rabinovich",
+   "year": 2018,
+   "venue": "CVPR Workshops",
+   "topic": "perception",
+   "summary": "A self-supervised network that finds and describes image keypoints in one pass, widely used in visual SLAM and matching.",
+   "url": "https://arxiv.org/abs/1712.07629",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "SuperGlue: Learning Feature Matching with Graph Neural Networks",
+   "authors": "Sarlin, DeTone, Malisiewicz, Rabinovich",
+   "year": 2020,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "Matches two sets of local features with a graph neural network and optimal transport, rejecting points that have no match.",
+   "url": "https://arxiv.org/abs/1911.11763",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "LoFTR: Detector-Free Local Feature Matching with Transformers",
+   "authors": "Sun, Shen, Wang, Bao, et al.",
+   "year": 2021,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "Matches images without a separate keypoint detector, using attention to find matches even in low-texture areas.",
+   "url": "https://arxiv.org/abs/2104.00680",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RAFT: Recurrent All-Pairs Field Transforms for Optical Flow",
+   "authors": "Teed, Deng",
+   "year": 2020,
+   "venue": "ECCV",
+   "topic": "perception",
+   "summary": "Estimates optical flow by iteratively updating a field from correlations between all pairs of pixels.",
+   "url": "https://arxiv.org/abs/2003.12039",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-shot Cross-dataset Transfer",
+   "authors": "Ranftl, Lasinger, Hafner, Schindler, et al.",
+   "year": 2022,
+   "venue": "IEEE TPAMI",
+   "topic": "perception",
+   "summary": "The MiDaS work: a scale- and shift-invariant loss lets very different depth datasets be mixed, giving depth that transfers to unseen scenes.",
+   "url": "https://arxiv.org/abs/1907.01341",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Unsupervised Monocular Depth Estimation with Left-Right Consistency",
+   "authors": "Godard, Mac Aodha, Brostow",
+   "year": 2017,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "Learns single-image depth from stereo pairs without ground-truth depth, using a left-right consistency loss.",
+   "url": "https://arxiv.org/abs/1609.03677",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "VoxelNet: End-to-End Learning for Point Cloud Based 3D Object Detection",
+   "authors": "Zhou, Tuzel",
+   "year": 2018,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "Learns features from voxelised LiDAR points and detects 3D objects in a single trainable network.",
+   "url": "https://arxiv.org/abs/1711.06396",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Center-based 3D Object Detection and Tracking",
+   "authors": "Yin, Zhou, Krähenbühl",
+   "year": 2021,
+   "venue": "CVPR",
+   "topic": "driving",
+   "summary": "CenterPoint detects and tracks 3D objects in point clouds as centre points instead of fitting anchor boxes.",
+   "url": "https://arxiv.org/abs/2006.11275",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DenseFusion: 6D Object Pose Estimation by Iterative Dense Fusion",
+   "authors": "Wang, Xu, Zhu, Martín-Martín, et al.",
+   "year": 2019,
+   "venue": "CVPR",
+   "topic": "perception",
+   "summary": "Fuses colour and depth features pixel by pixel to estimate the 6D pose of known objects, shown on a real grasping robot.",
+   "url": "https://arxiv.org/abs/1901.04780",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning",
+   "authors": "Gu, Kuwajerwala, Morin, Jatavallabhula, et al.",
+   "year": 2024,
+   "venue": "ICRA",
+   "topic": "perception",
+   "summary": "Builds an object-level 3D scene graph from 2D foundation models so that robots can plan from open-ended language requests.",
+   "url": "https://arxiv.org/abs/2309.16650",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ConceptFusion: Open-set Multimodal 3D Mapping",
+   "authors": "Jatavallabhula, Kuwajerwala, Gu, Omama, et al.",
+   "year": 2023,
+   "venue": "RSS",
+   "topic": "perception",
+   "summary": "Fuses pixel-aligned foundation-model features into 3D maps that can be queried with language, images or audio.",
+   "url": "https://arxiv.org/abs/2302.07241",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "LERF: Language Embedded Radiance Fields",
+   "authors": "Kerr, Kim, Goldberg, Kanazawa, et al.",
+   "year": 2023,
+   "venue": "ICCV",
+   "topic": "perception",
+   "summary": "Embeds CLIP language features inside a radiance field, so open-ended text queries can be located in 3D.",
+   "url": "https://arxiv.org/abs/2303.09553",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "SplaTAM: Splat, Track & Map 3D Gaussians for Dense RGB-D SLAM",
+   "authors": "Keetha, Karhade, Jatavallabhula, Yang, et al.",
+   "year": 2024,
+   "venue": "CVPR",
+   "topic": "slam-nav",
+   "summary": "Uses 3D Gaussians as the map for dense tracking and mapping from a single RGB-D camera.",
+   "url": "https://arxiv.org/abs/2312.02126",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Gaussian Splatting SLAM",
+   "authors": "Matsuki, Murai, Kelly, Davison",
+   "year": 2024,
+   "venue": "CVPR",
+   "topic": "slam-nav",
+   "summary": "Runs monocular SLAM with 3D Gaussians as the only scene representation, tracking and mapping live at about 3 frames per second.",
+   "url": "https://arxiv.org/abs/2312.06741",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "nvblox: GPU-Accelerated Incremental Signed Distance Field Mapping",
+   "authors": "Millane, Oleynikova, Wirbel, Steiner, et al.",
+   "year": 2024,
+   "venue": "ICRA",
+   "topic": "slam-nav",
+   "summary": "A GPU library that builds surface reconstructions and distance fields onboard robots for navigation and path planning.",
+   "url": "https://arxiv.org/abs/2311.00626",
+   "code": null,
+   "timeline": null
   }
  ]
 }
