@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "robots": [
     {
       "name": "SO-101",
@@ -1110,6 +1110,118 @@
       "url": "https://shop.elephantrobotics.com/products/myarm-mc-two-arm-teleoperated-kit",
       "image": "https://cdn.shopify.com/s/files/1/0055/1826/2358/files/myArm-mc-teleoperation-robotic-arm-kit.jpg?v=1788246966",
       "timeline": null
+    },
+    {
+      "name": "Unitree As2",
+      "maker": "Unitree Robotics",
+      "type": "quadruped",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [],
+      "summary": "Compact quadruped of about 20 kg with up to 15 kg continuous walking payload. Unitree's store lists the Air version from $3,100 and the Pro from $4,650; higher versions are quoted separately.",
+      "url": "https://shop.unitree.com/products/unitree-as2",
+      "timeline": null,
+      "image": "https://www.unitree.com/images/e6a8c27345324a69b5cb3c72b402bf9d_1401x742.jpg"
+    },
+    {
+      "name": "AgileX LIMO Cobot",
+      "maker": "AgileX Robotics",
+      "type": "mobile-manipulator",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "ROS 2"
+      ],
+      "summary": "LIMO mobile base with a 6-DoF arm, Jetson Orin Nano, LiDAR and depth camera, for learning navigation and vision-guided grasping. AgileX lists it at $4,400.",
+      "url": "https://global.agilex.ai/products/limo-cobot-mobile-manipulation-ros2-platform",
+      "timeline": null,
+      "image": "https://global.agilex.ai/cdn/shop/files/LIMO_COBOT_-_Banner.jpg?v=1792596586&width=1200"
+    },
+    {
+      "name": "i2RT LinearBot",
+      "maker": "i2RT Robotics",
+      "type": "mobile-manipulator",
+      "use": [
+        "research"
+      ],
+      "price": "$10k–50k",
+      "stack": [],
+      "summary": "Wheeled base with a linear lift and two YAM arms, a lower-complexity alternative to a humanoid for bimanual mobile manipulation. i2RT lists it from $18,999.",
+      "url": "https://i2rt.com/products/linearbot",
+      "timeline": null,
+      "image": "https://i2rt.com/cdn/shop/files/preview_images/5ec13cf5348443808ab342492e8b1300.thumbnail.0000000000.jpg?v=1763144164&width=1200"
+    },
+    {
+      "name": "Waveshare UGV Rover",
+      "maker": "Waveshare",
+      "type": "mobile",
+      "use": [
+        "education"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "ROS 2"
+      ],
+      "summary": "Open-source six-wheel, four-wheel-drive rover with an ESP32 lower controller and Raspberry Pi kits for computer vision projects. Listed at $244.99 to $486.99; the cheapest versions do not include the Raspberry Pi.",
+      "url": "https://www.waveshare.com/ugv-rover.htm",
+      "timeline": null,
+      "image": "https://www.waveshare.com/img/devkit/accBoard/UGV-Rover/UGV-Rover-details-15.jpg"
+    },
+    {
+      "name": "Hiwonder JetRover",
+      "maker": "Hiwonder",
+      "type": "mobile-manipulator",
+      "use": [
+        "education"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "ROS",
+        "ROS 2"
+      ],
+      "summary": "ROS education robot with a 6-DoF arm and a choice of mecanum, Ackermann or tank chassis. Starts at $779.99 without a controller and $969.99 with one; top configurations reach about $2,600.",
+      "url": "https://www.hiwonder.com/products/jetrover",
+      "timeline": null,
+      "image": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/9.2_756fc634-9dce-4838-a342-c3b24987d521.jpg"
+    },
+    {
+      "name": "Hiwonder JetArm",
+      "maker": "Hiwonder",
+      "type": "arm",
+      "use": [
+        "education"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "ROS",
+        "ROS 2"
+      ],
+      "summary": "Desktop arm with bus servos for vision-guided grasping in ROS. The monocular-camera Starter Kit starts at $279.99 without a Jetson; 3D depth-camera kits start at $479.99; Jetson configurations go up to about $2,130.",
+      "url": "https://www.hiwonder.com/products/jetarm",
+      "timeline": null,
+      "image": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/18.2_2.jpg"
+    },
+    {
+      "name": "Hiwonder AiNex",
+      "maker": "Hiwonder",
+      "type": "humanoid",
+      "use": [
+        "education"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "ROS"
+      ],
+      "summary": "Small biped on a Raspberry Pi with inverse-kinematics walking and a camera head. The 20-DoF Starter Kit is listed from $729.99; the 24-DoF Standard Kit from $829.99.",
+      "url": "https://www.hiwonder.com/products/ainex",
+      "timeline": null,
+      "image": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/22pc_1.jpg"
     }
   ]
 }

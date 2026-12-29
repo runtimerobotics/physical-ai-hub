@@ -1643,6 +1643,137 @@
           "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/CANdle-SDK/intro.html"
         }
       ]
+    },
+    {
+      "id": "mjbots-moteus-r5",
+      "name": "moteus-r5",
+      "maker": "mjbots",
+      "category": "Motor drive",
+      "summary": "Compact FOC brushless servo controller with an onboard magnetic encoder and CAN-FD, announced in November 2026 as successor to moteus-r4.",
+      "checked": "2026-12-29",
+      "specs": [
+        {
+          "label": "Input voltage",
+          "value": "10 to 34 V (up to 8S)",
+          "url": "https://mjbots.com/products/moteus-r5"
+        },
+        {
+          "label": "Phase current",
+          "value": "100 A peak; 15 A continuous uncooled, 42 A with thermal management",
+          "url": "https://mjbots.com/products/moteus-r5"
+        },
+        {
+          "label": "Peak electrical power",
+          "value": "600 W up to 26 V at default 20 kHz PWM, derated above",
+          "url": "https://mjbots.github.io/moteus/reference/hardware/"
+        },
+        {
+          "label": "Communication",
+          "value": "CAN-FD at 5 Mbps",
+          "url": "https://mjbots.com/products/moteus-r5"
+        },
+        {
+          "label": "Auxiliary I/O",
+          "value": "SPI, UART, GPIO, ADC, quadrature, Hall, I2C",
+          "url": "https://mjbots.com/products/moteus-r5"
+        },
+        {
+          "label": "Size and mass",
+          "value": "40 x 40 x 9 mm; 10.2 g",
+          "url": "https://mjbots.com/products/moteus-r5"
+        },
+        {
+          "label": "Adapter",
+          "value": "A CAN-FD or UART adapter is needed and not included",
+          "url": "https://mjbots.com/products/moteus-r5"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 89.00 for one unit on the maker's store on 29 December 2026; shipping and tax not included",
+          "url": "https://mjbots.com/products/moteus-r5"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://mjbots.com/products/moteus-r5"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://mjbots.github.io/moteus/quick-start/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://mjbots.github.io/moteus/guides/software-installation/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://mjbots.github.io/moteus/integration/python/"
+        }
+      ]
+    },
+    {
+      "id": "mjbots-moteus-x1",
+      "name": "moteus-x1",
+      "maker": "mjbots",
+      "category": "Motor drive",
+      "summary": "Higher-voltage, higher-current moteus FOC controller with an onboard magnetic encoder, CAN-FD and RS422.",
+      "checked": "2026-12-29",
+      "specs": [
+        {
+          "label": "Input voltage",
+          "value": "10 to 54 V (up to 12S)",
+          "url": "https://mjbots.com/products/moteus-x1"
+        },
+        {
+          "label": "Phase current",
+          "value": "120 A peak; 25 A continuous uncooled, 62 A with thermal management",
+          "url": "https://mjbots.com/products/moteus-x1"
+        },
+        {
+          "label": "Peak electrical power",
+          "value": "1000 W up to 36 V at default 15 kHz PWM, derated above (the store page states 1.3 kW at 36 V)",
+          "url": "https://mjbots.github.io/moteus/reference/hardware/"
+        },
+        {
+          "label": "Communication",
+          "value": "CAN-FD at 5 Mbps; RS422 connector",
+          "url": "https://mjbots.com/products/moteus-x1"
+        },
+        {
+          "label": "Auxiliary I/O",
+          "value": "SPI, UART, GPIO, ADC, quadrature, Hall, I2C",
+          "url": "https://mjbots.com/products/moteus-x1"
+        },
+        {
+          "label": "Size and mass",
+          "value": "56 x 56 x 10 mm; 23.7 g",
+          "url": "https://mjbots.com/products/moteus-x1"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 175.00 for one unit on the maker's store on 29 December 2026; shipping and tax not included",
+          "url": "https://mjbots.com/products/moteus-x1"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://mjbots.com/products/moteus-x1"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://mjbots.github.io/moteus/quick-start/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://mjbots.github.io/moteus/guides/software-installation/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://mjbots.github.io/moteus/integration/python/"
+        }
+      ]
     }
   ]
 }

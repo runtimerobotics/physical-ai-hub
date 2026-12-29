@@ -2057,6 +2057,216 @@
           "url": "https://robosense-wiki-en.readthedocs.io/en/latest/ac_studio/driver.html"
         }
       ]
+    },
+    {
+      "id": "st-x-nucleo-53l9a1",
+      "name": "X-NUCLEO-53L9A1 (VL53L9CX)",
+      "maker": "STMicroelectronics",
+      "category": "Time-of-flight range sensor",
+      "summary": "STM32 Nucleo expansion board for evaluating the VL53L9CX direct time-of-flight depth module.",
+      "checked": "2026-12-29",
+      "specs": [
+        {
+          "label": "Resolution",
+          "value": "About 2.3K zones",
+          "url": "https://www.st.com/resource/en/data_brief/x-nucleo-53l9a1.pdf"
+        },
+        {
+          "label": "Field of view",
+          "value": "54 x 42°",
+          "url": "https://www.st.com/resource/en/data_brief/x-nucleo-53l9a1.pdf"
+        },
+        {
+          "label": "Range",
+          "value": "5 cm to 9 m",
+          "url": "https://www.st.com/resource/en/data_brief/x-nucleo-53l9a1.pdf"
+        },
+        {
+          "label": "Frame rate",
+          "value": "Up to 100 fps for the sensor over MIPI",
+          "url": "https://www.st.com/resource/en/data_brief/x-nucleo-53l9a1.pdf"
+        },
+        {
+          "label": "Nucleo H563ZI limit",
+          "value": "Read over I3C, limited to 30 fps at full resolution",
+          "url": "https://www.st.com/resource/en/user_manual/um3641-stswimg052-gui-for-xnucleo53l9a1-stmicroelectronics.pdf"
+        },
+        {
+          "label": "Typical system power",
+          "value": "150 mW for the sensor module",
+          "url": "https://www.st.com/resource/en/data_brief/x-nucleo-53l9a1.pdf"
+        },
+        {
+          "label": "Required board",
+          "value": "STM32 Nucleo board with Arduino R3 connectors; the maker's GUI kit uses NUCLEO-H563ZI",
+          "url": "https://www.st.com/resource/en/user_manual/um3641-stswimg052-gui-for-xnucleo53l9a1-stmicroelectronics.pdf"
+        },
+        {
+          "label": "GUI host",
+          "value": "Windows",
+          "url": "https://www.st.com/resource/en/user_manual/um3641-stswimg052-gui-for-xnucleo53l9a1-stmicroelectronics.pdf"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.st.com/en/evaluation-tools/x-nucleo-53l9a1.html"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.st.com/resource/en/data_brief/x-nucleo-53l9a1.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.st.com/resource/en/user_manual/um3641-stswimg052-gui-for-xnucleo53l9a1-stmicroelectronics.pdf"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://www.st.com/resource/en/user_manual/um3656-getting-started-with-xcube53l9a1-direct-tof-lidar-sensor-software-expansion-for-stm32cube-stmicroelectronics.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hesai-jt128",
+      "name": "JT128",
+      "maker": "Hesai",
+      "category": "3D LiDAR",
+      "summary": "Compact 128-channel mechanical LiDAR with a hemispherical view and built-in IMU for mobile robots.",
+      "checked": "2026-12-29",
+      "specs": [
+        {
+          "label": "Channels",
+          "value": "128",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Range",
+          "value": "0 to 60 m instrumented; 40 m at 10% reflectivity",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Accuracy and precision",
+          "value": "±3 cm accuracy and 2 cm precision (typical)",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Field of view",
+          "value": "360° horizontal; vertical -4.4° to 90.5° (95°) in the manual, marketed as 189° hyper-hemispherical",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Frame rate",
+          "value": "10 or 20 Hz",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Point rate",
+          "value": "1,152,000 points/s single return; 2,304,000 dual return",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Interface",
+          "value": "100Base-TX Ethernet",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Power",
+          "value": "9 to 32 V DC; 8.4 W typical",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Protection",
+          "value": "IP6K7; Class 1 laser",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Size and weight",
+          "value": "73.05 mm high, 62.55 mm diameter base; under 265 g",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.hesaitech.com/product/JT128/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.hesaitech.com/wp-content/uploads/2026/11/JT128_User_Manual_J01-en-261120.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bota-minione-pro-gen-a",
+      "name": "MiniONE Pro Gen A",
+      "maker": "Bota Systems",
+      "category": "Force/torque sensor",
+      "summary": "Small Swiss six-axis force-torque sensor with a built-in IMU, in Ethernet or EtherCAT versions.",
+      "checked": "2026-12-29",
+      "specs": [
+        {
+          "label": "Range",
+          "value": "50 N on Fx, Fy, Fz; 1 N·m on Mx, My, Mz",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        },
+        {
+          "label": "Noise-free resolution",
+          "value": "0.02 N Fx/Fy, 0.0125 N Fz; 0.0002 N·m Mx/My, 0.0001 N·m Mz",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        },
+        {
+          "label": "Sampling rate",
+          "value": "Up to 3800 Hz",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        },
+        {
+          "label": "Interfaces",
+          "value": "Ethernet (Modbus TCP) with USB, or EtherCAT end node with USB",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        },
+        {
+          "label": "IMU",
+          "value": "6-axis: ±16 g, ±2000°/s",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        },
+        {
+          "label": "Power",
+          "value": "5 to 60 V (75 V max), 1.5 W",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        },
+        {
+          "label": "Size and weight",
+          "value": "48 x 26.2 mm; about 60 g",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        },
+        {
+          "label": "Operating temperature",
+          "value": "0 to 55°C",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.botasys.com/shop/minione-pro-gen-a-2278"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://code.botasys.com/en/gen_a/layer1/driver/driver.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://shop.botasys.com/blog/guides-tutorials-gen-a-2/getting-started-gen-a-industrial-10"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://code.botasys.com/en/gen_a/layer1/driver/driver_ros2.html"
+        }
+      ]
     }
   ]
 }

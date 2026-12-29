@@ -1526,6 +1526,142 @@
           "url": "https://docs.vicharak.in/vicharak_sbcs/axon/axon-os-configuration/ros2/"
         }
       ]
+    },
+    {
+      "id": "axelera-embedded-113m",
+      "name": "Axelera Embedded 113m (Metis M.2 Max)",
+      "maker": "Axelera AI",
+      "category": "AI accelerator",
+      "summary": "European M.2 accelerator with one Metis AIPU for running vision models on an x86 or Arm64 host with the Voyager SDK.",
+      "checked": "2026-12-29",
+      "specs": [
+        {
+          "label": "Peak performance",
+          "value": "214 TOPS (INT8), vendor figure",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        },
+        {
+          "label": "Memory",
+          "value": "2 or 8 GB LPDDR4x",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        },
+        {
+          "label": "Interface",
+          "value": "M.2 2280 M-key, PCIe Gen3 x4",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        },
+        {
+          "label": "Typical power",
+          "value": "3.5 to 11 W",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        },
+        {
+          "label": "Slot power required",
+          "value": "11.55 W average, 23.1 W peak",
+          "url": "https://docs.axelera.ai/docs/hardware/getting-started/installation/embedded-113m-installation/"
+        },
+        {
+          "label": "Operating temperature",
+          "value": "-20 to 70°C",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        },
+        {
+          "label": "Host OS",
+          "value": "Linux tested on Ubuntu 22.04 and 24.04; Windows 10/11 and Server 2025 for inference only",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        },
+        {
+          "label": "Cooling",
+          "value": "Sold with or without active cooling; the no-cooling version needs your own thermal design before deployment",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        },
+        {
+          "label": "Listed price",
+          "value": "EUR 270.95 for the 2 GB, no-cooling variant on the maker's store on 29 December 2026; tax and shipping not confirmed",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://store.axelera.ai/products/axelera-embedded-113m"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.axelera.ai/docs/hardware/getting-started/start/embedded-113m/"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.axelera.ai/docs/hardware/getting-started/installation/embedded-113m-installation/"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://docs.axelera.ai/sdk/"
+        }
+      ]
+    },
+    {
+      "id": "esp32-p4x-function-ev-board",
+      "name": "ESP32-P4X-Function-EV-Board",
+      "maker": "Espressif",
+      "category": "Microcontroller board",
+      "summary": "RISC-V microcontroller development board with a camera, touch display, Ethernet and a separate Wi-Fi 6 module.",
+      "checked": "2026-12-29",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "ESP32-P4: dual-core RISC-V up to 400 MHz plus low-power core up to 40 MHz",
+          "url": "https://www.espressif.com/en/products/socs/esp32-p4"
+        },
+        {
+          "label": "Memory",
+          "value": "32 MB PSRAM; 16 MB flash",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html"
+        },
+        {
+          "label": "Wireless",
+          "value": "ESP32-C6-MINI-1 module: 2.4 GHz Wi-Fi 6 and Bluetooth 5 (LE)",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html"
+        },
+        {
+          "label": "Camera and display",
+          "value": "2 MP MIPI CSI camera; 7-inch 1024 x 600 capacitive touchscreen",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html"
+        },
+        {
+          "label": "Connectivity",
+          "value": "10/100 Mbps Ethernet, USB 2.0 High-Speed Type-A and Type-C ports, microSD, GPIO header",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html"
+        },
+        {
+          "label": "Power",
+          "value": "5 V through a USB Type-C port",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html"
+        },
+        {
+          "label": "Restriction",
+          "value": "Boards with chip revision v3.1 do not support Secure Download; the maker says not to enable it",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.espressif.com/en/products/devkits/esp32-p4-function-ev-board"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/get-started/index.html"
+        },
+        {
+          "label": "SDK / integration",
+          "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/boards/ESP32-P4X-Function-EV-Board.html"
+        }
+      ]
     }
   ]
 }

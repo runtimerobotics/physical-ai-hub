@@ -2736,6 +2736,156 @@
       "level": "intermediate",
       "summary": "Reference for the Mobile Robot Programming Toolkit, with libraries and apps for SLAM, localization and map building.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "ACT (Action Chunking with Transformers)",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/act",
+      "topic": "learning",
+      "level": "beginner",
+      "summary": "LeRobot's guide to ACT, the action-chunking imitation-learning policy, covering how it works and how to train and evaluate it.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Using Dataset Tools",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/using_dataset_tools",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "How to edit LeRobot datasets with the bundled tools, for example deleting episodes, splitting and merging.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Koch v1.1",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/koch",
+      "topic": "manipulation",
+      "level": "beginner",
+      "summary": "Set up, configure and calibrate the low-cost Koch v1.1 leader and follower arms with LeRobot.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Adding a Mobile Robot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/integrate_mobile_robot",
+      "topic": "software",
+      "level": "advanced",
+      "summary": "Guide to adding your own mobile robot to LeRobot so it can be teleoperated and used to record data.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "LIBERO",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/libero",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Train and evaluate policies on the LIBERO simulated manipulation benchmark from LeRobot.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Navigating with Keepout Zones",
+      "by": "Nav2",
+      "url": "https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_keepout_filter/navigation2_with_keepout_filter/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Use the Keepout Filter costmap plugin to block off areas and set preferred lanes for a robot.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Using Docking Server",
+      "by": "Nav2",
+      "url": "https://docs.nav2.org/rolling/tutorials/general_tutorials/using_docking/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Configure the Nav2 Docking Server and its dock plugins so a robot can dock automatically.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Using Collision Monitor",
+      "by": "Nav2",
+      "url": "https://docs.nav2.org/rolling/tutorials/general_tutorials/using_collision_monitor/using_collision_monitor/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Set up the Collision Monitor node as an extra safety layer that reacts to nearby obstacles.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "MoveIt Quickstart in RViz",
+      "by": "MoveIt",
+      "url": "https://moveit.picknik.ai/main/doc/tutorials/quickstart_in_rviz/quickstart_in_rviz_tutorial.html",
+      "topic": "manipulation",
+      "level": "beginner",
+      "summary": "Create motion plans interactively with the MoveIt Display plugin in RViz and try different planners.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Creating a Manager-Based RL Environment",
+      "by": "Isaac Lab",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/source/how-to/create_manager_rl_env.html",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Turn a cartpole base environment into an RL task by adding rewards, terminations and curriculum terms.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Using a task-space controller",
+      "by": "Isaac Lab",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/source/how-to/run_diff_ik.html",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Command an end-effector pose with the differential inverse-kinematics controller in Isaac Lab.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Model Editing",
+      "by": "MuJoCo",
+      "url": "https://mujoco.readthedocs.io/en/stable/programming/modeledit.html",
+      "topic": "simulation",
+      "level": "advanced",
+      "summary": "Create and modify MuJoCo models in code with the mjSpec API instead of editing XML by hand.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Quickstart Guide",
+      "by": "Pollen Robotics / Hugging Face",
+      "url": "https://huggingface.co/docs/reachy_mini/SDK/quickstart",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "First steps with the Reachy Mini SDK: install it and run a first script on the robot.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Getting Started",
+      "by": "ros2_control",
+      "url": "https://control.ros.org/jazzy/doc/getting_started/getting_started.html",
+      "topic": "foundation",
+      "level": "intermediate",
+      "summary": "Install ros2_control on ROS 2 Jazzy and learn how controllers and hardware components fit together.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Use ROS 2 to interact with Gazebo",
+      "by": "Gazebo",
+      "url": "https://gazebosim.org/docs/latest/ros2_integration/",
+      "topic": "simulation",
+      "level": "beginner",
+      "summary": "Bridge messages between ROS 2 and Gazebo with ros_gz_bridge and view the simulation in RViz.",
+      "added": "2026-12"
     }
   ]
 }

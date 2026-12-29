@@ -3101,6 +3101,82 @@
       "url": "https://lumotive.com/",
       "summary": "Makes programmable optical chips that steer light for 3D sensing on robots and vehicles.",
       "logo": null
+    },
+    {
+      "name": "Mach Industries",
+      "segment": "drones",
+      "country": "USA",
+      "url": "https://machindustries.com/",
+      "summary": "Builds low-cost autonomous and unmanned defence aircraft and related propulsion systems.",
+      "logo": null,
+      "timeline_org": "Mach Industries"
+    },
+    {
+      "name": "Ultra",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://ultra.tech/",
+      "summary": "Builds AI-driven robots that pack, sort and kit orders at warehouse workstations.",
+      "logo": null,
+      "timeline_org": "Ultra"
+    },
+    {
+      "name": "Cosine Robots",
+      "segment": "industrial",
+      "country": "India",
+      "url": "https://cosinerobots.com/",
+      "summary": "Makes programmable servo actuators for developers, students and researchers building robots.",
+      "logo": null,
+      "timeline_org": "Cosine Robots"
+    },
+    {
+      "name": "Cenotian",
+      "segment": "industrial",
+      "country": "UK / Ireland",
+      "url": "https://cenotian.com/",
+      "summary": "Finances robot deployments for machine builders, integrators and factories.",
+      "logo": null,
+      "timeline_org": "Cenotian"
+    },
+    {
+      "name": "Weave Robotics",
+      "segment": "home",
+      "country": "USA",
+      "url": "https://www.weaverobotics.com/",
+      "summary": "Builds home robots, starting with the Isaac laundry-folding robot.",
+      "logo": null
+    },
+    {
+      "name": "Noble Machines",
+      "segment": "humanoids",
+      "country": "USA",
+      "url": "https://www.noblemachines.ai/",
+      "summary": "Makes the Moby general-purpose robot for hazardous and physically demanding industrial work.",
+      "logo": null
+    },
+    {
+      "name": "Scout AI",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://scoutco.ai/",
+      "summary": "Develops Fury, a robotic foundation model for defence robots.",
+      "logo": null
+    },
+    {
+      "name": "Saronic",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://www.saronic.com/",
+      "summary": "Builds autonomous surface vessels for defence and commercial use.",
+      "logo": null
+    },
+    {
+      "name": "Source Robotics",
+      "segment": "arms",
+      "country": "Croatia",
+      "url": "https://source-robotics.com/",
+      "summary": "Sells open-source robot arms, including PAROL6, along with motor controllers and grippers.",
+      "logo": null
     }
   ]
 }
