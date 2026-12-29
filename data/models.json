@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "models": [
     {
       "name": "HWM-0",
@@ -2515,6 +2515,117 @@
       "paper": "https://arxiv.org/abs/2610.34845",
       "code": "https://huggingface.co/Robbyant-Research/PosePlaner",
       "timeline": null
+    },
+    {
+      "name": "NaVid",
+      "org": "Peking University / BAAI / GalBot and others",
+      "type": "navigation",
+      "year": 2024,
+      "summary": "Video-based vision-language model for vision-and-language navigation that plans the next action from monocular RGB video; weights trained on VLN-CE R2R and RxR.",
+      "paper": "https://arxiv.org/abs/2402.15852",
+      "code": "https://huggingface.co/Jzzhang/NaVid",
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC 4.0 (model weights)",
+      "licence_url": "https://huggingface.co/Jzzhang/NaVid"
+    },
+    {
+      "name": "Uni-NaVid",
+      "org": "Peking University / GalBot / BAAI",
+      "type": "navigation",
+      "year": 2024,
+      "summary": "Video-based VLA that handles instruction following, object goal, embodied question answering and person following in one navigation model; weights are on Hugging Face with no licence stated there.",
+      "paper": "https://arxiv.org/abs/2412.06224",
+      "code": "https://huggingface.co/Jzzhang/Uni-NaVid",
+      "timeline": null
+    },
+    {
+      "name": "StreamVLN",
+      "org": "Shanghai AI Laboratory / HKU / Zhejiang University / SJTU",
+      "type": "navigation",
+      "year": 2025,
+      "summary": "Streaming vision-and-language navigation model that pairs a sliding window of recent dialogue with a slowly updated memory context.",
+      "paper": "https://arxiv.org/abs/2507.05240",
+      "code": "https://huggingface.co/mengwei0427/StreamVLN_Video_qwen_1_5_r2r_rxr_envdrop_scalevln",
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC-SA 4.0 (model weights)",
+      "licence_url": "https://huggingface.co/mengwei0427/StreamVLN_Video_qwen_1_5_r2r_rxr_envdrop_scalevln"
+    },
+    {
+      "name": "InternVLA-N1 (DualVLN)",
+      "org": "Shanghai AI Lab",
+      "type": "navigation",
+      "year": 2025,
+      "summary": "Dual-system navigation model: a slower vision-language model plans waypoint goals and a fast diffusion policy turns them into trajectories.",
+      "paper": "https://arxiv.org/abs/2512.08186",
+      "code": "https://huggingface.co/InternRobotics/InternVLA-N1-DualVLN",
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC-SA 4.0",
+      "licence_url": "https://huggingface.co/InternRobotics/InternVLA-N1-DualVLN"
+    },
+    {
+      "name": "X-NavDP",
+      "org": "Fudan University / Shanghai AI Lab and others",
+      "type": "navigation",
+      "year": 2026,
+      "summary": "Cross-embodiment navigation diffusion policy that extends a NavDP pretrain with reinforcement-learning post-training; the pretrained and post-trained checkpoints are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2607.28560",
+      "code": "https://huggingface.co/InternRobotics/X-NavDP",
+      "timeline": null
+    },
+    {
+      "name": "CityWalker",
+      "org": "New York University",
+      "type": "navigation",
+      "year": 2024,
+      "summary": "Urban navigation policy that predicts waypoints from past RGB frames and poses, trained on web-scale walking and driving video; the Hugging Face weights are a conversion published by the authors' lab.",
+      "paper": "https://arxiv.org/abs/2411.17820",
+      "code": "https://huggingface.co/ai4ce/citywalker",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 (model weights)",
+      "licence_url": "https://huggingface.co/ai4ce/citywalker"
+    },
+    {
+      "name": "NavInOne",
+      "org": "BUPT / SenseTime Research / ACE Robotics / NTU",
+      "type": "navigation",
+      "year": 2026,
+      "summary": "8B multimodal model for sequential multi-object navigation that splits instructions into subgoals, predicts actions and decides when each target is reached.",
+      "paper": "https://arxiv.org/abs/2612.37792",
+      "code": "https://huggingface.co/sensenova/NavInOne-8B",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 (model weights)",
+      "licence_url": "https://huggingface.co/sensenova/NavInOne-8B"
+    },
+    {
+      "name": "TouchWAM",
+      "org": "Harbin Institute of Technology, Shenzhen / PHANES AI",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Visuotactile world action model for dexterous manipulation that predicts video, actions and tactile signals; pretrained and Bench2Dex task checkpoints are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2612.09653",
+      "code": "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain",
+      "timeline": null,
+      "access": "Non-commercial",
+      "licence": "CC BY-NC 4.0 (TouchWAM weights); bundled third-party components keep their own terms.",
+      "licence_url": "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain/blob/main/LICENSE"
+    },
+    {
+      "name": "MIRAI",
+      "org": "Hong Kong Baptist University / BUPT",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Latent world action model that imagines several futures and picks the most consensual predicted action; LIBERO and CALVIN checkpoints are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2612.16972",
+      "code": "https://huggingface.co/HKBURobot/MIRAI",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0",
+      "licence_url": "https://huggingface.co/HKBURobot/MIRAI"
     }
   ]
 }

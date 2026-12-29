@@ -5108,6 +5108,226 @@
    "url": "https://arxiv.org/abs/2505.12549",
    "code": "https://github.com/MIT-SPARK/VGGT-SLAM",
    "timeline": null
+  },
+  {
+   "title": "NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation",
+   "authors": "Zuo, Xiao, Yin, Wen, Qian, Pan, Yang, Cai, et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "slam-nav",
+   "summary": "Jointly trains a multimodal model to split a multi-object search instruction into ordered subgoals, choose actions and judge when each target is reached, for sequential object navigation.",
+   "url": "https://arxiv.org/abs/2612.37792",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RewriteSLAM: Rewriting Visual Memory for a Changing World",
+   "authors": "Sun, Yuan, Fang, Wang, Zheng, Huang, Qin, Yao, et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "slam-nav",
+   "summary": "Visual SLAM that rewrites stored view features from new observations, so the map drops outdated geometry and keeps still-valid structure when a scene changes.",
+   "url": "https://arxiv.org/abs/2612.34614",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Situating Memory for Embodied Navigation",
+   "authors": "Li, Gao, Zhang, Yuan, Huang, Li, Tang, Zhuang, et al.",
+   "year": 2026,
+   "venue": "ICLR 2027",
+   "topic": "slam-nav",
+   "summary": "Introduces SCOPE, 128 tasks in 64 indoor scenes, to test whether memory-equipped navigation agents fail because they lack knowledge or because they fail to act on it.",
+   "url": "https://arxiv.org/abs/2612.37020",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation",
+   "authors": "Zheng, Chen, Li, Zhang, Wang, Chen, Shen, Yang, et al.",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "slam-nav",
+   "summary": "Agent for open-world navigation that uses panoramic view history, robot poses and digital map queries to decide what to look for and where to go, without predefined task categories.",
+   "url": "https://arxiv.org/abs/2612.39195",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "NaVid: Video-based VLM Plans the Next Step for Vision-and-Language Navigation",
+   "authors": "Zhang, Wang, Xu, Zhou, Hong, Fang, Wu, Zhang, et al.",
+   "year": 2024,
+   "venue": "RSS 2024",
+   "topic": "slam-nav",
+   "summary": "Video-based vision-language model that plans the next action for vision-and-language navigation from monocular RGB video, without maps, odometry or depth.",
+   "url": "https://arxiv.org/abs/2402.15852",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "NavDP: Learning Sim-to-Real Navigation Diffusion Policy with Privileged Information Guidance",
+   "authors": "Cai, Peng, Yang, Zhang, Wei, Wang, Chen, Wang, et al.",
+   "year": 2026,
+   "venue": "ICRA 2026",
+   "topic": "slam-nav",
+   "summary": "Navigation diffusion policy trained only in simulation with privileged information, then transferred zero-shot to different real robot bodies.",
+   "url": "https://arxiv.org/abs/2505.08712",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Direct Sparse Odometry",
+   "authors": "Engel, Koltun, Cremers",
+   "year": 2018,
+   "venue": "IEEE TPAMI 2018",
+   "topic": "slam-nav",
+   "summary": "DSO estimates camera motion and sparse depth by directly minimising photometric error, without keypoint detection or descriptors.",
+   "url": "https://arxiv.org/abs/1607.02565",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Deep Patch Visual Odometry",
+   "authors": "Teed, Lipson, Deng",
+   "year": 2023,
+   "venue": "NeurIPS 2023",
+   "topic": "slam-nav",
+   "summary": "DPVO is a learned monocular visual odometry system that tracks sparse image patches with a recurrent network.",
+   "url": "https://arxiv.org/abs/2208.04726",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "On-Manifold Preintegration for Real-Time Visual-Inertial Odometry",
+   "authors": "Forster, Carlone, Dellaert, Scaramuzza",
+   "year": 2017,
+   "venue": "IEEE Transactions on Robotics 2017",
+   "topic": "slam-nav",
+   "summary": "Preintegrates IMU measurements on the rotation manifold, a core building block of factor-graph visual-inertial odometry.",
+   "url": "https://arxiv.org/abs/1512.02363",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "TEASER: Fast and Certifiable Point Cloud Registration",
+   "authors": "Yang, Shi, Carlone",
+   "year": 2021,
+   "venue": "IEEE Transactions on Robotics 2021",
+   "topic": "perception",
+   "summary": "TEASER registers two 3D point sets with extreme outlier rates and can certify whether its solution is optimal.",
+   "url": "https://arxiv.org/abs/2001.07715",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "NetVLAD: CNN architecture for weakly supervised place recognition",
+   "authors": "Arandjelović, Gronat, Torii, Pajdla, Sivic",
+   "year": 2016,
+   "venue": "CVPR 2016",
+   "topic": "perception",
+   "summary": "NetVLAD trains a CNN end to end to produce compact image descriptors for large-scale visual place recognition.",
+   "url": "https://arxiv.org/abs/1511.07247",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Hydra: A Real-time Spatial Perception System for 3D Scene Graph Construction and Optimization",
+   "authors": "Hughes, Chang, Carlone",
+   "year": 2022,
+   "venue": "RSS 2022",
+   "topic": "slam-nav",
+   "summary": "Hydra builds and optimises hierarchical 3D scene graphs in real time from sensor data as a robot explores.",
+   "url": "https://arxiv.org/abs/2201.13360",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Visual Language Maps for Robot Navigation",
+   "authors": "Huang, Mees, Zeng, Burgard",
+   "year": 2023,
+   "venue": "ICRA 2023",
+   "topic": "slam-nav",
+   "summary": "VLMaps fuses pretrained visual-language features into a 3D map so a robot can navigate to places described in natural language.",
+   "url": "https://arxiv.org/abs/2210.05714",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "VLFM: Vision-Language Frontier Maps for Zero-Shot Semantic Navigation",
+   "authors": "Yokoyama, Ha, Batra, Wang, Bucher",
+   "year": 2024,
+   "venue": "ICRA 2024",
+   "topic": "slam-nav",
+   "summary": "VLFM scores exploration frontiers with a vision-language model to find unseen object categories without task-specific training.",
+   "url": "https://arxiv.org/abs/2312.03275",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "CoWs on Pasture: Baselines and Benchmarks for Language-Driven Zero-Shot Object Navigation",
+   "authors": "Gadre, Wortsman, Ilharco, Schmidt, Song",
+   "year": 2023,
+   "venue": "CVPR 2023",
+   "topic": "slam-nav",
+   "summary": "Introduces the PASTURE benchmark and simple baselines that adapt open-vocabulary models for zero-shot, language-driven object navigation.",
+   "url": "https://arxiv.org/abs/2203.10421",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning to Explore using Active Neural SLAM",
+   "authors": "Chaplot, Gandhi, Gupta, Gupta, Salakhutdinov",
+   "year": 2020,
+   "venue": "ICLR 2020",
+   "topic": "slam-nav",
+   "summary": "Active Neural SLAM combines a learned SLAM module with global and local policies for efficient exploration of 3D environments.",
+   "url": "https://arxiv.org/abs/2004.05155",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Object Goal Navigation using Goal-Oriented Semantic Exploration",
+   "authors": "Chaplot, Gandhi, Gupta, Salakhutdinov",
+   "year": 2020,
+   "venue": "NeurIPS 2020",
+   "topic": "slam-nav",
+   "summary": "Builds a semantic map and learns where to explore next to find a given object category; it won the CVPR 2020 Habitat ObjectNav challenge.",
+   "url": "https://arxiv.org/abs/2007.00643",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Neural Topological SLAM for Visual Navigation",
+   "authors": "Chaplot, Salakhutdinov, Gupta, Gupta",
+   "year": 2020,
+   "venue": "CVPR 2020",
+   "topic": "slam-nav",
+   "summary": "Navigates to a goal image using a topological map of nodes with semantic features and coarse geometry, built online.",
+   "url": "https://arxiv.org/abs/2005.12256",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Cognitive Mapping and Planning for Visual Navigation",
+   "authors": "Gupta, Davidson, Levine, Sukthankar, Malik",
+   "year": 2017,
+   "venue": "CVPR 2017",
+   "topic": "slam-nav",
+   "summary": "Learns a top-down belief map and a differentiable planner jointly for navigating unfamiliar indoor spaces from first-person views.",
+   "url": "https://arxiv.org/abs/1702.03920",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Target-driven Visual Navigation in Indoor Scenes using Deep Reinforcement Learning",
+   "authors": "Zhu, Mottaghi, Kolve, Lim, Gupta, Fei-Fei, Farhadi",
+   "year": 2017,
+   "venue": "ICRA 2017",
+   "topic": "slam-nav",
+   "summary": "Early deep reinforcement learning policy that takes the goal image as input, so it can generalise to new targets and be transferred to a real robot.",
+   "url": "https://arxiv.org/abs/1609.05143",
+   "code": null,
+   "timeline": null
   }
  ]
 }

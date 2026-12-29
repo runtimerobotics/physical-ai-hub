@@ -2676,6 +2676,66 @@
       "level": "beginner",
       "summary": "A small wheeled body that uses an Android phone as its computer for person following and autonomous navigation; the authors put the 3D-printed body at about 50 US dollars in parts. MIT-licensed code.",
       "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Navigating using GPS localization with Nav2",
+      "by": "Nav2",
+      "url": "https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_gps/navigation2_with_gps/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Fuses GPS with odometry and IMU through robot_localization, then follows GPS waypoints with Nav2 in simulation.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Open3D RGB-D odometry tutorial",
+      "by": "Open3D",
+      "url": "https://www.open3d.org/docs/release/tutorial/pipelines/rgbd_odometry.html",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Estimates camera motion between consecutive RGB-D frames and compares two odometry objectives.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "OpenVINS documentation",
+      "by": "RPNG, University of Delaware",
+      "url": "https://docs.openvins.com/",
+      "topic": "navigation",
+      "level": "advanced",
+      "summary": "Setup, calibration guidance and derivations for an open filter-based visual-inertial estimator.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "TEASER++ documentation",
+      "by": "MIT SPARK Lab",
+      "url": "https://teaser.readthedocs.io/en/latest/",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Installation, C++ and Python quickstart for certifiable 3D point cloud registration with many outliers.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Habitat-Lab documentation",
+      "by": "Meta AI (AI Habitat)",
+      "url": "https://aihabitat.org/docs/habitat-lab/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Quickstart, tutorials and package reference for Habitat-Lab, a library for defining, training and benchmarking embodied AI tasks such as navigation, with a PointNav example.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "MRPT documentation",
+      "by": "MRPT project",
+      "url": "https://docs.mrpt.org/reference/latest/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Reference for the Mobile Robot Programming Toolkit, with libraries and apps for SLAM, localization and map building.",
+      "added": "2026-12"
     }
   ]
 }
