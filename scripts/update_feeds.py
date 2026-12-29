@@ -170,6 +170,7 @@ COMPANIES = [
     ("Neros", "greenhouse", "nerostechnologies"),
     ("Elroy Air", "lever", "elroyair"),
     ("Lumotive", "lever", "lumotive"),
+    ("coprod", "ashby", "coprod"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.

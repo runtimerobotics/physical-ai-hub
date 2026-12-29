@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -2489,7 +2489,7 @@
    "summary": "The operational space formulation lets a robot be controlled directly in terms of its end-effector motion and forces, the basis of modern whole-body control.",
    "url": "https://doi.org/10.1109/JRA.1987.1087068",
    "code": null,
-   "timeline": null
+   "timeline": "khatib-operational-space-1987"
   },
   {
    "title": "A robust layered control system for a mobile robot",
@@ -2544,7 +2544,7 @@
    "summary": "Impedance control: a robot arm should regulate the relation between force and motion, not just position, to work safely in contact with the world.",
    "url": "https://doi.org/10.1115/1.3140702",
    "code": null,
-   "timeline": null
+   "timeline": "hogan-impedance-control-1985"
   },
   {
    "title": "Spatial Planning: A Configuration Space Approach",
@@ -5327,6 +5327,127 @@
    "summary": "Early deep reinforcement learning policy that takes the goal image as input, so it can generalise to new targets and be transferred to a real robot.",
    "url": "https://arxiv.org/abs/1609.05143",
    "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Bringing π0.5 to 60 Hz: Real-Time Inference for Dynamic Dexterous Manipulation",
+   "authors": "Dong, Lian, Liu, Liu",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Preprint: optimises π0.5 inference and arm control so a dual-arm workstation with dexterous hands can replan at 60 Hz in a throw-and-catch task.",
+   "url": "https://arxiv.org/abs/2612.42549",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DexTacMimic: Toward Long-Horizon Dexterous Manipulation via Touch World Modeling",
+   "authors": "Hu, Zhao, Wang, Zhao, Xu, Ye, Han, Wu, Yan",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Preprint: a visuotactile policy and touch world model that use fingertip and palm forces to correct grasps and track task progress.",
+   "url": "https://arxiv.org/abs/2612.43260",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "EgoTUI: Egocentric Tactile Universal Interface from Human to Humanoid",
+   "authors": "Wei, Li, Zhang, Dou, Xie, Fu, Zhang, Fan, Wang, Ma, Xue, Hu, Wang, Fei, Cui",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Preprint: matching tactile modules on human and robot fingers, with an egocentric capture system for dexterous manipulation data.",
+   "url": "https://arxiv.org/abs/2612.44148",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning",
+   "authors": "Shaw, Agarwal, Pathak",
+   "year": 2023,
+   "venue": "RSS 2023",
+   "topic": "manipulation",
+   "summary": "A low-cost, 3D-printable anthropomorphic hand for learning research that the authors say can be assembled in about four hours.",
+   "url": "https://arxiv.org/abs/2309.06440",
+   "code": null,
+   "timeline": "leap-hand-2023"
+  },
+  {
+   "title": "General In-Hand Object Rotation with Vision and Touch",
+   "authors": "Qi, Yi, Suresh, Lambeta, Ma, Calandra, Malik",
+   "year": 2023,
+   "venue": "CoRL 2023",
+   "topic": "manipulation",
+   "summary": "Trains fingertip object rotation in simulation and distils it to a policy using vision, touch and proprioception.",
+   "url": "https://arxiv.org/abs/2309.09979",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System",
+   "authors": "Qin, Yang, Huang, Van Wyk, Su, Wang, Chao, Fox",
+   "year": 2023,
+   "venue": "RSS 2023",
+   "topic": "manipulation",
+   "summary": "Camera-based teleoperation that works across different robot arms, hands and simulators.",
+   "url": "https://arxiv.org/abs/2307.04577",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "GraspGen: A Diffusion-based Framework for 6-DOF Grasping with On-Generator Training",
+   "authors": "Murali, Sundaralingam, Chao, Yuan, Yamada, Carlson, Ramos, Birchfield, Fox, Eppner",
+   "year": 2025,
+   "venue": "ICRA 2026",
+   "topic": "manipulation",
+   "summary": "A diffusion model that generates six-degree-of-freedom grasps, paired with a discriminator that scores and filters them.",
+   "url": "https://arxiv.org/abs/2507.13097",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Neural Descriptor Fields: SE(3)-Equivariant Object Representations for Manipulation",
+   "authors": "Simeonov, Du, Tagliasacchi, Tenenbaum, Rodriguez, Agrawal, Sitzmann",
+   "year": 2021,
+   "venue": "ICRA 2022",
+   "topic": "manipulation",
+   "summary": "An object representation that lets a robot repeat a demonstrated task on new objects of the same category.",
+   "url": "https://arxiv.org/abs/2112.05124",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "6-DOF GraspNet: Variational Grasp Generation for Object Manipulation",
+   "authors": "Mousavian, Eppner, Fox",
+   "year": 2019,
+   "venue": "ICCV 2019",
+   "topic": "manipulation",
+   "summary": "Samples grasps from depth point clouds with a variational autoencoder, then scores and refines them.",
+   "url": "https://arxiv.org/abs/1905.10520",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "kPAM: KeyPoint Affordances for Category-Level Robotic Manipulation",
+   "authors": "Manuelli, Gao, Florence, Tedrake",
+   "year": 2019,
+   "venue": "ISRR 2019",
+   "topic": "manipulation",
+   "summary": "Uses semantic 3D keypoints to specify manipulation goals that carry over across shapes within an object category.",
+   "url": "https://arxiv.org/abs/1903.06684",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Closing the Loop for Robotic Grasping: A Real-time, Generative Grasp Synthesis Approach",
+   "authors": "Morrison, Corke, Leitner",
+   "year": 2018,
+   "venue": "RSS 2018",
+   "topic": "manipulation",
+   "summary": "GG-CNN predicts grasp quality and pose at every pixel of a depth image, fast enough for closed-loop grasping.",
+   "url": "https://arxiv.org/abs/1804.05172",
+   "code": "https://github.com/dougsm/ggcnn",
    "timeline": null
   }
  ]

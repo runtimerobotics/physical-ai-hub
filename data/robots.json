@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "robots": [
     {
       "name": "SO-101",
@@ -1222,6 +1222,20 @@
       "url": "https://www.hiwonder.com/products/ainex",
       "timeline": null,
       "image": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/22pc_1.jpg"
+    },
+    {
+      "name": "1X NEO",
+      "maker": "1X",
+      "type": "humanoid",
+      "use": [
+        "research"
+      ],
+      "price": "$10k–50k",
+      "stack": [],
+      "summary": "Home humanoid from 1X; the order page lists Early Access ownership at $20,000 or a $499 monthly subscription. Developer deliveries are planned from 2027 and need a pre-order and an approved application.",
+      "url": "https://www.1x.tech/neo",
+      "timeline": "1x-neo-first-deliveries-2026",
+      "image": "https://cdn.sanity.io/images/qka6yvsc/production/36abc8b193cd90c8afe5e9c37d8827126a956543-2560x1706.jpg?w=1200"
     }
   ]
 }

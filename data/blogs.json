@@ -1,5 +1,66 @@
 [
   {
+    "slug": "grip-force-friction-budget-worked-example",
+    "date": "2026-12-30",
+    "category": "Robot manipulation",
+    "title": "How hard should a gripper squeeze? A friction budget you can check",
+    "summary": "A two-finger gripper holds a part by friction. Work out the force each finger needs, see why speed and slippery surfaces change the answer, and measure your own friction coefficient.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: a parallel-jaw gripper does not carry a part from below. It presses from two sides, and friction carries the load. Why it matters: the same squeeze that holds a part at rest can fail when the arm accelerates or the surface gets slippery.",
+          "Takeaways: the needed finger force grows with mass and acceleration, and it grows as friction falls. Treat the number as a lower bound under stated assumptions, then measure.",
+          "Why now: recent preprints on dexterous manipulation put touch and slip at the centre. DexTacMimic, posted on arXiv in late December 2026, notes that changes in fingertip force can reveal slip before an object visibly moves."
+        ]
+      },
+      {
+        "heading": "One rule of friction",
+        "paragraphs": [
+          "In the Coulomb model, the friction force at a contact is at most the friction coefficient mu times the normal force. Modern Robotics describes this as a friction cone: the total contact force must stay within an angle atan(mu) of the surface normal.",
+          "The book notes that mu ranges from close to zero, for materials such as ice or Teflon, to around 1 when one of the materials is rubber. It also notes that the static coefficient is larger than the kinetic one, so a part that has begun to slide is harder to catch."
+        ]
+      },
+      {
+        "heading": "Worked example",
+        "paragraphs": [
+          "Assumptions, chosen for illustration and not measured: two flat opposing fingers, a 0.5 kg part, mu = 0.5, the part gripped through its centre of mass, rigid fingers and part, and a safety factor S = 2.",
+          "Two contacts share the load, so friction can carry at most 2 × mu × N, where N is the normal force at each finger. While lifting with upward acceleration a, the fingers must carry m × (g + a). Setting the two equal and adding the safety factor gives N = S × m × (g + a) / (2 × mu).",
+          "With g = 9.81 m/s² and a = 2 m/s², the load is 0.5 × 11.81 = 5.905 N. Then N = 2 × 5.905 / (2 × 0.5) = 11.81 N per finger. If mu falls to 0.25, the same motion needs 23.62 N per finger.",
+          "Sideways acceleration parallel to the finger pads, at right angles to the squeeze, adds to gravity as a vector, not as a simple sum. With vertical pads and a horizontal acceleration of 4 m/s² in that direction, the load is 0.5 × sqrt(9.81² + 4²) = 5.30 N, which needs 10.59 N per finger at mu = 0.5 and S = 2."
+        ]
+      },
+      {
+        "heading": "Reproduce it",
+        "paragraphs": [
+          "In Python: from math import hypot; then define n = lambda m, mu, av=0, ah=0, S=2: S * m * hypot(9.81 + av, ah) / (2 * mu). Calling n(0.5, 0.5, av=2) returns 11.81, n(0.5, 0.25, av=2) returns 23.62, and n(0.5, 0.5, ah=4) returns about 10.59.",
+          "To estimate your own mu, tape the finger pad material to a board, place the part on it and tilt the board slowly until the part starts to slide. At that angle theta, mu is approximately tan(theta). Repeat several times, and repeat again with dust or oil if your task can meet them. A part that tips or rolls does not give a friction reading."
+        ]
+      },
+      {
+        "heading": "Where the model stops",
+        "paragraphs": [
+          "If the grasp line misses the centre of mass, gravity also tries to rotate the part between the fingers. Two point contacts cannot resist that twist about the line joining them; soft pads can, through torsional friction. Simulators treat this explicitly: MuJoCo lets a contact include torsional and rolling friction in addition to sliding friction.",
+          "The estimate ignores impacts, vibration, compliant parts, uneven force between the two fingers and the gripper's own control limits. Check whether your gripper's datasheet quotes force per finger or in total, and do not exceed what the part can bear. A tactile or force signal, or a short test lift, is how you find out whether the assumptions held."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Modern Robotics (Northwestern), 12.2.1 Friction",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/"
+      },
+      {
+        "label": "MuJoCo documentation: Computation (contact and friction)",
+        "url": "https://mujoco.readthedocs.io/en/stable/computation/index.html"
+      },
+      {
+        "label": "DexTacMimic preprint (arXiv:2612.43260)",
+        "url": "https://arxiv.org/abs/2612.43260"
+      }
+    ]
+  },
+  {
     "slug": "loop-closure-pose-graph-worked-example",
     "date": "2026-12-29",
     "category": "SLAM and navigation",

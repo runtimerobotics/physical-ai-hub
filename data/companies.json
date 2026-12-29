@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "companies": [
     {
       "name": "Figure AI",
@@ -3176,6 +3176,30 @@
       "country": "Croatia",
       "url": "https://source-robotics.com/",
       "summary": "Sells open-source robot arms, including PAROL6, along with motor controllers and grippers.",
+      "logo": null
+    },
+    {
+      "name": "coprod",
+      "segment": "industrial",
+      "country": "Switzerland",
+      "url": "https://coprod.co/",
+      "summary": "Makes a stack of robot power, battery, motion and sensing hardware on a shared real-time EtherCAT bus with one API.",
+      "logo": null
+    },
+    {
+      "name": "Viabot",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://viabot.com/",
+      "summary": "Builds autonomous outdoor robots that sweep commercial properties.",
+      "logo": null
+    },
+    {
+      "name": "Avatar Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://www.avatarrobotics.com/",
+      "summary": "Provides warehouse robots to cover labour shortages.",
       "logo": null
     }
   ]

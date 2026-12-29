@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -2885,6 +2885,76 @@
       "topic": "simulation",
       "level": "beginner",
       "summary": "Bridge messages between ROS 2 and Gazebo with ros_gz_bridge and view the simulation in RViz.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "First micro-ROS Application on Linux",
+      "by": "micro-ROS",
+      "url": "https://micro.vulcanexus.org/docs/tutorials/core/first_application_linux/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Build a micro-ROS ping-pong node and the micro-ROS agent on an Ubuntu 22.04 computer with ROS 2 Humble (or Docker), then check the topics from ROS 2; no microcontroller needed.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Humanoid workflow: Train locomotion in AGILE and deploy in Isaac Sim",
+      "by": "NVIDIA",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/robot_setup_tutorials/tutorial_humanoid_workflow.html",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Prepare a humanoid model, train a walking policy with PPO in AGILE and deploy it in Isaac Sim, using the Unitree H2 as the reference robot; needs Linux, a compatible NVIDIA GPU and some familiarity with Isaac Lab.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Manipulator workflow: URDF to pick and place",
+      "by": "NVIDIA",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/robot_setup_tutorials/tutorial_manipulator_workflow.html",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Import a robot arm from URDF into Isaac Sim 6.2, tune its joints, set up motion planning and run a pick-and-place; the scripts use a UR10e with a Robotiq gripper, and other robots need adaptation.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Fine-tune SmolVLA for an SO-101 pick-and-place task on an NVIDIA DGX Spark",
+      "by": "Arm",
+      "url": "https://learn.arm.com/learning-paths/laptops-and-desktops/finetune-smolvla-lerobot/",
+      "topic": "foundation",
+      "level": "advanced",
+      "summary": "Record demonstrations with SO-101 leader and follower arms, fine-tune SmolVLA with LeRobot and evaluate it on the robot; needs a DGX Spark, two cameras and a long training run (about 30 hours in the example).",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "OpenArm",
+      "by": "Enactic",
+      "url": "https://github.com/enactic/openarm",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Open-source 7-DoF humanoid arm with CAD, bill of materials and MuJoCo models in linked repositories. The hardware is listed at about $6,500 for two arms; a MuJoCo simulation route needs none. Software is mainly Apache-2.0, hardware CERN-OHL-S-2.0.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "LEAP Hand Sim: in-hand cube rotation",
+      "by": "LEAP Hand",
+      "url": "https://github.com/leap-hand/LEAP_Hand_Sim",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Run a pretrained or train a new policy that rotates a cube with the LEAP Hand in simulation, with deployment code for the real hand. MIT licence; depends on Python 3.8 and NVIDIA's older Isaac Gym Preview 4.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "Open Duck Mini v2",
+      "by": "apirrone",
+      "url": "https://github.com/apirrone/Open_Duck_Mini/blob/v2/README.md",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Build a 3D-printed miniature walking droid on a Raspberry Pi Zero 2W, with MuJoCo-trained policies and a bill of materials the project puts under $400. The assembly guide is marked incomplete and the README states no licence.",
       "added": "2026-12"
     }
   ]
