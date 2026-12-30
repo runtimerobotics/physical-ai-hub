@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "companies": [
     {
       "name": "Figure AI",
@@ -3253,6 +3253,14 @@
       "country": "USA",
       "url": "https://dreamlabs.ai/",
       "summary": "Builds Dream-1, a robot model meant to work across different robots, tasks and environments.",
+      "logo": null
+    },
+    {
+      "name": "Anyware Robotics",
+      "segment": "warehouse",
+      "country": "USA",
+      "url": "https://anyware-robotics.com/",
+      "summary": "Makes Pixmo, a mobile robot built around a collaborative arm that unloads boxes from containers and trailers.",
       "logo": null
     }
   ]

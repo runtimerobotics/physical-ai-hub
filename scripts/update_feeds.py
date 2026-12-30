@@ -171,6 +171,14 @@ COMPANIES = [
     ("Elroy Air", "lever", "elroyair"),
     ("Lumotive", "lever", "lumotive"),
     ("coprod", "ashby", "coprod"),
+    ("Watney", "ashby", "watney"),
+    ("Mach Industries", "greenhouse", "machindustries"),
+    ("Scout AI", "ashby", "scout-ai"),
+    ("Reliable Robotics", "ashby", "reliable-robotics"),
+    ("ISEE", "lever", "isee"),
+    ("Maxinsights", "ashby", "maxinsights"),
+    ("Persim Labs", "ashby", "persimlabs"),
+    ("UFORCE", "ashby", "uforce"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.

@@ -1,5 +1,75 @@
 [
   {
+    "slug": "reflected-inertia-gear-ratio-robot-joint",
+    "date": "2026-12-31",
+    "category": "Legged robots and humanoids",
+    "title": "Why a tiny motor can feel heavy: reflected inertia in robot joints",
+    "summary": "A gearbox multiplies a motor's torque, but it multiplies the rotor's inertia by the gear ratio squared. Work the numbers for two published actuator cases and check them in a short MuJoCo model.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: seen from a robot joint, a spinning motor rotor behaves like extra inertia equal to its own inertia times the gear ratio squared. This is called reflected inertia.",
+          "Why it matters: it changes how much torque a joint needs to accelerate and how hard a leg or arm hits when it touches something.",
+          "Takeaways: a small rotor behind a large reduction can add more joint inertia than a much larger rotor behind a small one. Put the term in your simulator before you tune a controller.",
+          "Why now: 1X reported on 29 December that the first NEO home robots have shipped, so questions about how machines behave on contact are moving from the lab into homes. This article does not analyse NEO's actuators."
+        ]
+      },
+      {
+        "heading": "The one formula",
+        "paragraphs": [
+          "For a rotor with inertia J about its own axis, driving a joint through a reduction N, the inertia felt at the joint is J times N squared. The MuJoCo documentation explains that the gear ratio appears twice, once on forces and once on distances, and calls the result reflected inertia.",
+          "A 2017 paper on the MIT Cheetah leg actuator, by Wensing and co-authors, uses the same square law and ties it to impacts: more actuator inertia means more effective mass at the foot."
+        ]
+      },
+      {
+        "heading": "Two cases from the Cheetah paper",
+        "paragraphs": [
+          "Cheetah: the paper gives a rotor inertia of 3.0279 × 10⁻⁴ kg m² and a 5.8:1 planetary reduction. Then N² is 33.64 and the reflected inertia is about 0.0102 kg m².",
+          "Comparison: for its model of the HUBO Plus humanoid, the paper assumes joint motors with rotor inertia 3.33 × 10⁻⁶ kg m² and a 160:1 gear. Then N² is 25,600 and the reflected inertia is about 0.0852 kg m².",
+          "The second rotor is about 91 times smaller, yet its reflected inertia is about 8 times larger. These are one paper's parameters for two designs built for different jobs, not a ranking of the robots."
+        ]
+      },
+      {
+        "heading": "What that means in torque and mass",
+        "paragraphs": [
+          "Assumption, chosen for illustration: the joint must accelerate at 50 rad/s². Torque spent only on the reflected rotor is inertia times acceleration: about 0.51 N m for the 5.8:1 case and 4.26 N m for the 160:1 case.",
+          "Assumption: a foot sits 0.3 m from the joint and the motion is at right angles to that lever. Dividing each inertia by 0.3² gives the equivalent point mass at the foot: about 0.11 kg against 0.95 kg. Real legs have several joints, so the full effective mass depends on posture.",
+          "The formula ignores friction, gear inertia, backlash and elasticity. The paper also warns that treating each actuator as a single joint-space term is only a good approximation for large gear ratios, and it did not use that shortcut for its own Cheetah impact analysis, so read the 5.8:1 figures as a first estimate."
+        ]
+      },
+      {
+        "heading": "Reproduce it in MuJoCo",
+        "paragraphs": [
+          "Load this model with mujoco.MjModel.from_xml_string: <mujoco><option gravity=\"0 0 0\"/><worldbody><body><joint name=\"knee\" type=\"hinge\" axis=\"0 1 0\" armature=\"0.0102\"/><geom type=\"box\" size=\"0.02 0.02 0.02\" pos=\"0 0 -0.3\" mass=\"1\"/></body></worldbody><actuator><motor joint=\"knee\"/></actuator></mujoco>",
+          "Make an MjData, set data.ctrl[0] to 10 (a 10 N m motor torque), call mujoco.mj_forward and read data.qacc[0]. The assumed 1 kg block at 0.3 m has about 0.0903 kg m² about the joint.",
+          "By hand, acceleration is torque divided by link inertia plus armature. With armature 0 you should get about 110.8 rad/s², with 0.0102 about 99.5, and with 0.0852 about 57.0. A run with MuJoCo 4.2.0 matched all three values."
+        ]
+      },
+      {
+        "heading": "The trade-off",
+        "paragraphs": [
+          "A low reduction is not free. The motor must make more torque itself, and the Cheetah paper notes that low gear ratios reduce reflected inertia but can cost more energy through heating in the windings.",
+          "A practical habit: for every joint, write down rotor inertia, gear ratio and J N² next to the link inertia. If the reflected term is a large share of the total, your simulator needs it and your impact tests should too."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Wensing et al., Proprioceptive Actuator Design in the MIT Cheetah (author proof)",
+        "url": "https://fab.cba.mit.edu/classes/865.18/motion/papers/mit-cheetah-actuator.pdf"
+      },
+      {
+        "label": "MuJoCo XML reference: joint armature",
+        "url": "https://mujoco.readthedocs.io/en/stable/XMLreference.html"
+      },
+      {
+        "label": "1X: 2026 Update",
+        "url": "https://www.1x.tech/discover/1x-2026-update"
+      }
+    ]
+  },
+  {
     "slug": "grip-force-friction-budget-worked-example",
     "date": "2026-12-30",
     "category": "Robot manipulation",

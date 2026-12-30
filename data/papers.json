@@ -1389,7 +1389,7 @@
    "summary": "Combines exteroception and proprioception so the ANYmal quadruped walks robustly through rough terrain in the wild.",
    "url": "https://arxiv.org/abs/2201.08117",
    "code": null,
-   "timeline": null
+   "timeline": "perceptive-locomotion-anymal-2022"
   },
   {
    "title": "LM-Nav: Robotic Navigation with Large Pre-Trained Models of Language, Vision, and Action",
@@ -3655,7 +3655,7 @@
    "summary": "Defines the capture point, a place on the ground where a biped can step to come to a stop after a push.",
    "url": "https://doi.org/10.1109/ICHR.2006.321385",
    "code": null,
-   "timeline": null
+   "timeline": "capture-point-2006"
   },
   {
    "title": "Optimization-based locomotion planning, estimation, and control design for the atlas humanoid robot",

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -3035,6 +3035,76 @@
       "topic": "manipulation",
       "level": "advanced",
       "summary": "Generate large simulated manipulation datasets from a small set of human demonstrations.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Policy inference for an H1 humanoid in a USD scene (Isaac Lab)",
+      "by": "Isaac Lab Project",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/source/how-to/policy_inference_in_usd.html",
+      "topic": "locomotion",
+      "level": "intermediate",
+      "summary": "Train a rough-terrain walking policy for the H1 humanoid, then run it in a warehouse scene. Needs an Isaac Lab install; the Newton backend shown does not require Isaac Sim.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "SO-101 reach task, part 1: training the policy (Isaac OS)",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/isaac-os/tutorials/so101-reach/training.html",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Build a reaching environment in Isaac Lab, train it with PPO and export an ONNX policy. No physical arm is needed for this part; the page assumes you know manager-based environments.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Fine-tune openpi on a Trossen bimanual setup",
+      "by": "Trossen Robotics",
+      "url": "https://docs.trossenrobotics.com/trossen_arm/main/tutorials/openpi.html",
+      "topic": "foundation",
+      "level": "advanced",
+      "summary": "Record data, fine-tune π0 or π0.5 and run it on two WidowX AI arms with four cameras and an NVIDIA GPU. The maker labels it experimental with minimal testing.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "XLeRobot: a low-cost dual-arm mobile home robot",
+      "by": "Vector-Wangel and contributors",
+      "url": "https://github.com/Vector-Wangel/XLeRobot",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "3D-print and assemble a two-arm wheeled robot from a linked parts list, or try it in MuJoCo simulation first. Apache-2.0; the quoted price of about $660 excludes printing, tools, shipping and tax.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "DOGlove: a haptic glove for dexterous teleoperation",
+      "by": "Han Zhang, Songbo Hu, Zhecheng Yuan and Huazhe Xu",
+      "url": "https://github.com/TEA-Lab/DOGlove",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Build a haptic force-feedback glove for teleoperating robot hands, which the paper also tests in MuJoCo. MIT-licensed, with PCB and CAD files listed; the repository page does not give assembly steps.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "FastWAM in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/en/fastwam",
+      "topic": "foundation",
+      "level": "advanced",
+      "summary": "Train, evaluate on LIBERO and roll out the FastWAM world-action model with LeRobot. Needs a GPU; its text encoder alone takes about 11 GB.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "VLA-JEPA in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/en/vla_jepa",
+      "topic": "foundation",
+      "level": "advanced",
+      "summary": "Commands to train, fine-tune and evaluate the VLA-JEPA policy on LIBERO, including how to adapt it to a robot with different action and state sizes.",
       "added": "2026-12"
     }
   ]
