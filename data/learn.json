@@ -2956,6 +2956,86 @@
       "level": "advanced",
       "summary": "Build a 3D-printed miniature walking droid on a Raspberry Pi Zero 2W, with MuJoCo-trained policies and a bill of materials the project puts under $400. The assembly guide is marked incomplete and the README states no licence.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "LeRobot camera setup",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/cameras",
+      "topic": "manipulation",
+      "level": "beginner",
+      "summary": "Find, configure and use USB, phone, network and RealSense cameras for recording and running robot policies.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "OpenArm with LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/openarm",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Set up the open-source 7-DOF OpenArm in LeRobot.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Rename maps and empty cameras in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/rename_map",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Match your dataset or environment camera names to the names a pretrained policy expects.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Add your own policy to LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/bring_your_own_policies",
+      "topic": "learning",
+      "level": "advanced",
+      "summary": "Package a custom policy as a plugin or contribute it to LeRobot so it works with training, evaluation and deployment.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Asynchronous inference in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/main/en/async",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Run the policy and the robot control loop separately so a slow model does not stall the arm (development documentation).",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "RoboTwin 2.0 evaluation in LeRobot",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/docs/lerobot/robotwin",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Evaluate policies on the RoboTwin 2.0 dual-arm benchmark.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Isaac ROS manipulation concepts",
+      "by": "NVIDIA",
+      "url": "https://nvidia-isaac-ros.github.io/concepts/manipulation/index.html",
+      "topic": "manipulation",
+      "level": "intermediate",
+      "summary": "Explains how GPU-accelerated perception and motion generation fit together for robot arms.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "MimicGen documentation",
+      "by": "NVIDIA",
+      "url": "https://mimicgen.github.io/docs/introduction/overview.html",
+      "topic": "manipulation",
+      "level": "advanced",
+      "summary": "Generate large simulated manipulation datasets from a small set of human demonstrations.",
+      "added": "2026-12"
     }
   ]
 }

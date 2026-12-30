@@ -5449,6 +5449,226 @@
    "url": "https://arxiv.org/abs/1804.05172",
    "code": "https://github.com/dougsm/ggcnn",
    "timeline": null
+  },
+  {
+   "title": "PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps",
+   "authors": "Hwang, Kim, Lee, et al.",
+   "year": 2026,
+   "venue": "ICLR 2027",
+   "topic": "vla",
+   "summary": "Pretrains a VLA on robot-centric pointmaps and 3D spatial questions so it can use metric geometry for precise manipulation.",
+   "url": "https://arxiv.org/abs/2612.43639",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Inverse Forcing for World Action Modeling",
+   "authors": "Lin, Ying, Wan, Hu, Ding",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "Post-trains world action models to reconstruct the present from their own predicted futures and actions, improving out-of-distribution success at no extra inference cost.",
+   "url": "https://arxiv.org/abs/2612.44619",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents",
+   "authors": "Zhu, Xu, Xu, Jiang, Wu, Hu, Chen",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "Puts speech, vision and planning in one model that keeps monitoring while a robot acts and can be interrupted by voice.",
+   "url": "https://arxiv.org/abs/2612.45239",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ABot-Sim 0: From Sim-Ready 3D Assets to Real-World Robotic Manipulation",
+   "authors": "Liu, Shen, Sun, Tang, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "A manipulation simulation platform with 3,520 object models and 34 editable indoor environments for generating demonstrations and evaluating policies.",
+   "url": "https://arxiv.org/abs/2612.45318",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence",
+   "authors": "Mo, Cheng, Cheng, Lin, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "simulation",
+   "summary": "Benchmarks humanoid policies on 50 multi-stage daily tasks; the best policy tested completes only about a third of its trials.",
+   "url": "https://arxiv.org/abs/2612.44088",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DexWAR: Reliable Dexterous Manipulation via World Model-Guided Action Refinement",
+   "authors": "He, Xing, Zhang",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "manipulation",
+   "summary": "Refines the actions proposed by a VLA using gradients from a world model that also predicts torques.",
+   "url": "https://arxiv.org/abs/2612.41909",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Gamma-Zero (γ0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+   "authors": "Zheng, Yu, Jian, Shi, Bai, Li",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "Learns interaction priors from over 11,000 hours of egocentric human demonstrations and turns them into humanoid whole-body motion.",
+   "url": "https://arxiv.org/abs/2612.44265",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
+   "authors": "Dalal, Jain, Potnis, Pamichev, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "Improves flow-matching robot policies at test time, without retraining, by contrasting predictions with and without the image regions the policy attends to.",
+   "url": "https://arxiv.org/abs/2612.27445",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "JoyBench 1.0: A Benchmark and Paired Egocentric Dataset for Long-Horizon Robotic Manipulation",
+   "authors": "Li, Wang, Zhang, Han, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "Pairs 20 long-horizon household tasks in simulation with over 1,000 hours of egocentric human demonstrations.",
+   "url": "https://arxiv.org/abs/2612.41875",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "EEAfford: A Benchmark for Multi-End-Effector 3D Affordance Grounding",
+   "authors": "Liu, Zhu, Chen, Yang, Wu",
+   "year": 2026,
+   "venue": "AAAI 2027",
+   "topic": "perception",
+   "summary": "Asks models to mark where each of several end effectors can act on a 3D object, and to say when one has no valid target.",
+   "url": "https://arxiv.org/abs/2612.41753",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Deep Learning for Detecting Robotic Grasps",
+   "authors": "Lenz, Lee, Saxena",
+   "year": 2013,
+   "venue": "RSS 2013",
+   "topic": "manipulation",
+   "summary": "An early deep-learning grasp detector that scores candidate grasps in RGB-D images with a two-stage cascade.",
+   "url": "https://arxiv.org/abs/1301.3592",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Grasp Pose Detection in Point Clouds",
+   "authors": "ten Pas, Gualtieri, Saenko, Platt",
+   "year": 2017,
+   "venue": "IJRR 2017",
+   "topic": "manipulation",
+   "summary": "Detects 6-DOF grasps directly from noisy point clouds without object models, including in dense clutter.",
+   "url": "https://arxiv.org/abs/1706.09911",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Robotic Pick-and-Place of Novel Objects in Clutter with Multi-Affordance Grasping and Cross-Domain Image Matching",
+   "authors": "Zeng, Song, Yu, Donlon, et al.",
+   "year": 2017,
+   "venue": "ICRA 2018",
+   "topic": "manipulation",
+   "summary": "The MIT-Princeton Amazon Robotics Challenge system: predicts grasp and suction affordances, then recognises novel objects from product images.",
+   "url": "https://arxiv.org/abs/1710.01330",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning Synergies between Pushing and Grasping with Self-supervised Deep Reinforcement Learning",
+   "authors": "Zeng, Song, Welker, Lee, Rodriguez, Funkhouser",
+   "year": 2018,
+   "venue": "IROS 2018",
+   "topic": "manipulation",
+   "summary": "Learns when to push objects apart so they can be grasped, from trial and error on a real robot and in simulation.",
+   "url": "https://arxiv.org/abs/1803.09956",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Making Sense of Vision and Touch: Self-Supervised Learning of Multimodal Representations for Contact-Rich Tasks",
+   "authors": "Lee, Zhu, Srinivasan, Shah, et al.",
+   "year": 2018,
+   "venue": "ICRA 2019",
+   "topic": "manipulation",
+   "summary": "Fuses vision and force feedback into a compact self-supervised representation that speeds up learning of peg insertion.",
+   "url": "https://arxiv.org/abs/1810.10191",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Form2Fit: Learning Shape Priors for Generalizable Assembly from Disassembly",
+   "authors": "Zakka, Zeng, Lee, Song",
+   "year": 2019,
+   "venue": "ICRA 2020",
+   "topic": "manipulation",
+   "summary": "Treats kit assembly as shape matching and collects its own training data by taking kits apart.",
+   "url": "https://arxiv.org/abs/1910.13675",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DeXtreme: Transfer of Agile In-hand Manipulation from Simulation to Reality",
+   "authors": "Handa, Allshire, Makoviychuk, Petrenko, et al.",
+   "year": 2022,
+   "venue": "ICRA 2023",
+   "topic": "manipulation",
+   "summary": "Trains cube reorientation and pose estimation in GPU simulation and transfers both to a four-fingered robot hand.",
+   "url": "https://arxiv.org/abs/2210.13702",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Where2Act: From Pixels to Actions for Articulated 3D Objects",
+   "authors": "Mo, Guibas, Mukadam, Gupta, Tulsiani",
+   "year": 2021,
+   "venue": "ICCV 2021",
+   "topic": "perception",
+   "summary": "Predicts where and how to push or pull articulated objects such as drawers and doors, learned by interaction in simulation.",
+   "url": "https://arxiv.org/abs/2101.02692",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "A System for General In-Hand Object Re-Orientation",
+   "authors": "Chen, Xu, Agrawal",
+   "year": 2021,
+   "venue": "CoRL 2021",
+   "topic": "manipulation",
+   "summary": "A model-free method that reorients over 2,000 object shapes with the hand facing up or down.",
+   "url": "https://arxiv.org/abs/2111.03043",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Deep Dynamics Models for Learning Dexterous Manipulation",
+   "authors": "Nagabandi, Konolige, Levine, Kumar",
+   "year": 2019,
+   "venue": "CoRL 2019",
+   "topic": "manipulation",
+   "summary": "Uses learned dynamics models with online planning to do dexterous in-hand skills from a few hours of real data.",
+   "url": "https://arxiv.org/abs/1909.11652",
+   "code": null,
+   "timeline": null
   }
  ]
 }
