@@ -2267,6 +2267,55 @@
           "url": "https://code.botasys.com/en/gen_a/layer1/driver/driver_ros2.html"
         }
       ]
+    },
+    {
+      "id": "m5stack-unit-dof9",
+      "name": "M5Stack 9-DoF IMU Unit",
+      "maker": "M5Stack",
+      "category": "IMU",
+      "summary": "Grove-connected I2C unit combining a Bosch BMI270 inertial sensor and a BMM350 magnetometer for robotics projects.",
+      "checked": "2026-12-30",
+      "specs": [
+        {
+          "label": "Sensors",
+          "value": "BMI270 accelerometer and gyroscope; BMM350 magnetometer",
+          "url": "https://shop.m5stack.com/products/9-dof-imu-unit-bmi270-bmm350"
+        },
+        {
+          "label": "Accelerometer range",
+          "value": "±2, ±4, ±8 or ±16 g",
+          "url": "https://shop.m5stack.com/products/9-dof-imu-unit-bmi270-bmm350"
+        },
+        {
+          "label": "Gyroscope range",
+          "value": "±125 to ±2000 °/s",
+          "url": "https://shop.m5stack.com/products/9-dof-imu-unit-bmi270-bmm350"
+        },
+        {
+          "label": "Interface",
+          "value": "I2C: BMI270 at 0x68 or 0x69 (switch), BMM350 at 0x14",
+          "url": "https://shop.m5stack.com/products/9-dof-imu-unit-bmi270-bmm350"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 8.50 on the maker's store, checked 30 December 2026; shipping extra",
+          "url": "https://shop.m5stack.com/products/9-dof-imu-unit-bmi270-bmm350"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.m5stack.com/products/9-dof-imu-unit-bmi270-bmm350"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.m5stack.com/en/products/sku/U229"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.m5stack.com/en/arduino/projects/unit/unit_dof9"
+        }
+      ]
     }
   ]
 }

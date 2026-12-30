@@ -1774,6 +1774,65 @@
           "url": "https://mjbots.github.io/moteus/integration/python/"
         }
       ]
+    },
+    {
+      "id": "m5stack-unit-4encodermotor-driver",
+      "name": "M5Stack 4-Encoder Motor Driver Unit",
+      "maker": "M5Stack",
+      "category": "Motor driver",
+      "summary": "I2C driver for four small DC encoder motors, with speed and position loops on an onboard STM32.",
+      "checked": "2026-12-30",
+      "specs": [
+        {
+          "label": "Channels",
+          "value": "4 encoder motors, DRV8837DSGR H-bridges, A/B encoder inputs (3 to 15 PPR)",
+          "url": "https://shop.m5stack.com/products/4-encoder-motor-driver-unit-drv8837dsgr"
+        },
+        {
+          "label": "Controller",
+          "value": "STM32F030C8T6, with INA199A current sensing",
+          "url": "https://shop.m5stack.com/products/4-encoder-motor-driver-unit-drv8837dsgr"
+        },
+        {
+          "label": "Power input",
+          "value": "External 6 to 12 V DC, or 5 V over Grove",
+          "url": "https://shop.m5stack.com/products/4-encoder-motor-driver-unit-drv8837dsgr"
+        },
+        {
+          "label": "Motor limit",
+          "value": "5 V, 1.2 A per channel on external power; on Grove power, 5 V, 1 A total for all four",
+          "url": "https://shop.m5stack.com/products/4-encoder-motor-driver-unit-drv8837dsgr"
+        },
+        {
+          "label": "Interface",
+          "value": "I2C, default address 0x24 (configurable 0x08 to 0x77)",
+          "url": "https://shop.m5stack.com/products/4-encoder-motor-driver-unit-drv8837dsgr"
+        },
+        {
+          "label": "Size",
+          "value": "56.5 x 24 x 12.8 mm",
+          "url": "https://shop.m5stack.com/products/4-encoder-motor-driver-unit-drv8837dsgr"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 12.95 on the maker's store, checked 30 December 2026; shipping extra",
+          "url": "https://shop.m5stack.com/products/4-encoder-motor-driver-unit-drv8837dsgr"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.m5stack.com/products/4-encoder-motor-driver-unit-drv8837dsgr"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.m5stack.com/en/products/sku/U233"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.m5stack.com/en/arduino/projects/unit/unit_4encoder_motor_driver"
+        }
+      ]
     }
   ]
 }

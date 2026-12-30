@@ -1662,6 +1662,70 @@
           "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/boards/ESP32-P4X-Function-EV-Board.html"
         }
       ]
+    },
+    {
+      "id": "m5stack-corep4x",
+      "name": "M5Stack CoreP4X Dev Kit",
+      "maker": "M5Stack",
+      "category": "Microcontroller board",
+      "summary": "Small ESP32-P4 controller with a touch display, microphones, Ethernet, USB host ports and a six-axis IMU.",
+      "checked": "2026-12-30",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "ESP32-P4: dual-core RISC-V at 400 MHz plus a low-power core at 40 MHz",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        },
+        {
+          "label": "Memory",
+          "value": "32 MB PSRAM; 16 MB flash",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        },
+        {
+          "label": "Display",
+          "value": "2.64-inch 480 x 480 touch LCD",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        },
+        {
+          "label": "IMU",
+          "value": "LSM6DS3TR-C six-axis",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        },
+        {
+          "label": "Connectivity",
+          "value": "10/100 Mbps Ethernet; USB-C device port; USB-C and USB-A host ports",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        },
+        {
+          "label": "Wireless",
+          "value": "No Wi-Fi on the main unit; it needs the separate Stamp-AddOn C6 For P4",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        },
+        {
+          "label": "Size and weight",
+          "value": "54 x 54 x 23.5 mm; 51.7 g",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 59.00 on the maker's store, checked 30 December 2026; shipping extra",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.m5stack.com/products/m5stack-corep4x-dev-kit-with-2-64-inch-display-esp32-p4"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.m5stack.com/en/core/CoreP4X"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.m5stack.com/en/arduino/corep4x/program"
+        }
+      ]
     }
   ]
 }

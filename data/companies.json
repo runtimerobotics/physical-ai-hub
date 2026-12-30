@@ -2186,7 +2186,7 @@
       "url": "https://www.gravisrobotics.com/",
       "summary": "Zurich company that retrofits existing excavators and other construction machines with a control kit for autonomous earthmoving.",
       "logo": "https://cdn.prod.website-files.com/69016a2658231cb1d2ca58c5/691a473a977f3793e042e069_webclip.png",
-      "timeline_org": null
+      "timeline_org": "Gravis Robotics"
     },
     {
       "name": "ISEE",
@@ -3200,6 +3200,59 @@
       "country": "USA",
       "url": "https://www.avatarrobotics.com/",
       "summary": "Provides warehouse robots to cover labour shortages.",
+      "logo": null
+    },
+    {
+      "name": "Kodama",
+      "segment": "field",
+      "country": "USA",
+      "url": "https://kodama.ai/",
+      "summary": "Builds physical AI and robotics for forestry work.",
+      "logo": null,
+      "timeline_org": "Kodama"
+    },
+    {
+      "name": "Reliable Robotics",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://reliable.co/",
+      "summary": "Develops autonomous flight systems for aircraft, starting with the Cessna 208B Caravan.",
+      "logo": null,
+      "timeline_org": "Reliable Robotics"
+    },
+    {
+      "name": "Maxinsights",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://www.maxinsights.ai/",
+      "summary": "Collects recordings of real human work and turns them into training data for robots.",
+      "logo": null,
+      "timeline_org": "Maxinsights"
+    },
+    {
+      "name": "Machenta",
+      "segment": "foundation",
+      "country": "UK",
+      "url": "https://machenta.com/",
+      "summary": "Builds robot foundation models that learn a new task from one demonstration.",
+      "logo": null,
+      "timeline_org": "Machenta"
+    },
+    {
+      "name": "Opentrons",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://opentrons.com/",
+      "summary": "Makes programmable laboratory robots for liquid handling and sample preparation.",
+      "logo": null,
+      "timeline_org": "Opentrons"
+    },
+    {
+      "name": "Dream Labs",
+      "segment": "foundation",
+      "country": "USA",
+      "url": "https://dreamlabs.ai/",
+      "summary": "Builds Dream-1, a robot model meant to work across different robots, tasks and environments.",
       "logo": null
     }
   ]
