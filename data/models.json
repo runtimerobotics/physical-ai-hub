@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-31",
   "models": [
     {
       "name": "HWM-0",
@@ -2079,9 +2079,9 @@
       "org": "HKUST and XPENG Robotics",
       "type": "vla",
       "year": 2026,
-      "summary": "Geometric Relational Action Model that separates geometry perception, relations between objects and action proposals to improve spatial generalisation; tested on a real IRON humanoid. No weights were linked from the paper or project page.",
+      "summary": "Geometric Relational Action Model that separates geometry perception, relations between objects and action proposals to improve spatial generalisation; tested on a real IRON humanoid. Simulation checkpoints are on Hugging Face, with no weights licence stated.",
       "paper": "https://arxiv.org/abs/2612.40603",
-      "code": null,
+      "code": "https://huggingface.co/xpeng-robotics/GRAM",
       "timeline": null
     },
     {
@@ -2770,6 +2770,172 @@
       "paper": "https://primotion-ai.github.io/OpenLAM/OpenLAM.pdf",
       "code": "https://huggingface.co/primotion-ai/OpenLAM",
       "timeline": null
+    },
+    {
+      "name": "Pelican-Unify 2.0",
+      "org": "X-Humanoid (Beijing Innovation Center of Humanoid Robotics)",
+      "type": "world-model",
+      "year": 2026,
+      "summary": "Embodied video world model released as 2B and 8B image-to-video base weights, with a dual-arm policy for ARX X5 arms evaluated in RoboDojo simulation only.",
+      "paper": "https://huggingface.co/X-Humanoid/Pelican-Unify-2.0-Base",
+      "code": "https://huggingface.co/X-Humanoid/Pelican-Unify-2.0-Policy",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 tag on the base and policy repositories; the policy bundles Cosmos assets under OpenMDW-1.1 and Qwen assets under Apache-2.0. The base weights need the Wan2.2 VAE, downloaded separately under its own licence.",
+      "licence_url": "https://huggingface.co/X-Humanoid/Pelican-Unify-2.0-Base/blob/main/LICENSE"
+    },
+    {
+      "name": "λ₀",
+      "org": "Alibaba Token Hub and Amap (Lambda Humanoid team)",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Humanoid loco-manipulation foundation model (2B) built on Qwen3.5 with mid-training on robot-aligned human demonstrations; checkpoints are on Hugging Face and it was tested on a Unitree G1.",
+      "paper": "https://arxiv.org/abs/2610.18950",
+      "code": "https://huggingface.co/lambda-humanoid/lambda0-midtrain-100k",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the λ0 code and released weights.",
+      "licence_url": "https://huggingface.co/lambda-humanoid/lambda0-midtrain-100k/blob/main/LICENSE"
+    },
+    {
+      "name": "MOSAIC",
+      "org": "BAAI and others",
+      "type": "policy",
+      "year": 2026,
+      "summary": "Humanoid motion tracker trained with reinforcement learning, with residual adaptors for Noitom and PICO teleoperation; deployment ONNX models target the Unitree G1.",
+      "paper": "https://arxiv.org/abs/2602.08594",
+      "code": "https://huggingface.co/BAAI-Humanoid/MOSAIC_Model",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 tag on the model repository.",
+      "licence_url": "https://huggingface.co/BAAI-Humanoid/MOSAIC_Model"
+    },
+    {
+      "name": "HoloMotion-1",
+      "org": "Horizon Robotics",
+      "type": "policy",
+      "year": 2026,
+      "summary": "Humanoid motion foundation model for zero-shot whole-body motion tracking, using a mixture-of-experts Transformer; released weights are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2605.15336",
+      "code": "https://huggingface.co/HorizonRobotics/HoloMotion_models",
+      "timeline": null,
+      "access": "Mixed licences",
+      "licence": "CC BY-NC-SA 4.0 for the released weights; Apache-2.0 for the code.",
+      "licence_url": "https://huggingface.co/HorizonRobotics/HoloMotion_models"
+    },
+    {
+      "name": "ReTone",
+      "org": "HKUST (Guangzhou) and New York University",
+      "type": "policy",
+      "year": 2026,
+      "summary": "Plug-in joint-impedance adapter that sits under a frozen humanoid motion tracker to cope with weak actuators, payloads and delay; tested on a Unitree G1 and an AgiBot X2 Ultra.",
+      "paper": "https://arxiv.org/abs/2612.38709",
+      "code": "https://huggingface.co/SorenShi/ReTone",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "MIT for the ReTone adapter files; bundled tracker weights keep their own licences.",
+      "licence_url": "https://huggingface.co/SorenShi/ReTone/blob/main/LICENSE"
+    },
+    {
+      "name": "HoloBrain-0.5",
+      "org": "Horizon Robotics",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Manipulation VLA family for several robot embodiments that plans in a shared action space using robot kinematics and calibrated cameras; continuous and discrete policy weights are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2611.34449",
+      "code": "https://huggingface.co/HorizonRobotics/HoloBrain_v0.5",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for HoloBrain code and policy weights; Qwen3.5-2B is downloaded under its own licence.",
+      "licence_url": "https://huggingface.co/HorizonRobotics/HoloBrain_v0.5"
+    },
+    {
+      "name": "Pelican-VLA 0.5",
+      "org": "X-Humanoid (Beijing Innovation Center of Humanoid Robotics)",
+      "type": "vla",
+      "year": 2026,
+      "summary": "About 5B-parameter VLA that combines scene understanding, future-frame generation and action prediction on a Qwen3-VL 4B backbone, trained on about 2,400 hours of manipulation data.",
+      "paper": "https://arxiv.org/abs/2607.06655",
+      "code": "https://huggingface.co/X-Humanoid/Pelican-VLA05",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for code and checkpoint; the NVIDIA Cosmos tokenizer it uses is under the NVIDIA Open Model License.",
+      "licence_url": "https://huggingface.co/X-Humanoid/Pelican-VLA05"
+    },
+    {
+      "name": "Paidex",
+      "org": "Primotion",
+      "type": "vla",
+      "year": 2026,
+      "summary": "Dexterous-manipulation VLA pretrained on about 200,000 hours of egocentric human video with dense interaction captions; code and weights are on Hugging Face, with no project-wide licence assigned.",
+      "paper": "https://arxiv.org/abs/2612.44304",
+      "code": "https://huggingface.co/primotion-ai/Paidex",
+      "timeline": null
+    },
+    {
+      "name": "FRoM-W1",
+      "org": "Fudan University and OpenMOSS",
+      "type": "policy",
+      "year": 2025,
+      "summary": "Framework that generates whole-body motion from language and tracks it with reinforcement-learned policies on Unitree H1 and G1 humanoids; adapters and policy checkpoints are on Hugging Face.",
+      "paper": "https://arxiv.org/abs/2601.12799",
+      "code": "https://huggingface.co/OpenMOSS-Team/FRoM-W1",
+      "timeline": null,
+      "access": "Specific terms",
+      "licence": "The weights repository is tagged Llama 3.1; its README badge says Apache-2.0. Check both before use.",
+      "licence_url": "https://huggingface.co/OpenMOSS-Team/FRoM-W1"
+    },
+    {
+      "name": "UnifoLM-ER-1",
+      "org": "Unitree Robotics",
+      "type": "vlm",
+      "year": 2026,
+      "summary": "4B embodied reasoning model built on Qwen3-VL for pointing, detection, trajectory prediction and spatial questions.",
+      "paper": "https://unigen-x.github.io/unifolm-wla.github.io/",
+      "code": "https://huggingface.co/unitreerobotics/UnifoLM-ER-1",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 tag on the model repository.",
+      "licence_url": "https://huggingface.co/unitreerobotics/UnifoLM-ER-1"
+    },
+    {
+      "name": "Pelican-VL 1.0",
+      "org": "X-Humanoid (Beijing Innovation Center of Humanoid Robotics)",
+      "type": "vlm",
+      "year": 2025,
+      "summary": "Family of embodied brain vision-language models from 7B to 72B parameters for spatial understanding and task planning.",
+      "paper": "https://arxiv.org/abs/2511.00108",
+      "code": "https://huggingface.co/X-Humanoid/Pelican1.0-VL-7B",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "Apache-2.0 for the 7B model repository.",
+      "licence_url": "https://huggingface.co/X-Humanoid/Pelican1.0-VL-7B"
+    },
+    {
+      "name": "WoW-1",
+      "org": "X-Humanoid, Peking University, HKUST and others",
+      "type": "world-model",
+      "year": 2025,
+      "summary": "Robot video world model (versions from 1.3B to 14B) trained on up to 2 million interaction trajectories.",
+      "paper": "https://arxiv.org/abs/2509.22642",
+      "code": "https://huggingface.co/X-Humanoid/WoW-1-Wan-14B-2M",
+      "timeline": null,
+      "access": "Specific terms",
+      "licence": "The 14B model card is tagged MIT while the LICENSE.txt in the repository is Apache 2.0.",
+      "licence_url": "https://huggingface.co/X-Humanoid/WoW-1-Wan-14B-2M/blob/main/LICENSE.txt"
+    },
+    {
+      "name": "Asimov 1 locomotion policy",
+      "org": "Menlo Research",
+      "type": "policy",
+      "year": 2026,
+      "summary": "Velocity-commanded walking policy for the Asimov 1 humanoid, trained in Isaac Lab with PPO and adversarial motion priors and exported to ONNX.",
+      "paper": "https://huggingface.co/Menlo/asimov1-locomotion-0818",
+      "code": "https://huggingface.co/Menlo/asimov1-locomotion-0818",
+      "timeline": null,
+      "access": "Open weights",
+      "licence": "BSD-3-Clause tag on the model repository.",
+      "licence_url": "https://huggingface.co/Menlo/asimov1-locomotion-0818"
     }
   ]
 }

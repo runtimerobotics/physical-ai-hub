@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -5667,6 +5667,226 @@
    "topic": "manipulation",
    "summary": "Uses learned dynamics models with online planning to do dexterous in-hand skills from a few hours of real data.",
    "url": "https://arxiv.org/abs/1909.11652",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL",
+   "authors": "Cao, Wang, Yu, Huang, Qin, Li, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Trains one humanoid motion tracker with model-free RL in rigid-body physics on a single GPU, and runs a hardware-randomised version on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.45543",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes",
+   "authors": "Jia, Cao, Wang, Wang, Li, Zhang, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Pairs a differentiable physics solver with policy optimisation to train a general humanoid motion tracker in minutes without a world model.",
+   "url": "https://arxiv.org/abs/2612.45358",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "AtomBFM: A Humanoid Behavior Foundation Model with Composable and Extensible Control Atoms",
+   "authors": "Yang, Sun, Huang, Yu, Mao, Xing, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "A humanoid behaviour model whose control targets, such as wrist position or body orientation, can be combined and changed online; checked on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.42238",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "XMan-VLA: Training and Execution Recipes for Everyday Humanoid Manipulation",
+   "authors": "Zhang, Sun, Shen, Hou, Liu, Xie, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "A staged recipe for adapting a VLA to the AgiBot X2 for drink retrieval, with deployment at retail kiosks reported by the authors.",
+   "url": "https://arxiv.org/abs/2612.44350",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "One Action Protocol for All Robots",
+   "authors": "Li, Liang, Huang, Sun, Chen, Lai, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "Proposes a shared 111-dimensional action interface so frozen policies can be transferred across arms, hands, mobile manipulators, quadrupeds and humanoids.",
+   "url": "https://arxiv.org/abs/2612.45982",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "OmniTree: Overcoming Cross-Motion Optimization Conflicts in Humanoid Motion Tracking via Conflict-Driven Expert Tree",
+   "authors": "Wang, Sui, Luo, Liu, Han, Tang, et al.",
+   "year": 2026,
+   "venue": "AAAI 2027",
+   "topic": "locomotion",
+   "summary": "Splits conflicting motions across a tree of expert policies, then distils them into one motion tracker deployed on a Unitree G1.",
+   "url": "https://arxiv.org/abs/2612.46645",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Do Humanoid Motion Trackers Execute the Flights They Are Asked For? A Flight-Event Audit",
+   "authors": "Lian, Qiao, Zhao, Song, Kan",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Audits jump timing in humanoid motion trackers and finds many reference motions ask for more airtime than gravity allows.",
+   "url": "https://arxiv.org/abs/2612.46197",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Obstacle-Aware Quadruped Dribbling with Timed-Path Planning Among Moving Obstacles",
+   "authors": "Mondal, Jagtap",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "One learned planner steers a quadruped through obstacle courses and dribbles a ball among moving obstacles, evaluated in simulation.",
+   "url": "https://arxiv.org/abs/2612.47032",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning",
+   "authors": "Yang, Tang, Lu, Deng, Ji, Wu, et al.",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Adds a mid-training stage on wearable-captured human motion so humanoid loco-manipulation needs fewer robot demonstrations.",
+   "url": "https://arxiv.org/abs/2612.40758",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+   "authors": "He, Xiao, Lin, Luo, Xu, Jiang, et al.",
+   "year": 2024,
+   "venue": "ICRA 2025",
+   "topic": "locomotion",
+   "summary": "Distils several humanoid control modes into one whole-body policy, using motion imitation as the common abstraction.",
+   "url": "https://arxiv.org/abs/2410.21229",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Humanoid Parkour Learning",
+   "authors": "Zhuang, Yao, Zhao",
+   "year": 2024,
+   "venue": "CoRL 2024",
+   "topic": "locomotion",
+   "summary": "An end-to-end vision-based whole-body policy that lets a humanoid jump onto platforms, leap gaps and run without motion references.",
+   "url": "https://arxiv.org/abs/2406.10759",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Reinforcement Learning for Versatile, Dynamic, and Robust Bipedal Locomotion Control",
+   "authors": "Li, Peng, Abbeel, Levine, Berseth, Sreenath",
+   "year": 2024,
+   "venue": "IJRR 2024",
+   "topic": "locomotion",
+   "summary": "A dual-history RL architecture for walking, running, jumping and standing on the Cassie biped.",
+   "url": "https://arxiv.org/abs/2401.16889",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Learning Robust Autonomous Navigation and Locomotion for Wheeled-Legged Robots",
+   "authors": "Lee, Bjelonic, Reske, Wellhausen, Miki, Hutter",
+   "year": 2024,
+   "venue": "Science Robotics 2024",
+   "topic": "locomotion",
+   "summary": "Combines learned locomotion and navigation controllers for kilometre-scale urban missions with a wheeled-legged robot.",
+   "url": "https://arxiv.org/abs/2405.01792",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting",
+   "authors": "Tessler, Guo, Nabati, Chechik, Peng",
+   "year": 2024,
+   "venue": "ACM Transactions on Graphics 2024",
+   "topic": "locomotion",
+   "summary": "Treats character control as motion inpainting, so one physics-based controller follows keyframes, text or scene goals.",
+   "url": "https://arxiv.org/abs/2409.14393",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Perpetual Humanoid Control for Real-time Simulated Avatars",
+   "authors": "Luo, Cao, Winkler, Kitani, Xu",
+   "year": 2023,
+   "venue": "ICCV 2023",
+   "topic": "locomotion",
+   "summary": "A physics-based controller that scales to ten thousand motion clips and recovers from falls without resets.",
+   "url": "https://arxiv.org/abs/2305.06456",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning",
+   "authors": "Nahrendra, Yu, Myung",
+   "year": 2023,
+   "venue": "ICRA 2023",
+   "topic": "locomotion",
+   "summary": "Lets a quadruped cross difficult terrain with limited sensing by inferring the terrain implicitly.",
+   "url": "https://arxiv.org/abs/2301.10602",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Rapid Locomotion via Reinforcement Learning",
+   "authors": "Margolis, Yang, Paigwar, Chen, Agrawal",
+   "year": 2022,
+   "venue": "RSS 2022",
+   "topic": "locomotion",
+   "summary": "An end-to-end learned controller that drives the MIT Mini Cheetah at up to 3.9 m/s on natural terrain.",
+   "url": "https://arxiv.org/abs/2205.02824",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Concurrent Training of a Control Policy and a State Estimator for Dynamic and Robust Legged Locomotion",
+   "authors": "Ji, Mun, Kim, Hwangbo",
+   "year": 2022,
+   "venue": "IEEE RA-L 2022",
+   "topic": "locomotion",
+   "summary": "Trains the locomotion policy and a state estimator together, then transfers both to a real quadruped.",
+   "url": "https://arxiv.org/abs/2202.05481",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Blind Bipedal Stair Traversal via Sim-to-Real Reinforcement Learning",
+   "authors": "Siekmann, Green, Warila, Fern, Hurst",
+   "year": 2021,
+   "venue": "RSS 2021",
+   "topic": "locomotion",
+   "summary": "Shows the Cassie biped can climb real stairs using only proprioception, by randomising stair-like terrain in training.",
+   "url": "https://arxiv.org/abs/2105.08328",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition",
+   "authors": "Siekmann, Godse, Fern, Hurst",
+   "year": 2020,
+   "venue": "ICRA 2021",
+   "topic": "locomotion",
+   "summary": "Specifies standing, walking, hopping, running and skipping with periodic reward terms and transfers them to Cassie.",
+   "url": "https://arxiv.org/abs/2011.01387",
    "code": null,
    "timeline": null
   }

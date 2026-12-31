@@ -3106,6 +3106,86 @@
       "level": "advanced",
       "summary": "Commands to train, fine-tune and evaluate the VLA-JEPA policy on LIBERO, including how to adapt it to a robot with different action and state sizes.",
       "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "ToddlerBot documentation",
+      "by": "ToddlerBot project",
+      "url": "https://hshi74.github.io/toddlerbot/",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Build a low-cost open-source humanoid: bill of materials, 3D printing, assembly, software setup, calibration and system identification.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Berkeley Humanoid Lite documentation",
+      "by": "UC Berkeley Hybrid Robotics",
+      "url": "https://berkeley-humanoid-lite.gitbook.io/docs",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Hardware and software guides for building a 3D-printed humanoid and running locomotion and teleoperated manipulation on it.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "GR00T Whole-Body Control documentation",
+      "by": "NVIDIA",
+      "url": "https://nvlabs.github.io/GR00T-WholeBodyControl/",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Official docs for developing and deploying humanoid whole-body controllers, including decoupled WBC and GEAR-SONIC.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "ProtoMotions documentation",
+      "by": "NVIDIA",
+      "url": "https://nvlabs.github.io/ProtoMotions/",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Guides for a GPU-accelerated framework that trains simulated humans and humanoid robots across several physics back ends.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "Sim-to-real deployment of Isaac Lab policies",
+      "by": "Isaac Lab Project",
+      "url": "https://isaac-sim.github.io/IsaacLab/main/source/policy_deployment/index.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Official guides for exporting trained policies, checking them in simulation and deploying them on robots, including a G1 visual locomotion policy.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "OCS2 documentation",
+      "by": "Legged Robotics (ETH Zurich)",
+      "url": "https://leggedrobotics.github.io/ocs2/",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "A C++ toolbox for optimal control of switched systems, with several solvers and tools to build robot models from a URDF.",
+      "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "Crocoddyl documentation",
+      "by": "LAAS-CNRS (Gepetto) and collaborators",
+      "url": "https://gepettoweb.laas.fr/doc/loco-3d/crocoddyl/master/doxygen-html/",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Optimal control for robots under contact sequences, using differential dynamic programming solvers with Python bindings.",
+      "added": "2026-12"
+    },
+    {
+      "category": "project",
+      "title": "HumanoidBench",
+      "by": "UC Berkeley and Yonsei University",
+      "url": "https://humanoid-bench.github.io/",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "A simulated benchmark of whole-body locomotion and manipulation tasks for humanoids with dexterous hands.",
+      "added": "2026-12"
     }
   ]
 }
