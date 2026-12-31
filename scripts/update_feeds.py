@@ -179,6 +179,9 @@ COMPANIES = [
     ("Maxinsights", "ashby", "maxinsights"),
     ("Persim Labs", "ashby", "persimlabs"),
     ("UFORCE", "ashby", "uforce"),
+    ("Saronic", "ashby", "saronic"),
+    ("Mind Robotics", "ashby", "mindrobotics"),
+    ("Poseidon Aerospace", "ashby", "poseidonaero"),
 ]
 # Company icons from each company's own website, shown next to its jobs. Optional: a company
 # missing here gets no icon.

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -1818,7 +1818,7 @@
    "summary": "RLBench, a benchmark of 100 simulated manipulation tasks with demonstrations, for robot learning research.",
    "url": "https://arxiv.org/abs/1909.12271",
    "code": "https://github.com/stepjam/RLBench",
-   "timeline": null
+   "timeline": "rlbench-2019"
   },
   {
    "title": "RoboNet: Large-Scale Multi-Robot Learning",
@@ -3996,7 +3996,7 @@
    "summary": "A simulated benchmark of 50 manipulation tasks for multi-task and meta reinforcement learning.",
    "url": "https://arxiv.org/abs/1910.10897",
    "code": "https://github.com/Farama-Foundation/Metaworld",
-   "timeline": null
+   "timeline": "meta-world-2019"
   },
   {
    "title": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning",
@@ -4007,7 +4007,7 @@
    "summary": "Benchmarks and datasets designed for offline reinforcement learning, where a policy is learned from fixed data.",
    "url": "https://arxiv.org/abs/2004.07219",
    "code": null,
-   "timeline": null
+   "timeline": "d4rl-2020"
   },
   {
    "title": "MT-Opt: Continuous Multi-Task Robotic Reinforcement Learning at Scale",
@@ -5887,6 +5887,28 @@
    "topic": "locomotion",
    "summary": "Specifies standing, walking, hopping, running and skipping with periodic reward terms and transfers them to Cassie.",
    "url": "https://arxiv.org/abs/2011.01387",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+   "authors": "Mees, Hermann, Rosete-Beas, Burgard",
+   "year": 2021,
+   "venue": "IEEE RA-L",
+   "topic": "simulation",
+   "summary": "An open-source simulated benchmark for robots that must carry out long chains of tasks from natural-language instructions using only onboard sensors.",
+   "url": "https://arxiv.org/abs/2112.03227",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols",
+   "authors": "Calli, Walsman, Singh, Srinivasa, Abbeel, Dollar",
+   "year": 2015,
+   "venue": "arXiv",
+   "topic": "datasets",
+   "summary": "Introduces a shared set of everyday objects with 3D scans and test protocols so manipulation results can be compared across labs.",
+   "url": "https://arxiv.org/abs/1502.03143",
    "code": null,
    "timeline": null
   }

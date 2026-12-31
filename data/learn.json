@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -3216,6 +3216,76 @@
       "level": "beginner",
       "summary": "Wiring and example code for driving a bipolar stepper motor with step and direction signals.",
       "added": "2026-12"
+    },
+    {
+     "category": "tutorial",
+     "title": "Gazebo tutorial: building your own robot",
+     "by": "Open Robotics",
+     "url": "https://gazebosim.org/docs/latest/building_robot/",
+     "topic": "simulation",
+     "level": "beginner",
+     "summary": "Writes a simple two-wheeled robot and its world in SDFormat, step by step. Needs an installed copy of Gazebo.",
+     "added": "2027-01"
+    },
+    {
+     "category": "tutorial",
+     "title": "Fine-tune SmolVLA with PEFT and LoRA",
+     "by": "Hugging Face",
+     "url": "https://huggingface.co/docs/lerobot/peft_training",
+     "topic": "foundation",
+     "level": "intermediate",
+     "summary": "Adapts a pretrained SmolVLA policy on the LIBERO spatial tasks by training low-rank adapters instead of all the weights.",
+     "added": "2027-01"
+    },
+    {
+     "category": "tutorial",
+     "title": "Train a Multitask DiT policy in LeRobot",
+     "by": "Hugging Face",
+     "url": "https://huggingface.co/docs/lerobot/multi_task_dit",
+     "topic": "learning",
+     "level": "intermediate",
+     "summary": "Trains a language-conditioned diffusion transformer policy on your own dataset. Large batch sizes are recommended, so plan for a capable GPU.",
+     "added": "2027-01"
+    },
+    {
+     "category": "project",
+     "title": "Sesame open-source mini quadruped",
+     "by": "Dorian Todd",
+     "url": "https://github.com/dorianborian/sesame-robot",
+     "topic": "locomotion",
+     "level": "beginner",
+     "summary": "A 3D-printed ESP32 walking robot with eight micro servos and an OLED face, with a parts list, build and wiring guides and Arduino firmware. Needs soldering and a 3D printer. Apache-2.0.",
+     "added": "2027-01"
+    },
+    {
+     "category": "project",
+     "title": "Fine-tuning OpenVLA-OFT on LIBERO",
+     "by": "Moo Jin Kim, Chelsea Finn, Percy Liang (Stanford)",
+     "url": "https://openvla-oft.github.io",
+     "topic": "foundation",
+     "level": "advanced",
+     "summary": "Reproduces optimized fine-tuning of OpenVLA with released code and checkpoints; evaluation runs in the LIBERO simulator. Full fine-tuning needs large GPUs.",
+     "added": "2027-01"
+    },
+    {
+     "category": "project",
+     "title": "JPL Open Source Rover",
+     "by": "NASA Jet Propulsion Laboratory",
+     "url": "https://github.com/nasa-jpl/open-source-rover",
+     "topic": "software",
+     "level": "intermediate",
+     "summary": "A six-wheel rocker-bogie rover built from off-the-shelf parts around a Raspberry Pi, with build documents and ROS 2 code that includes a Gazebo simulation. The project lists a cost of about US$1,600. Apache-2.0.",
+     "added": "2027-01"
+    },
+    {
+     "category": "project",
+     "title": "3D Diffusion Policy (DP3)",
+     "by": "Yanjie Ze and co-authors",
+     "url": "https://github.com/YanjieZe/3D-Diffusion-Policy",
+     "topic": "manipulation",
+     "level": "advanced",
+     "summary": "Trains point-cloud diffusion policies for manipulation in the Adroit, DexArt and MetaWorld simulators on an NVIDIA GPU. The real-robot deployment code is not in the repository. MIT licence.",
+     "added": "2027-01"
     }
   ]
 }

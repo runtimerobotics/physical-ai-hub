@@ -1,5 +1,87 @@
 [
   {
+    "slug": "action-chunk-length-inference-delay",
+    "date": "2027-01-01",
+    "category": "Robot learning and datasets",
+    "title": "How old is your robot's plan? Action chunks and inference delay, worked out",
+    "summary": "A policy that predicts a chunk of actions buys smooth motion, but later actions rest on an older camera frame. Work out the delay in control steps, the age of each action and a temporal ensemble by hand.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: many robot policies predict a chunk, a short sequence of future actions, instead of one action at a time.",
+          "Why it matters: the model needs time to run, and each action in a chunk is based on an observation that keeps getting older while the chunk plays out.",
+          "Takeaways: convert inference time into control steps, check how old the oldest action you execute is, and request the next chunk before the current one runs out.",
+          "Why now: Xiaomi's Xiaomi-Robotics-2 page, dated 30 December 2026, describes work done ahead of each observation to shorten the delay before actions come out, and LeRobot documents Real-Time Chunking for the same problem."
+        ]
+      },
+      {
+        "heading": "Why policies predict chunks",
+        "paragraphs": [
+          "The ACT paper by Zhao and co-authors (2023) introduced Action Chunking with Transformers for low-cost two-arm manipulation. It records and controls at 50 Hz. Predicting several actions at once shortens the effective horizon, which limits how errors build up.",
+          "Averaged over two simulated tasks, each with scripted and human demonstrations, and with temporal ensembling switched off, success rose from 1% with a chunk of 1 to 44% with a chunk of 100, then dipped slightly for longer chunks. The authors link the dip to lost reactivity and the difficulty of modelling long sequences. These are results for their tasks, not a rule for yours.",
+          "Fine-tuning work on OpenVLA-OFT by Kim, Finn and Liang also lists action chunking among the changes in its recipe."
+        ]
+      },
+      {
+        "heading": "Step 1: turn seconds into steps",
+        "paragraphs": [
+          "Assumptions for this example, chosen for illustration: control at 30 Hz, a chunk of 50 actions and 300 ms from camera frame to finished chunk.",
+          "One control step lasts 1/30 s, about 33 ms. The delay is 0.3 × 30 = 9 steps. A chunk of 50 actions covers 50/30 = 1.67 s of motion."
+        ]
+      },
+      {
+        "heading": "Step 2: stop, think, move",
+        "paragraphs": [
+          "The simplest loop takes a frame, waits 0.3 s, plays all 50 actions, then repeats. The robot stands still for 0.3 s out of every 1.97 s, so it moves only about 85% of the time.",
+          "The last action of each chunk starts 0.3 + 49/30 = 1.93 s after the frame it was based on. If an object moves at an assumed 0.1 m/s and nothing corrects the motion, it has travelled about 19 cm by then."
+        ]
+      },
+      {
+        "heading": "Step 3: request the next chunk early",
+        "paragraphs": [
+          "Now run inference in the background and take a new frame every 20 steps. Each new chunk arrives 9 steps after its frame, so its first 9 actions are already in the past. The robot uses actions 10 to 29, then switches to the next chunk.",
+          "The actions it executes are now between 9/30 = 0.30 s and 28/30 = 0.93 s old, and it never pauses, provided inference stays within the delay you planned for. The same object would move about 9 cm in 0.93 s.",
+          "A jump can still appear where one chunk hands over to the next. LeRobot's Real-Time Chunking guides the start of a new chunk so that it agrees with the actions already being executed, for flow-matching policies. Its documentation gives 8 to 12 steps as typical values for the overlap setting called execution_horizon."
+        ]
+      },
+      {
+        "heading": "Exercise: blend overlapping chunks by hand",
+        "paragraphs": [
+          "ACT takes another route called temporal ensembling: query the policy at every step, then average all predictions made for the same moment, with weights exp(−m × i), where i = 0 is the oldest prediction.",
+          "Assume m = 0.1 and four predictions for one joint, oldest first: 10, 10, 12 and 14 degrees. The raw weights are 1.000, 0.905, 0.819 and 0.741. Divided by their sum, 3.464, they become 0.289, 0.261, 0.236 and 0.214. The blended command is about 11.33 degrees, compared with a plain average of 11.5 degrees.",
+          "Notice that the oldest prediction counts most. In this form a smaller m brings new observations in faster. Try m = 0 and m = 1 and see how the command moves.",
+          "To check the sums in Python: w = [math.exp(-0.1 * i) for i in range(4)], then sum(a * b for a, b in zip(w, [10, 10, 12, 14])) / sum(w), after import math."
+        ]
+      },
+      {
+        "heading": "Checklist and limits",
+        "paragraphs": [
+          "Measure the time from camera exposure to the first usable action, not just the model's forward pass. Use a slow case, not the average. Log how often the action queue runs empty. Then change one thing at a time: chunk length, how often you request a new chunk, and how you blend.",
+          "Limits: the timing figures here are arithmetic on assumed numbers. No robot or model was run for this article. Real loops also have camera, network and motor delays, and low-level controllers that this sketch leaves out."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Zhao et al., Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT)",
+        "url": "https://arxiv.org/abs/2304.13705"
+      },
+      {
+        "label": "LeRobot documentation: Real-Time Chunking",
+        "url": "https://huggingface.co/docs/lerobot/rtc"
+      },
+      {
+        "label": "Kim, Finn and Liang, Fine-Tuning Vision-Language-Action Models",
+        "url": "https://arxiv.org/abs/2502.19645"
+      },
+      {
+        "label": "Xiaomi Robotics: Xiaomi-Robotics-2",
+        "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html"
+      }
+    ]
+  },
+  {
     "slug": "reflected-inertia-gear-ratio-robot-joint",
     "date": "2026-12-31",
     "category": "Legged robots and humanoids",
