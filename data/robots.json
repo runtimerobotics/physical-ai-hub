@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "robots": [
     {
       "name": "SO-101",
@@ -1236,6 +1236,40 @@
       "url": "https://www.1x.tech/neo",
       "timeline": "1x-neo-first-deliveries-2026",
       "image": "https://cdn.sanity.io/images/qka6yvsc/production/36abc8b193cd90c8afe5e9c37d8827126a956543-2560x1706.jpg?w=1200"
+    },
+    {
+      "name": "Hiwonder WonderDuck",
+      "maker": "Hiwonder",
+      "type": "desktop",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "MuJoCo"
+      ],
+      "summary": "Two-legged robot duck with 15 bus-servo joints, a camera and an RK3566 computer, for training walking policies with PPO in MuJoCo and running them on the robot. Listed from $599.99.",
+      "url": "https://www.hiwonder.com/products/wonderduck",
+      "timeline": null,
+      "image": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/1_48352ed1-1bb8-47fb-aa52-40dcf42b581f.jpg?v=1797316668&width=1200"
+    },
+    {
+      "name": "Hiwonder NexArm",
+      "maker": "Hiwonder",
+      "type": "arm",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "LeRobot"
+      ],
+      "summary": "Desktop arm on bus servos for imitation learning with LeRobot. The single-arm Starter Kit is listed at $259.99; the Starter Kit with a leader arm for teleoperation is $509.99.",
+      "url": "https://www.hiwonder.com/products/nexarm",
+      "timeline": null,
+      "image": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/NexArm_afe470de-7442-48a2-a336-f86d9af83c2d.png?v=1785405827&width=1200"
     }
   ]
 }

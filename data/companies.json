@@ -3262,6 +3262,30 @@
       "url": "https://anyware-robotics.com/",
       "summary": "Makes Pixmo, a mobile robot built around a collaborative arm that unloads boxes from containers and trailers.",
       "logo": null
+    },
+    {
+      "name": "Robbyant",
+      "segment": "foundation",
+      "country": "China",
+      "url": "https://www.robbyant.com/",
+      "summary": "Ant Group's embodied AI company, developing the LingBot models for robot perception and control.",
+      "logo": null
+    },
+    {
+      "name": "Mind Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.mindrobotics.com/",
+      "summary": "Palo Alto company building factory robots with its own models and hardware, with Rivian as its first manufacturing partner.",
+      "logo": null
+    },
+    {
+      "name": "Flexiv",
+      "segment": "arms",
+      "country": "China / USA",
+      "url": "https://www.flexiv.com/",
+      "summary": "Makes force-controlled adaptive robot arms; founded in Santa Clara, with offices that include Shanghai.",
+      "logo": null
     }
   ]
 }

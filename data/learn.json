@@ -3186,6 +3186,36 @@
       "level": "intermediate",
       "summary": "A simulated benchmark of whole-body locomotion and manipulation tasks for humanoids with dexterous hands.",
       "added": "2026-12"
+    },
+    {
+      "category": "docs",
+      "title": "WonderDuck user manual",
+      "by": "Hiwonder",
+      "url": "https://wiki.hiwonder.com/projects/WonderDuck/en/latest/docs/1.%20WonderDuck%20User%20Manual.html",
+      "topic": "locomotion",
+      "level": "beginner",
+      "summary": "Setup, reinforcement learning basics with PPO and MuJoCo, training, and deploying a policy to the WonderDuck robot.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "NexArm imitation learning with LeRobot",
+      "by": "Hiwonder",
+      "url": "https://wiki.hiwonder.com/projects/NexArm/en/imitation-learning-version/docs/1_Getting_Started_NexArm.html",
+      "topic": "manipulation",
+      "level": "beginner",
+      "summary": "Assembly, leader-follower control, data collection, training and testing a policy on the NexArm.",
+      "added": "2026-12"
+    },
+    {
+      "category": "tutorial",
+      "title": "STSPIN220 stepper driver guide",
+      "by": "Adafruit",
+      "url": "https://learn.adafruit.com/adafruit-stspin220-stepper-motor-driver-breakout-board",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "Wiring and example code for driving a bipolar stepper motor with step and direction signals.",
+      "added": "2026-12"
     }
   ]
 }

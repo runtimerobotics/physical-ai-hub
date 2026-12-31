@@ -2316,6 +2316,119 @@
           "url": "https://docs.m5stack.com/en/arduino/projects/unit/unit_dof9"
         }
       ]
+    },
+    {
+      "id": "m5stack-unit-dof10",
+      "name": "M5Stack 10-DoF IMU Unit",
+      "maker": "M5Stack",
+      "category": "IMU",
+      "summary": "Grove-connected I2C unit with accelerometer, gyroscope, magnetometer and barometer for attitude, heading and altitude.",
+      "checked": "2026-12-31",
+      "specs": [
+        {
+          "label": "Sensors",
+          "value": "Bosch BMI270 accelerometer and gyroscope, BMM350 magnetometer, SPA06-003 barometer",
+          "url": "https://shop.m5stack.com/products/10-dof-imu-unit-bmi270-bmm350-spa06-003"
+        },
+        {
+          "label": "Accelerometer and gyroscope range",
+          "value": "±2 to ±16 g; ±125 to ±2000 °/s",
+          "url": "https://shop.m5stack.com/products/10-dof-imu-unit-bmi270-bmm350-spa06-003"
+        },
+        {
+          "label": "Magnetometer range",
+          "value": "±2000 µT typical on each axis",
+          "url": "https://shop.m5stack.com/products/10-dof-imu-unit-bmi270-bmm350-spa06-003"
+        },
+        {
+          "label": "Barometer range",
+          "value": "300 to 1100 hPa",
+          "url": "https://shop.m5stack.com/products/10-dof-imu-unit-bmi270-bmm350-spa06-003"
+        },
+        {
+          "label": "Interface",
+          "value": "I2C (BMI270 0x68 or 0x69, BMM350 0x14, SPA06-003 0x76)",
+          "url": "https://shop.m5stack.com/products/10-dof-imu-unit-bmi270-bmm350-spa06-003"
+        },
+        {
+          "label": "Size and weight",
+          "value": "24.0 x 24.0 x 8.0 mm; 3.1 g",
+          "url": "https://shop.m5stack.com/products/10-dof-imu-unit-bmi270-bmm350-spa06-003"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 9.50 on the maker's store, checked 31 December 2026; shipping extra",
+          "url": "https://shop.m5stack.com/products/10-dof-imu-unit-bmi270-bmm350-spa06-003"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.m5stack.com/products/10-dof-imu-unit-bmi270-bmm350-spa06-003"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.m5stack.com/en/products/sku/U230"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.m5stack.com/en/arduino/projects/unit/unit_dof10"
+        }
+      ]
+    },
+    {
+      "id": "adafruit-tmf8806-breakout",
+      "name": "Adafruit TMF8806 Time of Flight Sensor Breakout",
+      "maker": "Adafruit",
+      "category": "Time-of-flight range sensor",
+      "summary": "Single-point laser time-of-flight distance sensor on a breakout with STEMMA QT connectors.",
+      "checked": "2026-12-31",
+      "specs": [
+        {
+          "label": "Sensor",
+          "value": "ams OSRAM TMF8806",
+          "url": "https://www.adafruit.com/product/6501"
+        },
+        {
+          "label": "Range",
+          "value": "20 mm to 5 m; Adafruit could not get beyond 5 m although the chip documentation suggests 10 m",
+          "url": "https://www.adafruit.com/product/6501"
+        },
+        {
+          "label": "Update rate",
+          "value": "Up to 30 Hz",
+          "url": "https://www.adafruit.com/product/6501"
+        },
+        {
+          "label": "Field of view",
+          "value": "About 30° below 200 mm range and 21° above",
+          "url": "https://www.adafruit.com/product/6501"
+        },
+        {
+          "label": "Interface",
+          "value": "I2C, default address 0x29; 3 to 5 V logic (IO0 and IO1 are 3 V only)",
+          "url": "https://learn.adafruit.com/adafruit-tmf8806-time-of-flight-distance-sensor/pinouts"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 12.50 on the maker's store, checked 31 December 2026; shipping extra",
+          "url": "https://www.adafruit.com/product/6501"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.adafruit.com/product/6501"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://learn.adafruit.com/adafruit-tmf8806-time-of-flight-distance-sensor/overview"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://learn.adafruit.com/adafruit-tmf8806-time-of-flight-distance-sensor/arduino"
+        }
+      ]
     }
   ]
 }

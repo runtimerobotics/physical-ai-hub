@@ -1726,6 +1726,114 @@
           "url": "https://docs.m5stack.com/en/arduino/corep4x/program"
         }
       ]
+    },
+    {
+      "id": "waveshare-esp32-p4-wifi6-db",
+      "name": "Waveshare ESP32-P4-WIFI6-DB",
+      "maker": "Waveshare",
+      "category": "Microcontroller board",
+      "summary": "Narrow ESP32-P4 board with an ESP32-C5 radio, camera and display connectors, for edge vision and I/O control.",
+      "checked": "2026-12-31",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "ESP32-P4NRW32X: dual-core RISC-V up to 400 MHz plus a low-power core up to 40 MHz",
+          "url": "https://docs.waveshare.com/ESP32-P4-WIFI6-DB"
+        },
+        {
+          "label": "Memory",
+          "value": "32 MB PSRAM; 32 MB NOR flash; TF card slot",
+          "url": "https://docs.waveshare.com/ESP32-P4-WIFI6-DB"
+        },
+        {
+          "label": "Wireless",
+          "value": "ESP32-C5 module: 2.4 and 5 GHz Wi-Fi 6, Bluetooth 5 LE",
+          "url": "https://docs.waveshare.com/ESP32-P4-WIFI6-DB"
+        },
+        {
+          "label": "Camera and display",
+          "value": "2-lane MIPI-CSI and 2-lane MIPI-DSI",
+          "url": "https://docs.waveshare.com/ESP32-P4-WIFI6-DB"
+        },
+        {
+          "label": "Expansion",
+          "value": "Two 20-pin headers with 27 programmable GPIOs; USB 2.0 High-Speed OTG on a 4-pin connector",
+          "url": "https://docs.waveshare.com/ESP32-P4-WIFI6-DB"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 26.99 to 83.99 by antenna and kit option on the maker's store, checked 31 December 2026; shipping extra",
+          "url": "https://www.waveshare.com/esp32-p4-wifi6-db.htm"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.waveshare.com/esp32-p4-wifi6-db.htm"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.waveshare.com/ESP32-P4-WIFI6-DB"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.waveshare.com/ESP32-P4-WIFI6-DB/Arduino"
+        }
+      ]
+    },
+    {
+      "id": "m5stack-stamp-p4x",
+      "name": "M5Stack Stamp-P4X",
+      "maker": "M5Stack",
+      "category": "Microcontroller board",
+      "summary": "Small ESP32-P4 core module with camera, display and Ethernet interfaces for custom robot boards. It has no built-in wireless.",
+      "checked": "2026-12-31",
+      "specs": [
+        {
+          "label": "Processor",
+          "value": "ESP32-P4NRW32X: dual-core RISC-V at 400 MHz plus a low-power core at 40 MHz",
+          "url": "https://shop.m5stack.com/products/m5stamp-esp32p4x-module"
+        },
+        {
+          "label": "Memory",
+          "value": "32 MB PSRAM; 16 MB flash",
+          "url": "https://shop.m5stack.com/products/m5stamp-esp32p4x-module"
+        },
+        {
+          "label": "Interfaces",
+          "value": "USB, UART, I2C, RMII Ethernet, MIPI CSI and DSI (2-lane), SDIO; 44 GPIOs on stamp holes",
+          "url": "https://shop.m5stack.com/products/m5stamp-esp32p4x-module"
+        },
+        {
+          "label": "Power input",
+          "value": "5 V DC",
+          "url": "https://shop.m5stack.com/products/m5stamp-esp32p4x-module"
+        },
+        {
+          "label": "Size and weight",
+          "value": "29.8 x 22.0 x 4.1 mm; 2.9 g",
+          "url": "https://shop.m5stack.com/products/m5stamp-esp32p4x-module"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 12.95 on the maker's store, checked 31 December 2026; shipping extra",
+          "url": "https://shop.m5stack.com/products/m5stamp-esp32p4x-module"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://shop.m5stack.com/products/m5stamp-esp32p4x-module"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://docs.m5stack.com/en/products/sku/S013-X"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://docs.m5stack.com/en/arduino/stamp_p4x/program"
+        }
+      ]
     }
   ]
 }
