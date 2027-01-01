@@ -2429,6 +2429,129 @@
           "url": "https://learn.adafruit.com/adafruit-tmf8806-time-of-flight-distance-sensor/arduino"
         }
       ]
+    },
+    {
+      "id": "adafruit-vl53l7cx",
+      "name": "Adafruit VL53L7CX Time-of-Flight Breakout",
+      "maker": "Adafruit",
+      "category": "Time-of-flight range sensor",
+      "summary": "Multi-zone laser distance sensor on a STEMMA QT breakout that reports a 4x4 or 8x8 grid of ranges.",
+      "checked": "2027-01-01",
+      "specs": [
+        {
+          "label": "Sensor",
+          "value": "ST VL53L7CX",
+          "url": "https://www.adafruit.com/product/6574"
+        },
+        {
+          "label": "Zones",
+          "value": "4x4 or 8x8",
+          "url": "https://www.adafruit.com/product/6574"
+        },
+        {
+          "label": "Maximum range",
+          "value": "3.5 m in Adafruit's comparison with the VL53L5CX; the same page's feature list says up to 400 cm",
+          "url": "https://www.adafruit.com/product/6574"
+        },
+        {
+          "label": "Field of view",
+          "value": "60° x 60° (90° diagonal)",
+          "url": "https://www.adafruit.com/product/6574"
+        },
+        {
+          "label": "Frame rate",
+          "value": "Up to 60 Hz",
+          "url": "https://www.adafruit.com/product/6574"
+        },
+        {
+          "label": "Interface",
+          "value": "I2C, default address 0x29",
+          "url": "https://learn.adafruit.com/adafruit-vl53l7cx-time-of-flight-distance-8x8-pixel-camera/pinouts"
+        },
+        {
+          "label": "Host requirement",
+          "value": "Firmware upload needed: more than 128 KB flash and over 16 KB SRAM",
+          "url": "https://www.adafruit.com/product/6574"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 19.95 on the maker's store, out of stock when checked on 1 January 2027",
+          "url": "https://www.adafruit.com/product/6574"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.adafruit.com/product/6574"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://learn.adafruit.com/adafruit-vl53l7cx-time-of-flight-distance-8x8-pixel-camera/overview"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://learn.adafruit.com/adafruit-vl53l7cx-time-of-flight-distance-8x8-pixel-camera/arduino"
+        }
+      ]
+    },
+    {
+      "id": "adafruit-lsm6dsow",
+      "name": "Adafruit LSM6DSOW 6 DoF IMU Breakout",
+      "maker": "Adafruit",
+      "category": "IMU",
+      "summary": "Accelerometer and gyroscope breakout with I2C or SPI for robot orientation and motion sensing.",
+      "checked": "2027-01-01",
+      "specs": [
+        {
+          "label": "Sensor",
+          "value": "ST LSM6DSOW",
+          "url": "https://www.adafruit.com/product/6573"
+        },
+        {
+          "label": "Accelerometer",
+          "value": "±2, ±4, ±8 or ±16 g at 1.6 Hz to 6.7 kHz",
+          "url": "https://www.adafruit.com/product/6573"
+        },
+        {
+          "label": "Gyroscope",
+          "value": "±125 to ±2000 dps at 12.5 Hz to 6.7 kHz",
+          "url": "https://www.adafruit.com/product/6573"
+        },
+        {
+          "label": "Interface",
+          "value": "I2C or SPI, two configurable interrupt pins",
+          "url": "https://www.adafruit.com/product/6573"
+        },
+        {
+          "label": "Power and logic",
+          "value": "3 V or 5 V",
+          "url": "https://www.adafruit.com/product/6573"
+        },
+        {
+          "label": "Size",
+          "value": "25.3 x 18.0 x 4.7 mm",
+          "url": "https://www.adafruit.com/product/6573"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 9.95 on the maker's store, out of stock when checked on 1 January 2027",
+          "url": "https://www.adafruit.com/product/6573"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.adafruit.com/product/6573"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://learn.adafruit.com/lsm6dsox-and-ism330dhc-6-dof-imu/overview"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://learn.adafruit.com/lsm6dsox-and-ism330dhc-6-dof-imu/arduino"
+        }
+      ]
     }
   ]
 }

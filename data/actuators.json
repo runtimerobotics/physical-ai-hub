@@ -2005,6 +2005,70 @@
           "url": "https://learn.adafruit.com/adafruit-stspin220-stepper-motor-driver-breakout-board/arduino"
         }
       ]
+    },
+    {
+      "id": "pololu-motoron-m3t453",
+      "name": "Pololu Motoron M3T453 Triple I2C Motor Controller",
+      "maker": "Pololu",
+      "category": "Motor driver",
+      "summary": "Compact controller for three small brushed DC motors over I2C; several boards can share one bus. Specs and price are for item 5082, with JST SH-style connectors and a VIN terminal block.",
+      "checked": "2027-01-01",
+      "specs": [
+        {
+          "label": "Channels",
+          "value": "Three bidirectional brushed DC motors",
+          "url": "https://www.pololu.com/product/5082"
+        },
+        {
+          "label": "Motor voltage",
+          "value": "4.5 to 44 V",
+          "url": "https://www.pololu.com/product/5082"
+        },
+        {
+          "label": "Output current",
+          "value": "0.8 A continuous per motor, 2 A peak for under 1 second",
+          "url": "https://www.pololu.com/product/5082"
+        },
+        {
+          "label": "Logic voltage",
+          "value": "3.0 to 5.5 V",
+          "url": "https://www.pololu.com/product/5082"
+        },
+        {
+          "label": "Control",
+          "value": "I2C up to 400 kHz, optional CRC",
+          "url": "https://www.pololu.com/product/5082"
+        },
+        {
+          "label": "Current sensing",
+          "value": "Motor channels 1 and 2 only",
+          "url": "https://www.pololu.com/product/5082"
+        },
+        {
+          "label": "Libraries",
+          "value": "Arduino and Python",
+          "url": "https://www.pololu.com/product/5082"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 19.95 single unit (item 5082), checked 1 January 2027; shipping extra",
+          "url": "https://www.pololu.com/product/5082"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.pololu.com/product/5082"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.pololu.com/docs/0J84"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://www.pololu.com/docs/0J84/3"
+        }
+      ]
     }
   ]
 }

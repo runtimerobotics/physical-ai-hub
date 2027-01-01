@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "companies": [
     {
       "name": "Figure AI",
@@ -3286,6 +3286,42 @@
       "url": "https://www.flexiv.com/",
       "summary": "Makes force-controlled adaptive robot arms; founded in Santa Clara, with offices that include Shanghai.",
       "logo": null
+    },
+    {
+      "name": "Turing",
+      "segment": "autonomy",
+      "country": "Japan",
+      "url": "https://tur.ing/",
+      "summary": "Tokyo company developing end-to-end self-driving software and driving foundation models.",
+      "logo": null,
+      "timeline_org": "Turing"
+    },
+    {
+      "name": "RoboTruck",
+      "segment": "autonomy",
+      "country": "Japan",
+      "url": "https://robotruck.jp/",
+      "summary": "Tokyo company developing fully autonomous driving systems for heavy trucks.",
+      "logo": null,
+      "timeline_org": "RoboTruck"
+    },
+    {
+      "name": "LOMBY",
+      "segment": "autonomy",
+      "country": "Japan",
+      "url": "https://lomby.jp/",
+      "summary": "Tokyo company that develops and runs low-speed autonomous delivery robots.",
+      "logo": null,
+      "timeline_org": "LOMBY"
+    },
+    {
+      "name": "O-ID",
+      "segment": "humanoids",
+      "country": "Japan",
+      "url": "https://o-id.net/",
+      "summary": "Tokyo company developing a modular humanoid for factories and logistics.",
+      "logo": null,
+      "timeline_org": "O-ID"
     }
   ]
 }

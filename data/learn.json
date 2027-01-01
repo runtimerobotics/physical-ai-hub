@@ -3396,6 +3396,26 @@
       "level": "intermediate",
       "summary": "Entry point to the demonstration datasets robomimic supports, including its own, MimicGen, D4RL and RoboTurk pilot data.",
       "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Motoron motor controller user's guide",
+      "by": "Pololu",
+      "url": "https://www.pololu.com/docs/0J84",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "Wiring, I2C addressing, commands and safety settings for driving small DC motors from Arduino or Raspberry Pi with Motoron controllers.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "VL53L7CX 8x8 time-of-flight sensor guide",
+      "by": "Adafruit",
+      "url": "https://learn.adafruit.com/adafruit-vl53l7cx-time-of-flight-distance-8x8-pixel-camera",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Wire a multi-zone laser distance sensor and read its 64-point depth grid from Arduino or Python.",
+      "added": "2027-01"
     }
   ]
 }
