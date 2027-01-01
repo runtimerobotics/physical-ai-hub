@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "companies": [
     {
       "name": "Figure AI",
@@ -3322,6 +3322,33 @@
       "summary": "Tokyo company developing a modular humanoid for factories and logistics.",
       "logo": null,
       "timeline_org": "O-ID"
+    },
+    {
+      "name": "FORT Robotics",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://www.fortrobotics.com/",
+      "summary": "Makes safety and wireless emergency-stop systems for robots and autonomous machines.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "Merlin Labs",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://merlinlabs.com/",
+      "summary": "Develops autonomy software that flies aircraft, including work on the C-130J.",
+      "logo": null,
+      "timeline_org": null
+    },
+    {
+      "name": "All3",
+      "segment": "industrial",
+      "country": "Switzerland",
+      "url": "https://all3.com/",
+      "summary": "Combines AI building design, robotic prefabrication and an on-site assembly robot called Mantis.",
+      "logo": null,
+      "timeline_org": null
     }
   ]
 }

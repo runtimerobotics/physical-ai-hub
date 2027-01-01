@@ -180,6 +180,7 @@ COMPANIES = [
     ("Persim Labs", "ashby", "persimlabs"),
     ("UFORCE", "ashby", "uforce"),
     ("Saronic", "ashby", "saronic"),
+    ("FORT Robotics", "greenhouse", "fortrobotics"),
     ("Mind Robotics", "ashby", "mindrobotics"),
     ("Poseidon Aerospace", "ashby", "poseidonaero"),
 ]

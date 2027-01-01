@@ -1,5 +1,78 @@
 [
   {
+    "slug": "simulation-data-disk-throughput",
+    "date": "2027-01-02",
+    "category": "Simulation, software, ROS, sensors and compute",
+    "title": "Simulator FPS is not dataset FPS: the disk arithmetic of parallel simulation",
+    "summary": "A GPU simulator can step faster than its disk can keep up. Work out the write rate by hand, see why cloned environments hide the problem, and check your own pipeline.",
+    "sections": [
+      {
+        "heading": "Abstract",
+        "paragraphs": [
+          "Concept: the useful output of a data-generation run is the trajectories that are safely written to disk, not the environment steps the solver computes.",
+          "Why it matters: parallel simulators produce state for thousands of environments at once, and if storage is slower than the solver, extra GPU speed adds little.",
+          "Takeaways: multiply bytes per step by step rate before scaling up, measure compression on randomized data rather than cloned environments, and overlap writing with simulation.",
+          "Why now: a preprint dated 30 December 2026 by Sida He of Huawei measures exactly this, and on the same day Amap announced a platform that trains manipulation policies on simulated demonstrations."
+        ]
+      },
+      {
+        "heading": "The measured case",
+        "paragraphs": [
+          "The preprint runs the Genesis simulator on eight NVIDIA A800 GPUs. In its medium cloth workload, each environment writes 96.02 KiB of state per step, and the shared local NVMe volume sustains 1,508.1 MiB/s.",
+          "An optimized solver steps at 25,076 environment steps per second. Writing each step synchronously cuts output to 9,555, about 38% of stepping speed. Overlapping simulation with transfer, compression and disk commits raises it to 16,164.",
+          "These are one author’s results on one machine and have not been peer reviewed. The disk ceiling in particular belongs to that volume."
+        ]
+      },
+      {
+        "heading": "Worked example: will it fit on the disk?",
+        "paragraphs": [
+          "Assumption: we treat the paper’s figures as given and ignore CPU time for transfer and compression, so the result is an upper bound.",
+          "Raw demand at full solver speed is 25,076 × 96.02 KiB per second, which is about 2,351 MiB/s. That is about 1.56 times what the disk sustains.",
+          "Without compression, the disk can take 1,508.1 × 1,024 / 96.02, about 16,083 environment steps per second. With the 1.13 times compression the paper measured on randomized cloth, the bound rises to about 18,170. The solver rate of 25,076 is still out of reach.",
+          "A check against the measurement: 16,164 steps per second is about 1,516 MiB/s raw, or 1,341 MiB/s after 1.13 times compression. That is 89% of 1,508.1, which matches the share the paper reports. At that rate the node writes about 4.6 TiB in an hour."
+        ]
+      },
+      {
+        "heading": "Why cloned environments mislead",
+        "paragraphs": [
+          "If parallel environments start from identical states, a lossless compressor can remove the copies across environments. The paper measured a ratio of 7.07 on cloned cloth, against 1.13 once starting poses were randomized.",
+          "Put 7.07 into the example and full solver speed needs only about 333 MiB/s, so storage looks free. With randomized starts it needs about 2,081 MiB/s. A benchmark run on cloned environments can therefore pass while the real data job stalls.",
+          "Training data usually needs varied starting states, so benchmark with the same randomization you will use to generate the data."
+        ]
+      },
+      {
+        "heading": "Try it on your own pipeline",
+        "paragraphs": [
+          "Record four numbers: B, bytes per environment per step; R, the solver’s step rate with nothing written; W, sustained write speed to your target volume with files flushed to disk; and c, the compression ratio.",
+          "A simple upper bound on durable output is the smaller of R and c × W / B. Use the same units for W and B.",
+          "Exercise: save 100 steps with every environment cloned, then 100 steps with randomized starts. Compress both with the same codec and compare c. Then recompute the bound and compare it with the rate you actually get.",
+          "State size matters as much as speed. In the paper’s workloads it ranges from 1.98 KiB per environment step for rigid manipulation to 96.02 KiB for dense cloth, so a pipeline that keeps up on a rigid task may not keep up on a deformable one."
+        ]
+      },
+      {
+        "heading": "What this does not cover",
+        "paragraphs": [
+          "The paper stores physics state, plus contact signals where the solver provides them; its cloth runs store only particle positions and velocities. It notes that video encoding and online policy inference would add work that could move the bottleneck elsewhere.",
+          "Parallel file systems and object stores behave differently from one local volume, so measure W where your data will really go."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "He: Beyond Raw Simulation FPS (arXiv preprint, HTML)",
+        "url": "https://arxiv.org/html/2612.48625"
+      },
+      {
+        "label": "He: abstract page",
+        "url": "https://arxiv.org/abs/2612.48625"
+      },
+      {
+        "label": "Amap: ABot-Sim 0 announcement",
+        "url": "https://www.prnewswire.com/news-releases/alibabas-amap-unveils-abot-sim-0-embodied-simulation-platform-for-training-robots-to-tackle-real-world-tasks-302976359.html"
+      }
+    ]
+  },
+  {
     "slug": "action-chunk-length-inference-delay",
     "date": "2027-01-01",
     "category": "Robot learning and datasets",

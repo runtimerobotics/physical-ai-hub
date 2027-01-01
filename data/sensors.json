@@ -2552,6 +2552,94 @@
           "url": "https://learn.adafruit.com/lsm6dsox-and-ism330dhc-6-dof-imu/arduino"
         }
       ]
+    },
+    {
+      "id": "orbbec-gemini-338lg",
+      "name": "Gemini 338Lg",
+      "maker": "Orbbec",
+      "category": "RGB-D camera",
+      "summary": "Stereo depth camera with an infrared bandpass filter and GMSL2 or USB output for mobile robots and arms in difficult light.",
+      "checked": "2027-01-02",
+      "specs": [
+        {
+          "label": "Depth",
+          "value": "Stereo, global shutter, 95 mm baseline, IR bandpass filter",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Depth range",
+          "value": "0.17 m to 20 m+; ideal 0.25 to 6 m",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Depth field of view",
+          "value": "90° x 65° ±3° at 2 m (H x V)",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Depth output",
+          "value": "Up to 1280 x 800 at 30 fps, or 848 x 480 at 60 fps",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "RGB",
+          "value": "Up to 1280 x 800 at 60 fps, global shutter",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "IMU",
+          "value": "Built in, 6 DoF",
+          "url": "https://store.orbbec.com/products/gemini-338lg"
+        },
+        {
+          "label": "Interfaces",
+          "value": "GMSL2 (FAKRA-Z) or USB Type-C",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Protection",
+          "value": "IP65; cables with a matching rating are needed",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Operating temperature",
+          "value": "-10°C to 50°C at 15 fps; to 45°C at 30 or 60 fps",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Size and weight",
+          "value": "124 x 29 x 36 mm, 164 g",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Software",
+          "value": "Orbbec SDK v2; ROS 1, ROS 2 and NVIDIA Isaac ROS support",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 429 on the maker’s store, in stock when checked on 2 January 2027",
+          "url": "https://store.orbbec.com/products/gemini-338lg"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.orbbec.com/gemini-338lg/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Quickstart%20Guide%20(GMSL)"
+        },
+        {
+          "label": "SDK",
+          "url": "https://github.com/orbbec/OrbbecSDK_v2"
+        }
+      ]
     }
   ]
 }

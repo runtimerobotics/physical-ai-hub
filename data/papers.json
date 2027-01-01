@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "topics": {
   "foundations": "Foundations: AI, learning & control",
   "perception": "Perception & 3D vision",
@@ -6129,6 +6129,83 @@
    "topic": "simulation",
    "summary": "A SAPIEN-based benchmark for learning manipulation from 3D observations across objects with large shape variation, with large-scale demonstrations.",
    "url": "https://arxiv.org/abs/2107.14483",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Beyond Raw Simulation FPS: Durable Multi-Solver Physics-State Production on Multi-GPU Nodes",
+   "authors": "He",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Preprint measuring how much validated simulation data reaches disk, and how cloned environments can hide a storage bottleneck.",
+   "url": "https://arxiv.org/abs/2612.48625",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "GraphSim: A Library for GNN-based Rigid-Body Physics Prediction",
+   "authors": "Yi, Hertzberg, Atzmueller",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Preprint: a PyTorch library that puts graph-network rigid-body simulators in one pipeline for comparison, control and state estimation.",
+   "url": "https://arxiv.org/abs/2612.49119",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "MarisSim: A Physics-Based Simulator for Coherent Forward-Looking Sonar Imaging",
+   "authors": "Xiao, Lu, Zhou, Huang, Ke, Nie and others",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Preprint: a GPU sonar simulator that models acoustic phase, compared with real tank data for training underwater perception.",
+   "url": "https://arxiv.org/abs/2612.48631",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "StreetWorld: A Photorealistic Closed-Loop Simulator for Benchmarking Autonomous Driving",
+   "authors": "Fu, Cao, Zhu, Zai, Yang, Xie and others",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "driving",
+   "summary": "Preprint: a closed-loop driving simulator and benchmark with over 1,000 Gaussian-based street assets.",
+   "url": "https://arxiv.org/abs/2612.47804",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning",
+   "authors": "NVIDIA, Mittal, Roth, Tigue, Richard, Zhang and others",
+   "year": 2025,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Describes the successor to Isaac Gym, combining GPU physics, rendering, sensor and actuator models and data collection for robot learning.",
+   "url": "https://arxiv.org/abs/2511.04831",
+   "code": "https://github.com/isaac-sim/IsaacLab",
+   "timeline": "isaac-lab-2024"
+  },
+  {
+   "title": "AI2-THOR: An Interactive 3D Environment for Visual AI",
+   "authors": "Kolve, Mottaghi, Han, VanderBilt, Weihs, Herrasti and others",
+   "year": 2017,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Interactive, near photorealistic indoor scenes where agents navigate and manipulate objects.",
+   "url": "https://arxiv.org/abs/1712.05474",
+   "code": null,
+   "timeline": "ai2thor-2017"
+  },
+  {
+   "title": "Robot Operating System 2: Design, Architecture, and Uses In The Wild",
+   "authors": "Macenski, Foote, Gerkey, Lalancette, Woodall",
+   "year": 2022,
+   "venue": "Science Robotics",
+   "topic": "foundations",
+   "summary": "Explains why ROS 2 was redesigned from ROS 1 and how its architecture is used in deployed robots.",
+   "url": "https://arxiv.org/abs/2211.07752",
    "code": null,
    "timeline": null
   }

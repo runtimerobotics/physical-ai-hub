@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "topics": {
     "perception": "Perception",
     "navigation": "Navigation and SLAM",
@@ -3415,6 +3415,66 @@
       "topic": "perception",
       "level": "beginner",
       "summary": "Wire a multi-zone laser distance sensor and read its 64-point depth grid from Arduino or Python.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Train a humanoid walking policy with Isaac Lab on DGX Spark",
+      "by": "Arm and NVIDIA authors",
+      "url": "https://learn.arm.com/learning-paths/laptops-and-desktops/dgx_spark_isaac_robotics/4_isaac_rfl/",
+      "topic": "locomotion",
+      "level": "advanced",
+      "summary": "Train and evaluate a rough-terrain walking policy for the Unitree H1 in simulation with RSL-RL and PPO; part of a learning path that needs an NVIDIA DGX Spark.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Accelerating Robot Learning With Isaac Lab and Newton",
+      "by": "NVIDIA",
+      "url": "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/latest/index.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Hands-on course on the Newton physics engine, from small Python simulations to training a Franka cube-lift policy in Isaac Lab, run locally or on billed cloud GPUs.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Writing a ros2_control hardware component",
+      "by": "ros2_control project",
+      "url": "https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Step-by-step guide to the C++ source files, plugin export, build rules and basic tests for a new ROS 2 hardware interface.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Writing a Nav2 planner plugin",
+      "by": "Nav2 project",
+      "url": "https://docs.nav2.org/rolling/tutorials/plugin_tutorials/writing_new_planner_plugin/writing_new_planner_plugin/",
+      "topic": "navigation",
+      "level": "intermediate",
+      "summary": "Write, export and load your own global path planner for the ROS 2 navigation stack, using a straight-line planner as the example.",
+      "added": "2027-01"
+    },
+    {
+      "category": "project",
+      "title": "ACT: Action Chunking with Transformers with simulated bimanual tasks",
+      "by": "Tony Zhao and co-authors",
+      "url": "https://github.com/tonyzhaozh/act",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "The authors’ imitation-learning code with two MuJoCo bimanual tasks, so training and evaluation work without a robot; real-robot use needs the separate ALOHA setup. The repository is MIT-licensed; the bundled DETR code is Apache 2.0.",
+      "added": "2027-01"
+    },
+    {
+      "category": "project",
+      "title": "Andino: a low-cost ROS 2 differential-drive robot",
+      "by": "Ekumen",
+      "url": "https://github.com/Ekumen-OS/andino",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "Build a small two-wheel robot from 3D-printed parts, a Raspberry Pi 4, an Arduino Nano, a camera and a lidar, with a published parts list, ROS 2 packages and simulation options.",
       "added": "2027-01"
     }
   ]
