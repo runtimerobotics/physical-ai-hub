@@ -3286,6 +3286,116 @@
      "level": "advanced",
      "summary": "Trains point-cloud diffusion policies for manipulation in the Adroit, DexArt and MetaWorld simulators on an NVIDIA GPU. The real-robot deployment code is not in the repository. MIT licence.",
      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Annotate LeRobot datasets with lerobot-annotate",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/annotation_pipeline",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Uses a vision-language model to add subtasks, plans, memory and visual question-answer annotations to episodes in a LeRobot dataset.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Streaming video encoding in LeRobot",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/streaming_video_encoding",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Encodes camera frames to video while recording, so saving an episode no longer waits on writing and re-reading PNG files.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Train from streamed LeRobot datasets",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/training_dataset_streaming",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Trains a policy on a LeRobotDataset v3 without first downloading all of its table and video data.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Video encoding parameters in LeRobot",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/video_encoding_parameters",
+      "topic": "learning",
+      "level": "advanced",
+      "summary": "Explains the encoder, pixel format, keyframe and quality settings that decide the size and speed of robot video datasets.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Action representations in LeRobot",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/action_representations",
+      "topic": "learning",
+      "level": "beginner",
+      "summary": "Compares joint-space and end-effector actions and the ways a policy's actions can be expressed, with guidance on when to use each.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "SARM: stage-aware reward modelling",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/sarm",
+      "topic": "learning",
+      "level": "advanced",
+      "summary": "Trains a video-based reward model for long-horizon manipulation and optionally uses it to weight behaviour cloning.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Introduction to processors in LeRobot",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/introduction_processors",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Shows how processor pipelines convert raw robot observations and instructions into model inputs, and model outputs into robot commands.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Multi-GPU training in LeRobot",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/multi_gpu_training",
+      "topic": "learning",
+      "level": "advanced",
+      "summary": "Runs policy training across several GPUs with Hugging Face Accelerate using its data-parallel layouts.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "EnvHub: share a simulator on the Hub",
+      "by": "Hugging Face LeRobot",
+      "url": "https://huggingface.co/docs/lerobot/envhub",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Packages a Gymnasium environment as a Hugging Face Space so others can evaluate policies on it and drive it like a robot.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Using RoboCasa datasets",
+      "by": "RoboCasa team",
+      "url": "https://robocasa.ai/docs/build/html/datasets/using_datasets.html",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "How to download the RoboCasa kitchen datasets in LeRobot format, read their metadata, recreate environments and inspect the data.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "robomimic datasets overview",
+      "by": "robomimic team",
+      "url": "https://robomimic.github.io/docs/datasets/overview.html",
+      "topic": "learning",
+      "level": "intermediate",
+      "summary": "Entry point to the demonstration datasets robomimic supports, including its own, MimicGen, D4RL and RoboTurk pilot data.",
+      "added": "2027-01"
     }
   ]
 }

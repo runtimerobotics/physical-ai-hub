@@ -5911,6 +5911,226 @@
    "url": "https://arxiv.org/abs/1502.03143",
    "code": null,
    "timeline": null
+  },
+  {
+   "title": "RoboDB: Retrieval-Augmented Robot In-Context Learning from Internet Demonstrations",
+   "authors": "Jiang, Wen",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "datasets",
+   "summary": "Indexes robot episodes from more than 11,000 Hugging Face datasets so a robot-use agent can retrieve relevant demonstrations before acting; reports real SO-101 arm success rising from 47% to 67%.",
+   "url": "https://arxiv.org/abs/2612.48582",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
+   "authors": "Chen, Qian, Wang, Zou, Li, Wu and others",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "A causal world action model of about 31B parameters pretrained and mid-trained only on publicly available human, handheld and robot data, with its own generated visual goals.",
+   "url": "https://arxiv.org/abs/2612.48085",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ICLDuo: Dual-System Robotic In-Context Learning via Human-to-Robot Video Translation",
+   "authors": "Wei, Wang, Wang, Gao, Wang, Li and others",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "imitation",
+   "summary": "Splits in-context learning from a human demonstration into translating it to a robot reference video and predicting actions from that video, and introduces the SceneDuo dataset.",
+   "url": "https://arxiv.org/abs/2612.48670",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation",
+   "authors": "Mak, Yang, Zhang, Zhu, Rui, Wang and others",
+   "year": 2026,
+   "venue": "ICLR 2027",
+   "topic": "datasets",
+   "summary": "A Jenga-based benchmark for long-horizon bimanual manipulation with 6,000 real and 6,000 simulated demonstrations and a measured link between simulation and real results.",
+   "url": "https://arxiv.org/abs/2612.47800",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "PreMo: Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation",
+   "authors": "Wu, Li, Zhang",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "vla",
+   "summary": "Reads an arm trajectory out of a frozen vision-language model's hidden states as coarse-to-fine B-spline tokens, then lets a small policy add the finer detail.",
+   "url": "https://arxiv.org/abs/2612.47921",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "TideWAM: A Lightweight World-Action Model with Dynamic Memory Routing for Robotic Manipulation",
+   "authors": "Zhang, Li, Yang, Li",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "world-models",
+   "summary": "A world action model of about one billion parameters that stores compressed visual memory and changes how it reads that memory at each decision.",
+   "url": "https://arxiv.org/abs/2612.47704",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning",
+   "authors": "Bi, Sferrazza, D'Andrea",
+   "year": 2026,
+   "venue": "arXiv preprint",
+   "topic": "locomotion",
+   "summary": "Reports that model-free off-policy reinforcement learning can learn to track 129,514 motions on a simulated Unitree G1 in 10 minutes on one GPU.",
+   "url": "https://arxiv.org/abs/2612.49114",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "HE-FastSAC: Heterogeneous Training Objectives for Massively Parallel Off-Policy Reinforcement Learning",
+   "authors": "Bi, Sferrazza, D'Andrea",
+   "year": 2026,
+   "venue": "ICLR 2027",
+   "topic": "rl",
+   "summary": "Trains groups of parallel environments with different entropy targets and discount factors that share one actor and critic, tested on 56 continuous-control tasks.",
+   "url": "https://arxiv.org/abs/2612.48879",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Bridge Data: Boosting Generalization of Robotic Skills with Cross-Domain Datasets",
+   "authors": "Ebert, Yang, Schmeckpeper, Bucher, Georgakis, Daniilidis and others",
+   "year": 2021,
+   "venue": "arXiv",
+   "topic": "datasets",
+   "summary": "A multi-domain set of 7,200 demonstrations of 71 tasks, showing that shared data roughly doubles success on new tasks learned from 50 demonstrations.",
+   "url": "https://arxiv.org/abs/2109.13396",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Scaling Egocentric Vision: The EPIC-KITCHENS Dataset",
+   "authors": "Damen, Doughty, Farinella, Fidler, Furnari, Kazakos and others",
+   "year": 2018,
+   "venue": "ECCV 2018",
+   "topic": "datasets",
+   "summary": "55 hours of unscripted first-person kitchen video with action segments, object boxes and narrations, a standard source of egocentric data.",
+   "url": "https://arxiv.org/abs/1804.02748",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "The \"something something\" video database for learning and evaluating visual common sense",
+   "authors": "Goyal, Kahou, Michalski, Materzyńska, Westphal, Kim and others",
+   "year": 2017,
+   "venue": "arXiv",
+   "topic": "datasets",
+   "summary": "Short videos of simple object actions described by templates, built to test models' everyday physical understanding.",
+   "url": "https://arxiv.org/abs/1706.04261",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives",
+   "authors": "Grauman, Westbury, Torresani, Kitani, Malik, Afouras and others",
+   "year": 2023,
+   "venue": "CVPR 2024",
+   "topic": "datasets",
+   "summary": "1,286 hours of time-synchronised first- and third-person video of skilled activities with gaze, 3D point clouds, camera poses and expert commentary.",
+   "url": "https://arxiv.org/abs/2311.18259",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ARCTIC: A Dataset for Dexterous Bimanual Hand-Object Manipulation",
+   "authors": "Fan, Taheri, Tzionas, Kocabas, Kaufmann, Black and others",
+   "year": 2022,
+   "venue": "CVPR 2023",
+   "topic": "datasets",
+   "summary": "2.1 million video frames of two hands manipulating articulated objects, with accurate 3D hand and object meshes and contact information.",
+   "url": "https://arxiv.org/abs/2204.13662",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation",
+   "authors": "Li, Zhang, Wong, Gokmen, Srivastava, Martín-Martín and others",
+   "year": 2024,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Defines 1,000 everyday household activities and the OmniGibson simulator with rigid, deformable and liquid physics.",
+   "url": "https://arxiv.org/abs/2403.09227",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Scaling Up and Distilling Down: Language-Guided Robot Skill Acquisition",
+   "authors": "Ha, Florence, Song",
+   "year": 2023,
+   "venue": "CoRL 2023",
+   "topic": "imitation",
+   "summary": "Uses a language model and motion planners to generate labelled robot data in simulation, then distills it into a language-conditioned diffusion policy.",
+   "url": "https://arxiv.org/abs/2307.14535",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Google Scanned Objects: A High-Quality Dataset of 3D Scanned Household Items",
+   "authors": "Downs, Francis, Koenig, Kinman, Hickman, Reymann and others",
+   "year": 2022,
+   "venue": "ICRA 2022",
+   "topic": "datasets",
+   "summary": "An open collection of over one thousand 3D-scanned household items prepared for use in robot simulators.",
+   "url": "https://arxiv.org/abs/2204.11918",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Objaverse: A Universe of Annotated 3D Objects",
+   "authors": "Deitke, Schwenk, Salvador, Weihs, Michel, VanderBilt and others",
+   "year": 2022,
+   "venue": "CVPR 2023",
+   "topic": "datasets",
+   "summary": "More than 800,000 annotated 3D models, widely used to add object variety to simulation and perception training.",
+   "url": "https://arxiv.org/abs/2212.08051",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RoboTwin: Dual-Arm Robot Benchmark with Generative Digital Twins (early version)",
+   "authors": "Mu, Chen, Peng, Chen, Gao, Zou and others",
+   "year": 2024,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Builds digital twins of objects from single images and generates code-driven expert data for a dual-arm manipulation benchmark.",
+   "url": "https://arxiv.org/abs/2409.02920",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation",
+   "authors": "Pumacay, Singh, Duan, Krishna, Thomason, Fox",
+   "year": 2024,
+   "venue": "RSS 2024",
+   "topic": "simulation",
+   "summary": "A benchmark that perturbs manipulation tasks along 14 axes and shows how sharply policy success falls under changes such as distractors, colour and lighting.",
+   "url": "https://arxiv.org/abs/2402.08191",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ManiSkill: Generalizable Manipulation Skill Benchmark with Large-Scale Demonstrations",
+   "authors": "Mu, Ling, Xiang, Yang, Li, Tao and others",
+   "year": 2021,
+   "venue": "NeurIPS 2021 Datasets and Benchmarks",
+   "topic": "simulation",
+   "summary": "A SAPIEN-based benchmark for learning manipulation from 3D observations across objects with large shape variation, with large-scale demonstrations.",
+   "url": "https://arxiv.org/abs/2107.14483",
+   "code": null,
+   "timeline": null
   }
  ]
 }
