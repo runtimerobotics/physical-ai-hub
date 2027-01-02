@@ -2640,6 +2640,84 @@
           "url": "https://github.com/orbbec/OrbbecSDK_v2"
         }
       ]
+    },
+    {
+      "id": "orbbec-gemini-338le",
+      "name": "Gemini 338Le",
+      "maker": "Orbbec",
+      "category": "RGB-D camera",
+      "summary": "Ethernet stereo depth camera with Power over Ethernet and an infrared bandpass filter for industrial and logistics robots. The linked setup guide is the Gemini 330 Series Ethernet guide, written around the Gemini 335Le.",
+      "checked": "2027-01-02",
+      "specs": [
+        {
+          "label": "Depth",
+          "value": "Stereo, global shutter, 95 mm baseline, IR bandpass filter",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        },
+        {
+          "label": "Depth range",
+          "value": "0.25 m to 20 m+; ideal 0.25 to 6 m",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        },
+        {
+          "label": "Depth field of view",
+          "value": "90° x 65° ±3° at 2 m (H x V)",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        },
+        {
+          "label": "Depth output",
+          "value": "Up to 1280 x 800 at 30 fps, or 848 x 530 at 60 fps",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        },
+        {
+          "label": "RGB",
+          "value": "Global shutter, up to 1280 x 800 at 60 fps",
+          "url": "https://www.orbbec.com/gemini-338le/"
+        },
+        {
+          "label": "IMU",
+          "value": "Built in, 6 DoF",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        },
+        {
+          "label": "Interfaces",
+          "value": "Gigabit Ethernet (M12 X-coded) with IEEE 802.3af PoE; 9 to 24 V DC also supported",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        },
+        {
+          "label": "Protection",
+          "value": "IP67 with matching cables and covers",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        },
+        {
+          "label": "Size and weight",
+          "value": "124 x 29 x 50 mm, 220 g",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        },
+        {
+          "label": "Listed price",
+          "value": "USD 464 on the maker’s store, shown as sold out when checked on 2 January 2027",
+          "url": "https://store.orbbec.com/products/gemini-338le"
+        }
+      ],
+      "links": [
+        {
+          "label": "Product",
+          "url": "https://www.orbbec.com/gemini-338le/"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation"
+        },
+        {
+          "label": "Tutorial",
+          "url": "https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Quickstart%20Guide%20(Ethernet)"
+        },
+        {
+          "label": "SDK",
+          "url": "https://github.com/orbbec/OrbbecSDK_v2"
+        }
+      ]
     }
   ]
 }

@@ -3626,6 +3626,16 @@
       "level": "beginner",
       "summary": "Documentation for modelling arm and mobile robots in Python, including kinematics and inverse kinematics.",
       "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Orbbec Gemini 330 Series Ethernet quickstart",
+      "by": "Orbbec",
+      "url": "https://doc.orbbec.com/documentation/Orbbec%20Gemini%20330%20Series%20Documentation/Gemini%20330%20Series%20Quickstart%20Guide%20(Ethernet)",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Connects an Ethernet depth camera over PoE or DC power, sets up the host network and opens Orbbec Viewer, using the Gemini 335Le as the example.",
+      "added": "2027-01"
     }
   ]
 }

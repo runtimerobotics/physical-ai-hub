@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-02",
   "robots": [
     {
       "name": "SO-101",
@@ -1270,6 +1270,40 @@
       "url": "https://www.hiwonder.com/products/nexarm",
       "timeline": null,
       "image": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/NexArm_afe470de-7442-48a2-a336-f86d9af83c2d.png?v=1785405827&width=1200"
+    },
+    {
+      "name": "Hiwonder ROSDog",
+      "maker": "Hiwonder",
+      "type": "quadruped",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "<$1k",
+      "stack": [
+        "ROS 2"
+      ],
+      "summary": "Small 12-DoF quadruped with a camera, running ROS 2; higher kits add a 3-DoF arm and LiDAR. The Starter Kit, with neither, is listed at $689.99 without a main computer; the Ultimate Kit with both is $989.99 without a computer, or $1,119.99 with a Raspberry Pi 5 (2GB).",
+      "url": "https://www.hiwonder.com/products/rosdog",
+      "timeline": null,
+      "image": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/1_2773d789-5eba-4813-bae4-67f2cdc42752.jpg?v=1797316138&width=1200"
+    },
+    {
+      "name": "Yahboom DOGZILLA-Ultra",
+      "maker": "Yahboom",
+      "type": "quadruped",
+      "use": [
+        "education",
+        "research"
+      ],
+      "price": "$1k–10k",
+      "stack": [
+        "ROS 2"
+      ],
+      "summary": "Wheel-legged robot dog with a 4-DoF arm, LiDAR and a Raspberry Pi CM5 running ROS 2 Humble. Listed at $1,379 on the maker's store.",
+      "url": "https://www.yahboom.store/products/dogzilla-ultra",
+      "timeline": null,
+      "image": "https://cdn.shopify.com/s/files/1/0066/9686/1780/files/Dogzilla-Ultra_ai_robotic_dog_1.jpg?v=1798111436&width=1200"
     }
   ]
 }

@@ -3349,6 +3349,51 @@
       "summary": "Combines AI building design, robotic prefabrication and an on-site assembly robot called Mantis.",
       "logo": null,
       "timeline_org": null
+    },
+    {
+      "name": "Applied Impact Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.appliedimpactrobotics.com/",
+      "summary": "Builds a robot to inspect crude oil storage tank floors while the tanks stay in service.",
+      "logo": null,
+      "timeline_org": "Applied Impact Robotics"
+    },
+    {
+      "name": "Polarity Surgical",
+      "segment": "medical",
+      "country": "USA",
+      "url": "https://www.polaritysurgical.com/",
+      "summary": "Developing robotic tools that treat tumours under real-time MRI guidance.",
+      "logo": null,
+      "timeline_org": "Polarity Surgical"
+    },
+    {
+      "name": "Tera AI",
+      "segment": "autonomy",
+      "country": "USA",
+      "url": "https://www.tera-ai.com/",
+      "summary": "Camera-based navigation software for vehicles working without GPS.",
+      "logo": null,
+      "timeline_org": "Tera AI"
+    },
+    {
+      "name": "Flexxbotics",
+      "segment": "software",
+      "country": "USA",
+      "url": "https://flexxbotics.com/",
+      "summary": "Software that connects factory robots and machines for automated production.",
+      "logo": null,
+      "timeline_org": "Flexxbotics"
+    },
+    {
+      "name": "Instinct Robotics",
+      "segment": "industrial",
+      "country": "USA",
+      "url": "https://www.instinct-robotics.com/",
+      "summary": "AI robotic grinding cells for metal castings, based in Pittsburgh.",
+      "logo": null,
+      "timeline_org": null
     }
   ]
 }
