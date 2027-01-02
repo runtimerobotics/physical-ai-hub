@@ -6208,6 +6208,226 @@
    "url": "https://arxiv.org/abs/2211.07752",
    "code": null,
    "timeline": null
+  },
+  {
+   "title": "tenkai: Throughput-Oriented Batched Sampling-Based Motion Planning on GPUs",
+   "authors": "Ishida",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "planning-control",
+   "summary": "Open-source GPU planner that solves large batches of sampling-based motion planning problems on one card, for dataset generation and large-scale evaluation.",
+   "url": "https://arxiv.org/abs/2612.49310",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Physical RSI Gym: An Evaluation Framework for Physical Recursive-Self-Improvement",
+   "authors": "Yang, Wu, Cai, Fu, Zhang, Liu and others",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Evaluation framework that separates methods for recursive self-improvement of robot agents from their infrastructure, so they can be compared on shared benchmarks.",
+   "url": "https://arxiv.org/abs/2612.50975",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Serving π0.5 on One Intel Arc Pro B70: Accuracy, Latency and Moving Scenes",
+   "authors": "Spoczynski, Panneer, Heinecke",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "Measures accuracy, latency and moving-scene success when serving the π0.5 policy on a single Intel Arc Pro B70 GPU.",
+   "url": "https://arxiv.org/abs/2612.50598",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "A Budget-Adaptive Deployment Framework for On-Device Vision-Language-Action Models with Mixed Precision",
+   "authors": "Yun, Hong, Kim",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "vla",
+   "summary": "Allocates mixed numerical precision across an on-device vision-language-action policy to fit a changing memory budget while keeping inference time steady.",
+   "url": "https://arxiv.org/abs/2612.49644",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "SafeRuna: A Benchmark for Safe Robot Motion Execution under Dynamic Human Intrusions",
+   "authors": "Peng, Ma, Li, Cheng, Lin, Li and others",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "MuJoCo benchmark that tests whether humanoids can stay safe around people moving into their space while preserving the intended whole-body motion.",
+   "url": "https://arxiv.org/abs/2612.50642",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "RoGE: Benchmarking Robot Adaptation in a Changing World",
+   "authors": "Zhu, Song, Wang, Yang, Li, Zhu",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Benchmark for whether robots keep, revise or drop earlier actions when the user’s goal and the environment change during a task.",
+   "url": "https://arxiv.org/abs/2612.49708",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Robometrics: Benchmarking Human Capabilities for Generalist Humanoid Robots",
+   "authors": "Gu, Agarwal, Tao, Irving, Wei, Zhang",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Benchmark of 150 tasks for a simulated humanoid, covering 50 capabilities drawn from early child development assessment.",
+   "url": "https://arxiv.org/abs/2612.50307",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ASTER: Interaction Pretraining for Video World Simulator",
+   "authors": "Li, Chao, Li, Gu, Lin, Liu and others",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "world-models",
+   "summary": "8-billion-parameter video world simulator conditioned on the 3D motion of the moving body, trained jointly on robot, human and simulated data.",
+   "url": "https://arxiv.org/abs/2612.49319",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Cross-solver multibody modelling and verification with language-model agents",
+   "authors": "Qi, Xiao, Ren",
+   "year": 2026,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Gives language-model agents a skill for building and checking multibody dynamics models across different solvers and conventions.",
+   "url": "https://arxiv.org/abs/2612.51172",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Habitat 2.0: Training Home Assistants to Rearrange their Habitat",
+   "authors": "Szot, Clegg, Undersander, Wijmans, Zhao, Turner and others",
+   "year": 2021,
+   "venue": "arXiv",
+   "topic": "simulation",
+   "summary": "Adds interactive, physics-enabled home scenes and rearrangement tasks to the Habitat simulator for training embodied agents.",
+   "url": "https://arxiv.org/abs/2106.14405",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Gibson Env: Real-World Perception for Embodied Agents",
+   "authors": "Xia, Zamir, He, Sax, Malik, Savarese",
+   "year": 2018,
+   "venue": "CVPR",
+   "topic": "simulation",
+   "summary": "Virtual environment built from scans of real buildings, for training perception-driven agents whose skills can transfer to the real world.",
+   "url": "https://arxiv.org/abs/1808.10654",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "iGibson 1.0: a Simulation Environment for Interactive Tasks in Large Realistic Scenes",
+   "authors": "Shen, Xia, Li, Martín-Martín, Fan, Wang and others",
+   "year": 2021,
+   "venue": "IROS",
+   "topic": "simulation",
+   "summary": "Simulator with large interactive home scenes in which robots can act on objects, with lidar and camera sensing.",
+   "url": "https://arxiv.org/abs/2012.02924",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "ThreeDWorld: A Platform for Interactive Multi-Modal Physical Simulation",
+   "authors": "Gan, Schwartz, Alter, Mrowca, Schrimpf, Traer and others",
+   "year": 2021,
+   "venue": "NeurIPS Datasets and Benchmarks",
+   "topic": "simulation",
+   "summary": "Simulation platform with image and audio rendering and physical interaction between agents and objects.",
+   "url": "https://arxiv.org/abs/2007.04954",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "DiffTaichi: Differentiable Programming for Physical Simulation",
+   "authors": "Hu, Anderson, Li, Sun, Carr, Ragan-Kelley and others",
+   "year": 2020,
+   "venue": "ICLR",
+   "topic": "simulation",
+   "summary": "Programming language for building differentiable physical simulators, so controllers can be optimised with gradients through the physics.",
+   "url": "https://arxiv.org/abs/1910.00935",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "cuRobo: Parallelized Collision-Free Minimum-Jerk Robot Motion Generation",
+   "authors": "Sundaralingam, Hari, Fishman, Garrett, Van Wyk, Blukis and others",
+   "year": 2023,
+   "venue": "arXiv",
+   "topic": "planning-control",
+   "summary": "GPU library that generates collision-free, minimum-jerk robot arm motions by optimising many candidates in parallel.",
+   "url": "https://arxiv.org/abs/2310.17274",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Event-based Vision: A Survey",
+   "authors": "Gallego, Delbruck, Orchard, Bartolozzi, Taba, Censi and others",
+   "year": 2020,
+   "venue": "IEEE TPAMI",
+   "topic": "perception",
+   "summary": "Survey of event cameras, which report per-pixel brightness changes with microsecond timing, and of the algorithms and processors that use them.",
+   "url": "https://arxiv.org/abs/1904.08405",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "Design and use paradigms for Gazebo, an open-source multi-robot simulator",
+   "authors": "Koenig, Howard",
+   "year": 2004,
+   "venue": "IROS",
+   "topic": "simulation",
+   "summary": "The original paper on Gazebo, a 3D simulator for multiple robots and their sensors.",
+   "url": "https://doi.org/10.1109/IROS.2004.1389727",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "The Pinocchio C++ library: A fast and flexible implementation of rigid body dynamics algorithms and their analytical derivatives",
+   "authors": "Carpentier, Saurel, Buondonno, Mirabel, Lamiraux, Stasse and others",
+   "year": 2019,
+   "venue": "IEEE/SICE SII",
+   "topic": "planning-control",
+   "summary": "Presents an open-source library for fast rigid-body dynamics and their derivatives, used in robot control and optimisation.",
+   "url": "https://doi.org/10.1109/SII.2019.8700380",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "EnvPool: A Highly Parallel Reinforcement Learning Environment Execution Engine",
+   "authors": "Weng, Lin, Huang, Liu, Makoviichuk, Makoviychuk and others",
+   "year": 2022,
+   "venue": "NeurIPS",
+   "topic": "simulation",
+   "summary": "A C++ engine that runs many reinforcement learning environments in parallel to speed up experience collection.",
+   "url": "https://arxiv.org/abs/2206.10558",
+   "code": null,
+   "timeline": null
+  },
+  {
+   "title": "GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force",
+   "authors": "Yuan, Dong, Adelson",
+   "year": 2017,
+   "venue": "Sensors",
+   "topic": "perception",
+   "summary": "Describes the camera-based tactile sensor that images a soft surface to measure contact geometry, force and slip.",
+   "url": "https://doi.org/10.3390/s17122762",
+   "code": null,
+   "timeline": null
   }
  ]
 }

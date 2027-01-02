@@ -3476,6 +3476,156 @@
       "level": "beginner",
       "summary": "Build a small two-wheel robot from 3D-printed parts, a Raspberry Pi 4, an Arduino Nano, a camera and a lidar, with a published parts list, ROS 2 packages and simulation options.",
       "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Ouster SDK documentation",
+      "by": "Ouster",
+      "url": "https://docs.ouster.com/sdk-docs/index.html",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Getting started, examples and API reference for connecting to Ouster lidar sensors and processing their data.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "SimpleFOC documentation",
+      "by": "SimpleFOC project",
+      "url": "https://docs.simplefoc.com/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Guides for field-oriented control of brushless and stepper motors on Arduino-class boards, useful for building your own actuators.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Foxglove documentation",
+      "by": "Foxglove",
+      "url": "https://docs.foxglove.dev/docs",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "How to record, organise and visualise robot log data such as time series, video, 3D and maps. The docs are free; check plan terms for the platform.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Gymnasium documentation",
+      "by": "Farama Foundation",
+      "url": "https://gymnasium.farama.org/",
+      "topic": "learning",
+      "level": "beginner",
+      "summary": "The standard interface for reinforcement learning environments, with tutorials on training an agent and creating a custom environment.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "acados documentation",
+      "by": "acados developers, University of Freiburg",
+      "url": "https://docs.acados.org/",
+      "topic": "software",
+      "level": "advanced",
+      "summary": "Fast embedded solvers for nonlinear optimal control and model predictive control, with installation and interface guides.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "CasADi documentation",
+      "by": "CasADi developers",
+      "url": "https://web.casadi.org/docs/",
+      "topic": "software",
+      "level": "advanced",
+      "summary": "Guide to symbolic expressions, automatic differentiation and solving optimisation and optimal control problems with CasADi.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Jetson AI Lab tutorials",
+      "by": "NVIDIA",
+      "url": "https://www.jetson-ai-lab.com/",
+      "topic": "foundation",
+      "level": "intermediate",
+      "summary": "Curated tutorials for running language, vision-language and other generative models on NVIDIA Jetson boards.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "CoppeliaSim user manual",
+      "by": "Coppelia Robotics",
+      "url": "https://manual.coppeliarobotics.com/",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Manual for the CoppeliaSim robot simulator and its scripting, plugin, ROS and remote API interfaces. Check the simulator’s licence editions before use.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Synthetic data generation with Isaac Sim Replicator",
+      "by": "NVIDIA",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/replicator_tutorials/index.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Tutorials on domain randomisation, sensor simulation and collecting labelled data for training perception models.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Sensor simulation in Isaac Sim",
+      "by": "NVIDIA",
+      "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/sensors/index.html",
+      "topic": "simulation",
+      "level": "intermediate",
+      "summary": "Reference for simulated cameras, RTX sensors, physics-based sensors and ready-made sensor assets.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "DepthAI documentation",
+      "by": "Luxonis",
+      "url": "https://docs.luxonis.com/software-v3/depthai/",
+      "topic": "perception",
+      "level": "intermediate",
+      "summary": "Components, examples and API reference for running depth and AI pipelines on Luxonis OAK cameras.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "RealSense documentation",
+      "by": "RealSense",
+      "url": "https://dev.realsenseai.com/docs/",
+      "topic": "perception",
+      "level": "beginner",
+      "summary": "Installation and firmware guides for the RealSense SDK and depth cameras on Linux, Windows and NVIDIA Jetson.",
+      "added": "2027-01"
+    },
+    {
+      "category": "framework",
+      "title": "dora",
+      "by": "dora-rs project",
+      "url": "https://dora-rs.ai/",
+      "topic": "software",
+      "level": "intermediate",
+      "summary": "Open-source Rust dataflow framework for connecting robot and AI processes with shared-memory messaging.",
+      "added": "2027-01"
+    },
+    {
+      "category": "tutorial",
+      "title": "Your first Zenoh app",
+      "by": "Eclipse Zenoh",
+      "url": "https://zenoh.io/docs/getting-started/first-app/",
+      "topic": "software",
+      "level": "beginner",
+      "summary": "Short Python walkthrough of publishing, storing and querying data with Zenoh, a protocol also used as a ROS 2 middleware.",
+      "added": "2027-01"
+    },
+    {
+      "category": "docs",
+      "title": "Robotics Toolbox for Python",
+      "by": "Peter Corke and Jesse Haviland",
+      "url": "https://petercorke.github.io/robotics-toolbox-python/",
+      "topic": "manipulation",
+      "level": "beginner",
+      "summary": "Documentation for modelling arm and mobile robots in Python, including kinematics and inverse kinematics.",
+      "added": "2027-01"
     }
   ]
 }
